@@ -11,12 +11,16 @@ Every problem is reported with its file and line number; any problem refuses the
 Output in OUT_DIR:
     <race>.team-<name>.<condition>.jsonl         lines: race_key, source, t_video (= t_emit), text, input, chunk (= step),
                                                  t_chunk_start, t_chunk_end (= t_content), latency_s, kind[, confidence]
+                                                 [, state]
     calls/<race>.team-<name>.<condition>.jsonl   steps: k, t_chunk_start, t_chunk_end, system, silent, lines, meta
     manifest.json                                input / output sha256, converter sha256, arguments, counts
 Source name: team:<name>:<model>:<condition>. With --gated every step must carry order_abstain (true | false) and the
 source must be scored with metrics_v1.py --gated team:<name>; without --gated order_abstain is refused (the scorer
 declares the mechanism, it never infers it). Equal emission times within a race are moved apart by 1 ms, in input
 order, as commentary/run.py does (the scorer joins claims to lines by time); the count is in the manifest.
+Optional `state` (state-order accuracy, metrics_v1 group 3a): the running order when the line is emitted, saddle numbers
+front to back, null for a place the model cannot name; a line without one keeps the last state. Kept on spoken lines
+only, so a silent row may not carry one. metrics_v1 reads a race's states from its lines once any line has one.
 """
 
 from __future__ import annotations
@@ -40,7 +44,7 @@ NAME_RE = re.compile(r"[a-z][a-z0-9_]{0,40}")
 MODEL_RE = re.compile(r"[A-Za-z0-9._/+-]{1,80}")  # no ':' (the scorer splits sources on it)
 KINDS = ("claim", "fallback", "colour")
 FIELDS = {"race_key", "t_emit", "t_content", "text", "kind", "step", "t_content_start", "order_abstain", "confidence",
-          "meta"}
+          "meta", "state"}
 SCORE_ARGS = "--sheets data/interim/sheets --embed"  # baselines
 RESERVED = {"verifier_gated"}  # system names the scorer maps to a built-in gate (metrics_v1.GATED_SYSTEMS)
 RESERVED_META = {"verifier"}  # meta.verifier is B4's gate record in metrics_v1 (has_gate, step_state)
@@ -106,6 +110,13 @@ def check_row(row, races, gated):
         bad.append(f"t_content_start must be a finite number, got {row['t_content_start']!r}")
     if "confidence" in row and not (number(row["confidence"]) and 0.0 <= row["confidence"] <= 1.0):
         bad.append(f"confidence must be a number in [0, 1], got {row['confidence']!r}")
+    if "state" in row:
+        st = row["state"]
+        if not isinstance(st, list) or any(x is not None and (not isinstance(x, int) or isinstance(x, bool) or x < 1)
+                                           for x in st):
+            bad.append(f"state must be a list of saddle numbers (int >= 1) and nulls (unnamed places), got {st!r}")
+        elif isinstance(row.get("text"), str) and not row["text"].strip():
+            bad.append("state on a silent row: states are kept on spoken lines only (a silent step writes no line)")
     if "meta" in row:
         if not isinstance(row["meta"], dict):
             bad.append("meta must be a JSON object")
@@ -227,6 +238,8 @@ def convert(steps, out, name, model, condition, gated):
                         "kind": r.get("kind", "claim")}
                 if "confidence" in r:
                     line["confidence"] = r["confidence"]
+                if "state" in r:
+                    line["state"] = r["state"]
                 lines_out.append(line)
                 step_lines.append({"text": line["text"], "kind": line["kind"]})
             meta = {}

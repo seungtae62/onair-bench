@@ -5,8 +5,11 @@
 # first), own route table 0.0.0.0/0 -> that gateway. All tagged CreatedBy, Project (common.sh); every id
 # recorded in gpu_baselines/cloud/state/network.env (teardown.sh deletes those). Refuses to start next to existing
 # resources with the same Project tag.
+# One network for all identifier lanes (LANE is ignored here).
 # Usage: gpu_baselines/cloud/network.sh [--dry-run]
 set -Eeuo pipefail
+# shellcheck disable=SC2034  # read when common.sh is sourced
+LANE=""
 . "$(dirname "$0")/common.sh"
 while [ $# -gt 0 ]; do
   case $1 in
@@ -36,6 +39,8 @@ trap 'note "network FAILED at line $LINENO; ids created so far are in $NET_STATE
 record NET_STAMP "$(date +%Y%m%d-%H%M%S)"
 record NET_REGION "$REGION"
 record NET_AZ
+record STATE_PROJECT "$PROJECT"  # load_file refuses this file under other tags
+record STATE_CREATED_BY "$CREATED_BY"
 
 NET_VPC_ID=$(awsq vpc-DRYRUN ec2 create-vpc --cidr-block "$NET_VPC_CIDR" \
   --tag-specifications "ResourceType=vpc,Tags=[$TAGS,{Key=Name,Value=$NAME_TAG}]" --query Vpc.VpcId --output text)

@@ -40,7 +40,8 @@ def sandbox(tmp_path):
     home = tmp_path / "home"
     home.mkdir()
     env = {"PATH": f"{fb}:/usr/bin:/bin", "HOME": str(home), "ONAIR_STATE_DIR": str(tmp_path / "state"), "LANG": "C.UTF-8",
-           "ONAIR_RESULTS_DIR": str(tmp_path / "results"), "HF_TOKEN": SECRET, "ONAIR_PROTECTED_IDS": " ".join(USER_IDS)}
+           "ONAIR_RESULTS_DIR": str(tmp_path / "results"), "HF_TOKEN": SECRET, "ONAIR_PROTECTED_IDS": " ".join(USER_IDS),
+           "ONAIR_CREATED_BY": "onair-bench", "ONAIR_PROJECT_TAG": "onair-bench"}
     return env, sentinel, tmp_path
 
 
@@ -123,7 +124,7 @@ def test_launch_dry_run(sandbox, model, itype, hours, minutes):
 
 def test_launch_guards(sandbox):
     env, sentinel, tmp = sandbox
-    for args, msg in ((["--dry-run"], "--model livecc|proactvl is required"),
+    for args, msg in ((["--dry-run"], "--model livecc|proactvl|identifier is required"),
                       (["--dry-run", "--model", "gpt"], "unknown model 'gpt'"),
                       (["--dry-run", "--model", "livecc", "--max-hours", "30"], "--max-hours must be in (0, 24]"),
                       (["--dry-run", "--model", "livecc", "--max-hours", "x"], "bad --max-hours x"),

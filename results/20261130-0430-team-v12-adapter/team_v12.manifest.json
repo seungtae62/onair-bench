@@ -1,0 +1,2683 @@
+{
+ "adapter": "team-identifier-adapter-v2",
+ "render_version": "render-en-v1",
+ "render_en_sha256": "3e7edf1ac4bf4319a0fe5f056d620878f235293b27f9d39b720b66df0840af60",
+ "to_adapter_sha256": "7f27a70d62dd92fa2d926e5a75ff01383ae5b8e3de2bded01d4c6329992b824f",
+ "condition": "masked",
+ "benchmark_run": true,
+ "out": "results/20261130-0430-team-v12-adapter/team_v12.jsonl",
+ "out_sha256": "5d9eb9cb631442f6079b1f03115c50ca5a7ff7da87b6050e0311b10b6ddc51c7",
+ "rows": 1568,
+ "warnings": [
+  "1-20261107-05: live clock start 3.1 is -11.95 s from the release start_offset_s 15.05: the model's start detection, on the release video",
+  "1-20261108-05: live clock start 2.65 is -12.90 s from the release start_offset_s 15.55: the model's start detection, on the release video",
+  "1-20261115-01: live clock start 2.283333333333333 is -10.87 s from the release start_offset_s 13.15: the model's start detection, on the release video",
+  "1-20261115-08: no finish event (last event: point at video 119.167)"
+ ],
+ "races": [
+  {
+   "race_key": "1-20261101-01",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261101-01/live.json",
+   "live_sha256": "c3b5f152c99a34a44e655b35418e21095072d25692ac0dcb8b416e102b2d65d0",
+   "card": "results/20261130-0113-team-v12-cards/1-20261101-01.json",
+   "card_sha256": "73323e9cef22f5e12b9c8740846cfccfe8c12d5432b2218fee9b7f84802c4893",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 21,
+   "abstain_steps": 6,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5344,
+     "frames_masked": 5344
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 94.8,
+     "attempts": 1,
+     "flags": "",
+     "note": "21 events, clock start 23.0 finish 84.8",
+     "finished_utc": "2026-11-29T18:10:33Z"
+    },
+    "frames_read": 5343
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.05,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261101-02",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261101-02/live.json",
+   "live_sha256": "fab486778bb52f9a82c75fe213417994ccf844191269ae4f5acd4db1406e6eed",
+   "card": "results/20261130-0113-team-v12-cards/1-20261101-02.json",
+   "card_sha256": "4e5c6815198db7050fdfcb1faa0af495e07ba7c9fb146e3fd5e3877848d025a8",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 29,
+   "abstain_steps": 5,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 8,
+    "english_card": 8
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 6025,
+     "frames_masked": 6025
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 106.0,
+     "attempts": 1,
+     "flags": "",
+     "note": "29 events, clock start 7.383333333333333 finish 96.15",
+     "finished_utc": "2026-11-29T18:10:53Z"
+    },
+    "frames_read": 6024
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.033,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261101-03",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261101-03/live.json",
+   "live_sha256": "769c514f71ddc3d8692f9eb6cf551dd1ca81f14e9e69859c7fe29b45958604f4",
+   "card": "results/20261130-0113-team-v12-cards/1-20261101-03.json",
+   "card_sha256": "2b7078431783e16246d8e565c1eb4e9db3975102e6fcca971bff283ccea50741",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 25,
+   "abstain_steps": 1,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5377,
+     "frames_masked": 5377
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 95.6,
+     "attempts": 1,
+     "flags": "",
+     "note": "25 events, clock start 9.933333333333334 finish 85.35",
+     "finished_utc": "2026-11-29T18:12:31Z"
+    },
+    "frames_read": 5376
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.083,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261101-04",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261101-04/live.json",
+   "live_sha256": "fcabb27f389cda248707de68ea5a5177768ffcd415e1611afd483a76c53ece43",
+   "card": "results/20261130-0113-team-v12-cards/1-20261101-04.json",
+   "card_sha256": "f6cf71e0d0d79ef08e80671f13c9e09e580345c1a09fb91f10f48e98bb9f4783",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 27,
+   "abstain_steps": 4,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5923,
+     "frames_masked": 5923
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 104.2,
+     "attempts": 1,
+     "flags": "",
+     "note": "27 events, clock start 14.133333333333333 finish 94.45",
+     "finished_utc": "2026-11-29T18:14:17Z"
+    },
+    "frames_read": 5922
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": -0.017,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261101-05",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261101-05/live.json",
+   "live_sha256": "1b353d6d1e00ab2e1b731f44fb92b9e4efbcdc25db27b536a27f76949884dfc4",
+   "card": "results/20261130-0113-team-v12-cards/1-20261101-05.json",
+   "card_sha256": "f8bfe288cf792dbb7a8c99d42923ec25b906a33bcbbacb837aa91f224e77f9ac",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 29,
+   "abstain_steps": 9,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 6341,
+     "frames_masked": 6341
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 111.2,
+     "attempts": 1,
+     "flags": "",
+     "note": "29 events, clock start 13.966666666666667 finish 101.417",
+     "finished_utc": "2026-11-29T18:12:26Z"
+    },
+    "frames_read": 6340
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.117,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261101-06",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261101-06/live.json",
+   "live_sha256": "2c5d0bd131e6da0f956afed7c6b328089811f72ef537150054c403cb06a24b97",
+   "card": "results/20261130-0113-team-v12-cards/1-20261101-06.json",
+   "card_sha256": "f7cc7ac6e709d5b79a17b17fe0eeae6c5f1c22e95f3e67a0db35e299354aa37c",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 37,
+   "abstain_steps": 3,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 7818,
+     "frames_masked": 7818
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 136.3,
+     "attempts": 1,
+     "flags": "",
+     "note": "37 events, clock start 13.549999999999999 finish 126.033",
+     "finished_utc": "2026-11-29T18:14:44Z"
+    },
+    "frames_read": 7817
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": -0.0,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261101-07",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261101-07/live.json",
+   "live_sha256": "49dee659741fac8987b4ff595f58a1bcf215420749aa88b97706e90645bae503",
+   "card": "results/20261130-0113-team-v12-cards/1-20261101-07.json",
+   "card_sha256": "c3a3f6918d860ca68b7a1d9a6938ded628e33cc343c4a7f35786a9cdfa307c5a",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 49,
+   "abstain_steps": 11,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 10,
+    "english_card": 10
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 9443,
+     "frames_masked": 9443
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 163.5,
+     "attempts": 1,
+     "flags": "",
+     "note": "49 events, clock start 5.35 finish 153.117",
+     "finished_utc": "2026-11-29T18:17:03Z"
+    },
+    "frames_read": 9442
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.2,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261101-08",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261101-08/live.json",
+   "live_sha256": "dbe2791a0430b5fd85e518d382e81b6878e015ac27efa77a826e5b722c99f86b",
+   "card": "results/20261130-0113-team-v12-cards/1-20261101-08.json",
+   "card_sha256": "69d0c4c75ecde6715150b2e98ca1686c382ecfc341c692f822842db172a630f6",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 29,
+   "abstain_steps": 4,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 6261,
+     "frames_masked": 6261
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 110.3,
+     "attempts": 1,
+     "flags": "",
+     "note": "29 events, clock start 13.283333333333333 finish 100.083",
+     "finished_utc": "2026-11-29T18:16:37Z"
+    },
+    "frames_read": 6260
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.033,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261101-09",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261101-09/live.json",
+   "live_sha256": "f367eb11244c28bc35797244b62193e583337ea6f995ad65f4e0f31f1eaf4348",
+   "card": "results/20261130-0113-team-v12-cards/1-20261101-09.json",
+   "card_sha256": "53dcd8aefce3ee476d50b3ddc6b7333ce541a56df4181ea41616f5b7c42e716c",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 29,
+   "abstain_steps": 5,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5857,
+     "frames_masked": 5857
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 103.6,
+     "attempts": 1,
+     "flags": "",
+     "note": "29 events, clock start 7.35 finish 93.35",
+     "finished_utc": "2026-11-29T18:18:22Z"
+    },
+    "frames_read": 5856
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.0,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261101-10",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261101-10/live.json",
+   "live_sha256": "b5388edbd94ee3cdbcd3c962d27276c2aec0054c1238b47864d12e39377f644b",
+   "card": "results/20261130-0113-team-v12-cards/1-20261101-10.json",
+   "card_sha256": "408cd514e37ae971b5da974f3433c11d11984d0bcea2258e3d7958a161be586c",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 24,
+   "abstain_steps": 1,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 9,
+    "english_card": 9
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5164,
+     "frames_masked": 5164
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 92.0,
+     "attempts": 1,
+     "flags": "",
+     "note": "24 events, clock start 8.333333333333334 finish 81.8",
+     "finished_utc": "2026-11-29T18:19:56Z"
+    },
+    "frames_read": 5163
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": -0.517,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261101-11",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261101-11/live.json",
+   "live_sha256": "365436b42e983aa38f47fb64eb0a7d1156b5a348226c67d61bec03a8545a41f2",
+   "card": "results/20261130-0113-team-v12-cards/1-20261101-11.json",
+   "card_sha256": "c7b35054008cb81d1099ddd131b2af1c11fcd374d9c39e2fd9caa8733f36ee7e",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 29,
+   "abstain_steps": 8,
+   "place_said": false,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5994,
+     "frames_masked": 5994
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 106.3,
+     "attempts": 1,
+     "flags": "",
+     "note": "29 events, clock start 8.333333333333334 finish 95.633",
+     "finished_utc": "2026-11-29T18:18:51Z"
+    },
+    "frames_read": 5993
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": -0.817,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261107-01",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261107-01/live.json",
+   "live_sha256": "3f5a54e75e751fd260bc449eb0010e2f08671321efd1d4c8a23c59e24e8e0327",
+   "card": "results/20261130-0113-team-v12-cards/1-20261107-01.json",
+   "card_sha256": "acce1af444d2fa75d45eb61654144bb42b1405d77b85f2ebb052f2e544ade1b0",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 21,
+   "abstain_steps": 8,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 9,
+    "english_card": 9
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5244,
+     "frames_masked": 5244
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 93.2,
+     "attempts": 1,
+     "flags": "",
+     "note": "21 events, clock start 21.28333333333333 finish 83.133",
+     "finished_utc": "2026-11-29T18:20:26Z"
+    },
+    "frames_read": 5243
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.033,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261107-02",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261107-02/live.json",
+   "live_sha256": "1141e7334a2de151580c47c8c19bd53177619a0b4600ea631d6c3777d1eab588",
+   "card": "results/20261130-0113-team-v12-cards/1-20261107-02.json",
+   "card_sha256": "514603373ae018b09f2efe2789396106039b2fc88080eb9404da98380b640183",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 30,
+   "abstain_steps": 4,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 9,
+    "english_card": 9
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 6929,
+     "frames_masked": 6929
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 121.3,
+     "attempts": 1,
+     "flags": "",
+     "note": "30 events, clock start 21.28333333333333 finish 111.217",
+     "finished_utc": "2026-11-29T18:21:59Z"
+    },
+    "frames_read": 6928
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.033,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261107-03",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261107-03/live.json",
+   "live_sha256": "5dd4302e4df3b05894920599e7343a9eb012b3dd1b1212d49e6ff1cb14df5950",
+   "card": "results/20261130-0113-team-v12-cards/1-20261107-03.json",
+   "card_sha256": "46b68063c7d85c86b327c15e639beb44e4ba7946aaa9c300121bfabc3b76db65",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 38,
+   "abstain_steps": 11,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 7994,
+     "frames_masked": 7994
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 139.3,
+     "attempts": 1,
+     "flags": "",
+     "note": "38 events, clock start 14.45 finish 128.967",
+     "finished_utc": "2026-11-29T18:22:48Z"
+    },
+    "frames_read": 7993
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.0,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261107-04",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261107-04/live.json",
+   "live_sha256": "f4128cbf8ee1ff120c479b8de2f5c4256188b691f6821221ab9c23a27e46bf69",
+   "card": "results/20261130-0113-team-v12-cards/1-20261107-04.json",
+   "card_sha256": "6bc6c4cacd3619bd00fba2984018cd035454d1d15bd1ff24a1f14b72d69917d9",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 30,
+   "abstain_steps": 7,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 9,
+    "english_card": 9
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 6161,
+     "frames_masked": 6161
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 108.8,
+     "attempts": 1,
+     "flags": "",
+     "note": "30 events, clock start 6.866666666666666 finish 98.417",
+     "finished_utc": "2026-11-29T18:24:39Z"
+    },
+    "frames_read": 6160
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.017,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261107-05",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261107-05/live.json",
+   "live_sha256": "b89eeb9d0a40d349fb9a39ff5c895aec288f8317a3a6fcf64f63806f0cfcbb43",
+   "card": "results/20261130-0113-team-v12-cards/1-20261107-05.json",
+   "card_sha256": "bd3dc26ab7db3a986776e9ba3eeab0c2639328b2b198b76f92a37dd91d775bd1",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 34,
+   "abstain_steps": 9,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 8,
+    "english_card": 8
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 6534,
+     "frames_masked": 6534
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 114.8,
+     "attempts": 1,
+     "flags": "",
+     "note": "34 events, clock start 3.1 finish 104.633",
+     "finished_utc": "2026-11-29T18:26:35Z"
+    },
+    "frames_read": 6533
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": -11.95,
+   "clock_start_warning": "live clock start 3.1 is -11.95 s from the release start_offset_s 15.05: the model's start detection, on the release video",
+   "warnings": [
+    "live clock start 3.1 is -11.95 s from the release start_offset_s 15.05: the model's start detection, on the release video"
+   ]
+  },
+  {
+   "race_key": "1-20261107-06",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261107-06/live.json",
+   "live_sha256": "e749426dc01d2b6881a7bdd1225278f1f2bf428bbe4912a6ba807f5788501edc",
+   "card": "results/20261130-0113-team-v12-cards/1-20261107-06.json",
+   "card_sha256": "ea5c8daa4c07878f65589e8e092b3689c800e527672b5f3cd44bb71d8e7c8203",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 25,
+   "abstain_steps": 2,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 9,
+    "english_card": 9
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5708,
+     "frames_masked": 5708
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 101.0,
+     "attempts": 1,
+     "flags": "",
+     "note": "25 events, clock start 14.233333333333333 finish 90.867",
+     "finished_utc": "2026-11-29T18:28:18Z"
+    },
+    "frames_read": 5707
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.083,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261107-07",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261107-07/live.json",
+   "live_sha256": "b8db7c48ee6957acdff52343ea9226f51ae42a932eedb6fe0f3e97b9a6213856",
+   "card": "results/20261130-0113-team-v12-cards/1-20261107-07.json",
+   "card_sha256": "efed40b1501591bef6341d72016f7a2ecc432102fe79b1eb91814bb86ce21e62",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 34,
+   "abstain_steps": 7,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 10,
+    "english_card": 10
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 6892,
+     "frames_masked": 6892
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 120.7,
+     "attempts": 1,
+     "flags": "",
+     "note": "34 events, clock start 8.516666666666666 finish 110.6",
+     "finished_utc": "2026-11-29T18:24:02Z"
+    },
+    "frames_read": 6891
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.067,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261107-08",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261107-08/live.json",
+   "live_sha256": "1d7c989e4d6e45dc4b114d6badfd084fc5fee52153457a7fed14d7fd427e6bd3",
+   "card": "results/20261130-0113-team-v12-cards/1-20261107-08.json",
+   "card_sha256": "ffecea1e3d4e068f815de9227ffcefb381eeca822397155a678ee6cb22124c6e",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 37,
+   "abstain_steps": 5,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 9,
+    "english_card": 9
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 7291,
+     "frames_masked": 7291
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 127.4,
+     "attempts": 1,
+     "flags": "",
+     "note": "37 events, clock start 6.45 finish 117.25",
+     "finished_utc": "2026-11-29T18:26:11Z"
+    },
+    "frames_read": 7290
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.1,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261107-09",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261107-09/live.json",
+   "live_sha256": "e29aa097702461bfb9d64d83a274e936d784e77fbf65626c92f78f156d2e5152",
+   "card": "results/20261130-0113-team-v12-cards/1-20261107-09.json",
+   "card_sha256": "831f3e0e6735dd91d1a86b81a262b298b93bc2f055bdc805147dac6019841efe",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 40,
+   "abstain_steps": 4,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 8,
+    "english_card": 8
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 8315,
+     "frames_masked": 8315
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 144.5,
+     "attempts": 1,
+     "flags": "",
+     "note": "40 events, clock start 15.2 finish 134.317",
+     "finished_utc": "2026-11-29T18:28:38Z"
+    },
+    "frames_read": 8314
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.05,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261107-10",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261107-10/live.json",
+   "live_sha256": "0a1b1a7bafdbca977ede11b58f9531a081538e7f1423c66bbceb5c19940ae0d9",
+   "card": "results/20261130-0113-team-v12-cards/1-20261107-10.json",
+   "card_sha256": "afc5410040de57e1e325363ea6ebbf3785147c611aa9108887bdae65664d4485",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 29,
+   "abstain_steps": 8,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5805,
+     "frames_masked": 5805
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 102.9,
+     "attempts": 1,
+     "flags": "",
+     "note": "29 events, clock start 5.383333333333333 finish 92.483",
+     "finished_utc": "2026-11-29T18:30:03Z"
+    },
+    "frames_read": 5804
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.033,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261108-01",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261108-01/live.json",
+   "live_sha256": "b8507fab0c725b5d5aaaec7018005936cc603047e741a0dab7b0231b7ead8064",
+   "card": "results/20261130-0113-team-v12-cards/1-20261108-01.json",
+   "card_sha256": "8e8a0c97ca5181b95eae9c74671f943a46779011d552b5df24f0dcbf74558b8c",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 20,
+   "abstain_steps": 7,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 4874,
+     "frames_masked": 4874
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 87.5,
+     "attempts": 1,
+     "flags": "",
+     "note": "20 events, clock start 16.316666666666666 finish 76.967",
+     "finished_utc": "2026-11-29T18:31:33Z"
+    },
+    "frames_read": 4873
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.067,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261108-02",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261108-02/live.json",
+   "live_sha256": "6d55343c45b54c5b7fc12fd7578c19a052d20bfdc8bd8da28274c244b027052c",
+   "card": "results/20261130-0113-team-v12-cards/1-20261108-02.json",
+   "card_sha256": "524f396a9901608b9ac1b9ce41f3214f3f7ce43b71ea1a63b7e6534687ab89f9",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 27,
+   "abstain_steps": 3,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5681,
+     "frames_masked": 5681
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 100.6,
+     "attempts": 1,
+     "flags": "",
+     "note": "27 events, clock start 8.1 finish 90.417",
+     "finished_utc": "2026-11-29T18:33:16Z"
+    },
+    "frames_read": 5680
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.05,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261108-04",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261108-04/live.json",
+   "live_sha256": "8d45e6c20bbe8c5b80477c4b224343664409996ee28626c78446295e71e5a56a",
+   "card": "results/20261130-0113-team-v12-cards/1-20261108-04.json",
+   "card_sha256": "3bb2138cbc8905744fbc02a7b5790de58690e858f18ede80550e86a882a5ce9a",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 30,
+   "abstain_steps": 9,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 8,
+    "english_card": 8
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 6141,
+     "frames_masked": 6141
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 107.9,
+     "attempts": 1,
+     "flags": "",
+     "note": "30 events, clock start 8.716666666666667 finish 98.083",
+     "finished_utc": "2026-11-29T18:30:28Z"
+    },
+    "frames_read": 6140
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.067,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261108-05",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261108-05/live.json",
+   "live_sha256": "a15b1be8d5a77d52e4982fd3985b1c6cbe11533e2d990020b7153375c8ac8cf1",
+   "card": "results/20261130-0113-team-v12-cards/1-20261108-05.json",
+   "card_sha256": "2fbf719ceb3d4cfcba1a822f6d3678c282447357b0669a8ddb28af79f6114c0c",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 31,
+   "abstain_steps": 6,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 6078,
+     "frames_masked": 6078
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 107.3,
+     "attempts": 1,
+     "flags": "",
+     "note": "31 events, clock start 2.65 finish 97.033",
+     "finished_utc": "2026-11-29T18:32:17Z"
+    },
+    "frames_read": 6077
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": -12.9,
+   "clock_start_warning": "live clock start 2.65 is -12.90 s from the release start_offset_s 15.55: the model's start detection, on the release video",
+   "warnings": [
+    "live clock start 2.65 is -12.90 s from the release start_offset_s 15.55: the model's start detection, on the release video"
+   ]
+  },
+  {
+   "race_key": "1-20261108-06",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261108-06/live.json",
+   "live_sha256": "340d15e5d92f39c915f84ac8ad2ac3ca97da4c2801c09a939a30d3ed7678b043",
+   "card": "results/20261130-0113-team-v12-cards/1-20261108-06.json",
+   "card_sha256": "1085c410a4d56b65b4b57bec394b8bcfa776c2ea28067d5e002b48fd4b08ff2d",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 37,
+   "abstain_steps": 4,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 7521,
+     "frames_masked": 7521
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 131.3,
+     "attempts": 1,
+     "flags": "",
+     "note": "37 events, clock start 8.45 finish 121.083",
+     "finished_utc": "2026-11-29T18:34:30Z"
+    },
+    "frames_read": 7520
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.1,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261108-07",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261108-07/live.json",
+   "live_sha256": "ebfec82d67be31ee4ca05df50a90e838ad8ae87bdb76464a239d58764739df4c",
+   "card": "results/20261130-0113-team-v12-cards/1-20261108-07.json",
+   "card_sha256": "e742c880888080e1cb1a21ba6a35f5b9347f257c32fc863ed37e478bc9c82fbe",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 25,
+   "abstain_steps": 1,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 10,
+    "english_card": 10
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5176,
+     "frames_masked": 5176
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 92.1,
+     "attempts": 1,
+     "flags": "",
+     "note": "25 events, clock start 7.766666666666667 finish 82.0",
+     "finished_utc": "2026-11-29T18:34:50Z"
+    },
+    "frames_read": 5175
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.017,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261108-08",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261108-08/live.json",
+   "live_sha256": "4f48ed7598e08e13178753eea1e1afd76fd47a610fe3d8b63d3899b012b7454d",
+   "card": "results/20261130-0113-team-v12-cards/1-20261108-08.json",
+   "card_sha256": "42cf9fd11d1805afce75d294d1163652dc3588b91dc99f8cbf8592b23c573d2a",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 37,
+   "abstain_steps": 3,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 8,
+    "english_card": 8
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 7363,
+     "frames_masked": 7363
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 128.9,
+     "attempts": 1,
+     "flags": "",
+     "note": "37 events, clock start 7.1 finish 118.45",
+     "finished_utc": "2026-11-29T18:37:01Z"
+    },
+    "frames_read": 7362
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.05,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261108-09",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261108-09/live.json",
+   "live_sha256": "d4f70888839699b18fe226c74418ee4be694b2966e9d3ca61bf4011bfa06398b",
+   "card": "results/20261130-0113-team-v12-cards/1-20261108-09.json",
+   "card_sha256": "699141b4be4c1a6b1fb1b50959583c087f0a32bca5d5a9f7d64762c3a71cae6b",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 29,
+   "abstain_steps": 3,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 8,
+    "english_card": 8
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5907,
+     "frames_masked": 5907
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 104.0,
+     "attempts": 1,
+     "flags": "",
+     "note": "29 events, clock start 6.283333333333333 finish 94.183",
+     "finished_utc": "2026-11-29T18:36:16Z"
+    },
+    "frames_read": 5906
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.033,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261108-10",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261108-10/live.json",
+   "live_sha256": "abb0a6d1b6785d392556743e2576b431ba0877147badb003ec22a6d4b9107844",
+   "card": "results/20261130-0113-team-v12-cards/1-20261108-10.json",
+   "card_sha256": "c61766dde34a2c83c3c5540fd64df50b58f3659730f9c94a9e16de9687e4eb66",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 25,
+   "abstain_steps": 3,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 4994,
+     "frames_masked": 4994
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 89.1,
+     "attempts": 1,
+     "flags": "",
+     "note": "25 events, clock start 3.8 finish 78.967",
+     "finished_utc": "2026-11-29T18:37:47Z"
+    },
+    "frames_read": 4993
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.05,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261108-11",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261108-11/live.json",
+   "live_sha256": "f3a9d4165c40ad32dfa4557285101a1b878c7b5fb45e2c06b4d5bfd6352d5672",
+   "card": "results/20261130-0113-team-v12-cards/1-20261108-11.json",
+   "card_sha256": "fb8eda4306c62ea3ce9c5752747e5313142539d42cf52d6157c201b2486d86cb",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 29,
+   "abstain_steps": 6,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 8,
+    "english_card": 8
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 6031,
+     "frames_masked": 6031
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 106.1,
+     "attempts": 1,
+     "flags": "",
+     "note": "29 events, clock start 8.966666666666667 finish 96.25",
+     "finished_utc": "2026-11-29T18:39:35Z"
+    },
+    "frames_read": 6030
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.017,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261114-01",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261114-01/live.json",
+   "live_sha256": "f42e53e5299e4fa67e598c14bcad537a597e019a54dc9e5640301d7a71575bd6",
+   "card": "results/20261130-0113-team-v12-cards/1-20261114-01.json",
+   "card_sha256": "4f8ce482d589776038e44b75c92c5a3238c9421df6ff735eff6c39a8f80fa15a",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 25,
+   "abstain_steps": 4,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 10,
+    "english_card": 10
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5992,
+     "frames_masked": 5992
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 105.5,
+     "attempts": 1,
+     "flags": "",
+     "note": "25 events, clock start 20.233333333333334 finish 95.6",
+     "finished_utc": "2026-11-29T18:38:48Z"
+    },
+    "frames_read": 5991
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": -0.017,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261114-02",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261114-02/live.json",
+   "live_sha256": "97ee0575dcd1b7a301fa311dc4333f52fb9e9b56b5c4bbc9eeee37494a7ccf59",
+   "card": "results/20261130-0113-team-v12-cards/1-20261114-02.json",
+   "card_sha256": "e12777c492d114b74f33f3ce7a0776c32a8bd73d82bfcf68e59ec722438e1a8a",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 27,
+   "abstain_steps": 4,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5685,
+     "frames_masked": 5685
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 100.6,
+     "attempts": 1,
+     "flags": "",
+     "note": "27 events, clock start 8.2 finish 90.483",
+     "finished_utc": "2026-11-29T18:41:18Z"
+    },
+    "frames_read": 5684
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.05,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261114-03",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261114-03/live.json",
+   "live_sha256": "c8c9fbc89160d7a8303be9a540f024015b90e7258f316a9478e62d34f15a3db4",
+   "card": "results/20261130-0113-team-v12-cards/1-20261114-03.json",
+   "card_sha256": "ad70b939f1724a003d404b8c89551fb0684ba6d34bd184484557fa42e09de0d1",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 27,
+   "abstain_steps": 4,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 6244,
+     "frames_masked": 6244
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 109.9,
+     "attempts": 1,
+     "flags": "",
+     "note": "27 events, clock start 18.516666666666666 finish 99.8",
+     "finished_utc": "2026-11-29T18:43:10Z"
+    },
+    "frames_read": 6243
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.067,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261114-04",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261114-04/live.json",
+   "live_sha256": "b4e558c804c6e2054f863108ab2265b8fb1aeb109c5f1e6a0114bee91f8a8a56",
+   "card": "results/20261130-0113-team-v12-cards/1-20261114-04.json",
+   "card_sha256": "8d0d037d8be0589a726f1bb05243d113a61d008e66489d0a6b52dc4264120965",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 25,
+   "abstain_steps": 1,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5263,
+     "frames_masked": 5263
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 93.4,
+     "attempts": 1,
+     "flags": "",
+     "note": "25 events, clock start 9.066666666666666 finish 83.45",
+     "finished_utc": "2026-11-29T18:44:45Z"
+    },
+    "frames_read": 5262
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.017,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261114-05",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261114-05/live.json",
+   "live_sha256": "09cabbd961a1ac77c542baf112ff3d69d1555e5678fb2d4b6f2a89c9bcb9c57e",
+   "card": "results/20261130-0113-team-v12-cards/1-20261114-05.json",
+   "card_sha256": "b6049208e566e1ec0aab1e750aea32a52408d2d2f0f64c17370de7967ba96fcf",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 29,
+   "abstain_steps": 6,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 9,
+    "english_card": 9
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 7012,
+     "frames_masked": 7012
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 122.7,
+     "attempts": 1,
+     "flags": "",
+     "note": "29 events, clock start 24.683333333333334 finish 112.6",
+     "finished_utc": "2026-11-29T18:46:50Z"
+    },
+    "frames_read": 7011
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.033,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261114-06",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261114-06/live.json",
+   "live_sha256": "ee43164ea8ad0d0c611723056e7552629a554b196a49a0a9355144fa40860646",
+   "card": "results/20261130-0113-team-v12-cards/1-20261114-06.json",
+   "card_sha256": "a7405f090bf804aa417e3e81f89fd5d7c117cb6f46012c19b9f3d13431179e55",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 39,
+   "abstain_steps": 5,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 8127,
+     "frames_masked": 8127
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 141.3,
+     "attempts": 1,
+     "flags": "",
+     "note": "39 events, clock start 14.933333333333334 finish 131.183",
+     "finished_utc": "2026-11-29T18:49:13Z"
+    },
+    "frames_read": 8126
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.083,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261114-07",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261114-07/live.json",
+   "live_sha256": "d658f4d3958a99c546bae6c0185bf283358ed637b52e47a0b624f6e44bf6e2e8",
+   "card": "results/20261130-0113-team-v12-cards/1-20261114-07.json",
+   "card_sha256": "ada6822d6ae5fa4da320b913e8bedb7c0dafd0bb8d08d726d10cbdfe702b85c1",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 39,
+   "abstain_steps": 3,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 7539,
+     "frames_masked": 7539
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 131.5,
+     "attempts": 1,
+     "flags": "",
+     "note": "39 events, clock start 5.416666666666667 finish 121.383",
+     "finished_utc": "2026-11-29T18:51:27Z"
+    },
+    "frames_read": 7538
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.067,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261114-08",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261114-08/live.json",
+   "live_sha256": "f61d3d7da64312a19fd041fe08b144870e97be4c385cad149301d34e2919e11e",
+   "card": "results/20261130-0113-team-v12-cards/1-20261114-08.json",
+   "card_sha256": "0e66caac1b53d9accd7a182ff819e73e57c1777953d75f5f6ef18cc268467640",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 43,
+   "abstain_steps": 7,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 10,
+    "english_card": 10
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 8404,
+     "frames_masked": 8404
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 146.0,
+     "attempts": 1,
+     "flags": "",
+     "note": "43 events, clock start 6.416666666666667 finish 135.8",
+     "finished_utc": "2026-11-29T18:41:16Z"
+    },
+    "frames_read": 8403
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.067,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261114-09",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261114-09/live.json",
+   "live_sha256": "d89f69a7d160da8d9b7a3ce1c50f657677fcc1cabc297bd0d81813ea0195e855",
+   "card": "results/20261130-0113-team-v12-cards/1-20261114-09.json",
+   "card_sha256": "a4e0deaa2629b53e941c41919c8d633dcdf023b5fa6ffdbafb2d6be25adf5989",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 29,
+   "abstain_steps": 4,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 9,
+    "english_card": 9
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5799,
+     "frames_masked": 5799
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 102.5,
+     "attempts": 1,
+     "flags": "",
+     "note": "29 events, clock start 5.583333333333333 finish 92.383",
+     "finished_utc": "2026-11-29T18:43:01Z"
+    },
+    "frames_read": 5798
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.233,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261114-10",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261114-10/live.json",
+   "live_sha256": "d02d1995064c2e0741f3cdfc3a02c3c23eaf24e374e5a9b133d3c128f166c300",
+   "card": "results/20261130-0113-team-v12-cards/1-20261114-10.json",
+   "card_sha256": "f97154121d4ba15953256d3253e2a324d3b48d685655e90ae9f644e98497f776",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 25,
+   "abstain_steps": 4,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5494,
+     "frames_masked": 5494
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 97.5,
+     "attempts": 1,
+     "flags": "",
+     "note": "25 events, clock start 13.1 finish 87.3",
+     "finished_utc": "2026-11-29T18:53:06Z"
+    },
+    "frames_read": 5493
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.05,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261115-01",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261115-01/live.json",
+   "live_sha256": "bfec9119cd63256764a19c2a46c1bdd0ee8c9281bc3c424e5fc29e5434ffd17b",
+   "card": "results/20261130-0113-team-v12-cards/1-20261115-01.json",
+   "card_sha256": "9ef6d580422c6307625e4cf7205797e006796e147531c5e20153714ec40adb6d",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 24,
+   "abstain_steps": 12,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 4744,
+     "frames_masked": 4744
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 84.9,
+     "attempts": 1,
+     "flags": "",
+     "note": "24 events, clock start 2.283333333333333 finish 74.8",
+     "finished_utc": "2026-11-29T18:44:28Z"
+    },
+    "frames_read": 4743
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": -10.867,
+   "clock_start_warning": "live clock start 2.283333333333333 is -10.87 s from the release start_offset_s 13.15: the model's start detection, on the release video",
+   "warnings": [
+    "live clock start 2.283333333333333 is -10.87 s from the release start_offset_s 13.15: the model's start detection, on the release video"
+   ]
+  },
+  {
+   "race_key": "1-20261115-02",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261115-02/live.json",
+   "live_sha256": "dec6d2fefa6c1b6638148e9e0f62c29f8e4a9c63db8365f210af3890f08fa0a0",
+   "card": "results/20261130-0113-team-v12-cards/1-20261115-02.json",
+   "card_sha256": "12d296476e94146438a2ccd5e2febd0f5ed106f0a469f851485795124a4d72c3",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 24,
+   "abstain_steps": 3,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 7,
+    "english_card": 7
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5303,
+     "frames_masked": 5303
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 94.3,
+     "attempts": 1,
+     "flags": "",
+     "note": "24 events, clock start 10.8 finish 84.117",
+     "finished_utc": "2026-11-29T18:46:04Z"
+    },
+    "frames_read": 5302
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.05,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261115-03",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261115-03/live.json",
+   "live_sha256": "77c5fbd028944b5b7a74e1f62f84b13930eab214932d6d62a4b62a864490aac8",
+   "card": "results/20261130-0113-team-v12-cards/1-20261115-03.json",
+   "card_sha256": "891bf313f5c05cf74a50bd622c908acbaf473b797b3eea57b6429e97a38eec07",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 25,
+   "abstain_steps": 3,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5321,
+     "frames_masked": 5321
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 94.6,
+     "attempts": 1,
+     "flags": "",
+     "note": "25 events, clock start 9.233333333333333 finish 84.417",
+     "finished_utc": "2026-11-29T18:54:43Z"
+    },
+    "frames_read": 5320
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": -0.017,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261115-04",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261115-04/live.json",
+   "live_sha256": "abd49634bd2bcc755997c4d5390c6631b24e9cbcf7103b1d4a57090c0e408b22",
+   "card": "results/20261130-0113-team-v12-cards/1-20261115-04.json",
+   "card_sha256": "198475ae69a6624746983e61b927c2b7827b80cfc26f52f32e0104df3adf5357",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 28,
+   "abstain_steps": 6,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5744,
+     "frames_masked": 5744
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 101.7,
+     "attempts": 1,
+     "flags": "",
+     "note": "28 events, clock start 8.333333333333334 finish 91.467",
+     "finished_utc": "2026-11-29T18:56:26Z"
+    },
+    "frames_read": 5743
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": -0.717,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261115-05",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261115-05/live.json",
+   "live_sha256": "6deb7914113334c909fec9a0aa5ba100cfa6e150cb8435b50011b16412db6a0d",
+   "card": "results/20261130-0113-team-v12-cards/1-20261115-05.json",
+   "card_sha256": "d061327c6e03cc7bbcc66a93ef0d354927b12f519ca2cf1a7c86122970b61601",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 27,
+   "abstain_steps": 4,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 7527,
+     "frames_masked": 7527
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 131.4,
+     "attempts": 1,
+     "flags": "",
+     "note": "27 events, clock start 40.03333333333333 finish 121.183",
+     "finished_utc": "2026-11-29T18:48:17Z"
+    },
+    "frames_read": 7526
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.083,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261115-06",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261115-06/live.json",
+   "live_sha256": "1b546dee8101c9be487dc128ff41a154415dee62c31318395d8c6cc90db1ea6e",
+   "card": "results/20261130-0113-team-v12-cards/1-20261115-06.json",
+   "card_sha256": "5ce038f33a73effd4f3ae67451e0c37bb507173e7f29550863b34a8f12142ae6",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 29,
+   "abstain_steps": 5,
+   "place_said": false,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 6362,
+     "frames_masked": 6362
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 111.6,
+     "attempts": 1,
+     "flags": "",
+     "note": "29 events, clock start 13.966666666666667 finish 101.767",
+     "finished_utc": "2026-11-29T18:50:11Z"
+    },
+    "frames_read": 6361
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.017,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261115-07",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261115-07/live.json",
+   "live_sha256": "8143a612f22bde2b618c84a4740eeb46dc274ab9a561e43e1af09227fb8b9d08",
+   "card": "results/20261130-0113-team-v12-cards/1-20261115-07.json",
+   "card_sha256": "4678dd224e3b52a34ceb27e54199de6a6e284350aab16408bfe5acd00e9fc300",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 36,
+   "abstain_steps": 7,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 7682,
+     "frames_masked": 7682
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 133.6,
+     "attempts": 1,
+     "flags": "",
+     "note": "36 events, clock start 14.066666666666666 finish 123.767",
+     "finished_utc": "2026-11-29T18:52:26Z"
+    },
+    "frames_read": 7681
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.017,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261115-08",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261115-08/live.json",
+   "live_sha256": "fdad3ed371168c4680fabe1b16161e6aaaaaf2d8cb8ffbc459eb173828daf37f",
+   "card": "results/20261130-0113-team-v12-cards/1-20261115-08.json",
+   "card_sha256": "5925ccc6435c00ad97f10783974ff8f7298202a7e291bc5a6f4bc8dddab6f815",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 35,
+   "abstain_steps": 12,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 9,
+    "english_card": 9
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 7230,
+     "frames_masked": 7230
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 126.7,
+     "attempts": 1,
+     "flags": "no_finish",
+     "note": "35 events, clock start 11.166666666666666 finish None",
+     "finished_utc": "2026-11-29T18:54:35Z"
+    },
+    "frames_read": 7229
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.017,
+   "warnings": [
+    "no finish event (last event: point at video 119.167)"
+   ]
+  },
+  {
+   "race_key": "1-20261115-09",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261115-09/live.json",
+   "live_sha256": "eea8142c577c4c736e3173780e68d72d11e5a3619384d40d59ef1d645aa21e13",
+   "card": "results/20261130-0113-team-v12-cards/1-20261115-09.json",
+   "card_sha256": "f2fbc2c8c7be90f5134f19428baa970a313cb6adc003a621edb6501c359e9691",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 39,
+   "abstain_steps": 4,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 8342,
+     "frames_masked": 8342
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 145.0,
+     "attempts": 1,
+     "flags": "",
+     "note": "39 events, clock start 18.133333333333333 finish 134.767",
+     "finished_utc": "2026-11-29T18:57:02Z"
+    },
+    "frames_read": 8341
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.083,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261115-10",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261115-10/live.json",
+   "live_sha256": "aeefc67563a7fe421c35e90ea28ef89f6805098ed5e516fc3046f2ed55f36ae7",
+   "card": "results/20261130-0113-team-v12-cards/1-20261115-10.json",
+   "card_sha256": "47dffc508cdf771ab13cd74f60016a5851fdfb2fa1191bd4f5f79ffd188edd9a",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 33,
+   "abstain_steps": 2,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 10,
+    "english_card": 10
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 6616,
+     "frames_masked": 6616
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 116.2,
+     "attempts": 1,
+     "flags": "",
+     "note": "33 events, clock start 6.716666666666667 finish 106.0",
+     "finished_utc": "2026-11-29T18:59:00Z"
+    },
+    "frames_read": 6615
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.067,
+   "warnings": []
+  },
+  {
+   "race_key": "1-20261115-11",
+   "live_json": "results/20261130-0308-team-v12-gpu-ops/out/1-20261115-11/live.json",
+   "live_sha256": "a78baa8db85859456ca25023a470a47314220f6b011ee246cad20c87747a6186",
+   "card": "results/20261130-0113-team-v12-cards/1-20261115-11.json",
+   "card_sha256": "de8130be9c5360b0d8e639a02b7a3717c51645ca80076c05bc35f3e328766805",
+   "configuration": "v12 (F2+caps2+top5) + finish-stretch leader + winner call, pattern lines",
+   "config": "v12",
+   "names": true,
+   "steps": 24,
+   "abstain_steps": 1,
+   "place_said": true,
+   "card_runners": {
+    "live_json": 11,
+    "english_card": 11
+   },
+   "run_check": {
+    "condition": "masked",
+    "problems": [],
+    "waited_for_the_wall_clock": true,
+    "mask": {
+     "condition": "masked",
+     "band_xyxy": [
+      540,
+      962,
+      1740,
+      1052
+     ],
+     "band_source": "commentary/video.py TICKER_BAND",
+     "fill": 0,
+     "patched": [
+      "VideoCapture.read",
+      "VideoCapture.retrieve"
+     ],
+     "frames_decoded": 5872,
+     "frames_masked": 5872
+    },
+    "done": {
+     "exit_code": 0,
+     "seconds": 103.5,
+     "attempts": 1,
+     "flags": "",
+     "note": "24 events, clock start 19.966666666666665 finish 93.6",
+     "finished_utc": "2026-11-29T18:58:12Z"
+    },
+    "frames_read": 5871
+   },
+   "video_check": "match",
+   "clock_start_minus_release_s": 0.017,
+   "warnings": []
+  }
+ ],
+ "convert": "uv run python -I -B team_model/convert.py convert results/20261130-0430-team-v12-adapter/team_v12.jsonl --out OUT_DIR --name NAME --model MODEL --condition masked --gated"
+}

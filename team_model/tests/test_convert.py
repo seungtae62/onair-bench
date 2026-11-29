@@ -118,6 +118,32 @@ class TestConvert(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 run(["convert", write(d, GOOD), "--out", str(Path(d) / "o"), "--name", "ok", "--model", "a:b"])
 
+    def test_state_passes_through(self):
+        rows = [{**GOOD[0], "state": [1, None, 2]}, {**GOOD[1], "state": [1, None, 2]}, GOOD[2],
+                {**GOOD[3], "state": []}]
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "out"
+            rc, log = run(["convert", write(d, rows), "--out", str(out), "--name", "demo", "--model", "m1", "--gated"])
+            self.assertEqual(rc, 0, log)
+            lines = [json.loads(x) for x in (out / f"{RACE}.team-demo.masked.jsonl").read_text().splitlines()]
+            self.assertEqual([x.get("state", "absent") for x in lines], [[1, None, 2], [1, None, 2], []])
+            sys.path.insert(0, str(HERE.parents[1] / "src/scoring"))
+            import metrics_v1 as M  # the scorer's reader (group 3a): each line's state is available at its t_video
+            states, how, _ = M.load_states("team:demo:m1:masked", RACE, lines, None)
+            self.assertEqual([(s["order"], s["_avail"]) for s in states], [([1, None, 2], 10.8), ([1, None, 2], 10.801),
+                                                                            ([], 15.9)])
+            self.assertIn("lines.state", how)
+        with tempfile.TemporaryDirectory() as d:  # without state the line rows stay as before
+            out = Path(d) / "out"
+            rc, log = run(["convert", write(d, GOOD), "--out", str(out), "--name", "demo", "--model", "m1", "--gated"])
+            self.assertEqual(rc, 0, log)
+            self.assertNotIn("state", (out / f"{RACE}.team-demo.masked.jsonl").read_text())
+
+    def test_bad_state_is_refused(self):
+        for st in ("1 2", {"order": [1]}, [1.5], [True], [0], [-3], ["4"], None):
+            self.refused([{**GOOD[0], "state": st}], "state must be a list of saddle numbers")
+        self.refused([GOOD[0], {**GOOD[2], "state": [1]}], "state on a silent row")
+
     def test_validate_writes_nothing(self):
         with tempfile.TemporaryDirectory() as d:
             src = write(d, GOOD)

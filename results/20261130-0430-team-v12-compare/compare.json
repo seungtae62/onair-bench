@@ -1,0 +1,1027 @@
+{
+ "reference": "team:team_v12:identifier-v12:masked",
+ "systems": [
+  "model:livecc-7b-instruct:sys-livecc:masked",
+  "sys:agentic_vlm:openai/gpt-6.1-terra:masked",
+  "sys:verifier_gated:openai/gpt-6.1-terra:masked",
+  "sys:video2text:openai/gpt-6.1-terra:masked",
+  "sys:writer_ungated:openai/gpt-6.1-terra:masked"
+ ],
+ "descriptive_systems": [],
+ "allow_fake": false,
+ "races": [
+  "1-20261101-01",
+  "1-20261101-02",
+  "1-20261101-03",
+  "1-20261101-04",
+  "1-20261101-05",
+  "1-20261101-06",
+  "1-20261101-07",
+  "1-20261101-08",
+  "1-20261101-09",
+  "1-20261101-10",
+  "1-20261101-11",
+  "1-20261107-01",
+  "1-20261107-02",
+  "1-20261107-03",
+  "1-20261107-04",
+  "1-20261107-05",
+  "1-20261107-06",
+  "1-20261107-07",
+  "1-20261107-08",
+  "1-20261107-09",
+  "1-20261107-10",
+  "1-20261108-01",
+  "1-20261108-02",
+  "1-20261108-04",
+  "1-20261108-05",
+  "1-20261108-06",
+  "1-20261108-07",
+  "1-20261108-08",
+  "1-20261108-09",
+  "1-20261108-10",
+  "1-20261108-11",
+  "1-20261114-01",
+  "1-20261114-02",
+  "1-20261114-03",
+  "1-20261114-04",
+  "1-20261114-05",
+  "1-20261114-06",
+  "1-20261114-07",
+  "1-20261114-08",
+  "1-20261114-09",
+  "1-20261114-10",
+  "1-20261115-01",
+  "1-20261115-02",
+  "1-20261115-03",
+  "1-20261115-04",
+  "1-20261115-05",
+  "1-20261115-06",
+  "1-20261115-07",
+  "1-20261115-08",
+  "1-20261115-09",
+  "1-20261115-10",
+  "1-20261115-11"
+ ],
+ "n_races": 52,
+ "reps": 10000,
+ "seed": 0,
+ "signature": {
+  "metrics_version": "metrics-v1.3",
+  "params": {
+   "race_window": [
+    -2.5,
+    2.0
+   ],
+   "judge_window": [
+    3.0,
+    1.0
+   ],
+   "cir_lead": 1.0,
+   "cir_w": 5.0,
+   "cir_w_sensitivity": [
+    3.0,
+    5.0,
+    8.0
+   ],
+   "tcr": {
+    "w": 10.0,
+    "h": 5.0
+   },
+   "finish_early_lead": 3.0,
+   "line_kinds_descriptive": [
+    "fallback",
+    "colour"
+   ],
+   "alpha": 0.5,
+   "hedged_pain": 0.5,
+   "state_delays": [
+    0.0,
+    1.0,
+    2.0
+   ],
+   "fagin_p": 0.5,
+   "trace": {
+    "tau_s": 3.0,
+    "prune_s": 5.0
+   },
+   "human_caption_lines": {
+    "pause_s": 0.6,
+    "max_s": 4.0
+   },
+   "rouge_bin_s": 10.0,
+   "ece_bins": 10,
+   "boot_reps": 10000,
+   "boot_seed": 0,
+   "extractor": "v3.3",
+   "text_reference": "whisper (v1.3, data/raw/krbc_whisper)",
+   "ciu": {
+    "unit_predicates": [
+     "ahead_of",
+     "finish_rank",
+     "last",
+     "leads",
+     "rank",
+     "top_k",
+     "wins"
+    ],
+    "b4_outcome": {
+     "pass": "order",
+     "retried_pass": "order"
+    },
+    "gated_systems": {
+     "verifier_gated": "b4"
+    },
+    "relevance_window": [
+     3.0,
+     1.0
+    ],
+    "relevance_top": 3,
+    "ambiguity_threshold": 0.5,
+    "matcher_sha256": "8d445254ca7ee99abdaf4d89aba4283398013b475a7acae0f9afd9522350fb15"
+   }
+  },
+  "embed_models": [
+   null,
+   null
+  ],
+  "release_manifest_sha256": "301405e0cc940e69b16cb398113866e5333e9624783ac7f09fe02247e5e7f2f5"
+ },
+ "facts_sha256": "107e9afc7d82baccc978c324fd43d516da0b98977fdeffabc32c83a290c6affe",
+ "test": "paired race bootstrap CI of the mean difference (system - reference); two-sided paired sign-flip permutation p (exact when 2^n <= reps); Holm across the ranked systems within each metric (the human reference row, when named, is descriptive and outside the Holm family)",
+ "note": "race-level values from per_race.csv (p_assert is the per-race ratio, races without verifiable assertive claims dropped pairwise); n_races per comparison = races with values for both",
+ "metrics": {
+  "ciu": {
+   "label": "CIU (confirmed-information utterance rate, v1.3 group 1 primary; n/a races dropped pairwise)",
+   "systems": {
+    "model:livecc-7b-instruct:sys-livecc:masked": {
+     "n_races": 52,
+     "diff": -0.9780868302894234,
+     "ci95": [
+      -0.9889669972606154,
+      -0.964980426720625
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.02191316971057668,
+     "reference_mean": 1.0,
+     "system_silence_share": 0.005668691357536869,
+     "reference_silence_share": 0.0,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:agentic_vlm:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.9767637351263176,
+     "ci95": [
+      -0.9844338092586827,
+      -0.9685205331334752
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.023236264873682425,
+     "reference_mean": 1.0,
+     "system_silence_share": 0.042710814053858084,
+     "reference_silence_share": 0.0,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:verifier_gated:openai/gpt-6.1-terra:masked": {
+     "n_races": 30,
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_perm": 1.0,
+     "p_exact": false,
+     "system_mean": 1.0,
+     "reference_mean": 1.0,
+     "system_silence_share": 0.6959201395253813,
+     "reference_silence_share": 0.0,
+     "p_holm": 1.0
+    },
+    "sys:video2text:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.9058601121101122,
+     "ci95": [
+      -0.9315329288766788,
+      -0.8776932615995114
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.0941398878898879,
+     "reference_mean": 1.0,
+     "system_silence_share": 0.27837953430358964,
+     "reference_silence_share": 0.0,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:writer_ungated:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.14545983058319717,
+     "ci95": [
+      -0.16826418654783667,
+      -0.12338028547672313
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.8545401694168029,
+     "reference_mean": 1.0,
+     "system_silence_share": 0.3941581258175774,
+     "reference_silence_share": 0.0,
+     "p_holm": 0.0004999500049995
+    }
+   }
+  },
+  "cf_precision": {
+   "label": "confirmed-fact precision (race level)",
+   "systems": {
+    "model:livecc-7b-instruct:sys-livecc:masked": {
+     "n_races": 16,
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_perm": 1.0,
+     "p_exact": false,
+     "system_mean": 1.0,
+     "reference_mean": 1.0,
+     "p_holm": 1.0
+    },
+    "sys:agentic_vlm:openai/gpt-6.1-terra:masked": {
+     "n_races": 22,
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_perm": 1.0,
+     "p_exact": false,
+     "system_mean": 1.0,
+     "reference_mean": 1.0,
+     "p_holm": 1.0
+    },
+    "sys:verifier_gated:openai/gpt-6.1-terra:masked": {
+     "n_races": 30,
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_perm": 1.0,
+     "p_exact": false,
+     "system_mean": 1.0,
+     "reference_mean": 1.0,
+     "p_holm": 1.0
+    },
+    "sys:video2text:openai/gpt-6.1-terra:masked": {
+     "n_races": 30,
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_perm": 1.0,
+     "p_exact": false,
+     "system_mean": 1.0,
+     "reference_mean": 1.0,
+     "p_holm": 1.0
+    },
+    "sys:writer_ungated:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "p_perm": 1.0,
+     "p_exact": false,
+     "system_mean": 1.0,
+     "reference_mean": 1.0,
+     "p_holm": 1.0
+    }
+   }
+  },
+  "tor": {
+   "label": "TOR (timely order-fact recall, formerly CIR)",
+   "systems": {
+    "model:livecc-7b-instruct:sys-livecc:masked": {
+     "n_races": 52,
+     "diff": -0.2884881144496529,
+     "ci95": [
+      -0.3208065492200108,
+      -0.25415693281077906
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.03768923384307999,
+     "reference_mean": 0.32617734829273287,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:agentic_vlm:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.16678970068393142,
+     "ci95": [
+      -0.20138580770191344,
+      -0.13067642493724227
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.15938764760880145,
+     "reference_mean": 0.32617734829273287,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:verifier_gated:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.18370211519249985,
+     "ci95": [
+      -0.225732964951715,
+      -0.14080927886216352
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.14247523310023308,
+     "reference_mean": 0.32617734829273287,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:video2text:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.2189919855785241,
+     "ci95": [
+      -0.25432108156266814,
+      -0.1808308698513025
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.10718536271420888,
+     "reference_mean": 0.32617734829273287,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:writer_ungated:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.25717167447936684,
+     "ci95": [
+      -0.2896087166039089,
+      -0.2216669548400318
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.06900567381336611,
+     "reference_mean": 0.32617734829273287,
+     "p_holm": 0.0004999500049995
+    }
+   }
+  },
+  "utility": {
+   "label": "U",
+   "systems": {
+    "model:livecc-7b-instruct:sys-livecc:masked": {
+     "n_races": 52,
+     "diff": -0.3894662228796844,
+     "ci95": [
+      -0.4442737590934706,
+      -0.3356689244249342
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": -0.24260130894746276,
+     "reference_mean": 0.14686491393222162,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:agentic_vlm:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.09778198564256256,
+     "ci95": [
+      -0.12307348801038705,
+      -0.07149740884115885
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.04908292828965906,
+     "reference_mean": 0.14686491393222162,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:verifier_gated:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.12890186736340584,
+     "ci95": [
+      -0.15608480461845844,
+      -0.10139299802761347
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.0179630465688158,
+     "reference_mean": 0.14686491393222162,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:video2text:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.1139899763697841,
+     "ci95": [
+      -0.13722366675792158,
+      -0.0893802361500679
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.03287493756243756,
+     "reference_mean": 0.14686491393222162,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:writer_ungated:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.13735503278772512,
+     "ci95": [
+      -0.15898382667012476,
+      -0.1143350679768949
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.00950988114449653,
+     "reference_mean": 0.14686491393222162,
+     "p_holm": 0.0004999500049995
+    }
+   }
+  },
+  "p_assert": {
+   "label": "P_assert (race level)",
+   "systems": {
+    "model:livecc-7b-instruct:sys-livecc:masked": {
+     "n_races": 50,
+     "diff": -0.782254694737667,
+     "ci95": [
+      -0.8324314349908777,
+      -0.7304188177856714
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.18047234782761098,
+     "reference_mean": 0.9627270425652779,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:agentic_vlm:openai/gpt-6.1-terra:masked": {
+     "n_races": 43,
+     "diff": -0.2655740805022611,
+     "ci95": [
+      -0.39080815616212344,
+      -0.14597163652011466
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.6910852713178294,
+     "reference_mean": 0.9566593518200905,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:verifier_gated:openai/gpt-6.1-terra:masked": {
+     "n_races": 51,
+     "diff": -0.28161848244028176,
+     "ci95": [
+      -0.3695488421612989,
+      -0.19552954854641708
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.6818394024276377,
+     "reference_mean": 0.9634578848679195,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:video2text:openai/gpt-6.1-terra:masked": {
+     "n_races": 33,
+     "diff": -0.1853909978909979,
+     "ci95": [
+      -0.3073447039072039,
+      -0.07520746614496622
+     ],
+     "p_perm": 0.004299570042995701,
+     "p_exact": false,
+     "system_mean": 0.7803030303030303,
+     "reference_mean": 0.9656940281940282,
+     "p_holm": 0.004299570042995701
+    },
+    "sys:writer_ungated:openai/gpt-6.1-terra:masked": {
+     "n_races": 45,
+     "diff": -0.25922052348522934,
+     "ci95": [
+      -0.36740660850587314,
+      -0.15493437390496223
+     ],
+     "p_perm": 0.00019998000199980003,
+     "p_exact": false,
+     "system_mean": 0.7014814814814815,
+     "reference_mean": 0.9607020049667109,
+     "p_holm": 0.0004999500049995
+    }
+   }
+  },
+  "ttm_median": {
+   "label": "TTM median (s, lower is faster)",
+   "systems": {
+    "model:livecc-7b-instruct:sys-livecc:masked": {
+     "n_races": 19,
+     "diff": 1.5013947368421057,
+     "ci95": [
+      0.5071032894736842,
+      2.467971710526316
+     ],
+     "p_perm": 0.012698730126987301,
+     "p_exact": false,
+     "system_mean": 2.2887631578947367,
+     "reference_mean": 0.7873684210526315,
+     "system_miss_rate": 0.9623107661569199,
+     "reference_miss_rate": 0.6738226517072671,
+     "p_holm": 0.012698730126987301
+    },
+    "sys:agentic_vlm:openai/gpt-6.1-terra:masked": {
+     "n_races": 43,
+     "diff": 1.285406976744186,
+     "ci95": [
+      0.8986543604651163,
+      1.6690933139534885
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 2.2470697674418605,
+     "reference_mean": 0.9616627906976742,
+     "system_miss_rate": 0.8406123523911986,
+     "reference_miss_rate": 0.6738226517072671,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:verifier_gated:openai/gpt-6.1-terra:masked": {
+     "n_races": 45,
+     "diff": 1.0627666666666666,
+     "ci95": [
+      0.6444280555555556,
+      1.499931111111111
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 1.8481888888888887,
+     "reference_mean": 0.7854222222222221,
+     "system_miss_rate": 0.8575247668997668,
+     "reference_miss_rate": 0.6738226517072671,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:video2text:openai/gpt-6.1-terra:masked": {
+     "n_races": 37,
+     "diff": 1.6947162162162166,
+     "ci95": [
+      0.9960141891891893,
+      2.3660283783783784
+     ],
+     "p_perm": 0.00019998000199980003,
+     "p_exact": false,
+     "system_mean": 2.592148648648649,
+     "reference_mean": 0.8974324324324324,
+     "system_miss_rate": 0.892814637285791,
+     "reference_miss_rate": 0.6738226517072671,
+     "p_holm": 0.0005999400059994001
+    },
+    "sys:writer_ungated:openai/gpt-6.1-terra:masked": {
+     "n_races": 35,
+     "diff": 1.2347285714285714,
+     "ci95": [
+      0.6210714285714286,
+      1.853955357142857
+     ],
+     "p_perm": 0.0008999100089991,
+     "p_exact": false,
+     "system_mean": 2.1264142857142856,
+     "reference_mean": 0.8916857142857142,
+     "system_miss_rate": 0.9309943261866339,
+     "reference_miss_rate": 0.6738226517072671,
+     "p_holm": 0.0017998200179982
+    }
+   }
+  },
+  "miss_rate": {
+   "label": "miss rate",
+   "systems": {
+    "model:livecc-7b-instruct:sys-livecc:masked": {
+     "n_races": 52,
+     "diff": 0.28848811444965294,
+     "ci95": [
+      0.25415693281077906,
+      0.3208065492200108
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.9623107661569199,
+     "reference_mean": 0.6738226517072671,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:agentic_vlm:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": 0.16678970068393142,
+     "ci95": [
+      0.13067642493724224,
+      0.20138580770191347
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.8406123523911986,
+     "reference_mean": 0.6738226517072671,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:verifier_gated:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": 0.18370211519249985,
+     "ci95": [
+      0.1408092788621635,
+      0.22573296495171497
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.8575247668997668,
+     "reference_mean": 0.6738226517072671,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:video2text:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": 0.21899198557852406,
+     "ci95": [
+      0.1808308698513025,
+      0.25432108156266814
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.892814637285791,
+     "reference_mean": 0.6738226517072671,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:writer_ungated:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": 0.25717167447936684,
+     "ci95": [
+      0.22166695484003177,
+      0.2896087166039089
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.9309943261866339,
+     "reference_mean": 0.6738226517072671,
+     "p_holm": 0.0004999500049995
+    }
+   }
+  },
+  "heard_top1": {
+   "label": "heard top-1 (3b)",
+   "systems": {
+    "model:livecc-7b-instruct:sys-livecc:masked": {
+     "n_races": 52,
+     "diff": -0.5119505494505495,
+     "ci95": [
+      -0.5686589972527474,
+      -0.4532268772893773
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.01895604395604395,
+     "reference_mean": 0.5309065934065934,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:agentic_vlm:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.365521978021978,
+     "ci95": [
+      -0.4358751144688644,
+      -0.2943452380952381
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.16538461538461538,
+     "reference_mean": 0.5309065934065934,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:verifier_gated:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.39182692307692313,
+     "ci95": [
+      -0.46222756410256405,
+      -0.3211767399267399
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.13907967032967034,
+     "reference_mean": 0.5309065934065934,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:video2text:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.4347069597069597,
+     "ci95": [
+      -0.49837625915750916,
+      -0.36668898809523814
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.0961996336996337,
+     "reference_mean": 0.5309065934065934,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:writer_ungated:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.47074175824175823,
+     "ci95": [
+      -0.5315710851648352,
+      -0.4089497481684983
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.06016483516483516,
+     "reference_mean": 0.5309065934065934,
+     "p_holm": 0.0004999500049995
+    }
+   }
+  },
+  "heard_recall3": {
+   "label": "heard recall@3 (3b)",
+   "systems": {
+    "model:livecc-7b-instruct:sys-livecc:masked": {
+     "n_races": 52,
+     "diff": -0.14928266178266175,
+     "ci95": [
+      -0.17219932844932842,
+      -0.12516769688644688
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.027686202686202685,
+     "reference_mean": 0.17696886446886448,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:agentic_vlm:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.09819902319902317,
+     "ci95": [
+      -0.12211595695970695,
+      -0.07398485195360194
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.07876984126984127,
+     "reference_mean": 0.17696886446886448,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:verifier_gated:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.08685897435897436,
+     "ci95": [
+      -0.11406574328449327,
+      -0.05969932844932845
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.09010989010989008,
+     "reference_mean": 0.17696886446886448,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:video2text:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.13024267399267397,
+     "ci95": [
+      -0.15305269383394385,
+      -0.10566945207570205
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.04672619047619047,
+     "reference_mean": 0.17696886446886448,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:writer_ungated:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.13661477411477413,
+     "ci95": [
+      -0.15871527777777777,
+      -0.11407184829059827
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.04035409035409035,
+     "reference_mean": 0.17696886446886448,
+     "p_holm": 0.0004999500049995
+    }
+   }
+  },
+  "heard_fagin": {
+   "label": "heard Fagin (3b)",
+   "systems": {
+    "model:livecc-7b-instruct:sys-livecc:masked": {
+     "n_races": 52,
+     "diff": -0.04307914803450516,
+     "ci95": [
+      -0.06728024814966777,
+      -0.017484638047138037
+     ],
+     "p_perm": 0.0010998900109989002,
+     "p_exact": false,
+     "system_mean": 0.06797004582718869,
+     "reference_mean": 0.11104919386169385,
+     "p_holm": 0.0021997800219978004
+    },
+    "sys:agentic_vlm:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.05053932178932177,
+     "ci95": [
+      -0.0643852039164539,
+      -0.037022704147704144
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.060509872072372066,
+     "reference_mean": 0.11104919386169385,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:verifier_gated:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.016104061282632698,
+     "ci95": [
+      -0.033193844515273074,
+      0.001420733367161946
+     ],
+     "p_perm": 0.07389261073892611,
+     "p_exact": false,
+     "system_mean": 0.09494513257906115,
+     "reference_mean": 0.11104919386169385,
+     "p_holm": 0.07389261073892611
+    },
+    "sys:video2text:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.07608489889739888,
+     "ci95": [
+      -0.08991445707070704,
+      -0.06166027433214934
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.03496429496429496,
+     "reference_mean": 0.11104919386169385,
+     "p_holm": 0.0004999500049995
+    },
+    "sys:writer_ungated:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": -0.07062984469234466,
+     "ci95": [
+      -0.08468453392672141,
+      -0.056920298451548425
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.04041934916934916,
+     "reference_mean": 0.11104919386169385,
+     "p_holm": 0.0004999500049995
+    }
+   }
+  },
+  "state_tau_b": {
+   "label": "state tau-b, full states (3a)",
+   "systems": {
+    "model:livecc-7b-instruct:sys-livecc:masked": {
+     "n_races": 0,
+     "note": "metric not available",
+     "p_holm": null
+    },
+    "sys:agentic_vlm:openai/gpt-6.1-terra:masked": {
+     "n_races": 0,
+     "note": "metric not available",
+     "p_holm": null
+    },
+    "sys:verifier_gated:openai/gpt-6.1-terra:masked": {
+     "n_races": 0,
+     "note": "no race with values for both",
+     "p_holm": null
+    },
+    "sys:video2text:openai/gpt-6.1-terra:masked": {
+     "n_races": 0,
+     "note": "metric not available",
+     "p_holm": null
+    },
+    "sys:writer_ungated:openai/gpt-6.1-terra:masked": {
+     "n_races": 0,
+     "note": "no race with values for both",
+     "p_holm": null
+    }
+   }
+  },
+  "state_fagin": {
+   "label": "state Fagin (3a)",
+   "systems": {
+    "model:livecc-7b-instruct:sys-livecc:masked": {
+     "n_races": 0,
+     "note": "metric not available",
+     "p_holm": null
+    },
+    "sys:agentic_vlm:openai/gpt-6.1-terra:masked": {
+     "n_races": 0,
+     "note": "metric not available",
+     "p_holm": null
+    },
+    "sys:verifier_gated:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": 0.2412301983730556,
+     "ci95": [
+      0.21156034408712981,
+      0.2703844052772624
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.62240296575118,
+     "reference_mean": 0.3811727673781246,
+     "p_holm": 0.00019998000199980003
+    },
+    "sys:video2text:openai/gpt-6.1-terra:masked": {
+     "n_races": 0,
+     "note": "metric not available",
+     "p_holm": null
+    },
+    "sys:writer_ungated:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": 0.32878721476935774,
+     "ci95": [
+      0.30018020488109776,
+      0.3559102270084413
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.7099599821474822,
+     "reference_mean": 0.3811727673781246,
+     "p_holm": 0.00019998000199980003
+    }
+   }
+  },
+  "state_top1": {
+   "label": "state top-1 (3a)",
+   "systems": {
+    "model:livecc-7b-instruct:sys-livecc:masked": {
+     "n_races": 0,
+     "note": "metric not available",
+     "p_holm": null
+    },
+    "sys:agentic_vlm:openai/gpt-6.1-terra:masked": {
+     "n_races": 0,
+     "note": "metric not available",
+     "p_holm": null
+    },
+    "sys:verifier_gated:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": 0.13353937728937731,
+     "ci95": [
+      0.07543269230769233,
+      0.1909798534798535
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.6105998168498169,
+     "reference_mean": 0.47706043956043953,
+     "p_holm": 0.00019998000199980003
+    },
+    "sys:video2text:openai/gpt-6.1-terra:masked": {
+     "n_races": 0,
+     "note": "metric not available",
+     "p_holm": null
+    },
+    "sys:writer_ungated:openai/gpt-6.1-terra:masked": {
+     "n_races": 52,
+     "diff": 0.1949175824175824,
+     "ci95": [
+      0.13280620421245423,
+      0.2575103021978022
+     ],
+     "p_perm": 9.999000099990002e-05,
+     "p_exact": false,
+     "system_mean": 0.671978021978022,
+     "reference_mean": 0.47706043956043953,
+     "p_holm": 0.00019998000199980003
+    }
+   }
+  },
+  "text_dtrace": {
+   "label": "dTRACE (group 4 primary)",
+   "systems": {
+    "model:livecc-7b-instruct:sys-livecc:masked": {
+     "n_races": 0,
+     "note": "metric not available",
+     "p_holm": null
+    },
+    "sys:agentic_vlm:openai/gpt-6.1-terra:masked": {
+     "n_races": 0,
+     "note": "metric not available",
+     "p_holm": null
+    },
+    "sys:verifier_gated:openai/gpt-6.1-terra:masked": {
+     "n_races": 0,
+     "note": "metric not available",
+     "p_holm": null
+    },
+    "sys:video2text:openai/gpt-6.1-terra:masked": {
+     "n_races": 0,
+     "note": "metric not available",
+     "p_holm": null
+    },
+    "sys:writer_ungated:openai/gpt-6.1-terra:masked": {
+     "n_races": 0,
+     "note": "metric not available",
+     "p_holm": null
+    }
+   }
+  }
+ }
+}
