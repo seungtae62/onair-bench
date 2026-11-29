@@ -50,7 +50,18 @@ SUBNET_ID=$NET_SUBNET_ID
 
 check_account
 quota=$(awsq 8.0 service-quotas get-service-quota --service-code ec2 --quota-code L-DB2E81BA --query Quota.Value --output text)
-awk -v q="$quota" 'BEGIN { exit !(q >= 4) }' || die "on-demand G/VT vCPU quota is $quota (< 4)"
+vcpu=$(awsq 4 ec2 describe-instance-types --instance-types "$INSTANCE_TYPE" --query 'InstanceTypes[0].VCpuInfo.DefaultVCpus' --output text)
+used=$(awsq "" ec2 describe-instances --filters "Name=instance-state-name,Values=pending,running" \
+  --query 'Reservations[].Instances[].[InstanceType,CpuOptions.CoreCount,CpuOptions.ThreadsPerCore]' --output text |
+  awk '$1 ~ /^(g|vt)[0-9]/ { s += $2 * $3 } END { print s + 0 }')  # running G / VT vCPUs (the quota's family)
+todo=1  # lanes: this one and every lane not launched yet must fit
+if [ -n "$LANE" ]; then
+  todo=$LANES
+  for k in $(seq 1 "$LANES"); do [ "$k" = "$LANE" ] || [ ! -f "$BASE_STATE_DIR/lane$k/instance.env" ] || todo=$((todo - 1)); done
+fi
+awk -v q="$quota" -v u="$used" -v n="$((vcpu * todo))" 'BEGIN { exit !(q - u >= n) }' ||
+  die "on-demand G/VT vCPU quota $quota, $used in use: $((vcpu * todo)) needed ($todo x $INSTANCE_TYPE, $vcpu vCPU)"
+note "G/VT vCPU: quota $quota, in use $used, this launch and the lanes still to launch need $((vcpu * todo))"
 live=$(awsq "" ec2 describe-instances --filters "Name=tag:Project,Values=$PROJECT" "${LANE_FILTER[@]}" \
   "Name=instance-state-name,Values=pending,running,stopping,stopped" --query 'Reservations[].Instances[].InstanceId' --output text)
 [ -z "$live" ] || die "instances tagged Project=$PROJECT${LANE:+ Lane=$LANE} already exist: $live"
@@ -74,6 +85,8 @@ fi
 trap 'note "launch FAILED at line $LINENO; ids created so far are in $STATE: run gpu_baselines/cloud/teardown.sh"' ERR
 record STAMP; record REGION; record PROFILE; record MODEL; record INSTANCE_TYPE; record MAX_HOURS; record SHUTDOWN_MIN
 record CLIP_PROFILE; record AMI_ID; record MY_IP
+record STATE_PROJECT "$PROJECT"  # load_file refuses this file under other tags
+record STATE_CREATED_BY "$CREATED_BY"
 record SUBNET_ID
 record SUBNET_VPC_ID "$vpc"
 GTAGS="$TAGS,{Key=Name,Value=$NAME_TAG-$MODEL${LANE:+-lane$LANE}},{Key=Baseline,Value=$MODEL}"

@@ -3,7 +3,9 @@
 # and once the plan has ended (PLAN_DONE / PLAN_FAILED) append one row to results/runs.md.
 # Model identifier: copy ~/ident/ID/ (records and logs) into the recorded destination (full run: ONAIR_IDENT_DEST at
 # plan start, default results/RUN_ID; smoke: results/SMOKE_ID), and for the full run ~/out into <dest>/out/; symlinks
-# are not copied; no runs.md row. ID default: the full run if started, else the smoke.
+# are not copied; no runs.md row. ID default: the full run if started, else the smoke. The instance has run untrusted
+# code: rsync -rt (no owners, permissions, links, devices or special files; local modes 755 / 644; files over 500 MB
+# skipped), and log lines shown here go through safe_text.
 # Lanes (LANES=N LANE=K): lane K's full run goes to <group dir>/<group>-lK; once every lane's full run has ended and
 # is fetched, the lanes' out/ are merged into <group dir>/out (identifier_manifest.py merge): exit 1 and no merged
 # dir when a race is missing or duplicated.
@@ -27,15 +29,16 @@ if [ "$MODEL" = identifier ]; then
   [[ $id =~ ^[0-9]{8}-[0-9]{4}-[a-z0-9-]+$ ]] || die "no or bad id ($id): pass it or start a smoke / run"
   if [ "$id" = "${RUN_ID:-}" ]; then dest=${RUN_DEST:-$RESULTS_DIR/$id}; elif [ "$id" = "${SMOKE_ID:-}" ]; then dest=${SMOKE_DEST:-$RESULTS_DIR/$id}
   else dest=$RESULTS_DIR/$id; fi
-  RS=(rsync -a --no-links --info=stats1 -e "$(rsh)")
+  # shellcheck disable=SC2054  # the commas are inside rsync's --chmod and --info values
+  RS=(rsync -rt --no-links --no-specials --no-devices --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --max-size=500M --info=stats1 -e "$(rsh)")
   run mkdir -p "$dest"
   run "${RS[@]}" "$REMOTE_USER@$PUBLIC_IP:$REMOTE_HOME/ident/$id/" "$dest/"
   if [ "$id" = "${RUN_ID:-}" ]; then run mkdir -p "$dest/out"; run "${RS[@]}" "$REMOTE_USER@$PUBLIC_IP:$REMOTE_HOME/out/" "$dest/out/"; fi
   info="instance: $INSTANCE_TYPE $INSTANCE_ID, $AMI_ID, $REGION, launched $(date -d "@$LAUNCH_EPOCH" -Is), fetched $(date -Is); $(cost_so_far)"
   if [ "$DRY_RUN" = 1 ]; then note "# $dest/cloud_instance.txt: $info"; else printf '%s\n' "$info" > "$dest/cloud_instance.txt"; fi
-  if [ -e "$dest/PLAN_DONE" ]; then note "$id done: $(grep -m1 '^races:' "$dest/logs/plan.log" || true)"
-  elif [ -e "$dest/PLAN_FAILED" ]; then note "$id FAILED: $(grep -m1 'PLAN FAILED' "$dest/logs/plan.log" || true)"
-  else note "$id still running: $(tail -n 1 "$dest/logs/plan.log" 2> /dev/null || true)"; fi
+  if [ -e "$dest/PLAN_DONE" ]; then note "$id done: $(grep -m1 '^races:' "$dest/logs/plan.log" | safe_text || true)"
+  elif [ -e "$dest/PLAN_FAILED" ]; then note "$id FAILED: $(grep -m1 'PLAN FAILED' "$dest/logs/plan.log" | safe_text || true)"
+  else note "$id still running: $(tail -n 1 "$dest/logs/plan.log" 2> /dev/null | safe_text || true)"; fi
   if [ "$id" = "${RUN_ID:-}" ]; then
     n=$(( $(wc -l 2> /dev/null < "$IDENT_DIR/races.tsv" || echo 53) - 1 ))
     gate_args="--expect $n --require-finish"

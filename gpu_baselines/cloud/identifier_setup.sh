@@ -10,7 +10,10 @@
 #     (identifier.requirements.txt); every pinned version checked
 #   5 torch.cuda.is_available(), device name (EXPECT_GPU substring if given), a CUDA matmul and a torchvision CUDA nms,
 #     nvidia-smi
-#   6 ~/ident/env.txt: instance, GPU, driver, python, pins, pip freeze, ffmpeg, power-off schedule
+#   6 the user `ident` that runs the team code (identifier_plan.sh: sudo -n -u ident): no sudo, no login shell, no
+#     privileged group; ~ubuntu traversable (o+x, no listing), the venv read-only for it; CUDA checked as ident; the
+#     hostname in /etc/hosts (sudo stays fast once run.sh turns the VPC DNS off)
+#   7 ~/ident/env.txt: instance, GPU, driver, python, pins, pip freeze, ffmpeg, power-off schedule
 # Usage: identifier_setup.sh [SHUTDOWN_MIN] [EXPECT_GPU]
 set -Eeuo pipefail
 SHUTDOWN_MIN=${1:-180}
@@ -101,10 +104,24 @@ print(f"torch {torch.__version__} cuda {torch.version.cuda} available on {name};
       f"cuda nms ok; numpy {numpy.__version__} cv2 {cv2.__version__} scipy {scipy.__version__} sklearn {sklearn.__version__}")
 EOF
 nvidia-smi --query-gpu=name,memory.total,driver_version,compute_cap --format=csv
+
+# 6 the unprivileged user for the team code
+IDENT_USER=ident
+id "$IDENT_USER" > /dev/null 2>&1 || sudo useradd --create-home --shell /usr/sbin/nologin "$IDENT_USER"
+sudo chmod 700 "/home/$IDENT_USER"
+if id -nG "$IDENT_USER" | grep -qwE 'sudo|admin|wheel|adm|docker|lxd|root'; then die "$IDENT_USER is in a privileged group: $(id -nG "$IDENT_USER")"; fi
+sudo -n -l -U "$IDENT_USER" 2>&1 | grep -q 'is not allowed to run sudo' || die "$IDENT_USER may run sudo: $(sudo -n -l -U "$IDENT_USER" 2>&1)"
+sudo chmod o+x "$HOME"  # traverse only, to the read-only inputs and the out dirs below it
+chmod -R a+rX,go-w "$VENV"
+if sudo -n -u "$IDENT_USER" -- test -w "$VENV/bin"; then die "$IDENT_USER can write the venv"; fi
+sudo -n -u "$IDENT_USER" -- env HOME="/home/$IDENT_USER" "$PY" -I -B -c \
+  "import torch; assert torch.cuda.is_available(); print('as $IDENT_USER: cuda on', torch.cuda.get_device_name(0))"
+host=$(hostname)
+grep -qw "$host" /etc/hosts || echo "127.0.1.1 $host" | sudo tee -a /etc/hosts > /dev/null
 apps=$(nvidia-smi --query-compute-apps=pid,process_name --format=csv,noheader)
 [ -z "$apps" ] || echo "WARNING: GPU compute processes still present (the team model waits for a free GPU): $apps"
 
-# 6 env.txt
+# 7 env.txt
 imds() {
   [ -n "$tok" ] && curl -fsS --max-time 3 -H "X-aws-ec2-metadata-token: $tok" "http://169.254.169.254/latest/meta-data/$1" 2> /dev/null || echo unknown
 }
@@ -124,6 +141,6 @@ mkdir -p "$HOME/ident"
   uv pip freeze --python "$PY"
 } > "$HOME/ident/env.txt" 2>&1
 grep -q '^torch==2.12.1+cu132$' "$HOME/ident/env.txt" || die "env.txt has no pip freeze ($HOME/ident/env.txt)"
-printf 'VENV=%q\nPY=%q\n' "$VENV" "$PY" > "$HOME/identifier.env"
+printf 'VENV=%q\nPY=%q\nIDENT_USER=%q\n' "$VENV" "$PY" "$IDENT_USER" > "$HOME/identifier.env"
 echo "wrote $HOME/ident/env.txt and $HOME/identifier.env"
 echo "setup OK (identifier)"

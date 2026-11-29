@@ -6,7 +6,8 @@
 # teardown go through every lane and exit 1 if one failed.
 #   network                      network.sh, once (shared by the lanes)
 #   launch [ARGS]                launch.sh --model identifier ARGS (e.g. --max-hours 3), per lane
-#   sync | setup                 per lane
+#   sync | setup                 per lane (the last lane's setup turns the VPC DNS off)
+#   dns-off                      run.sh dns-off on the last lane (when the setups ended at the same moment)
 #   smoke [RACE]                 lane 1 only
 #   plan [RUN_ID] [FLAGS]        per lane, after lane 1's smoke gate passed (run.sh plan; --skip-gate, --force)
 #   status | start [MIN] | ingress   per lane
@@ -16,7 +17,7 @@
 # Usage: [DRY_RUN=1] [LANES=N] gpu_baselines/cloud/lanes.sh [--dry-run] STEP [ARGS...]
 set -Eeuo pipefail
 C=$(cd "$(dirname "$0")" && pwd)
-export LANES=${LANES:-2}
+export LANES=${LANES:-2} MODEL=identifier  # MODEL: the dry-run placeholder of a lane without a state file
 [[ $LANES =~ ^[2-9]$ ]] || { echo "ERROR: lanes.sh needs LANES=2..9 (one lane: call the scripts directly)" >&2; exit 1; }
 if [ "${1:-}" = --dry-run ]; then export DRY_RUN=1; shift; fi
 step=${1:-}
@@ -42,6 +43,7 @@ case $step in
   sync) each bash "$C/sync.sh" "$@" ;;
   setup | plan) each bash "$C/run.sh" "$step" "$@" ;;
   smoke) echo "### lane 1/$LANES (smoke)" >&2; LANE=1 bash "$C/run.sh" smoke "$@" ;;
+  dns-off) LANE=$LANES bash "$C/run.sh" dns-off "$@" ;;
   status | start) each_all bash "$C/run.sh" "$step" "$@" ;;
   ingress) each_all bash "$C/ingress.sh" "$@" ;;
   fetch) each_all bash "$C/fetch.sh" "$@" ;;
@@ -51,7 +53,7 @@ case $step in
     echo "### network (shared)" >&2
     LANE="" bash "$C/teardown.sh" "$@" || rc=1
     exit $rc ;;
-  *) echo "usage: [DRY_RUN=1] [LANES=N] lanes.sh [--dry-run] network | launch [ARGS] | sync | setup | smoke [RACE] |" \
+  *) echo "usage: [DRY_RUN=1] [LANES=N] lanes.sh [--dry-run] network | launch [ARGS] | sync | setup | dns-off | smoke [RACE] |" \
        "plan [RUN_ID] [--skip-gate] [--force] | status | start [MIN] | ingress | fetch | teardown [--discard-results]" >&2
      exit 2 ;;
 esac

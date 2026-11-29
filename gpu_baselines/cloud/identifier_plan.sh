@@ -16,6 +16,10 @@
 # GPU busy before a race, a sha256 mismatch. A single failed full-run race (exit 1; run_races.py --timeout-s is
 # 2 x (duration + 60 s), the outer timeout 300 s more) goes to failed.txt and the run goes on; run_races.py reruns a
 # failed race on the next run and keeps the earlier attempt's files (run.<n>.log, live.<n>.json, ...).
+# The team code runs as the unprivileged user IDENT_USER (default ident, identifier_setup.sh): `sudo -n -u ident --`,
+# so it cannot cancel the power-off, touch ~ubuntu's keys or shell files, or replace rsync. Before the calls the
+# inputs (~/rt, ~/videos, ~/cards, the races files, the repository) are made read-only for it and checked; it owns and
+# writes only the out dirs; its leftover processes are killed after every call.
 # Usage: identifier_plan.sh smoke RUN_ID RACE | full RUN_ID
 #   env: POST_PLAN_SHUTDOWN_MIN (default 30, "off"), IDENT_CONDITION (default masked)
 #   tests only: IDENT_HOME, IDENT_PY, IDENT_RUNNER, IDENT_CODE_SUMS, SHUTDOWN_FILE
@@ -44,8 +48,12 @@ case $COND in masked | ticker) ;; *) echo "bad IDENT_CONDITION '$COND' (masked |
 [[ $POST_PLAN_SHUTDOWN_MIN =~ ^([0-9]+|off)$ ]] || { echo "bad POST_PLAN_SHUTDOWN_MIN '$POST_PLAN_SHUTDOWN_MIN'" >&2; exit 2; }
 if [ -n "${IDENT_PY:-}" ]; then PY=$IDENT_PY; else
   # shellcheck disable=SC1091
-  . "$H/identifier.env"  # written by identifier_setup.sh: VENV, PY
+  . "$H/identifier.env"  # written by identifier_setup.sh: VENV, PY, IDENT_USER
 fi
+IDENT_USER=${IDENT_USER:-ident}
+[[ $IDENT_USER =~ ^[a-z][a-z0-9_-]*$ ]] || { echo "bad IDENT_USER '$IDENT_USER'" >&2; exit 2; }
+AS_IDENT=(sudo -n -u "$IDENT_USER" -- env HOME="/home/$IDENT_USER" ONAIR_GIT_COMMIT="${ONAIR_GIT_COMMIT:-}")
+kill_ident() { sudo -n pkill -KILL -u "$IDENT_USER" > /dev/null 2>&1 || true; }  # a call's leftovers (sudo use_pty)
 mkdir -p "$H/ident"
 exec 9> "$H/ident/.lock"
 flock -n 9 || { echo "another identifier run holds $H/ident/.lock (one GPU run at a time)" >&2; exit 3; }
@@ -75,6 +83,7 @@ fail() {  # fail CODE MESSAGE
   echo "PLAN FAILED: $* $(date -Is)"
   touch "$RUN/PLAN_FAILED"
   [ -z "$SMI_PID" ] || kill "$SMI_PID" 2> /dev/null || true
+  kill_ident
   power_off_after_plan || true
   exit "$code"
 }
@@ -101,7 +110,16 @@ fi
 [ "$(head -n 1 "$ROWS" 2> /dev/null)" = "$TSV_HEADER" ] || fail 1 "$ROWS is not a races.tsv (run gpu_baselines/cloud/sync.sh)"
 [ ${#RACES[@]} -ge 1 ] || fail 1 "no races in $ROWS"
 for r in "${RACES[@]}"; do [[ $r =~ ^[0-9]-[0-9]{8}-[0-9]{2}$ ]] || fail 1 "bad race key '$r'"; done
-mkdir -p "$OUT"
+# the inputs read-only for the team code; it owns only the out dirs
+chmod -R a+rX,go-w "$H/rt" "$H/videos" "$H/cards" "$ROOT"
+chmod a+r,go-w "$ROWS"
+for d in "$H/rt" "$H/videos" "$H/cards" "$ROOT" "$ROWS"; do
+  ! sudo -n -u "$IDENT_USER" -- test -w "$d" || fail 1 "$IDENT_USER can write $d"
+done
+out_dir() { mkdir -p "$1" && sudo -n chown "$IDENT_USER:$IDENT_USER" "$1" || fail 1 "cannot give $1 to $IDENT_USER"; }
+out_dir "$OUT"
+[ "$MODE" = full ] || out_dir "$RUN/mask_check"
+kill_ident
 one_row() {  # one_row RACE NAME: races/NAME.tsv = the header + RACE's row of $ROWS
   { printf '%s\n' "$TSV_HEADER"; awk -F '\t' -v k="$1" 'NR > 1 && $1 == k' "$ROWS"; } > "$RUN/races/$2.tsv"
   [ "$(wc -l < "$RUN/races/$2.tsv")" = 2 ] || fail 1 "$1 is not in $ROWS"
@@ -132,14 +150,15 @@ gpu_free() {  # no compute process on the GPU (the team model would wait for it)
 call() {  # call NAME LIMIT_S OUT [EXTRA...]: one run_races.py call on races/NAME.tsv; sets RC
   local name=$1 limit=$2 out=$3 t0 t1
   shift 3
-  local cmd=("$PY" -I -B "$RUNNER" --runtime "$H/rt" --videos "$H/videos" --cards "$H/cards" --races-file "$RUN/races/$name.tsv"
-             --out "$out" --condition "$COND" "$@")
+  local cmd=("${AS_IDENT[@]}" "$PY" -I -B "$RUNNER" --runtime "$H/rt" --videos "$H/videos" --cards "$H/cards"
+             --races-file "$RUN/races/$name.tsv" --out "$out" --condition "$COND" "$@")
   printf 'cd %s && timeout --kill-after=30 %s %s> %s 2>&1\n' "$ROOT" "$limit" "$(printf '%q ' "${cmd[@]}")" "$RUN/logs/$name.log" >> "$RUN/command.txt"
   gpu_free || fail 1 "GPU busy before $name: $(nvidia-smi --query-compute-apps=pid,process_name --format=csv,noheader 2>&1 | tr '\n' ' ')"
   t0=$(date +%s)
   echo "=== $name start $(date -Is) (limit ${limit}s)"
   RC=0
   (cd "$ROOT" && timeout --kill-after=30 "$limit" "${cmd[@]}") > "$RUN/logs/$name.log" 2>&1 < /dev/null || RC=$?
+  kill_ident
   t1=$(date +%s)
   printf '%s\t%s\t%s\t%s\t%s\n' "$name" "$RC" "$(date -d "@$t0" -Is)" "$(date -d "@$t1" -Is)" "$((t1 - t0))" >> "$RUN/calls.tsv"
   [ "$RC" != 2 ] || fail 1 "run_races.py refused its inputs (exit 2, nothing run): logs/$name.log: $(tail -n 4 "$RUN/logs/$name.log" | tr '\n' ' ')"

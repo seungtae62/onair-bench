@@ -163,9 +163,26 @@ races, masked, in real time, through `team_model/identifier/run_races.py`, on on
   `/root/.aws` or an IMDS instance role exist. SSH from this machine's IP only, root volume DeleteOnTermination, IMDSv2.
   After the setup, `run.sh setup` revokes the security group's egress rule (SSH in keeps working: security groups are
   stateful), checks that no egress rule is left and that the instance reaches no internet host, and records
-  `EGRESS=off`; `smoke` and `plan` refuse while egress is open, so the team code runs without internet. A second
-  `run.sh setup` opens egress for the downloads and revokes it again. No later step needs egress: sync, fetch,
-  status and start go over the inbound SSH session, and the runs are offline.
+  `EGRESS=off`; it also disables the instance metadata endpoint (`IMDS=off`), and the last lane's setup turns the
+  project VPC's DNS off (hostnames, then DNS support; `run.sh dns-off` if two setups ended together). `smoke` and
+  `plan` refuse while egress is open, so the team code runs offline. Nothing later needs egress, metadata or DNS:
+  sync, fetch, status and start go over the inbound SSH session by IP, and sudo resolves the host name from
+  `/etc/hosts`. Once a smoke or run is recorded, `run.sh setup` refuses (it would give the team code DNS and internet
+  again) unless `--reopen-egress-after-untrusted`; it then turns them on for the downloads and off at the end.
+- The team code runs as the unprivileged user `ident` (no sudo, no login shell; `identifier_plan.sh` uses
+  `sudo -n -u ident --`): it cannot cancel the power-off, edit `~ubuntu/.ssh` or the shell files, or replace rsync.
+  The inputs (runtime, videos, cards, races files, repository, venv) are read-only for it, it owns only the out dirs,
+  and its leftover processes are killed after every call; `ubuntu` keeps SSH and rsync.
+- `backstop.sh`, started on this machine right after launch, stops each lane's instance at LAUNCH_EPOCH + max-hours
+  (or the later restart deadline that `run.sh start` records), with the AWS API, only if it is still tagged with the
+  Project (and Lane) and running; it logs to `state/backstop.log` and exits once every lane is torn down. It needs this
+  machine awake; the instance's own power-off applies anyway.
+- Real runs need `ONAIR_CREATED_BY` and `ONAIR_PROJECT_TAG` set explicitly; `network.sh` and `launch.sh` record them in
+  their state files, and a state file is refused under other tags. `launch.sh` requires free on-demand G/VT vCPUs
+  (quota minus the G/VT vCPUs already running) for this lane and every lane not launched yet.
+- `fetch.sh` copies with `rsync -rt --no-links --no-specials --no-devices` (local modes 755 / 644, files over 500 MB
+  skipped), `identifier_gate.py` opens regular files only, and remote text shown on the terminal (setup, smoke and
+  status output, fetched log lines) has its control characters replaced.
 - Guards: `shutdown -h +<max-hours * 60>` at boot (default 3 h = `+180`); `run.sh smoke` / `plan` read the instance's
   scheduled power-off and refuse when the estimate (race durations from the release manifest + 60 s per race
   (`ONAIR_IDENT_OVERHEAD_S`), + 10 min margin) does not fit (`--force` starts anyway); on the instance
@@ -212,6 +229,7 @@ export ONAIR_PROJECT_TAG=<project> ONAIR_CREATED_BY=<creator> ONAIR_IDENT_RUNTIM
   ONAIR_IDENT_VIDEOS=<mp4 dir> ONAIR_IDENT_CARDS=<cards dir> ONAIR_IDENT_RACES=<races file>
 gpu_baselines/cloud/network.sh
 gpu_baselines/cloud/launch.sh --model identifier          # g6.xlarge, power-off after 3 h (--max-hours)
+nohup gpu_baselines/cloud/backstop.sh > /dev/null 2>&1 &   # local backstop (state/backstop.log)
 gpu_baselines/cloud/sync.sh                               # ~5 GB, checks every sha256 on the instance
 gpu_baselines/cloud/run.sh setup                          # then egress revoked and checked
 gpu_baselines/cloud/run.sh smoke 1-20261101-01            # --mask-check, then the race in real time (follows the log)
@@ -226,7 +244,8 @@ gpu_baselines/cloud/teardown.sh
 `identifier_gate.py` (local, on fetched output) pools the live.json files: point delay p50 (upper median, as the team's
 `delay_seconds`) <= 0.5 s, max <= 2.0 s, dense pictures skipped (`skipped_when_behind / (run + skipped_when_behind)`)
 <= 20%, every file on the wall clock (`waited_for_the_wall_clock`); `--expect N` files; `--require-finish` a finish
-event in each. It prints one row per race and exits 1 on a fail. On the team's own RTX 3090 runs (release
+event in each. It prints one row per race and exits 1 on a fail. A failed 52-race gate on the L4 is reported as a
+hardware limitation and the run is scored anyway (no rerun). On the team's own RTX 3090 runs (release
 `results/live4`, `results/v12/test`) the pooled values are p50 0.255 / 0.259 s, max 0.806 / 0.782 s, skipped 14.5 /
 16.9%, but single races reach 21.4 / 25.4% skipped. The one-race smoke therefore uses `--expect 1 --require-finish
 --max-skip 0.30` (p50 and max limits unchanged; `--smoke` is the same); the pooled 52-race gate keeps the default
@@ -265,6 +284,7 @@ and `LANE=K`; `cloud/lanes.sh STEP` runs a step for every lane in turn (with `DR
 export LANES=2   # plus the variables above
 gpu_baselines/cloud/lanes.sh network
 gpu_baselines/cloud/lanes.sh launch                       # both lanes together, 3 h guard each
+nohup gpu_baselines/cloud/backstop.sh > /dev/null 2>&1 &   # local backstop for both lanes (state/backstop.log)
 gpu_baselines/cloud/lanes.sh sync
 gpu_baselines/cloud/lanes.sh setup                        # each lane: setup, then egress revoked and checked
 gpu_baselines/cloud/lanes.sh smoke 1-20261101-01          # lane 1

@@ -40,7 +40,8 @@ def sandbox(tmp_path):
     home = tmp_path / "home"
     home.mkdir()
     env = {"PATH": f"{fb}:/usr/bin:/bin", "HOME": str(home), "ONAIR_STATE_DIR": str(tmp_path / "state"), "LANG": "C.UTF-8",
-           "ONAIR_RESULTS_DIR": str(tmp_path / "results"), "HF_TOKEN": SECRET, "ONAIR_PROTECTED_IDS": " ".join(USER_IDS)}
+           "ONAIR_RESULTS_DIR": str(tmp_path / "results"), "HF_TOKEN": SECRET, "ONAIR_PROTECTED_IDS": " ".join(USER_IDS),
+           "ONAIR_CREATED_BY": "onair-bench", "ONAIR_PROJECT_TAG": "onair-bench"}
     return env, sentinel, tmp_path
 
 

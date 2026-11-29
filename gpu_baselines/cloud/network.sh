@@ -39,6 +39,8 @@ trap 'note "network FAILED at line $LINENO; ids created so far are in $NET_STATE
 record NET_STAMP "$(date +%Y%m%d-%H%M%S)"
 record NET_REGION "$REGION"
 record NET_AZ
+record STATE_PROJECT "$PROJECT"  # load_file refuses this file under other tags
+record STATE_CREATED_BY "$CREATED_BY"
 
 NET_VPC_ID=$(awsq vpc-DRYRUN ec2 create-vpc --cidr-block "$NET_VPC_CIDR" \
   --tag-specifications "ResourceType=vpc,Tags=[$TAGS,{Key=Name,Value=$NAME_TAG}]" --query Vpc.VpcId --output text)

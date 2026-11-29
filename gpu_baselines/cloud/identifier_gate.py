@@ -12,7 +12,8 @@ skipped; --smoke is the same); the pooled full-run limit stays --max-skip 0.20 (
 
 Usage: python3 -I gpu_baselines/cloud/identifier_gate.py PATH... [--expect N] [--require-finish] [--max-skip 0.20]
            [--p50-max 0.5] [--max-max 2.0] [--smoke] [--json OUT]
-PATH: a live.json, or a directory searched recursively for live.json (symlinks are skipped, not followed).
+PATH: a live.json, or a directory searched recursively for live.json (symlinks and other non-regular files are
+skipped, never opened or followed).
 Exit: 0 pass, 1 fail, 2 no live.json found.
 """
 
@@ -28,7 +29,7 @@ def find(paths):
     out, skipped = [], []
     for arg in paths:
         p = Path(arg)
-        if p.is_symlink():
+        if p.is_symlink() or (p.exists() and not p.is_file() and not p.is_dir()):
             skipped.append(str(p))
         elif p.is_file():
             out.append((p.parent.name or str(p), p))
@@ -40,7 +41,7 @@ def find(paths):
                 dirs.sort()
                 if "live.json" in files:
                     f = Path(d) / "live.json"
-                    if f.is_symlink():
+                    if f.is_symlink() or not f.is_file():  # symlinks, fifos, devices: never opened
                         skipped.append(str(f))
                     else:
                         rel = f.parent.relative_to(p)
@@ -133,7 +134,7 @@ def report(res, skipped):
     lines.append(f"pooled over {p['files']} files, {p['point_lines']} point lines: delay p50 {fmt(p['p50'])} s (<= {t['p50_max']}), "
                  f"max {fmt(p['max'])} s (<= {t['max_max']}); dense pictures skipped {pct(p['skip_share'])} (<= {pct(t['skip_max'])}; "
                  f"worst race {pct(p['worst_race_skip'])}); finish found {p['finish_found']}/{p['files']}")
-    lines += [f"skipped symlink: {s}" for s in skipped]
+    lines += [f"skipped (symlink or not a regular file): {s}" for s in skipped]
     lines += [f"note: {n}" for n in res["notes"]]
     lines += [f"FAIL: {f}" for f in res["fails"]]
     lines.append("PASS" if res["pass"] else "FAIL")
@@ -159,7 +160,8 @@ def main(argv=None):
         a.skip_max = 0.3 if a.smoke else 0.2
     found, skipped = find(a.paths)
     if not found:
-        print(f"no live.json under {' '.join(a.paths)}" + "".join(f"\nskipped symlink: {s}" for s in skipped), file=sys.stderr)
+        print(f"no live.json under {' '.join(a.paths)}" + "".join(f"\nskipped (symlink or not a regular file): {s}" for s in skipped),
+              file=sys.stderr)
         return 2
     res = gate([race(lbl, p) for lbl, p in found], a.expect, a.require_finish, a.p50_max, a.max_max, a.skip_max)
     res["skipped_symlinks"] = skipped
