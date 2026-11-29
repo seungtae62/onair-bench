@@ -7,8 +7,9 @@ must equal the logged line, so a misread field refuses the race instead of rende
 Phrasing, the expected extracted claims and the reasons: team_model/identifier/RENDER_EN.md.
 
 Card (English, e.g. team_model/identifier/make_cards.py): {date, place, race, distance, runners: [{number, name}]};
-place may be Korean ("서울") or English ("Seoul"); names in title case. Only names are taken from it; counts, race,
-distance and place in the English lines come from live.json's own racecard (what the Korean line said).
+place may be Korean ("서울") or English ("Seoul"); names in title case. It must be the card the run was given (its
+runners equal live.json's racecard runners), so the English names are the ones behind the logged line. Counts, race,
+distance and place in the English lines come from live.json's racecard (what the Korean line said).
 
 The teammate's code is never imported or run: the Korean patterns below are a re-implementation, checked line by line
 against the logged output.
@@ -17,7 +18,10 @@ against the logged output.
 from __future__ import annotations
 
 import re
+import sys
+from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[2]
 RENDER_VERSION = "render-en-v1"
 PLACE_EN = {"서울": "Seoul", "Seoul": "Seoul", "부산경남": "Busan", "부산": "Busan", "Busan": "Busan", "제주": "Jeju",
             "Jeju": "Jeju"}
@@ -61,8 +65,13 @@ def clean_name(name):
     return " ".join(w.strip(".,;:?!") for w in str(name or "").split() if w.strip(".,;:?!"))
 
 
-def card_problems(card, ko):
-    """Problems between the English card and live.json's racecard (same race and meeting)."""
+def runner_list(card):
+    return [(r.get("number"), r.get("name")) for r in card.get("runners") or [] if isinstance(r, dict)]
+
+
+def card_problems(card, ko, same_runners=True):
+    """Problems between the English card and live.json's racecard: same race and meeting and, with same_runners, the
+    same (number, name) list (the card the run was given)."""
     bad = check_card(card)
     if bad:
         return bad
@@ -71,6 +80,8 @@ def card_problems(card, ko):
             bad.append(f"card {k} {card[k]!r} differs from live.json racecard {ko.get(k)!r}")
     if PLACE_EN.get(card["place"]) != PLACE_EN.get(ko.get("place")):
         bad.append(f"card place {card['place']!r} is not live.json's {ko.get('place')!r}")
+    if same_runners and runner_list(card) != runner_list(ko):
+        bad.append("card runners (number, name) differ from live.json's racecard: not the card the run was given")
     return bad
 
 
@@ -223,15 +234,52 @@ def read_korean(live):
 
 
 # ---------------------------------------------------------------- English
+_EXTRACTOR = {}
+
+
+def extractor():
+    """The frozen extractor's modules, fields (runners.csv) and generic tokens, loaded once."""
+    if not _EXTRACTOR:
+        sys.path.insert(0, str(ROOT / "src/claims"))
+        import extract as EX
+        import names as N
+        fields = N.load_fields()
+        _EXTRACTOR.update(EX=EX, N=N, fields=fields, common=EX.build_common(fields, N.load_video_ids()))
+    return _EXTRACTOR
+
+
+def card_field(card):
+    """A resolver field from the card ({saddle no.: name}, as names.load_fields gives runners.csv)."""
+    return {r["number"]: clean_name(r.get("name")).upper() for r in card["runners"]}
+
+
+def place_is_a_horse(texts, place, field):
+    """True if the extractor's resolver reads the place word in any of texts as a runner of field (11-01 R11 "Love In
+    Seoul", 11-15 R06 "Soul Beat")."""
+    x = extractor()
+    for text in texts:
+        toks = x["EX"].tokenize(x["EX"].lines_to_words([{"t_video": 0.0, "text": text}]))
+        at = [i for i, t in enumerate(toks) if t["n"] == place.lower()]
+        if any(m.i0 <= i <= m.i1 for m in x["N"].Resolver(field, x["common"]).find(toks, x["common"]) for i in at):
+            return True
+    return False
+
+
 class English:
     """Sentences with the claims each one is meant to carry (checked against src/claims/extract.py in the tests)."""
 
-    def __init__(self, card, names):
+    def __init__(self, card, names, ko, field=None):
         self.place = PLACE_EN[card["place"]]
         self.names = {r["number"]: clean_name(r.get("name")) for r in card["runners"]} if names else {}
-        # " at Seoul" unless a runner's name holds the word: the resolver reads it as that runner ("Love In Seoul")
-        words = {w.lower() for r in card["runners"] for w in clean_name(r.get("name")).split()}
-        self.at = "" if self.place.lower() in words else f" at {self.place}"
+        # " at Seoul" unless the resolver reads the word as a runner of this race's field
+        self.at = f" at {self.place}"
+        probe = [self.sentences({"type": "start", "race": ko["race"], "place": ko["place"], "distance": ko["distance"],
+                                 "runners": len(ko["runners"])})[0][0],
+                 self.sentences({"type": "filler", "variant": "long", "seconds": 21, "race": ko["race"],
+                                 "place": ko["place"], "distance": ko["distance"]})[0][0],
+                 self.sentences({"type": "finish", "winner": None, "race": ko["race"], "place": ko["place"]})[1][0]]
+        if place_is_a_horse(probe, self.place, field if field is not None else card_field(card)):
+            self.at = ""
 
     def horse(self, n, named=True):
         """'number 5, Winner Rising,' (appositive name, comma after it) or 'number 5'."""
@@ -320,9 +368,10 @@ class English:
 
 
 def state_of(parts, abstain):
-    """Running order for metric 3a: front to back, None for an unnamed place; [] on order-abstain steps."""
+    """Running order for metric 3a: front to back, None for an unnamed place. None (no state) on order-abstain steps:
+    the scorer then keeps the last stated order, as with B3 / B4."""
     if abstain:
-        return []
+        return None
     t = parts["type"]
     if t == "finish":
         return [parts["winner"]]
@@ -350,14 +399,18 @@ def claim_dict(c):
     return {"predicate": pred, "subject": [s], **({"object": [o]} if o is not None else {})}
 
 
-def render_live(live, card):
+def render_live(live, card, field=None, same_runners=True):
     """live.json + English card -> one step per event:
-    {step, event, ko, text, sentences: [{text, claims, facts}], order_abstain, state, parts}."""
-    bad = card_problems(card, live.get("racecard") or {})
+    {step, event, ko, text, sentences: [{text, shape, claims, facts}], order_abstain, state (None = omitted), parts}.
+    field: the extractor's field for the race (names.load_fields()[race_key]); default: the card's names."""
+    if not isinstance(live, dict) or not isinstance(live.get("racecard"), dict) or \
+            not isinstance(live.get("events"), list):
+        raise RenderError("live.json needs a racecard object and an events list")
+    bad = card_problems(card, live["racecard"], same_runners)
     if bad:
         raise RenderError("; ".join(bad))
     cfg, names, rows = read_korean(live)
-    en = English(card, names)
+    en = English(card, names, live["racecard"], field)
     out = []
     for i, (ev, ko, parts) in enumerate(rows):
         sents = en.sentences(parts)
@@ -370,4 +423,4 @@ def render_live(live, card):
                     "sentences": [{"text": s, "shape": shape, "claims": [claim_dict(c) for c in cl],
                                    "facts": [{"field": f, "value": v} for f, v in fa]} for s, cl, fa, shape in sents],
                     "order_abstain": abstain, "state": state_of(parts, abstain), "parts": parts})
-    return {"config": cfg, "names": names, "steps": out}
+    return {"config": cfg, "names": names, "place_said": bool(en.at), "steps": out}

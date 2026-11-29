@@ -88,12 +88,15 @@ not replay the run in real time (path A does), so measure them on the live loop'
 | `order_abstain` | bool | with `--gated` | the gate decision of the step (see the gate meta contract above); refused without `--gated` |
 | `confidence` | number | no | in [0, 1], kept on the line |
 | `meta` | object | no | logged with the step (merged over its rows); the key `verifier` is reserved (B4's gate record) |
+| `state` | list[int\|null] | no | running order at e_l, front to back; null = unnamed place; omitted on abstain steps (carries the last state); spoken rows only; metrics_v1 3a reads it from the lines |
 
 Refused (exit 1, every problem listed with file and line, nothing written): malformed JSON, unknown fields, wrong
 types or non-finite numbers, unknown or excluded races, `t_content > t_emit` (non-causal), `t_content` past the end
 of the race video, `t_content_start < 0` or `> t_content`, rows out of speaking order, content time going back
 between steps, inconsistent or non-contiguous steps, gaps in the step numbers, a step mixing spoken and silent rows,
-a missing `order_abstain` with `--gated` or one present without it, the reserved `meta.verifier`. Equal emission times in a race are moved apart by 1 ms (as the harness does).
+a missing `order_abstain` with `--gated` or one present without it, the reserved `meta.verifier`, a `state` that is
+not a list of saddle numbers and nulls, or one on a silent row. Equal emission times in a race are moved apart by 1 ms
+(as the harness does).
 
 ```
 uv run python -I -B team_model/convert.py validate OUT.jsonl --gated
@@ -107,8 +110,9 @@ The converter writes `<race>.team-<name>.<condition>.jsonl` (the harness line sc
 row per step: content window, silent flag, lines, meta incl. `order_abstain`) and `manifest.json` (input / output
 sha256). Source name: `team:<name>:<model>:<condition>`. Latency (group 2) uses `t_emit - t_content`; there is no
 realtime replay block, so report how the times were measured (hardware, `--hardware SOURCE=TEXT`). State-order
-accuracy (group 3a) needs a running order: not part of this format yet (heard order, group 3b, is scored from the
-text).
+accuracy (group 3a) is scored from the `state` lists on the lines: each is available at its line's `t_emit`, and a
+line without one keeps the last state (once a source has states, a race whose lines carry none is scored as empty
+states). Heard order (group 3b) is scored from the text.
 
 ## Comparing with the baselines
 

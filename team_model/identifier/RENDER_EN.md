@@ -26,11 +26,11 @@ Relations name numbers only.
 
 | Event | Korean pattern (live_run.py) | English | Claims (v3.3) | state | abstain |
 |---|---|---|---|---|---|
-| start | `{place} {race}경주 {distance}m, {N}두가 출발했습니다.` | They're off in race 4 at Seoul, a field of 9 over 1400 metres. | facts: meeting 4, runners 9, distance 1400 | `[]` | true |
-| time filler (long) | `{place} {race}경주 {distance}m, 출발 후 {s}초가 지났습니다.` | Race 4 at Seoul over 1400 metres, 21 seconds since the start. | facts: meeting, distance | `[]` | true |
-| time filler (short) | `{distance}m 경주, 출발 후 {s}초입니다.` | A 1400 metre race, 30 seconds since the start. | fact: distance | `[]` | true |
+| start | `{place} {race}경주 {distance}m, {N}두가 출발했습니다.` | They're off in race 4 at Seoul, a field of 9 over 1400 metres. | facts: meeting 4, runners 9, distance 1400 | omitted | true |
+| time filler (long) | `{place} {race}경주 {distance}m, 출발 후 {s}초가 지났습니다.` | Race 4 at Seoul over 1400 metres, 21 seconds since the start. | facts: meeting, distance | omitted | true |
+| time filler (short) | `{distance}m 경주, 출발 후 {s}초입니다.` | A 1400 metre race, 30 seconds since the start. | fact: distance | omitted | true |
 | finish, winner | `결승선 통과! {W}{이/가} 가장 먼저 들어옵니다!` | Number 3, Road To Spear, is first past the post! | wins(3) (ends the running phase) | `[3]` | false |
-| finish, no winner | `결승선을 통과했습니다. {place} {race}경주가 끝났습니다.` | They have crossed the line. Race 4 at Seoul is over. | fact: meeting | `[]` | true |
+| finish, no winner | `결승선을 통과했습니다. {place} {race}경주가 끝났습니다.` | They have crossed the line. Race 4 at Seoul is over. | fact: meeting | omitted | true |
 
 ### v12 (`said_order` = groups front to back; a stated leader opens it alone)
 
@@ -46,7 +46,7 @@ Relations name numbers only.
 
 Relations link consecutive groups only, every member of one group to every member of the next.
 The leader group is included: `그 뒤로 8번` says 8 is behind the leader.
-That claim is implied by leads(5), but the line states it (see decisions).
+That claim is implied by leads(5), but the line states it.
 
 ### v11 (`statements` = leading-group set, sorted by number; `order` = pairs)
 
@@ -74,10 +74,20 @@ This is a convention: v11 exposes no running order beyond the leader and that pa
   Each relation is its own sentence; an abreast pair is rendered faithfully and gives no claim.
 - An appositive name always takes a comma after it.
   Name words lose edge punctuation (`Powerful Mr.` -> `Powerful Mr`), so no name ends a sentence early.
-- `at Seoul` is left out when a runner's name holds the place word.
-  On 11-01 R11 the resolver read "Seoul" as Love In Seoul and lost the meeting fact.
-- Counts, race, distance and place come from live.json's racecard (what the Korean said).
-  The English card supplies names only.
+- `at Seoul` is left out when the extractor's resolver, run on the race's own start, filler and finish sentences
+  against the race's field, reads the place word as a runner.
+  Examples: 11-01 R11 Love In Seoul (lost the meeting fact), 11-15 R06 Soul Beat (no shared word).
+  These are the only 2 of the 52 eval races where it is left out.
+- The English card must be the card the run was given: its (number, name) list equals live.json's racecard.
+  It supplies the names; counts, race, distance and place come from live.json's racecard (what the Korean said).
+
+## state and order_abstain
+
+- `order_abstain` is true on the start, a time filler and a finish without a winner call.
+  Every other line states order.
+- `state` is omitted on abstain steps, so the scorer keeps the last stated order (the same mechanics as B3 / B4).
+- `[None] + groups` is used when no leader is stated, because the first named horse is not necessarily the leader.
+- `[winner]` is used on a winner call.
 
 ## Measured claim recall
 
@@ -87,7 +97,7 @@ Samples:
 - v12: the 10/25 test runs (11 races).
   They are not in runners.csv, so their English names are synthetic.
 
-Rendered with render_en.py sha256 `8ccf75770687…` (render-en-v1).
+Rendered with render_en.py sha256 `3e7edf1ac4bf…` (render-en-v1).
 Each sentence was run through `extract.extract_race(..., version="v3.3")` on its own.
 Its claims also add up exactly to a whole-race run (as metrics_v1 runs it) on every line.
 Facts were checked with `src/scoring/confirmed_facts.Matcher` and the 11-01 sheets.
