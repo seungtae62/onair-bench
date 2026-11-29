@@ -71,9 +71,17 @@ $SSH $REMOTE "cat $R/$RUN/status.tsv; tail -n 3 $R/$RUN.driver.log"     # progre
 ```
 
 Live mode waits for the wall clock: each race takes about its video time up to the finish (+3 s) plus model loading.
-`--no-wait` is a code test (no backlog, no skipped pictures), not the live run. A resume with another condition, wait
-mode, runtime, launcher, card or video is refused (exit 2); use a new `--out` instead. Each race run is limited to
-`--timeout-s` (default 1800 s, exit code 124).
+`--no-wait` is a code test (no backlog, no skipped pictures), not the live run.
+- One `--out` per run. Calls into it may cover all races, `--limit N` or one race each (a one-line races file); they
+  merge. A call with another condition, wait mode, runtime, launcher, `--python`, package set (hash of `pip freeze`),
+  card or video is refused (exit 2, no env section written); use a new `--out` instead.
+- `OUT/.run_races.lock` (flock): a second `run_races.py` on the same `--out` exits 2.
+- Preflight before any GPU time (exit 2): `RT/SHA256SUMS`, card keys, saddle order, card date and race against the race
+  key, video sha256 against `races.tsv`.
+- A race with no clock, no finish or no events stays `DONE` and is flagged (rerunning it would be cherry-picking); the
+  last line of each call summarises the flags. A failed race is rerun on the next call; its earlier attempt n is kept
+  as `run.<n>.log`, `command.<n>.txt`, `live.<n>.json`, `mask.<n>.json`.
+- Each race run is limited to `--timeout-s` (default 1800 s, exit code 124).
 
 ## 4. Fetch and outputs
 
@@ -86,12 +94,12 @@ rsync -a -e "$SSH" "$REMOTE:$R/$RUN" "$REMOTE:$R/$RUN-maskcheck" "$REMOTE:$R/$RU
 | `$RUN/<race_key>/live.json` | `live_run.py` output: card, clock, events (`kind`, `video_time`, `ready`, `line`, `statements`, `leader`, `said_order`, `group5`, ...) |
 | `$RUN/<race_key>/live.srt` | the lines as subtitles |
 | `$RUN/<race_key>/mask.json` | condition, band, frames decoded and masked |
-| `$RUN/<race_key>/run.log`, `command.txt`, `DONE` | stdout + stderr, exact command and commit, success marker |
-| `$RUN/status.tsv` | race_key, exit_code, seconds, note (the failure, or event count and the clock start / finish `live_run.py` detected) |
-| `$RUN/env.txt` | per invocation: Python, torch / CUDA, repository commit, `RT/SHA256SUMS` sha256, `nvidia-smi`, `pip freeze` |
-| `$RUN/run_manifest.json` | args and sha256 of every card, video, runtime and launcher file |
-| `$RUN-maskcheck/mask_check.json` | masked vs ticker per event (`said_order`, `statements`, `leader`, plus `kind`, `video_time`) |
+| `$RUN/<race_key>/run.log`, `command.txt`, `DONE` | stdout + stderr, exact command, commit and attempt, success marker (`run.<n>.log` ... for earlier failed attempts) |
+| `$RUN/status.tsv` | race_key, exit_code, seconds, attempts, flags (`no_clock`, `no_finish`, `0_events`), note (the failure, or event count and the clock start / finish `live_run.py` detected) |
+| `$RUN/env.txt` | per accepted call: Python, torch / CUDA, repository commit, `RT/SHA256SUMS` sha256, `nvidia-smi`, `pip freeze` |
+| `$RUN/run_manifest.json` | args, `--python`, hash of its package list, sha256 of every card, video, runtime and launcher file |
+| `$RUN-maskcheck/mask_check.json` | masked vs ticker per event (`kind`, `video_time`, `said_order`, `statements`, `leader`, `group5`, `winner`, `line`); `identical` needs all of them equal |
 
-`run_races.py` exits 1 if any race failed; a race without `DONE` is rerun on resume. The lines in `live.json` are
+`run_races.py` exits 1 if any race of the call failed. The lines in `live.json` are
 Korean: the English rendering and the conversion to the adapter format (`team_model/convert.py`) come next
 (`RENDER_EN.md`, `to_adapter.py`).
