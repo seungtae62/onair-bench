@@ -409,7 +409,7 @@ def test_fetch_identifier_dry_run(sandbox):
     r, out = run("fetch.sh", env, "--dry-run", "20261130-0930-team-v12-gpu-smoke")
     rs = calls(out, "rsync -a --no-links")
     assert r.returncode == 0 and len(rs) == 1 and rs[0].endswith(f"{tmp / 'results/20261130-0930-team-v12-gpu-smoke'}/")
-    assert "identifier_gate.py " in out and " --smoke --json " in out
+    assert "identifier_gate.py " in out and " --expect 1 --require-finish --max-skip 0.30 --json " in out
     assert not sentinel.exists() and not (tmp / "dest").exists() and not (tmp / "results").exists()
 
 
@@ -832,7 +832,9 @@ def test_lane_plan_waits_for_the_smoke_gate(sandbox):
     (smoke / "gate.json").write_text(json.dumps({"pass": True, "thresholds": {**smoke_t, "require_finish": False}}))
     r, out = run("run.sh", env2, "plan")
     assert r.returncode != 0 and "start after the smoke gate passes" in out
-    (smoke / "gate.json").write_text(json.dumps({"pass": True, "thresholds": smoke_t}))
+    write_live(smoke / "out" / "1-20261101-01")
+    rc, gout = run_gate(smoke / "out", "--expect", 1, "--require-finish", "--max-skip", "0.30", "--json", smoke / "gate.json")
+    assert rc == 0, gout  # the smoke command as printed by fetch.sh / run.sh smoke
     r, out = run("run.sh", env2, "plan")  # gate passed: goes on to the next check (no synced races file here)
     assert r.returncode != 0 and "run gpu_baselines/cloud/sync.sh first" in out and not calls(out, "")
     r, out = run("run.sh", dict(env2), "--skip-gate", "plan")
@@ -927,3 +929,32 @@ def test_plan_passes_timeouts_to_run_races(tmp_path):
     assert c[0][c[0].index("--timeout-s") + 1] == "420" and c[1][c[1].index("--timeout-s") + 1] == str(2 * need)
     cmd = (tmp_path / "home/ident/20261130-0930-team-v12-gpu-smoke/command.txt").read_text().splitlines()
     assert cmd[1].split("timeout --kill-after=30 ")[1].startswith(f"{2 * need + 300} ")
+
+
+def test_gate_explicit_max_skip_equals_the_smoke_preset(tmp_path):
+    d = write_live(tmp_path / "r" / "1-20261101-01", run=72, skipped=28)  # 28%: one race over 20%, under 30%
+    assert run_gate(d)[0] == 1
+    rc, out = run_gate(d, "--expect", 1, "--require-finish", "--max-skip", "0.30", "--json", tmp_path / "a.json")
+    assert rc == 0 and "(<= 30.0%" in out, out
+    rc, _ = run_gate(d, "--smoke", "--json", tmp_path / "b.json")
+    ta, tb = (json.loads((tmp_path / f).read_text())["thresholds"] for f in ("a.json", "b.json"))
+    assert rc == 0 and ta == tb == {"p50_max": 0.5, "max_max": 2.0, "skip_max": 0.3, "expect": 1, "require_finish": True,
+                                    "profile": "smoke"}
+    assert run_gate(d, "--skip-max", "0.30")[0] == 0  # old spelling still accepted
+    assert run_gate(d, "--expect", 1, "--require-finish", "--max-skip", "0.25")[0] == 1
+
+
+def test_egress_is_revoked_by_setup_only(sandbox):
+    """Dry runs: only setup touches the SG egress (a revoke per lane); sync, smoke, fetch, plan, status and start go
+    over the inbound SSH session and never authorize egress again."""
+    env, sentinel, tmp = sandbox
+    write_lanes(tmp, extra="EGRESS=off\nSMOKE_ID=20261130-1000-team-v12-gpu-smoke\nRUN_ID=20261130-1100-team-v12-gpu-ops-l<k>\n")
+    env = dict(env, DRY_RUN="1")
+    for step, revokes in (("setup", 2), ("sync", 0), ("smoke", 0), ("plan", 0), ("status", 0), ("start", 0), ("fetch", 0),
+                          ("ingress", 0)):
+        r = subprocess.run(["bash", str(CLOUD / "lanes.sh"), step], env=env, capture_output=True, text=True, timeout=120)
+        out = r.stdout + r.stderr
+        assert r.returncode == 0, (step, out[-1500:])
+        assert len(calls(out, "revoke-security-group-egress")) == revokes, step
+        assert len(calls(out, "authorize-security-group-egress")) == (2 if step == "setup" else 0), step
+    assert not sentinel.exists()

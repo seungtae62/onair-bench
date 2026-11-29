@@ -164,7 +164,8 @@ races, masked, in real time, through `team_model/identifier/run_races.py`, on on
   After the setup, `run.sh setup` revokes the security group's egress rule (SSH in keeps working: security groups are
   stateful), checks that no egress rule is left and that the instance reaches no internet host, and records
   `EGRESS=off`; `smoke` and `plan` refuse while egress is open, so the team code runs without internet. A second
-  `run.sh setup` opens egress for the downloads and revokes it again.
+  `run.sh setup` opens egress for the downloads and revokes it again. No later step needs egress: sync, fetch,
+  status and start go over the inbound SSH session, and the runs are offline.
 - Guards: `shutdown -h +<max-hours * 60>` at boot (default 3 h = `+180`); `run.sh smoke` / `plan` read the instance's
   scheduled power-off and refuse when the estimate (race durations from the release manifest + 60 s per race
   (`ONAIR_IDENT_OVERHEAD_S`), + 10 min margin) does not fit (`--force` starts anyway); on the instance
@@ -215,7 +216,7 @@ gpu_baselines/cloud/sync.sh                               # ~5 GB, checks every 
 gpu_baselines/cloud/run.sh setup                          # then egress revoked and checked
 gpu_baselines/cloud/run.sh smoke 1-20261101-01            # --mask-check, then the race in real time (follows the log)
 gpu_baselines/cloud/fetch.sh <SMOKE_ID>
-python3 -I gpu_baselines/cloud/identifier_gate.py results/<SMOKE_ID>/out --smoke --json results/<SMOKE_ID>/gate.json
+python3 -I gpu_baselines/cloud/identifier_gate.py results/<SMOKE_ID>/out --expect 1 --require-finish --max-skip 0.30 --json results/<SMOKE_ID>/gate.json
 gpu_baselines/cloud/run.sh plan                           # 52 races, detached; status any time
 gpu_baselines/cloud/fetch.sh                              # safe mid-run
 python3 -I gpu_baselines/cloud/identifier_gate.py results/<RUN_ID>/out --expect 52 --require-finish --json results/<RUN_ID>/gate.json
@@ -227,8 +228,9 @@ gpu_baselines/cloud/teardown.sh
 <= 20%, every file on the wall clock (`waited_for_the_wall_clock`); `--expect N` files; `--require-finish` a finish
 event in each. It prints one row per race and exits 1 on a fail. On the team's own RTX 3090 runs (release
 `results/live4`, `results/v12/test`) the pooled values are p50 0.255 / 0.259 s, max 0.806 / 0.782 s, skipped 14.5 /
-16.9%, but single races reach 21.4 / 25.4% skipped. The one-race smoke therefore uses `--smoke`: `--expect 1
---require-finish` and skipped <= 30%; the pooled full-run limit stays 20%.
+16.9%, but single races reach 21.4 / 25.4% skipped. The one-race smoke therefore uses `--expect 1 --require-finish
+--max-skip 0.30` (p50 and max limits unchanged; `--smoke` is the same); the pooled 52-race gate keeps the default
+`--max-skip 0.20`.
 
 Time and cost (estimates): media 1.96 h for the 52 eval races (release manifest); the estimate adds 60 s per race
 (start, model load, clock read; measure it in the smoke's `calls.tsv`): ~2.8 h for the full run, plus ~0.3 h before it
@@ -249,8 +251,8 @@ and `LANE=K`; `cloud/lanes.sh STEP` runs a step for every lane in turn (with `DR
   ~85 min each (5,072 / 5,113 s). Each lane gets only its races and their videos (~2.4 GB); a lane's sync refuses
   when another lane was synced with a different split (`lanes.json`).
 - Lane 1 alone runs the smoke. `run.sh plan` on any lane refuses until lane 1's smoke gate passed: `gate.json` in
-  the smoke's results dir with `"pass": true` and thresholds at least as strict as `--smoke` (finish required, one
-  file, skipped <= 30%, p50 <= 0.5 s, max <= 2 s); `--skip-gate` overrides.
+  the smoke's results dir with `"pass": true` and thresholds at least as strict as the smoke command (finish
+  required, one file, `--max-skip` <= 0.30, p50 <= 0.5 s, max <= 2 s); `--skip-gate` overrides.
 - The full runs share one run group (`state/ident-group.env`: the first plan's id, `ONAIR_IDENT_DEST` or
   `results/<group>`): lane K runs `<group>-lK` and is fetched into `<group dir>/<group>-lK`. The fetch that completes
   the set merges the lanes' `out/` into `<group dir>/out` (`identifier_manifest.py merge`): exit 1 and no merged dir
@@ -262,12 +264,12 @@ and `LANE=K`; `cloud/lanes.sh STEP` runs a step for every lane in turn (with `DR
 ```
 export LANES=2   # plus the variables above
 gpu_baselines/cloud/lanes.sh network
-gpu_baselines/cloud/lanes.sh launch                       # both lanes, 3 h guard each (or LANE=1 launch.sh now, LANE=2 after the gate)
+gpu_baselines/cloud/lanes.sh launch                       # both lanes together, 3 h guard each
 gpu_baselines/cloud/lanes.sh sync
 gpu_baselines/cloud/lanes.sh setup                        # each lane: setup, then egress revoked and checked
 gpu_baselines/cloud/lanes.sh smoke 1-20261101-01          # lane 1
 LANE=1 gpu_baselines/cloud/fetch.sh <SMOKE_ID>
-python3 -I gpu_baselines/cloud/identifier_gate.py results/<SMOKE_ID>/out --smoke --json results/<SMOKE_ID>/gate.json
+python3 -I gpu_baselines/cloud/identifier_gate.py results/<SMOKE_ID>/out --expect 1 --require-finish --max-skip 0.30 --json results/<SMOKE_ID>/gate.json
 gpu_baselines/cloud/lanes.sh plan                         # both lanes; needs that passing gate.json
 gpu_baselines/cloud/lanes.sh status
 gpu_baselines/cloud/lanes.sh fetch                        # lane dirs, then the merge into results/<group>/out
@@ -276,7 +278,7 @@ gpu_baselines/cloud/lanes.sh teardown                     # both lanes, then the
 ```
 Time and cost with two lanes (estimates as above): per lane ~1.4 h of full run (85 min) plus ~0.3 h before it, so
 ~1.8 h of wall time and ~3.5 instance-hours (~$3.5 at $0.990/h, plus EBS and IPv4), inside the default 3 h guard of
-each lane. Launching lane 2 only after the smoke gate adds ~15 min of wall time and saves ~$0.25 if the smoke fails.
+each lane. Both lanes are launched together (lane 2 waits ~15 min for the smoke gate; ~$0.25 if the smoke fails).
 
 ## Cost and time estimate (estimates; on-demand list prices of 2026-11-23, ap-northeast-2, not re-checked)
 

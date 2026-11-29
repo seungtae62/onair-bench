@@ -40,7 +40,7 @@ if [ "$MODEL" = identifier ]; then
     n=$(( $(wc -l 2> /dev/null < "$IDENT_DIR/races.tsv" || echo 53) - 1 ))
     gate_args="--expect $n --require-finish"
   else
-    gate_args="--smoke"  # one race: finish required, skipped <= 30%
+    gate_args="--expect 1 --require-finish --max-skip 0.30"  # one race: skipped <= 30% (pooled full run: 20%)
   fi
   note "fetched into $dest; gate: python3 -I gpu_baselines/cloud/identifier_gate.py $dest/out $gate_args --json $dest/gate.json"
   note "$(cost_so_far)"

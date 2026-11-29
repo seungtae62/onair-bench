@@ -7,11 +7,11 @@ dense pictures skipped share (dense_pictures.skipped_when_behind / (run + skippe
 "finish" event), waited_for_the_wall_clock. The gate pools all files: PASS when point delay p50 <= 0.5 s,
 max <= 2.0 s, skipped share <= 20%, every file ran on the wall clock and every file was readable; with --expect N
 also exactly N files; with --require-finish also a finish in every file (otherwise a missing finish is only listed).
---smoke (one race): --expect 1 --require-finish and skipped <= 30% (single races of the team's own 3090 runs reach
-25%); the pooled full-run limit stays 20%.
+One-race smoke: --expect 1 --require-finish --max-skip 0.30 (single races of the team's own 3090 runs reach 25%
+skipped; --smoke is the same); the pooled full-run limit stays --max-skip 0.20 (the default).
 
-Usage: python3 -I gpu_baselines/cloud/identifier_gate.py PATH... [--smoke] [--expect N] [--require-finish] [--json OUT]
-           [--p50-max 0.5] [--max-max 2.0] [--skip-max 0.2 (smoke 0.3)]
+Usage: python3 -I gpu_baselines/cloud/identifier_gate.py PATH... [--expect N] [--require-finish] [--max-skip 0.20]
+           [--p50-max 0.5] [--max-max 2.0] [--smoke] [--json OUT]
 PATH: a live.json, or a directory searched recursively for live.json (symlinks are skipped, not followed).
 Exit: 0 pass, 1 fail, 2 no live.json found.
 """
@@ -143,12 +143,13 @@ def report(res, skipped):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("paths", nargs="+")
-    ap.add_argument("--smoke", action="store_true", help="one-race smoke: --expect 1 --require-finish, skipped <= 30%%")
+    ap.add_argument("--smoke", action="store_true", help="= --expect 1 --require-finish --max-skip 0.30 (one race)")
     ap.add_argument("--expect", type=int, help="number of live.json files the run must have (e.g. 1 smoke, 52 full)")
     ap.add_argument("--require-finish", action="store_true", help="fail when a file has no finish event")
     ap.add_argument("--p50-max", type=float, default=0.5)
     ap.add_argument("--max-max", type=float, default=2.0)
-    ap.add_argument("--skip-max", type=float, help="default 0.2 (pooled full run), 0.3 with --smoke")
+    ap.add_argument("--max-skip", "--skip-max", dest="skip_max", type=float,
+                    help="highest dense-pictures skipped share: 0.20 pooled full run (default), 0.30 one-race smoke")
     ap.add_argument("--json", help="also write the result as JSON here")
     a = ap.parse_args(argv)
     if a.smoke:
@@ -162,7 +163,7 @@ def main(argv=None):
         return 2
     res = gate([race(lbl, p) for lbl, p in found], a.expect, a.require_finish, a.p50_max, a.max_max, a.skip_max)
     res["skipped_symlinks"] = skipped
-    res["thresholds"]["profile"] = "smoke" if a.smoke else "full"
+    res["thresholds"]["profile"] = "smoke" if a.expect == 1 else "full"
     print(report(res, skipped))
     if a.json:
         Path(a.json).write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

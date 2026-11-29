@@ -29,7 +29,7 @@
 #   from the release manifest + 60 s per race, + 10 min margin) does not fit, unless --force (identifier_plan.sh then
 #   stops cleanly before the first race that does not fit)
 #   Lanes (LANES=N LANE=K): smoke on lane 1 only; plan on every lane only after lane 1's smoke gate passed
-#   (identifier_gate.py --smoke --json <smoke dest>/gate.json: "pass" true with the smoke thresholds or stricter:
+#   (identifier_gate.py <smoke dest>/out --expect 1 --require-finish --max-skip 0.30 --json <smoke dest>/gate.json: "pass" true, thresholds as strict:
 #   finish required, skipped <= 30%, p50 <= 0.5 s, max <= 2 s, 1 file; --skip-gate overrides); the lanes share one
 #   run group (state/ident-group.env: id from the first plan or its RUN_ID argument, results dir ONAIR_IDENT_DEST or
 #   results/<group>); lane K's run is <group>-lK, fetched into <group dir>/<group>-lK
@@ -140,7 +140,7 @@ case ${ARGS[0]} in
     detach smoke "$SMOKE_ID" "$race"
     d=$REMOTE_HOME/ident/$SMOKE_ID
     remote "sleep 3; pid=\$(cat $d/pid 2> /dev/null || echo 0); if kill -0 \$pid 2> /dev/null; then timeout $((need + 900)) tail -n +1 --pid=\$pid -f $d/logs/plan.log; else tail -n 30 $d/logs/nohup.log $d/logs/plan.log 2> /dev/null; fi; ls $d | tr '\n' ' '; echo; [ -e $d/PLAN_DONE ]"
-    note "smoke $SMOKE_ID done; next: gpu_baselines/cloud/fetch.sh $SMOKE_ID && python3 -I gpu_baselines/cloud/identifier_gate.py $SMOKE_DEST/out --smoke --json $SMOKE_DEST/gate.json"
+    note "smoke $SMOKE_ID done; next: gpu_baselines/cloud/fetch.sh $SMOKE_ID && python3 -I gpu_baselines/cloud/identifier_gate.py $SMOKE_DEST/out --expect 1 --require-finish --max-skip 0.30 --json $SMOKE_DEST/gate.json"
     ;;
   plan)
     if [ "$MODEL" = identifier ]; then
@@ -153,7 +153,7 @@ case ${ARGS[0]} in
       if [ -n "$LANE" ]; then  # the lanes share one run group and results dir
         if [ "$DRY_RUN" = 1 ]; then note "# dry run: a real run needs lane 1's smoke gate.json with \"pass\": true (or --skip-gate)"
         elif [ "$SKIP_GATE" = 1 ]; then note "WARNING: --skip-gate: starting lane $LANE without a passing smoke gate"
-        else smoke_gate_ok || die "LANES=$LANES: the full runs start after the smoke gate passes (LANE=1 run.sh smoke, fetch.sh, identifier_gate.py <smoke dest>/out --smoke --json <smoke dest>/gate.json), or pass --skip-gate"; fi
+        else smoke_gate_ok || die "LANES=$LANES: the full runs start after the smoke gate passes (LANE=1 run.sh smoke, fetch.sh, identifier_gate.py <smoke dest>/out --expect 1 --require-finish --max-skip 0.30 --json <smoke dest>/gate.json), or pass --skip-gate"; fi
         new_group=0
         if [ -f "$GROUP_STATE" ]; then
           load_file "$GROUP_STATE"
