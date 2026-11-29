@@ -73,13 +73,31 @@ def test_gate_passes_the_team_samples(sample, n, tmp_path):
         assert (r["p50"], r["max"]) == (d["median"], d["max"]), r["race"]
 
 
-def test_gate_one_reference_race_over_the_skip_limit():
-    """The 3090 reference itself has races above 20% skipped (v12/test 20261025/R04: 25.4%): a 1-race gate fails there."""
+def test_gate_one_reference_race_over_the_skip_limit(tmp_path):
+    """The 3090 reference itself has races above 20% skipped (v12/test 20261025/R04: 25.4%): the pooled limit fails it,
+    the one-race smoke limit (30%) passes it."""
     f = SAMPLES[1] / "20261025/R04/live.json"
     if not f.is_file():
         pytest.skip("team sample missing")
     rc, out = run_gate(f)
     assert rc == 1 and "dense pictures skipped 0.254 > 0.2" in out
+    rc, out = run_gate(f, "--smoke", "--json", tmp_path / "g.json")
+    assert rc == 0 and "(<= 30.0%" in out, out
+    t = json.loads((tmp_path / "g.json").read_text())["thresholds"]
+    assert t == {"p50_max": 0.5, "max_max": 2.0, "skip_max": 0.3, "expect": 1, "require_finish": True, "profile": "smoke"}
+
+
+def test_gate_smoke_preset(tmp_path):
+    d = write_live(tmp_path / "a" / "r1", run=69, skipped=31)  # 31% > 30%
+    rc, out = run_gate(d, "--smoke")
+    assert rc == 1 and "dense pictures skipped 0.31 > 0.3" in out
+    d = write_live(tmp_path / "b" / "r1", finish=False, run=80, skipped=20)
+    rc, out = run_gate(d, "--smoke")
+    assert rc == 1 and "FAIL: r1: no finish found" in out  # --smoke requires the finish
+    write_live(tmp_path / "c" / "r1")
+    write_live(tmp_path / "c" / "r2")
+    rc, out = run_gate(tmp_path / "c", "--smoke")
+    assert rc == 1 and "2 live.json files, expected 1" in out
 
 
 def test_gate_thresholds_and_reasons(tmp_path):
@@ -330,6 +348,17 @@ def test_run_identifier_setup_smoke_plan_status(sandbox):
     sd = write_state(tmp)
     r, out = run("run.sh", env, "--dry-run", "setup")
     assert r.returncode == 0 and calls(out, "bash /home/ubuntu/onair-bench/gpu_baselines/cloud/identifier_setup.sh 180 L4"), out
+    order = [first(out, x) for x in ("describe-security-groups --group-ids sg-0def --query 'SecurityGroups[0].Tags",
+                                     "identifier_setup.sh 180 L4",
+                                     "revoke-security-group-egress --group-id sg-0def --ip-permissions 'IpProtocol=-1,IpRanges=[{CidrIp=0.0.0.0/0}]'",
+                                     "SecurityGroups[0].IpPermissionsEgress", "curl -fsS -m 8 -o /dev/null https://pypi.org/simple/",
+                                     "# instance.env: EGRESS=off")]
+    assert order == sorted(order) and not calls(out, "authorize-security-group-egress")
+    sd.joinpath("instance.env").write_text(INST + "EGRESS=off\n")  # recorded: a rerun opens egress for the setup first
+    r, out = run("run.sh", env, "--dry-run", "setup")
+    assert r.returncode == 0 and first(out, "authorize-security-group-egress --group-id sg-0def") < \
+        first(out, "# instance.env: EGRESS=on") < first(out, "identifier_setup.sh") < first(out, "revoke-security-group-egress")
+    sd.joinpath("instance.env").write_text(INST)
     r, out = run("run.sh", env, "--dry-run", "smoke")
     assert r.returncode == 0, out
     dl = first(out, "s/^USEC=//p")
@@ -380,7 +409,7 @@ def test_fetch_identifier_dry_run(sandbox):
     r, out = run("fetch.sh", env, "--dry-run", "20261130-0930-team-v12-gpu-smoke")
     rs = calls(out, "rsync -a --no-links")
     assert r.returncode == 0 and len(rs) == 1 and rs[0].endswith(f"{tmp / 'results/20261130-0930-team-v12-gpu-smoke'}/")
-    assert "--expect 1 --require-finish" in out
+    assert "identifier_gate.py " in out and " --smoke --json " in out
     assert not sentinel.exists() and not (tmp / "dest").exists() and not (tmp / "results").exists()
 
 
@@ -407,7 +436,7 @@ def test_teardown_identifier_refuses_unfetched_runs(sandbox):
 FAKE_RUNNER = """import argparse, csv, json, os, sys
 from pathlib import Path
 ap = argparse.ArgumentParser()  # run_races.py's interface (team_model/identifier/run_races.py)
-for k in ("--runtime", "--videos", "--cards", "--races-file", "--out", "--condition", "--mask-check"):
+for k in ("--runtime", "--videos", "--cards", "--races-file", "--out", "--condition", "--mask-check", "--timeout-s"):
     ap.add_argument(k)
 a = ap.parse_args()
 with open(os.environ["FAKE_LOG"], "a") as f:
@@ -483,7 +512,7 @@ def test_plan_smoke(tmp_path):
     assert (run_dir / "PLAN_DONE").exists() and not (run_dir / "PLAN_FAILED").exists()
     c = runner_calls(tmp_path)
     assert len(c) == 2
-    assert c[0][-2:] == ["--mask-check", RACES[0]] and c[0][c[0].index("--out") + 1] == str(run_dir / "mask_check")
+    assert c[0][c[0].index("--mask-check") + 1] == RACES[0] and c[0][c[0].index("--out") + 1] == str(run_dir / "mask_check")
     assert (run_dir / "races" / "mask_check.tsv").read_text().splitlines()[1].startswith(RACES[0] + "\t")
     assert c[1][c[1].index("--out") + 1] == str(run_dir / "out") and "--mask-check" not in c[1]
     for x in c:
@@ -596,7 +625,7 @@ def test_run_identifier_new_full_run_only_after_fetch(sandbox):
     PLAN_FAILED in its destination)."""
     env, sentinel, tmp = sandbox
     dest = tmp / "dest"
-    write_state(tmp, inst=INST + f"RUN_ID=20261130-1000-team-v12-gpu-ops\nRUN_DEST={dest}\n")
+    write_state(tmp, inst=INST + f"EGRESS=off\nRUN_ID=20261130-1000-team-v12-gpu-ops\nRUN_DEST={dest}\n")
     r, out = run("run.sh", env, "plan")
     assert r.returncode != 0 and "has not ended or is not fetched" in out and not calls(out, "")
     dest.mkdir()
@@ -788,7 +817,7 @@ def test_lane_plan_waits_for_the_smoke_gate(sandbox):
     """Not a dry run, stopped before any call: lane plans need lane 1's passing smoke gate.json."""
     env, sentinel, tmp = sandbox
     smoke = tmp / "results" / "20261130-1000-team-v12-gpu-smoke"
-    sd = write_lanes(tmp, extra=f"SMOKE_ID=20261130-1000-team-v12-gpu-smoke\nSMOKE_DEST={smoke}\n")
+    sd = write_lanes(tmp, extra=f"EGRESS=off\nSMOKE_ID=20261130-1000-team-v12-gpu-smoke\nSMOKE_DEST={smoke}\n")
     env2 = dict(env, LANES="2", LANE="2")
     r, out = run("run.sh", env2, "plan")
     assert r.returncode != 0 and "start after the smoke gate passes" in out and not calls(out, "")
@@ -796,7 +825,14 @@ def test_lane_plan_waits_for_the_smoke_gate(sandbox):
     (smoke / "gate.json").write_text(json.dumps({"pass": False}))
     r, out = run("run.sh", env2, "plan")
     assert r.returncode != 0 and "start after the smoke gate passes" in out
-    (smoke / "gate.json").write_text(json.dumps({"pass": True}))
+    smoke_t = {"p50_max": 0.5, "max_max": 2.0, "skip_max": 0.3, "expect": 1, "require_finish": True}
+    (smoke / "gate.json").write_text(json.dumps({"pass": True, "thresholds": {**smoke_t, "skip_max": 0.5}}))
+    r, out = run("run.sh", env2, "plan")  # passed, but with laxer thresholds than the smoke gate
+    assert r.returncode != 0 and "start after the smoke gate passes" in out
+    (smoke / "gate.json").write_text(json.dumps({"pass": True, "thresholds": {**smoke_t, "require_finish": False}}))
+    r, out = run("run.sh", env2, "plan")
+    assert r.returncode != 0 and "start after the smoke gate passes" in out
+    (smoke / "gate.json").write_text(json.dumps({"pass": True, "thresholds": smoke_t}))
     r, out = run("run.sh", env2, "plan")  # gate passed: goes on to the next check (no synced races file here)
     assert r.returncode != 0 and "run gpu_baselines/cloud/sync.sh first" in out and not calls(out, "")
     r, out = run("run.sh", dict(env2), "--skip-gate", "plan")
@@ -867,3 +903,27 @@ def test_lanes_driver_dry_run_shows_both_lanes(sandbox):
     r = subprocess.run(["bash", str(CLOUD / "lanes.sh"), "launch"], env=dict(env, LANES="1"), capture_output=True, text=True)
     assert r.returncode != 0 and "needs LANES=2..9" in r.stderr
     assert not sentinel.exists() and (sd / "lane1" / "instance.env").exists()
+
+
+def test_smoke_and_plan_refuse_while_egress_is_open(sandbox):
+    """Not a dry run, stopped before any call: the untrusted code runs only after setup revoked the SG egress."""
+    env, sentinel, tmp = sandbox
+    write_state(tmp)
+    for args in (["smoke"], ["plan"]):
+        r, out = run("run.sh", env, *args)
+        assert r.returncode != 0 and "egress of sg-0def is open" in out and not calls(out, ""), (args, out)
+    write_state(tmp, inst=INST + "EGRESS=on\n")
+    r, out = run("run.sh", env, "smoke")
+    assert r.returncode != 0 and "egress of sg-0def is open" in out
+    assert not sentinel.exists()
+
+
+def test_plan_passes_timeouts_to_run_races(tmp_path):
+    env = plan_env(tmp_path)
+    r = plan(env, "smoke", "20261130-0930-team-v12-gpu-smoke", RACES[0])
+    assert r.returncode == 0, (r.stdout + r.stderr)[-2000:]
+    c = runner_calls(tmp_path)
+    need = int(man.release()[RACES[0]]["duration_s"] + 60 + 0.999)
+    assert c[0][c[0].index("--timeout-s") + 1] == "420" and c[1][c[1].index("--timeout-s") + 1] == str(2 * need)
+    cmd = (tmp_path / "home/ident/20261130-0930-team-v12-gpu-smoke/command.txt").read_text().splitlines()
+    assert cmd[1].split("timeout --kill-after=30 ")[1].startswith(f"{2 * need + 300} ")

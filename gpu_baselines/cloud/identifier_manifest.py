@@ -277,7 +277,7 @@ def merge(a):
             dirs[:] = sorted(x for x in dirs if not (Path(cur) / x).is_symlink())
             for name in sorted(fs):
                 p = Path(cur) / name
-                if p.is_symlink() or not p.is_file():
+                if p.is_symlink() or not p.is_file() or name == ".run_races.lock":
                     continue
                 rel, h = p.relative_to(d), sha256(p)
                 if not RACE_IN_PATH.search(str(rel.parent)) and name != "live.json":

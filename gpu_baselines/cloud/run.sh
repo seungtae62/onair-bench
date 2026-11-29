@@ -15,7 +15,10 @@
 #                  already scheduled (an instance that was still running keeps its max-hours / post-plan stop)
 # Model identifier (team identifier v12; gpu_baselines/cloud/identifier_*.sh):
 #   setup          identifier_setup.sh: Python 3.12 venv with the team's exact pins, no-credentials check, GPU checks
-#                  (torch.cuda, device name L4 / L40S by instance type, nvidia-smi), ~/ident/env.txt
+#                  (torch.cuda, device name L4 / L40S by instance type, nvidia-smi), ~/ident/env.txt; then the SG's
+#                  egress rule is revoked (SSH in stays; SGs are stateful), checked empty, and the instance is checked
+#                  to reach no internet host (EGRESS=off recorded); a rerun re-authorizes egress first, then revokes
+#                  it again. smoke and plan refuse while egress is open.
 #   smoke [RACE]   identifier_plan.sh smoke: run_races.py --mask-check RACE, then RACE in real time (default
 #                  1-20261101-01); follows the log until it ends; SMOKE_ID YYYYMMDD-HHMM-team-v12-gpu-smoke
 #   plan [RUN_ID]  identifier_plan.sh full, detached: every race of the synced races file in real time, out ~/out;
@@ -26,7 +29,8 @@
 #   from the release manifest + 60 s per race, + 10 min margin) does not fit, unless --force (identifier_plan.sh then
 #   stops cleanly before the first race that does not fit)
 #   Lanes (LANES=N LANE=K): smoke on lane 1 only; plan on every lane only after lane 1's smoke gate passed
-#   (identifier_gate.py --json <smoke dest>/gate.json with "pass": true; --skip-gate overrides); the lanes share one
+#   (identifier_gate.py --smoke --json <smoke dest>/gate.json: "pass" true with the smoke thresholds or stricter:
+#   finish required, skipped <= 30%, p50 <= 0.5 s, max <= 2 s, 1 file; --skip-gate overrides); the lanes share one
 #   run group (state/ident-group.env: id from the first plan or its RUN_ID argument, results dir ONAIR_IDENT_DEST or
 #   results/<group>); lane K's run is <group>-lK, fetched into <group dir>/<group>-lK
 # Usage: [LANES=N LANE=K] gpu_baselines/cloud/run.sh [--dry-run] [--force] [--skip-gate] hf-login | setup [--fallback]
@@ -64,8 +68,26 @@ smoke_gate_ok() {  # lanes: lane 1's smoke is fetched and identifier_gate.py wro
   local f=$BASE_STATE_DIR/lane1/instance.env sd
   [ -f "$f" ] || return 1
   sd=$(load_file "$f"; printf '%s' "${SMOKE_DEST:-}")
-  [ -n "$sd" ] && [ -f "$sd/gate.json" ] &&
-    python3 -I -c 'import json, sys; sys.exit(0 if json.load(open(sys.argv[1])).get("pass") is True else 1)' "$sd/gate.json"
+  [ -n "$sd" ] && [ -f "$sd/gate.json" ] && python3 -I -c '
+import json, sys
+g = json.load(open(sys.argv[1]))
+t = g.get("thresholds", {})
+ok = (g.get("pass") is True and t.get("require_finish") is True and t.get("expect") == 1 and t.get("skip_max", 1) <= 0.3
+      and t.get("p50_max", 9) <= 0.5 and t.get("max_max", 9) <= 2.0)
+sys.exit(0 if ok else 1)' "$sd/gate.json"
+}
+egress() {  # egress authorize|revoke: the SG's allow-all IPv4 egress rule (a missing or duplicate rule counts as done)
+  local out
+  if out=$(try_aws OK ec2 "$1-security-group-egress" --group-id "$SG_ID" \
+    --ip-permissions 'IpProtocol=-1,IpRanges=[{CidrIp=0.0.0.0/0}]' --query Return --output text 2>&1); then
+    note "$out"
+    note "egress $1: done"
+  else
+    case $out in *InvalidPermission.Duplicate*) note "egress already open" ;; *) note "$out"; die "failed: $1-security-group-egress" ;; esac
+  fi
+}
+egress_off() {  # smoke / plan: the untrusted code runs without internet
+  [ "${EGRESS:-on}" = off ] || [ "$DRY_RUN" = 1 ] || die "egress of $SG_ID is open: run.sh setup revokes it after the setup"
 }
 plan_env_ok() { [[ ${PLAN_ENV:-} =~ ^([A-Z_]+=[A-Za-z0-9.,_-]*( |$))*$ ]] || die "bad PLAN_ENV '${PLAN_ENV:-}'"; }
 detach() {  # detach MODE ID [RACE]: start identifier_plan.sh on the instance, detached (survives SSH drops)
@@ -86,7 +108,15 @@ case ${ARGS[0]} in
   setup)
     if [ "$MODEL" = identifier ]; then
       case $INSTANCE_TYPE in g6e.*) gpu=L40S ;; g6.*) gpu=L4 ;; *) gpu="" ;; esac
+      check_account
+      owned sg "${SG_ID:-}" || die "security group ${SG_ID:-?} is gone"
+      if [ "${EGRESS:-on}" = off ]; then egress authorize; record EGRESS on; fi  # setup downloads from PyPI, apt, uv
       remote "bash $G/cloud/identifier_setup.sh $SHUTDOWN_MIN $gpu"
+      egress revoke
+      left=$(awsq "[]" ec2 describe-security-groups --group-ids "$SG_ID" --query 'SecurityGroups[0].IpPermissionsEgress' --output json)
+      [ "$(tr -d '[:space:]' <<< "$left")" = "[]" ] || die "$SG_ID still has egress rules: $left"
+      remote "if curl -fsS -m 8 -o /dev/null https://pypi.org/simple/ 2> /dev/null; then echo 'egress still open' >&2; exit 1; else echo 'no internet from the instance (egress revoked; SSH in stays)'; fi"
+      record EGRESS off
       note "next: gpu_baselines/cloud/run.sh smoke [RACE]"
       exit 0
     fi
@@ -99,6 +129,7 @@ case ${ARGS[0]} in
     [ "$MODEL" = identifier ] || die "smoke is for the identifier model (the baselines' smoke test runs in setup)"
     [ "${LANE:-1}" = 1 ] || die "only lane 1 runs the smoke (LANE=1); lane $LANE starts its full run after the smoke gate"
     plan_env_ok
+    egress_off
     race=${ARGS[1]:-1-20261101-01}
     [[ $race =~ ^[0-9]-[0-9]{8}-[0-9]{2}$ ]] || die "bad race key '$race'"
     need=$(( $(python3 -I "${IM[@]}" estimate --race "$race") + 600 ))  # + the mask check's limit
@@ -109,7 +140,7 @@ case ${ARGS[0]} in
     detach smoke "$SMOKE_ID" "$race"
     d=$REMOTE_HOME/ident/$SMOKE_ID
     remote "sleep 3; pid=\$(cat $d/pid 2> /dev/null || echo 0); if kill -0 \$pid 2> /dev/null; then timeout $((need + 900)) tail -n +1 --pid=\$pid -f $d/logs/plan.log; else tail -n 30 $d/logs/nohup.log $d/logs/plan.log 2> /dev/null; fi; ls $d | tr '\n' ' '; echo; [ -e $d/PLAN_DONE ]"
-    note "smoke $SMOKE_ID done; next: gpu_baselines/cloud/fetch.sh $SMOKE_ID && python3 -I gpu_baselines/cloud/identifier_gate.py $SMOKE_DEST/out --expect 1 --require-finish"
+    note "smoke $SMOKE_ID done; next: gpu_baselines/cloud/fetch.sh $SMOKE_ID && python3 -I gpu_baselines/cloud/identifier_gate.py $SMOKE_DEST/out --smoke --json $SMOKE_DEST/gate.json"
     ;;
   plan)
     if [ "$MODEL" = identifier ]; then
@@ -117,11 +148,12 @@ case ${ARGS[0]} in
       [ -z "${RUN_ID:-}" ] || [ "$DRY_RUN" = 1 ] || [ -e "$prev/PLAN_DONE" ] || [ -e "$prev/PLAN_FAILED" ] ||
         die "run $RUN_ID has not ended or is not fetched (no PLAN_DONE / PLAN_FAILED in $prev): status / fetch.sh first"
       plan_env_ok
+      egress_off
       prev_id=${RUN_ID:-}
       if [ -n "$LANE" ]; then  # the lanes share one run group and results dir
         if [ "$DRY_RUN" = 1 ]; then note "# dry run: a real run needs lane 1's smoke gate.json with \"pass\": true (or --skip-gate)"
         elif [ "$SKIP_GATE" = 1 ]; then note "WARNING: --skip-gate: starting lane $LANE without a passing smoke gate"
-        else smoke_gate_ok || die "LANES=$LANES: the full runs start after the smoke gate passes (LANE=1 run.sh smoke, fetch.sh, identifier_gate.py ... --json <smoke dest>/gate.json), or pass --skip-gate"; fi
+        else smoke_gate_ok || die "LANES=$LANES: the full runs start after the smoke gate passes (LANE=1 run.sh smoke, fetch.sh, identifier_gate.py <smoke dest>/out --smoke --json <smoke dest>/gate.json), or pass --skip-gate"; fi
         new_group=0
         if [ -f "$GROUP_STATE" ]; then
           load_file "$GROUP_STATE"

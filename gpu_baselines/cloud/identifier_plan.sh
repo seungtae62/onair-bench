@@ -13,8 +13,9 @@
 #                       run) is skipped; power-off POST_PLAN_SHUTDOWN_MIN after the end
 # Stops with PLAN_FAILED: a race that would end within PLAN_MARGIN_MIN of the scheduled power-off (exit 4; nothing
 # is killed mid-race), run_races.py refusing its inputs (exit 2), 3 failed races in a row, a failed smoke step, the
-# GPU busy before a race, a sha256 mismatch. A single failed full-run race (exit 1, or over its limit of
-# 2 x (duration + 60 s) + 300 s) goes to failed.txt and the run goes on.
+# GPU busy before a race, a sha256 mismatch. A single failed full-run race (exit 1; run_races.py --timeout-s is
+# 2 x (duration + 60 s), the outer timeout 300 s more) goes to failed.txt and the run goes on; run_races.py reruns a
+# failed race on the next run and keeps the earlier attempt's files (run.<n>.log, live.<n>.json, ...).
 # Usage: identifier_plan.sh smoke RUN_ID RACE | full RUN_ID
 #   env: POST_PLAN_SHUTDOWN_MIN (default 30, "off"), IDENT_CONDITION (default masked)
 #   tests only: IDENT_HOME, IDENT_PY, IDENT_RUNNER, IDENT_CODE_SUMS, SHUTDOWN_FILE
@@ -111,7 +112,7 @@ cat > "$RUN/config.json" << EOF
 {"run_id": "$RUN_ID", "mode": "$MODE", "condition": "$COND", "runner": "$RUNNER", "races_file": "$ROWS", "runtime": "$H/rt",
  "videos": "$H/videos", "cards": "$H/cards", "out": "$OUT", "races": $(printf '%s\n' "${RACES[@]}" | sed 's/.*/"&"/' | paste -sd, | sed 's/^/[/; s/$/]/'),
  "one_race_per_call": true, "deadline": "$(date -d "@$DEADLINE" -Is)", "plan_margin_min": $PLAN_MARGIN_MIN,
- "max_fails_in_a_row": $MAX_FAILS_IN_A_ROW, "time_limit_per_race": "2 x (duration + 60 s) + 300 s"}
+ "max_fails_in_a_row": $MAX_FAILS_IN_A_ROW, "time_limit_per_race": "run_races.py --timeout-s 2 x (duration + 60 s); outer timeout + 300 s"}
 EOF
 
 nvidia-smi --query-gpu=timestamp,utilization.gpu,utilization.memory,memory.used,power.draw --format=csv -l 5 > "$RUN/logs/nvidia_smi.csv" 2>&1 &
@@ -155,11 +156,11 @@ if [ "$MODE" = smoke ]; then
   r=$SMOKE_RACE need=$(need_s "$SMOKE_RACE")
   one_row "$r" mask_check
   fits 900 "mask check"
-  call mask_check 900 "$RUN/mask_check" --mask-check "$r"
+  call mask_check 900 "$RUN/mask_check" --mask-check "$r" --timeout-s 420  # two --no-wait runs
   mask_rc=$RC
   one_row "$r" "$r"
   fits "$need" "$r"
-  call "$r" $(( 2 * need + 300 )) "$OUT"
+  call "$r" $(( 2 * need + 300 )) "$OUT" --timeout-s $(( 2 * need ))
   [ "$RC" = 0 ] || fail 1 "smoke race $r exited $RC (logs/$r.log)"
   echo "$r" >> "$RUN/done.txt"
   [ "$mask_rc" = 0 ] || fail 1 "mask check $r: exit $mask_rc, masked and ticker runs differ (mask_check/mask_check.json); the real-time race ran (out/)"
@@ -170,7 +171,7 @@ else
     need=$(need_s "$r")
     fits "$need" "$r"
     one_row "$r" "$r"
-    call "$r" $(( 2 * need + 300 )) "$OUT"
+    call "$r" $(( 2 * need + 300 )) "$OUT" --timeout-s $(( 2 * need ))
     if [ "$RC" = 0 ]; then
       echo "$r" >> "$RUN/done.txt"
       fails_in_a_row=0

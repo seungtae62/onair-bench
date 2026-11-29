@@ -36,10 +36,13 @@ if [ "$MODEL" = identifier ]; then
   if [ -e "$dest/PLAN_DONE" ]; then note "$id done: $(grep -m1 '^races:' "$dest/logs/plan.log" || true)"
   elif [ -e "$dest/PLAN_FAILED" ]; then note "$id FAILED: $(grep -m1 'PLAN FAILED' "$dest/logs/plan.log" || true)"
   else note "$id still running: $(tail -n 1 "$dest/logs/plan.log" 2> /dev/null || true)"; fi
-  n=1
-  [ "$id" != "${RUN_ID:-}" ] || n=$(( $(wc -l 2> /dev/null < "$IDENT_DIR/races.tsv" || echo 53) - 1 ))
-  out=$dest/out
-  note "fetched into $dest; gate: python3 -I gpu_baselines/cloud/identifier_gate.py $out --expect $n --require-finish --json $dest/gate.json"
+  if [ "$id" = "${RUN_ID:-}" ]; then
+    n=$(( $(wc -l 2> /dev/null < "$IDENT_DIR/races.tsv" || echo 53) - 1 ))
+    gate_args="--expect $n --require-finish"
+  else
+    gate_args="--smoke"  # one race: finish required, skipped <= 30%
+  fi
+  note "fetched into $dest; gate: python3 -I gpu_baselines/cloud/identifier_gate.py $dest/out $gate_args --json $dest/gate.json"
   note "$(cost_so_far)"
   if [ -n "$LANE" ] && [ "$id" = "${RUN_ID:-}" ]; then  # merge the lanes once all have ended and are fetched
     if [ -f "$GROUP_STATE" ]; then load_file "$GROUP_STATE"; else
