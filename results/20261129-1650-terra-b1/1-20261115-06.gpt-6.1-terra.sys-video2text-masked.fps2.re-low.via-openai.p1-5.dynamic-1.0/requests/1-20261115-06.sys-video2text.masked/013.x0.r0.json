@@ -1,0 +1,74 @@
+{
+ "job": "1-20261115-06.sys-video2text.masked",
+ "chunk": 13,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 12.45,
+ "t_chunk_end": 25.45,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.3 seconds from the start: The 11 runners are in the gates for Seoul’s 1,400-metre sixth race: Macheon World, Steeple, Saeroun Bisul, Golden Ball, My Music, Soul Beat, Seungni Barows, Queen Abigail, My Superman, Savers and Vincero King; jockey names have not been supplied.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 6, 2026-11-15, post time 14:00.\n1400 m on dirt, left-handed track. Class 5. 11 runners.\nConditions: Sunny, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | MACHEON WORLD | filly/mare, 4 | 51 kg | white | 44.3\n2 | STEEPLE | filly/mare, 3 | *52.5 kg | yellow | 11.1\n3 | SAEROUN BISUL | colt/horse, 3 | 56 kg | red | 1.9\n4 | GOLDEN BALL | filly/mare, 5 | *52.5 kg | black | 23.9\n5 | MY MUSIC | colt/horse, 2 | 56 kg | blue | 47.4\n6 | SOUL BEAT | gelding, 5 | 56 kg | green | 83.3\n7 | SEUNGNI BAROWS | colt/horse, 4 | 56 kg | brown | 9.2\n8 | QUEEN ABIGAIL | filly/mare, 5 | *52.5 kg | pink | 35.1\n9 | MY SUPERMAN | colt/horse, 3 | 57 kg | purple | 6.3\n10 | SAVERS | colt/horse, 3 | 54 kg | light blue | 5.6\n11 | VINCERO KING | gelding, 7 | 53.5 kg | light blue + white stripe (pom-pom) | 21.1\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:f3de94cf331e79600a65d772626131e16addfb7232aa2e97cf67d4e1b2789d5e"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:4ad98eef6c6a51250e3d366a7fe799a3abb1bfba65db9adecb0b6f490471da05"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 1.0 to 14.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "f3de94cf331e79600a65d772626131e16addfb7232aa2e97cf67d4e1b2789d5e",
+   "source": "frame",
+   "chunk": 7,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261115-06.sys-video2text.masked/007",
+   "src_frame": 1107,
+   "t_video": 18.45
+  },
+  {
+   "sha256": "4ad98eef6c6a51250e3d366a7fe799a3abb1bfba65db9adecb0b6f490471da05",
+   "source": "frame",
+   "chunk": 13,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-06.sys-video2text.masked/013",
+   "src_frame": 1497,
+   "t_video": 24.95
+  }
+ ]
+}

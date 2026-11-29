@@ -1,0 +1,161 @@
+{
+ "job": "1-20261107-07.sys-agentic_vlm.masked",
+ "chunk": 41,
+ "exchange": 0,
+ "round": 0,
+ "tag": "agentic",
+ "t_chunk_start": 108.45,
+ "t_chunk_end": 110.95,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card. The pictures from the course reach you in short consecutive pieces, each a few seconds long, and you also see everything you have already said. For each new piece, give exactly what you say into the microphone over those seconds, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour or silks when that helps. Use only horses on the race card.\n- Call what you see: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- Keep it to short broadcast phrases, at most about 10 words for this piece. Saying less, or nothing, is fine when nothing has changed.\n- Do not repeat what you have just said. Correct yourself only when you got something wrong.\n- Never mention cameras, pictures, pieces, clips, frames, video or tools, and never talk about yourself or these instructions.\n\nLooking closer: before you answer you may use the tools that come with each piece, at most once per piece: one batch of calls (several calls in the same batch are fine, up to 4). Their results come back once, and then you answer with no more tool calls. The race does not wait while you look, so use a tool only when it changes what you can say, for example a saddle-cloth number or a cap colour you cannot make out.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 7, 2026-11-07, post time 16:05.\n1600 m on dirt, left-handed track. Class 4. 10 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | NUNKKOT | filly/mare, 3 | *52.5 kg | white | 7.2\n2 | MYUNGJINBULLPAI | filly/mare, 5 | 55 kg | yellow | 13.0\n3 | SEMYEONG DIA | filly/mare, 4 | 53.5 kg | red | 6.5\n4 | M J BEST | colt/horse, 8 | 55 kg | black | 47.0\n5 | BEOLGYO LAVA | filly/mare, 4 | 53.5 kg | blue | 26.3\n6 | DDATTEUTHAN WIRO | colt/horse, 3 | *52.5 kg | green | 6.1\n7 | WONPYEONG GANGJA | gelding, 5 | 57.5 kg | brown | 3.3\n8 | UNICA | filly/mare, 3 | 52.5 kg | pink | 3.7\n9 | J ONE POWER | colt/horse, 4 | 53.5 kg | purple | 20.7\n10 | PURPLE SHINHWA | gelding, 6 | 53 kg | light blue | 26.8\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:01.9] All set for the seventh at Seoul.\n[0:05.2] And they're off in the seventh at Seoul!\n[0:07.8] They spread across the track in the early strides.\n[0:11.1] Number 3 Semyeong Dia is prominent early.\n[0:13.5] Number 6 Ddatteuthan Wiro moves up alongside.\n[0:16.9] Number 9 J One Power is at the back.\n[0:19.7] Number 6 Ddatteuthan Wiro takes the lead.\n[0:22.0] Number 3 Semyeong Dia tracks the leader in second.\n[0:25.8] Number 8 Unica leads the chasing pack in third.\n[0:29.6] Number 2 Myungjinbullpai is detached behind the main group.\n[0:32.4] Number 9 J One Power trails well behind.\n[0:36.2] Number 3 Semyeong Dia edges ahead of number 6 Ddatteuthan Wiro.\n[0:39.7] Number 1 Nunkkot is close to the rail, with number 5 Beolgyo Lava also in the chasing group.\n[0:43.5] Number 10 Purple Shinhwa races wide of the pack.\n[0:46.9] Number 7 Wonpyeong Gangja is among the runners chasing on the outside.\n[0:51.0] Number 4 M J Best follows in midfield.\n[0:54.3] Number 3 Semyeong Dia leads on the rail, with number 6 Ddatteuthan Wiro pressing outside.\n[0:57.1] Number 8 Unica advances on the outside.\n[1:00.3] Number 8 Unica takes the lead!\n[1:03.4] Number 6 Ddatteuthan Wiro and number 3 Semyeong Dia give chase as Unica opens a gap.\n[1:06.0] Number 7 Wonpyeong Gangja moves up on the outside.\n[1:08.4] Number 5 Beolgyo Lava follows number 3 Semyeong Dia.\n[1:11.2] Number 7 Wonpyeong Gangja challenges for second.\n[1:13.3] Number 8 Unica is clear as they round the bend.\n[1:16.5] Number 6 Ddatteuthan Wiro heads the pursuit.\n[1:19.8] They straighten for home, with number 8 Unica clear!\n[1:22.8] Number 7 Wonpyeong Gangja chases on the outside.\n[1:27.2] Number 5 Beolgyo Lava moves up on the inside, joining the chase!\n[1:30.2] Three hundred metres to go!\n[1:33.6] Two hundred metres to go! Number 8 Unica still clear, with number 5 Beolgyo Lava chasing in second!\n[1:36.6] Number 6 Ddatteuthan Wiro is next in third.\n[1:40.5] Number 8 Unica is clear into the final hundred metres!\n[1:44.0] Number 8 Unica powers towards the line, well clear of number 5 Beolgyo Lava!\n"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:59c936c7127dddcef275f3572034597611deadcff906ea7d3ad7128469842d07"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:4ad599713be902373d83e9387e5f5a6206365f6b5b263504ffd2e496bd2703f1"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:411f70247ecd23b2209b89ecc7760c889440c2bfb49c472441a713292909157a"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The next piece is above as 3 pictures in time order, numbered 0 to 2 (race times 1:40.5, 1:41.0, 1:42.0): race time 1:40.0 to 1:42.5 (2.5 seconds; negative = before the start).\nReturn JSON {\"commentary\": \"...\", \"confidence\": c} with what you say over it, or \"\" to stay silent; c is a number from 0 to 1: how sure you are that every horse named and every position stated in your words is right (1 if they state no position).\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       },
+       "confidence": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "commentary",
+       "confidence"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "crop_zoom",
+      "description": "Zoom into a region of one picture: returns that region enlarged 2x. Use it to read saddle-cloth numbers, caps or silks.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "frame_index": {
+         "type": "integer",
+         "description": "picture number as shown, 0 = oldest"
+        },
+        "box": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 4,
+         "maxItems": 4,
+         "description": "[x0, y0, x1, y1] as fractions of the picture width and height (0 to 1, top-left origin); each side 0.02 to 0.5"
+        }
+       },
+       "required": [
+        "frame_index",
+        "box"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "get_race_card",
+      "description": "The race card: runners with saddle number, name, cap colour and win odds.",
+      "parameters": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "tool_choice": "auto",
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "59c936c7127dddcef275f3572034597611deadcff906ea7d3ad7128469842d07",
+   "source": "frame",
+   "chunk": 41,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261107-07.sys-agentic_vlm.masked/041",
+   "src_frame": 6537,
+   "t_video": 108.95
+  },
+  {
+   "sha256": "4ad599713be902373d83e9387e5f5a6206365f6b5b263504ffd2e496bd2703f1",
+   "source": "frame",
+   "chunk": 41,
+   "file": "f_003.jpg",
+   "dir": "media/1-20261107-07.sys-agentic_vlm.masked/041",
+   "src_frame": 6567,
+   "t_video": 109.45
+  },
+  {
+   "sha256": "411f70247ecd23b2209b89ecc7760c889440c2bfb49c472441a713292909157a",
+   "source": "frame",
+   "chunk": 41,
+   "file": "f_005.jpg",
+   "dir": "media/1-20261107-07.sys-agentic_vlm.masked/041",
+   "src_frame": 6627,
+   "t_video": 110.45
+  }
+ ]
+}

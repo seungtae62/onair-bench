@@ -1,0 +1,74 @@
+{
+ "job": "1-20261101-07.sys-video2text.masked",
+ "chunk": 12,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 3.65,
+ "t_chunk_end": 15.65,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.0 seconds from the start: The ten runners are loaded for Seoul Race 7: Traum King, G Motion, Musket Day, Eoseomareulhae, Zetta Master, East West, Global Socks, Black Belt, Yongam Sesang and Pepper X; their jockeys’ names have not been provided.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 7, 2026-11-01, post time 14:50.\n2300 m on dirt, left-handed track. Class 1. 10 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | TRAUM KING | colt/horse, 5 | 54 kg | white | 17.3\n2 | G MOTION | gelding, 6 | 54 kg | yellow | 30.1\n3 | MUSKET DAY | colt/horse, 4 | 54 kg | red | 2.7\n4 | EOSEOMAREULHAE | colt/horse, 5 | 54 kg | black | 29.4\n5 | ZETTA MASTER | gelding, 6 | 55 kg | blue | 19.1\n6 | EAST WEST | gelding, 5 | 54 kg | green | 10.3\n7 | GLOBAL SOCKS | gelding, 9 | 54 kg | brown | 46.0\n8 | BLACK BELT | colt/horse, 5 | 56 kg | pink | 8.1\n9 | YONGAM SESANG | gelding, 5 | 54 kg | purple | 6.3\n10 | PEPPER X | colt/horse, 4 | 57 kg | light blue | 3.4\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:cfac5939883974e5458c96c8996bf25ec0591e57b961d6ed470ebd0e905091f1"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:f05e112c793a7d452c7dc00b85bffa0e3ba5855f7a5b2950eb6ce95f93dd682b"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 1.0 to 13.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "cfac5939883974e5458c96c8996bf25ec0591e57b961d6ed470ebd0e905091f1",
+   "source": "frame",
+   "chunk": 6,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-07.sys-video2text.masked/006",
+   "src_frame": 549,
+   "t_video": 9.15
+  },
+  {
+   "sha256": "f05e112c793a7d452c7dc00b85bffa0e3ba5855f7a5b2950eb6ce95f93dd682b",
+   "source": "frame",
+   "chunk": 12,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-07.sys-video2text.masked/012",
+   "src_frame": 909,
+   "t_video": 15.15
+  }
+ ]
+}

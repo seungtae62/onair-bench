@@ -1,0 +1,74 @@
+{
+ "job": "1-20261114-01.sys-video2text.masked",
+ "chunk": 24,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 36.75,
+ "t_chunk_end": 42.75,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 3.8 seconds from the start: Ten runners are set for Seoul’s 1,200-metre opener: Red Horse, Art Pitcher, Beat Play, Memento, Cupid Cheongung, Geoljak Yunseul, Gyeonga Queen, Star A.I, Cupid Lucky and Carei Khan; the jockeys’ names are not provided.\nutterance generated at 14.7 seconds from the start: They’re off, and Art Pitcher shows early speed, with Memento and Cupid Cheongung prominent as the field spreads across the track.\nutterance generated at 22.5 seconds from the start: Art Pitcher edges clear, with Memento and Cupid Cheongung leading the pursuit.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 1, 2026-11-14, post time 10:35.\n1200 m on dirt, left-handed track. Class 6. 10 runners.\nConditions: Rain, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | RED HORSE | filly/mare, 2 | 53 kg | white | 30.2\n2 | ART PITCHER | colt/horse, 2 | 55 kg | yellow | 45.7\n3 | BEAT PLAY | filly/mare, 2 | 53 kg | red | 15.9\n4 | MEMENTO | filly/mare, 2 | 53 kg | black | 2.5\n5 | CUPID CHEONGUNG | colt/horse, 2 | 55 kg | blue | 2.1\n6 | GEOLJAK YUNSEUL | filly/mare, 2 | 53 kg | green | 9.6\n7 | GYEONGA QUEEN | filly/mare, 2 | 53 kg | brown | 84.3\n8 | STAR A.I | gelding, 2 | 55 kg | pink | 46.9\n9 | CUPID LUCKY | colt/horse, 2 | 55 kg | purple | 13.1\n10 | CAREI KHAN | colt/horse, 2 | 55 kg | light blue | 16.8\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:b4dc6f576b0f9ff43628c1f32ab958954c6100daab61b783b9ce313ae1836c8e"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:8f612ebd2d8a722699d32f67b9805a1e6cf8e9e07a4240d646a5c11d57baea5a"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 19.0 to 25.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "b4dc6f576b0f9ff43628c1f32ab958954c6100daab61b783b9ce313ae1836c8e",
+   "source": "frame",
+   "chunk": 21,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-01.sys-video2text.masked/021",
+   "src_frame": 2355,
+   "t_video": 39.25
+  },
+  {
+   "sha256": "8f612ebd2d8a722699d32f67b9805a1e6cf8e9e07a4240d646a5c11d57baea5a",
+   "source": "frame",
+   "chunk": 24,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-01.sys-video2text.masked/024",
+   "src_frame": 2535,
+   "t_video": 42.25
+  }
+ ]
+}

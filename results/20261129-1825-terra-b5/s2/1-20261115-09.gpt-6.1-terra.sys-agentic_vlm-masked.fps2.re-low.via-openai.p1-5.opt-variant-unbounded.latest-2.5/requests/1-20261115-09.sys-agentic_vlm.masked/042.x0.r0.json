@@ -1,0 +1,161 @@
+{
+ "job": "1-20261115-09.sys-agentic_vlm.masked",
+ "chunk": 42,
+ "exchange": 0,
+ "round": 0,
+ "tag": "agentic",
+ "t_chunk_start": 120.55,
+ "t_chunk_end": 123.05,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card. The pictures from the course reach you in short consecutive pieces, each a few seconds long, and you also see everything you have already said. For each new piece, give exactly what you say into the microphone over those seconds, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour or silks when that helps. Use only horses on the race card.\n- Call what you see: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- Keep it to short broadcast phrases, at most about 10 words for this piece. Saying less, or nothing, is fine when nothing has changed.\n- Do not repeat what you have just said. Correct yourself only when you got something wrong.\n- Never mention cameras, pictures, pieces, clips, frames, video or tools, and never talk about yourself or these instructions.\n\nLooking closer: before you answer you may use the tools that come with each piece, at most once per piece: one batch of calls (several calls in the same batch are fine, up to 4). Their results come back once, and then you answer with no more tool calls. The race does not wait while you look, so use a tool only when it changes what you can say, for example a saddle-cloth number or a cap colour you cannot make out.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 9, 2026-11-15, post time 16:55.\n1800 m on dirt, left-handed track. Class 3. 11 runners.\nConditions: Sunny, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | DAEHAN POWER | colt/horse, 3 | *52.5 kg | white | 4.5\n2 | SMART CAT | colt/horse, 5 | 52.5 kg | yellow | 59.1\n3 | THE SUN STORY | filly/mare, 3 | *52.5 kg | red | 2.3\n4 | BEST THOR | gelding, 5 | *52.5 kg | black | 30.8\n5 | GEUPHAENG YEOLCHA | filly/mare, 4 | *52.5 kg | blue | 13.2\n6 | CHEONGSAN JILJU | colt/horse, 4 | *52.5 kg | green | 39.8\n7 | STUNNING FLATTER | gelding, 5 | *52.5 kg | brown | 13.6\n8 | MUJEOK HAMDAE | colt/horse, 3 | *52.5 kg | pink | 13.3\n9 | SEOBU CHAMP | filly/mare, 5 | 54.5 kg | purple | 7.5\n10 | ECLAIR POWER | gelding, 5 | 57.5 kg | light blue | 18.5\n11 | MULLEBANGA | gelding, 5 | *52.5 kg | light blue + white stripe (pom-pom) | 10.1\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:02.3] They're set for the ninth at Seoul.\n[0:04.6] And they're off! Number 3 The Sun Story breaks well.\n[0:07.3] Number 1 Daehan Power is prominent near the rail.\n[0:10.3] Number 2 Smart Cat is also close up.\n[0:13.0] Number 3 The Sun Story opens up an early lead.\n[0:15.2] Number 2 Smart Cat settles into second.\n[0:17.8] Number 6 Cheongsan Jilju is in the chasing group.\n[0:20.5] Number 7 Stunning Flatter follows out wide.\n[0:23.5] Number 6 Cheongsan Jilju runs third.\n[0:28.6] Number 7 Stunning Flatter follows on the outside.\n[0:31.4] Number 4 Best Thor follows in fifth.\n[0:33.6] Number 1 Daehan Power follows in sixth.\n[0:36.9] Number 9 Seobu Champ is in the midfield group.\n[0:40.6] Number 11 Mullebanga is towards the rear.\n[0:43.5] Number 3 The Sun Story continues to lead, with number 2 Smart Cat giving chase in second.\n[0:46.4] Number 8 Mujeok Hamdae is towards the rear.\n[0:49.2] Number 5 Geuphaeng Yeolcha is also towards the rear.\n[0:56.2] Number 10 Eclair Power is at the back.\n[0:59.2] Number 3 The Sun Story has the rail and the lead, with number 2 Smart Cat pursuing. Number 6 Cheongsan Jilju and number 7 Stunning Flatter are close behind.\n[1:14.1] Number 9 Seobu Champ tracks the leaders on the inside, with number 4 Best Thor just to the outside.\n[1:17.5] Number 8 Mujeok Hamdae follows that midfield pair.\n[1:24.5] Number 2 Smart Cat presses the leader around the turn.\n[1:28.1] Number 7 Stunning Flatter moves up on the outside, with number 6 Cheongsan Jilju just behind the leading pair.\n[1:32.9] Number 4 Best Thor is moving up wide as they swing towards the straight.\n[1:35.5] Number 3 The Sun Story leads into the straight, with number 2 Smart Cat chasing and number 7 Stunning Flatter next.\n[1:40.5] They approach the final 200 metres!\n[1:43.4] Number 7 Stunning Flatter challenges number 2 Smart Cat!\n[1:47.0] Number 3 The Sun Story still leads!\n"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:8227545c2cb5cf886f705be5cbfd5f1bc00fff892a3d34e155e20d0be29b0ec9"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:b404f8e99873337b3e524e908f3f720787ff1a9f1157319336d2b63b39c6668f"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:d799134e3836cbabfcd82f3ad4eb160534310eeaca9a834ab39a87771d3aff44"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The next piece is above as 3 pictures in time order, numbered 0 to 2 (race times 1:43.0, 1:43.5, 1:44.5): race time 1:42.5 to 1:45.0 (2.5 seconds; negative = before the start).\nReturn JSON {\"commentary\": \"...\", \"confidence\": c} with what you say over it, or \"\" to stay silent; c is a number from 0 to 1: how sure you are that every horse named and every position stated in your words is right (1 if they state no position).\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       },
+       "confidence": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "commentary",
+       "confidence"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "crop_zoom",
+      "description": "Zoom into a region of one picture: returns that region enlarged 2x. Use it to read saddle-cloth numbers, caps or silks.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "frame_index": {
+         "type": "integer",
+         "description": "picture number as shown, 0 = oldest"
+        },
+        "box": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 4,
+         "maxItems": 4,
+         "description": "[x0, y0, x1, y1] as fractions of the picture width and height (0 to 1, top-left origin); each side 0.02 to 0.5"
+        }
+       },
+       "required": [
+        "frame_index",
+        "box"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "get_race_card",
+      "description": "The race card: runners with saddle number, name, cap colour and win odds.",
+      "parameters": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "tool_choice": "auto",
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "8227545c2cb5cf886f705be5cbfd5f1bc00fff892a3d34e155e20d0be29b0ec9",
+   "source": "frame",
+   "chunk": 42,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-09.sys-agentic_vlm.masked/042",
+   "src_frame": 7263,
+   "t_video": 121.05
+  },
+  {
+   "sha256": "b404f8e99873337b3e524e908f3f720787ff1a9f1157319336d2b63b39c6668f",
+   "source": "frame",
+   "chunk": 42,
+   "file": "f_003.jpg",
+   "dir": "media/1-20261115-09.sys-agentic_vlm.masked/042",
+   "src_frame": 7293,
+   "t_video": 121.55
+  },
+  {
+   "sha256": "d799134e3836cbabfcd82f3ad4eb160534310eeaca9a834ab39a87771d3aff44",
+   "source": "frame",
+   "chunk": 42,
+   "file": "f_005.jpg",
+   "dir": "media/1-20261115-09.sys-agentic_vlm.masked/042",
+   "src_frame": 7353,
+   "t_video": 122.55
+  }
+ ]
+}

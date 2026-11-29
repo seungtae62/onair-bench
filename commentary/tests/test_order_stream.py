@@ -481,3 +481,16 @@ def test_late_dispatches_are_a_warning_not_a_failure(tmp_path, monkeypatch):
     rc, st, rep = verify(rd)
     name = f"{RACE}: no dispatch more than -1.0 s after the policy allowed it"
     assert rc == 0 and rep["result"] == "PASS" and st[name] == "warn"
+
+
+def test_custom_base_needs_flag(monkeypatch):
+    """A redirected endpoint (e.g. a local gateway shim) is refused unless --allow-custom-base is given."""
+    from types import SimpleNamespace
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    monkeypatch.setenv("OPENROUTER_API_BASE", "http://127.0.0.1:1/v1")
+    a = SimpleNamespace(mock=False, model="openai/gpt-6.1-terra", provider_only=["openai"], reasoning_effort="low")
+    with pytest.raises(SystemExit, match="allow-custom-base"):
+        O.make_backend(a, [1, 2, 3])
+    a.allow_custom_base = True
+    _, backend = O.make_backend(a, [1, 2, 3])
+    assert backend.base_url == "http://127.0.0.1:1/v1"

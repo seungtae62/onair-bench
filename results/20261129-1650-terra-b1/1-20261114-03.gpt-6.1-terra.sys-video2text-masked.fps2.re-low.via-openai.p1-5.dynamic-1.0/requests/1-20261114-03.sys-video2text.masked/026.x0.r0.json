@@ -1,0 +1,74 @@
+{
+ "job": "1-20261114-03.sys-video2text.masked",
+ "chunk": 26,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 34.95,
+ "t_chunk_end": 42.95,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.1 seconds from the start: Eleven are set for Seoul’s third: Eclipse Edge, Eco Bolt, Parka Racer, Stepping Stone, Entropy, Amos Choegang, My Way Boss, Homyeong Queen, Black Specter, Luge and Binnaleeds; jockey names have not been supplied.\nutterance generated at 14.4 seconds from the start: They’re away, and Eco Bolt quickly opens up a clear lead over Amos Choegang, with Entropy trailing the field.\nutterance generated at 24.5 seconds from the start: Parka Racer moves up to challenge Amos Choegang for second.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 3, 2026-11-14, post time 12:45.\n1300 m on dirt, left-handed track. Class 5. 11 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | ECLIPSE EDGE | gelding, 4 | 51 kg | white | 32.3\n2 | ECO BOLT | colt/horse, 2 | 54.5 kg | yellow | 1.3\n3 | PARKA RACER | gelding, 3 | 55.5 kg | red | 10.7\n4 | STEPPING STONE | colt/horse, 3 | 54.5 kg | black | 11.1\n5 | ENTROPY | colt/horse, 5 | 54.5 kg | blue | 38.5\n6 | AMOS CHOEGANG | gelding, 4 | 55 kg | green | 11.2\n7 | MY WAY BOSS | gelding, 3 | 57 kg | brown | 17.4\n8 | HOMYEONG QUEEN | filly/mare, 5 | 53.5 kg | pink | 63.1\n9 | BLACK SPECTER | colt/horse, 5 | 53.5 kg | purple | 89.1\n10 | LUGE | gelding, 5 | 51 kg | light blue | 59.2\n11 | BINNALEEDS | filly/mare, 3 | *52.5 kg | light blue + white stripe (pom-pom) | 32.4\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:890c76ede559e8790ea8e47b91943ebf8acb79628a94748f3c9ea679edcf0778"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:23dd042b856dd11e6b8a79474e5fe1325452ff56ab776bc5ee65aaac8b832634"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 19.0 to 27.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "890c76ede559e8790ea8e47b91943ebf8acb79628a94748f3c9ea679edcf0778",
+   "source": "frame",
+   "chunk": 22,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-03.sys-video2text.masked/022",
+   "src_frame": 2307,
+   "t_video": 38.45
+  },
+  {
+   "sha256": "23dd042b856dd11e6b8a79474e5fe1325452ff56ab776bc5ee65aaac8b832634",
+   "source": "frame",
+   "chunk": 26,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-03.sys-video2text.masked/026",
+   "src_frame": 2547,
+   "t_video": 42.45
+  }
+ ]
+}

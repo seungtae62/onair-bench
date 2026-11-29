@@ -1,0 +1,74 @@
+{
+ "job": "1-20261101-07.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 2.65,
+ "t_chunk_end": 3.65,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 7, 2026-11-01, post time 14:50.\n2300 m on dirt, left-handed track. Class 1. 10 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | TRAUM KING | colt/horse, 5 | 54 kg | white | 17.3\n2 | G MOTION | gelding, 6 | 54 kg | yellow | 30.1\n3 | MUSKET DAY | colt/horse, 4 | 54 kg | red | 2.7\n4 | EOSEOMAREULHAE | colt/horse, 5 | 54 kg | black | 29.4\n5 | ZETTA MASTER | gelding, 6 | 55 kg | blue | 19.1\n6 | EAST WEST | gelding, 5 | 54 kg | green | 10.3\n7 | GLOBAL SOCKS | gelding, 9 | 54 kg | brown | 46.0\n8 | BLACK BELT | colt/horse, 5 | 56 kg | pink | 8.1\n9 | YONGAM SESANG | gelding, 5 | 54 kg | purple | 6.3\n10 | PEPPER X | colt/horse, 4 | 57 kg | light blue | 3.4\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:2c9977a1cb7ac62f6c6bb3a2db580f64bbad8bd55db4cb0d43dbf6705315529f"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:9cc4d25cea9fa61e3d1446fd3f0abf184bad80a4ef0d51b46669e9e52b053952"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from -0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "2c9977a1cb7ac62f6c6bb3a2db580f64bbad8bd55db4cb0d43dbf6705315529f",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261101-07.sys-video2text.masked/000",
+   "src_frame": 159,
+   "t_video": 2.65
+  },
+  {
+   "sha256": "9cc4d25cea9fa61e3d1446fd3f0abf184bad80a4ef0d51b46669e9e52b053952",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-07.sys-video2text.masked/000",
+   "src_frame": 189,
+   "t_video": 3.15
+  }
+ ]
+}

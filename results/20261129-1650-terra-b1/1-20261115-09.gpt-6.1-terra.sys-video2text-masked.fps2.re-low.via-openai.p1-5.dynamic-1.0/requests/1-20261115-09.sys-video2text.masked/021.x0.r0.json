@@ -1,0 +1,74 @@
+{
+ "job": "1-20261115-09.sys-video2text.masked",
+ "chunk": 21,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 31.55,
+ "t_chunk_end": 37.55,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.4 seconds from the start: All 11 are in the gates for Seoul Race 9: 1 Daehan Power, 2 Smart Cat, 3 The Sun Story, 4 Best Thor, 5 Geuphaeng Yeolcha, 6 Cheongsan Jilju, 7 Stunning Flatter, 8 Mujeok Hamdae, 9 Seobu Champ, 10 Eclair Power and 11 Mullebanga, with jockey names not supplied.\nutterance generated at 18.7 seconds from the start: They’re off, and The Sun Story breaks quickly to establish an early lead over Smart Cat.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 9, 2026-11-15, post time 16:55.\n1800 m on dirt, left-handed track. Class 3. 11 runners.\nConditions: Sunny, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | DAEHAN POWER | colt/horse, 3 | *52.5 kg | white | 4.5\n2 | SMART CAT | colt/horse, 5 | 52.5 kg | yellow | 59.1\n3 | THE SUN STORY | filly/mare, 3 | *52.5 kg | red | 2.3\n4 | BEST THOR | gelding, 5 | *52.5 kg | black | 30.8\n5 | GEUPHAENG YEOLCHA | filly/mare, 4 | *52.5 kg | blue | 13.2\n6 | CHEONGSAN JILJU | colt/horse, 4 | *52.5 kg | green | 39.8\n7 | STUNNING FLATTER | gelding, 5 | *52.5 kg | brown | 13.6\n8 | MUJEOK HAMDAE | colt/horse, 3 | *52.5 kg | pink | 13.3\n9 | SEOBU CHAMP | filly/mare, 5 | 54.5 kg | purple | 7.5\n10 | ECLAIR POWER | gelding, 5 | 57.5 kg | light blue | 18.5\n11 | MULLEBANGA | gelding, 5 | *52.5 kg | light blue + white stripe (pom-pom) | 10.1\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:fec91df2e2572d580cf4e3b7364fdbe075685a3a94fd2d54334c335d517c0f27"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:05007100623d5cba8c4b17428873c73bc3b3eddd42961eea346901091b0b5828"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 16.0 to 22.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "fec91df2e2572d580cf4e3b7364fdbe075685a3a94fd2d54334c335d517c0f27",
+   "source": "frame",
+   "chunk": 18,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-09.sys-video2text.masked/018",
+   "src_frame": 2043,
+   "t_video": 34.05
+  },
+  {
+   "sha256": "05007100623d5cba8c4b17428873c73bc3b3eddd42961eea346901091b0b5828",
+   "source": "frame",
+   "chunk": 21,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-09.sys-video2text.masked/021",
+   "src_frame": 2223,
+   "t_video": 37.05
+  }
+ ]
+}

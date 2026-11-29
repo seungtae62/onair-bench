@@ -1,0 +1,66 @@
+{
+ "job": "1-20261114-07.sys-verifier_gated.masked",
+ "chunk": 42,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 107.85,
+ "t_chunk_end": 110.35,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 7, 2026-11-14, post time 16:10.\n1800 m on dirt, left-handed track. Class 4. 11 runners.\nConditions: Rain, going Wet, moisture 13%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | HAKSAN PRINCE | colt/horse, 4 | *52.5 kg | white | 20.5\n2 | BREEDO CUPID | gelding, 3 | 51 kg | yellow | 70.0\n3 | WINNERSUN | gelding, 4 | 51 kg | red | 75.4\n4 | HANAM ELDORADO | colt/horse, 4 | *52.5 kg | black | 31.4\n5 | NAMSAN MUJEOK | colt/horse, 7 | 52.5 kg | blue | 31.0\n6 | GOJU ILCHEOK | gelding, 3 | 53.5 kg | green | 2.9\n7 | REFLECT | colt/horse, 3 | 55 kg | brown | 5.1\n8 | BEONGAE LEWIS | colt/horse, 3 | 56.5 kg | pink | 2.6\n9 | MY THERN | colt/horse, 3 | *52.5 kg | purple | 7.9\n10 | GLORY CITY | colt/horse, 5 | 52.5 kg | light blue | 49.5\n11 | COMPLETE LEADER | gelding, 6 | 57.5 kg | light blue + white stripe (pom-pom) | 24.4\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:17.1] There are 11 runners in the field.\n[0:24.8] The race is over 1800 metres.\n[0:26.4] Number 9 My Thern leads number 8 Beongae Lewis.\n[0:30.0] Number 8 Beongae Lewis takes the lead from number 9 My Thern.\n[0:33.8] Number 1 Haksan Prince leads number 5 Namsan Mujeok.\n[0:38.2] Number 7 Reflect is third, ahead of number 6 Goju Ilcheok.\n[0:48.2] Number 9 My Thern leads; number 7 Reflect drops back.\n[1:00.1] Number 7 Reflect is third, with number 6 Goju Ilcheok fourth.\n[1:04.0] Number 8 Beongae Lewis leads; number 5 Namsan Mujeok drops back.\n[1:16.7] Number 11 Complete Leader gains two places; number 2 Breedo Cupid drops back.\n[1:29.9] Number 6 Goju Ilcheok moves into third.\n[1:39.5] Number 4 Hanam Eldorado is fifth; number 2 Breedo Cupid trails.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 1:42.5 to 1:45.0\n(no new reading) [1:32.8] #8 leads, then #9, #6, #7, #4, #1, #11, #3, #5, #10, #2\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

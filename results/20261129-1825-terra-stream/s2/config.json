@@ -1,0 +1,122 @@
+{
+ "tool": "order_stream.py",
+ "model": "openai/gpt-6.1-terra",
+ "backend": "openrouter",
+ "routing": {
+  "provider": {
+   "only": [
+    "openai"
+   ],
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "reasoning_effort": "low",
+  "schema_name": "running_order"
+ },
+ "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+ "max_tokens": 1024,
+ "prices_per_1M": [
+  1.0,
+  5.0
+ ],
+ "image_tokens_1080p": 2462,
+ "budget_usd": 6.0,
+ "paid": true,
+ "mock_latency": null,
+ "policy": {
+  "name": "latest (one call in flight)",
+  "min_interval_s": 2.0,
+  "pre_s": 2.5,
+  "post_s": 2.0,
+  "stills_fps": 4,
+  "still_offsets_s": [
+   1.0,
+   0.5,
+   0.0
+  ],
+  "min_still_age_s": 0.033333,
+  "clock": "wall-clock replay: video time = window start + wall seconds; t_available = dispatch + measured latency"
+ },
+ "prompt": {
+  "intro": "Three frames from a horse-race TV broadcast, in time order: 1.0 s before, 0.5 s before, and the moment to rank (frame 3). A black band near the bottom hides a graphics overlay. The frames can come from different camera shots.\n\nRACE CARD (saddle-cloth number | horse | jockey cap colour)\n{card}",
+  "frame_labels": [
+   "Frame 1 (1.0 s before):",
+   "Frame 2 (0.5 s before):",
+   "Frame 3 (the moment to rank):"
+  ],
+  "ask": "Give the running order at the moment of frame 3, from the leader backwards. Identify horses by saddle-cloth number, cap colour, or by following a horse across the frames; do not guess. Use frames 1 and 2 for motion and occlusion.\nReply with JSON only: {\"order\": [...], \"confidence\": [...], \"unidentified\": N, \"finish_line\": true|false}\n- order: leader first; the saddle-cloth number of each horse you can identify, and null at the place of a horse you can see but cannot identify.\n- confidence: one number from 0 to 1 per entry of order, in the same order (0 for null): your probability that the horse is identified correctly and placed correctly relative to the other listed horses.\n- unidentified: how many horses you can see but cannot identify.\n- finish_line: true if the finish line or winning post is visible in frame 3.",
+  "schema": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "order",
+    "confidence",
+    "unidentified",
+    "finish_line"
+   ],
+   "properties": {
+    "order": {
+     "type": "array",
+     "items": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "description": "leader first; saddle-cloth number, or null for a visible horse you cannot identify"
+    },
+    "confidence": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "description": "0 to 1, one per entry of order, same order"
+    },
+    "unidentified": {
+     "type": "integer",
+     "description": "horses visible but not identified"
+    },
+    "finish_line": {
+     "type": "boolean",
+     "description": "finish line or winning post visible in frame 3"
+    }
+   }
+  },
+  "schema_name": "running_order",
+  "note": "vision_api/order_probe.py INTRO / FRAME_LABELS / ASK and schema running_order, plus finish_line (so B4 can check finish calls against a reading with the finish line in view)"
+ },
+ "conf_mapping": {
+  "identified": "model confidence (0-1)",
+  "missing_or_invalid": 0.5,
+  "length_mismatch": "every identified entry 0.5",
+  "repeated_number": "kept first place at most 0.5",
+  "null": 0.0,
+  "unsure_if_le": 0.5,
+  "note": "model confidence kept as is; uninformative for openai/gpt-6-luna (probe: 395 of 411 entries > 0.5, mean 0.807, relative-order auc_like 0.493; results/20261121-1917-order-probe/openai__gpt-6-luna/metrics.json calibration); no calibration (probe races are eval races) and no constant override"
+ },
+ "prompt_caching": "provider default (the harness OpenRouter backend has no prompt-cache option; plan TODO 15 open); prompt_tokens_details logged per call",
+ "data_files": {
+  "video_index.csv": "362ac000399f457d4dd24aa6c9be5b514391d30721f88e5857849fb1f6a722e2",
+  "video_alignment.csv": "6048e8d09a64e53fc3e9d87e568f28a4b650cd2f6ed94bd9ff9ad0a129d1574f",
+  "records/races.csv": "5f6bbf88cc159c8ad5aed16abdc46e891015afa6a6c58d59009947e8fba01f38",
+  "records/runners.csv": "e1fd70621317e3472b8ee98442cd9e64a02e3bf3b8453050434cc69477357e9d",
+  "cap_colors.csv": "f1ba249125d95bb1573dc2874a6fd38fa03b9e550f5e3f3ff147ddbad0413547"
+ },
+ "ffmpeg": "ffmpeg version 9.0 Copyright (c) 2000-2026 the FFmpeg developers",
+ "races": [
+  "1-20261101-02",
+  "1-20261101-06",
+  "1-20261101-10",
+  "1-20261107-03",
+  "1-20261107-07",
+  "1-20261108-01",
+  "1-20261108-06",
+  "1-20261108-10",
+  "1-20261114-03",
+  "1-20261114-07",
+  "1-20261115-01",
+  "1-20261115-05",
+  "1-20261115-09"
+ ],
+ "created": "2026-11-29T18:25:22+0900"
+}

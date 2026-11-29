@@ -1,0 +1,66 @@
+{
+ "job": "1-20261115-07.sys-writer_ungated.masked",
+ "chunk": 16,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 51.55,
+ "t_chunk_end": 54.05,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 7, 2026-11-15, post time 14:50.\n1700 m on dirt, left-handed track. Class 4. 11 runners.\nConditions: Sunny, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | ECLIPSE SUNNY | filly/mare, 3 | *52.5 kg | white | 8.8\n2 | BEST JOY | gelding, 4 | 52.5 kg | yellow | 13.5\n3 | POINT I | filly/mare, 3 | 53 kg | red | 3.6\n4 | LUCKY JOY | gelding, 3 | 52.5 kg | black | 10.1\n5 | HAKSAN CAIRO | colt/horse, 4 | 57.5 kg | blue | 7.2\n6 | MR.CARA | gelding, 4 | 57 kg | green | 13.5\n7 | BEST CHEONHA | filly/mare, 3 | 51 kg | brown | 16.4\n8 | MASTER PLAN | colt/horse, 3 | *52.5 kg | pink | 12.0\n9 | LOVE O MINE | filly/mare, 5 | *52.5 kg | purple | 27.4\n10 | SONGDANG SKY | filly/mare, 3 | 54.5 kg | light blue | 4.2\n11 | BREEDO TROPHY | colt/horse, 4 | 54 kg | light blue + white stripe (pom-pom) | 18.0\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:07.5] This is a Class 4 race.\n[0:11.4] Number 1 Eclipse Sunny leads number 3 Point I!\n[0:12.5] Number 1, Eclipse Sunny, is ridden by Lee Dong Ha.\n[0:15.0] The weather is sunny.\n[0:17.5] The going is good, with 9 percent moisture.\n[0:20.0] Eclipse Sunny is trained by Seo Hong Soo.\n[0:25.8] Number 5 Haksan Cairo advances into fourth!\n[0:25.8] Eclipse Sunny is a 3-year-old filly.\n[0:30.4] Number 8 Master Plan and number 10 Songdang Sky advance!\n[0:30.4] Eclipse Sunny carries 52.5 kilograms.\n[0:32.5] This is race 7 at Seoul.\n[0:36.8] Number 11 Breedo Trophy drops back; number 9 Love O Mine trails.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 0:37.5 to 0:40.0\n[0:35.5] #1 leads, then #3, #5, #4, #2, #10, #6, #8, #11, #7, #9; #2 up 5 places, #7 down 5 places since the previous reading\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

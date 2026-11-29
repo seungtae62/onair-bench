@@ -1,0 +1,74 @@
+{
+ "job": "1-20261107-05.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 12.55,
+ "t_chunk_end": 13.55,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 5, 2026-11-07, post time 14:25.\n1400 m on dirt, left-handed track. Class 5. 8 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | CLAIR FREEDOM | filly/mare, 3 | *52.5 kg | white | 18.0\n2 | TEN BAGGER | colt/horse, 7 | 57 kg | yellow | 11.2\n3 | P N S NALA | gelding, 5 | 55 kg | red | 6.0\n4 | POWERFUL KNIGHT | colt/horse, 3 | 54 kg | black | 4.0\n5 | ENERGY POWER | filly/mare, 4 | 53.5 kg | blue | 2.9\n6 | STORM LIGHT | filly/mare, 3 | *52.5 kg | green | 4.5\n7 | HANGANG FANTASTIC | colt/horse, 4 | 54.5 kg | brown | 10.8\n8 | WADALBI | gelding, 4 | 51.5 kg | pink | 43.9\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:360900746d7f5ab3a14cfe2c3cc89bba49c6364c34d25108bf37f2a6c1f65e6a"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:54b8ebea3292bf78b1c3b8fdfbc2b5b23f00c81c4b6abd73fb42d5bd0110a79a"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "360900746d7f5ab3a14cfe2c3cc89bba49c6364c34d25108bf37f2a6c1f65e6a",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261107-05.sys-video2text.masked/000",
+   "src_frame": 753,
+   "t_video": 12.55
+  },
+  {
+   "sha256": "54b8ebea3292bf78b1c3b8fdfbc2b5b23f00c81c4b6abd73fb42d5bd0110a79a",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261107-05.sys-video2text.masked/000",
+   "src_frame": 783,
+   "t_video": 13.05
+  }
+ ]
+}

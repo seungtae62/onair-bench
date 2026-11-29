@@ -1,0 +1,74 @@
+{
+ "job": "1-20261101-10.sys-video2text.masked",
+ "chunk": 50,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 55.35,
+ "t_chunk_end": 57.35,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 3.9 seconds from the start: Nine runners are set for Seoul’s 1,200-metre Race 10: Bravo Play, The Sun Bulsajo, Global Serve, Diana, Toho Sky, Crazy Mango, Miss Win Star, Every Time and World Shannons, with jockey names not provided.\nutterance generated at 15.0 seconds from the start: They’re away, and Every Time breaks sharply on the outside, with Bravo Play and The Sun Bulsajo prominent nearer the rail.\nutterance generated at 23.2 seconds from the start: Every Time and The Sun Bulsajo move clear together, with Bravo Play leading the chase along the rail.\nutterance generated at 30.7 seconds from the start: Diana moves into third behind the leading pair, with Bravo Play just behind along the rail.\nutterance generated at 39.4 seconds from the start: Bravo Play loses ground along the rail as the field rounds the bend.\nutterance generated at 45.3 seconds from the start: Diana moves up to challenge Every Time, while The Sun Bulsajo drops back behind them.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 10, 2026-11-01, post time 17:25.\n1200 m on dirt, left-handed track. Class 3. 9 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | BRAVO PLAY | colt/horse, 5 | 54 kg | white | 39.0\n2 | THE SUN BULSAJO | filly/mare, 3 | 56.5 kg | yellow | 3.8\n3 | GLOBAL SERVE | gelding, 4 | 54.5 kg | red | 14.8\n4 | DIANA | filly/mare, 5 | 55 kg | black | 18.0\n5 | TOHO SKY | colt/horse, 6 | *52.5 kg | blue | 23.8\n6 | CRAZY MANGO | colt/horse, 4 | *52.5 kg | green | 35.5\n7 | MISS WIN STAR | colt/horse, 6 | 55.5 kg | brown | 38.3\n8 | EVERY TIME | colt/horse, 3 | 54 kg | pink | 1.6\n9 | WORLD SHANNONS | gelding, 5 | 54 kg | purple | 10.1\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:bf10ab7eb5a68c17f6ed5c08fc3f58ef3f9b85a4cc261403d6406f16ac89891d"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:f6a7ce3b9d036a6694d734509a35149082fd3066c508c04998f52184ede96fb1"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 49.0 to 51.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "bf10ab7eb5a68c17f6ed5c08fc3f58ef3f9b85a4cc261403d6406f16ac89891d",
+   "source": "frame",
+   "chunk": 49,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-10.sys-video2text.masked/049",
+   "src_frame": 3351,
+   "t_video": 55.85
+  },
+  {
+   "sha256": "f6a7ce3b9d036a6694d734509a35149082fd3066c508c04998f52184ede96fb1",
+   "source": "frame",
+   "chunk": 50,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-10.sys-video2text.masked/050",
+   "src_frame": 3411,
+   "t_video": 56.85
+  }
+ ]
+}

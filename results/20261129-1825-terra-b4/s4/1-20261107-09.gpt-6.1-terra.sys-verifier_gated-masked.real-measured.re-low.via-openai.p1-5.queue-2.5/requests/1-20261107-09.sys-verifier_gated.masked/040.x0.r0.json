@@ -1,0 +1,66 @@
+{
+ "job": "1-20261107-09.sys-verifier_gated.masked",
+ "chunk": 40,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 112.65,
+ "t_chunk_end": 115.15,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 9, 2026-11-07, post time 17:25.\n1800 m on dirt, left-handed track. Class 3. 8 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | POWER ETCHED | gelding, 6 | 51 kg | white | 13.6\n2 | ULTRA DRAGON | colt/horse, 5 | 55 kg | yellow | 5.1\n3 | SUPER BLUEMOON | gelding, 5 | 53.5 kg | red | 4.7\n4 | MY MUNNINGS | colt/horse, 3 | 53.5 kg | black | 2.7\n5 | GEOSEN GANGHO | colt/horse, 4 | 55 kg | blue | 8.8\n6 | KING DIA | gelding, 6 | 53.5 kg | green | 10.5\n7 | TRISTAN WANGJA | gelding, 5 | *52.5 kg | brown | 19.0\n8 | GRACE ROUTE | filly/mare, 4 | 51.5 kg | pink | 7.5\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:17.0] There are 8 runners in the field.\n[0:18.4] Number 6 King Dia leads number 7 Tristan Wangja.\n[0:20.1] Number 2 Ultra Dragon advances into third.\n[0:28.9] Number 6 King Dia leads number 7 Tristan Wangja.\n[0:34.4] Number 5 Geosen Gangho takes over from number 2 Ultra Dragon.\n[0:40.6] Number 1 Power Etched is third, number 3 Super Bluemoon fourth.\n[0:53.9] Number 2 Ultra Dragon moves up to fourth.\n[1:11.1] Number 1 Power Etched drops back to fifth.\n[1:21.3] Number 5 Geosen Gangho drops back.\n[1:29.5] Number 1 Power Etched moves back up to third.\n[1:40.6] Number 3 Super Bluemoon advances to fifth.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 1:37.5 to 1:40.0\n(no new reading) [1:33.0] #6 leads, then #7, #1, #5, #3, #2, #4, #8\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

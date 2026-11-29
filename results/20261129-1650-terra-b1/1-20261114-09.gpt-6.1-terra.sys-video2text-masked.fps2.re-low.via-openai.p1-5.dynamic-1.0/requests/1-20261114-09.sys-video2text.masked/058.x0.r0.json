@@ -1,0 +1,74 @@
+{
+ "job": "1-20261114-09.sys-video2text.masked",
+ "chunk": 58,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 51.85,
+ "t_chunk_end": 61.85,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 3.9 seconds from the start: Nine runners are set for Seoul’s 1,400-metre ninth: 1 Loverman, 2 Mighty Shine, 3 Beolgyo Grammy, 4 Young Fighter, 5 Cyclone Star, 6 Powerful Impact, 7 Wonpyeong Town, 8 Heart K and 9 G Flex; jockey names are unavailable.\nutterance generated at 15.7 seconds from the start: They’re off, and G Flex shows early speed alongside Beolgyo Grammy, with Mighty Shine close behind.\nutterance generated at 24.3 seconds from the start: The leading trio have opened a clear gap over the chasing pack.\nutterance generated at 33.2 seconds from the start: G Flex edges ahead of Beolgyo Grammy and Mighty Shine.\nutterance generated at 43.5 seconds from the start: Mighty Shine challenges G Flex along the rail, with Beolgyo Grammy just behind in third.\nutterance generated at 54.2 seconds from the start: G Flex gains a little breathing room over Mighty Shine, and the leading pair are drawing clear of Beolgyo Grammy.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 9, 2026-11-14, post time 17:25.\n1400 m on dirt, left-handed track. Class 4. 9 runners.\nConditions: Cloudy, going Wet, moisture 13%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | LOVERMAN | colt/horse, 3 | *52.5 kg | white | 5.7\n2 | MIGHTY SHINE | filly/mare, 3 | 53.5 kg | yellow | 3.9\n3 | BEOLGYO GRAMMY | filly/mare, 4 | *52.5 kg | red | 66.8\n4 | YOUNG FIGHTER | colt/horse, 3 | 54.5 kg | black | 3.6\n5 | CYCLONE STAR | gelding, 5 | 53 kg | blue | 31.0\n6 | POWERFUL IMPACT | colt/horse, 3 | 52.5 kg | green | 10.3\n7 | WONPYEONG TOWN | colt/horse, 6 | 52 kg | brown | 94.6\n8 | HEART K | gelding, 6 | *52.5 kg | pink | 29.1\n9 | G FLEX | colt/horse, 3 | 57.5 kg | purple | 2.8\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:f553d0b178cc97c92b7ca527e31d7e7d086e45946749d31cfe3cc85758c0d01a"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:c5133f2a967a223c12412460e5494370fd94a593d20730c4305d39a1b177ebf0"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 49.0 to 59.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "f553d0b178cc97c92b7ca527e31d7e7d086e45946749d31cfe3cc85758c0d01a",
+   "source": "frame",
+   "chunk": 53,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-09.sys-video2text.masked/053",
+   "src_frame": 3381,
+   "t_video": 56.35
+  },
+  {
+   "sha256": "c5133f2a967a223c12412460e5494370fd94a593d20730c4305d39a1b177ebf0",
+   "source": "frame",
+   "chunk": 58,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-09.sys-video2text.masked/058",
+   "src_frame": 3681,
+   "t_video": 61.35
+  }
+ ]
+}

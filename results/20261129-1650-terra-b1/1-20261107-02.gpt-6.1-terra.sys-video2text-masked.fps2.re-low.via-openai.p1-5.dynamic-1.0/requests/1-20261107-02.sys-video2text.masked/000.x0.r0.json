@@ -1,0 +1,74 @@
+{
+ "job": "1-20261107-02.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 18.75,
+ "t_chunk_end": 19.75,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 2, 2026-11-07, post time 11:25.\n1400 m on dirt, left-handed track. Class 6. 9 runners.\nConditions: Sunny, going Wet, moisture 11%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | GOLDEN WARRIOR | filly/mare, 3 | 54 kg | white | 7.7\n2 | CHEONMAUI HANSEONG | colt/horse, 2 | 54 kg | yellow | 5.9\n3 | BLITZ CARA | colt/horse, 2 | 55 kg | red | 2.3\n4 | WONDERFUL CATHY | filly/mare, 4 | 54 kg | black | 5.4\n5 | PERFECT GAME | gelding, 4 | 56 kg | blue | 11.0\n6 | RISING WIND | filly/mare, 3 | 54 kg | green | 13.0\n7 | BURGUNDY | gelding, 4 | 52 kg | brown | 43.7\n8 | BLUE HORIZON | filly/mare, 2 | 53 kg | pink | 29.2\n9 | OPUS ONE | gelding, 3 | 56 kg | purple | 9.1\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:f018793d29d2cd0d21acc1d27b144b21ba9bab9166b68a05115829f503d4cbf3"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:a9e07036d6a7346f7f5bb6756512ce1550f4656ff92fc6fa160731f6200cb8e9"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "f018793d29d2cd0d21acc1d27b144b21ba9bab9166b68a05115829f503d4cbf3",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261107-02.sys-video2text.masked/000",
+   "src_frame": 1125,
+   "t_video": 18.75
+  },
+  {
+   "sha256": "a9e07036d6a7346f7f5bb6756512ce1550f4656ff92fc6fa160731f6200cb8e9",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261107-02.sys-video2text.masked/000",
+   "src_frame": 1155,
+   "t_video": 19.25
+  }
+ ]
+}

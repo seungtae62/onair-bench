@@ -356,8 +356,9 @@ def make_backend(a, field):
     key = llm.load_api_key(name=llm.KEY_NAMES["openrouter"])
     if not key:
         raise SystemExit(f"{llm.KEY_NAMES['openrouter']} not set (environment or ~/.env); nothing sent")
-    if llm.api_base("openrouter") != llm.DEFAULT_BASES["openrouter"]:
-        raise SystemExit("OPENROUTER_API_BASE is not the default endpoint; nothing sent")
+    if llm.api_base("openrouter") != llm.DEFAULT_BASES["openrouter"] and not getattr(a, "allow_custom_base", False):
+        raise SystemExit("OPENROUTER_API_BASE is not the default endpoint; pass --allow-custom-base to use it; "
+                         "nothing sent")
     return shape, llm.OpenRouterBackend(key, a.model, **routing(a))
 
 
@@ -591,7 +592,8 @@ def cmd_run(a):
     out.mkdir(parents=True, exist_ok=True)
     repro.snapshot_code(out / "code")
     cfg = {"tool": "order_stream.py", "model": a.model, "backend": "mock" if a.mock else "openrouter",
-           "routing": routing(a), "max_tokens": a.max_tokens, "prices_per_1M": list(price),
+           "routing": routing(a), "endpoint": f"{llm.api_base('openrouter')}/chat/completions",
+           "max_tokens": a.max_tokens, "prices_per_1M": list(price),
            "image_tokens_1080p": IMAGE_TOKENS_1080P, "budget_usd": a.budget_usd, "paid": bool(a.paid),
            "mock_latency": {"latency_s": a.mock_latency_s, "jitter_s": a.mock_jitter_s} if a.mock else None,
            "policy": {"name": "latest (one call in flight)", "min_interval_s": a.min_interval_s, "pre_s": a.pre_s,
@@ -902,6 +904,8 @@ def main(argv=None):
     r.add_argument("--mock-latency-s", type=float, default=0.0)
     r.add_argument("--mock-jitter-s", type=float, default=0.0)
     r.add_argument("--save-media", action="store_true")
+    r.add_argument("--allow-custom-base", action="store_true",
+                   help="allow $OPENROUTER_API_BASE to redirect a paid run (e.g. a local gateway shim)")
     r.set_defaults(fn=cmd_run)
     v = sub.add_parser("verify")
     v.add_argument("out")

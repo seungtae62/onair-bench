@@ -1,0 +1,74 @@
+{
+ "job": "1-20261114-02.sys-video2text.masked",
+ "chunk": 73,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 77.65,
+ "t_chunk_end": 79.65,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.0 seconds from the start: Eleven runners are set for Seoul Race 2: Blue Rose, PNS Guns, Cheongun Bisang, Super Chaser, Pureundolpung, Twotwo Magic, Honey Sky, Cheonggang Bom, Breedo Epic, Full Strike and Eclipse Soda, with jockey names not provided.\nutterance generated at 15.2 seconds from the start: They’re off, with Twotwo Magic and Cheonggang Bom prominent early, while Super Chaser trails the field.\nutterance generated at 22.3 seconds from the start: Blue Rose moves up along the rail to contest the lead.\nutterance generated at 28.4 seconds from the start: Eclipse Soda moves up on the outside to join the leading group.\nutterance generated at 42.8 seconds from the start: Eclipse Soda edges to the front on the outside, with Blue Rose and Twotwo Magic close behind.\nutterance generated at 53.7 seconds from the start: Cheonggang Bom moves into contention just behind the leading pair, as Twotwo Magic loses a little ground.\nutterance generated at 62.4 seconds from the start: Cheonggang Bom draws alongside the leaders on the outside, making it a three-way contest.\nutterance generated at 68.5 seconds from the start: Blue Rose and Cheonggang Bom pull clear together, with Eclipse Soda dropping back into third.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 2, 2026-11-14, post time 11:25.\n1300 m on dirt, left-handed track. Class 6. 11 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | BLUE ROSE | filly/mare, 3 | 54 kg | white | 6.2\n2 | PNS GUNS | filly/mare, 4 | 54 kg | yellow | 21.1\n3 | CHEONGUN BISANG | filly/mare, 3 | 54 kg | red | 76.5\n4 | SUPER CHASER | filly/mare, 3 | 54 kg | black | 65.0\n5 | PUREUNDOLPUNG | filly/mare, 2 | 53 kg | blue | 16.8\n6 | TWOTWO MAGIC | filly/mare, 3 | 54 kg | green | 31.6\n7 | HONEY SKY | filly/mare, 3 | 53 kg | brown | 12.0\n8 | CHEONGGANG BOM | filly/mare, 3 | 54 kg | pink | 2.9\n9 | BREEDO EPIC | filly/mare, 3 | 54 kg | purple | 3.0\n10 | FULL STRIKE | filly/mare, 2 | 53 kg | light blue | 12.0\n11 | ECLIPSE SODA | filly/mare, 2 | 53 kg | light blue + white stripe (pom-pom) | 14.2\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:c3acbeacbb1297523d390c3d643c5302641b67aaae77772cdf601c0892fec61d"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:467f086d27cb707450ebb68de1a56502fef603f4553c2c10c5d94fc760f9b1bd"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 72.0 to 74.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "c3acbeacbb1297523d390c3d643c5302641b67aaae77772cdf601c0892fec61d",
+   "source": "frame",
+   "chunk": 72,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-02.sys-video2text.masked/072",
+   "src_frame": 4689,
+   "t_video": 78.15
+  },
+  {
+   "sha256": "467f086d27cb707450ebb68de1a56502fef603f4553c2c10c5d94fc760f9b1bd",
+   "source": "frame",
+   "chunk": 73,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-02.sys-video2text.masked/073",
+   "src_frame": 4749,
+   "t_video": 79.15
+  }
+ ]
+}

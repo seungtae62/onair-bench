@@ -1,0 +1,74 @@
+{
+ "job": "1-20261115-11.sys-video2text.masked",
+ "chunk": 25,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 36.45,
+ "t_chunk_end": 43.45,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.4 seconds from the start: All 11 are in the gates for Seoul Race 11: Bultaoreune, Complete Step, Best Sun, Gaon Hero, Samjeong Spider, Complete Bro, Garakai, Sahara Khan, Choegang Belt, Uwa Un and Geosen Daero; the jockeys’ names are not provided.\nutterance generated at 15.6 seconds from the start: They’re off and racing, with Best Sun showing early speed as the field spreads across the track.\nutterance generated at 22.9 seconds from the start: Samjeong Spider moves up alongside Best Sun, with Uwa Un prominent on the outside.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 11, 2026-11-15, post time 17:55.\n1200 m on dirt, left-handed track. Class 4. 11 runners.\nConditions: Sunny, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | BULTAOREUNE | colt/horse, 2 | *52.5 kg | white | 35.7\n2 | COMPLETE STEP | filly/mare, 6 | 54 kg | yellow | 40.1\n3 | BEST SUN | gelding, 6 | 53.5 kg | red | 12.5\n4 | GAON HERO | gelding, 4 | *52.5 kg | black | 19.6\n5 | SAMJEONG SPIDER | colt/horse, 4 | 54.5 kg | blue | 6.6\n6 | COMPLETE BRO | gelding, 5 | 53 kg | green | 22.3\n7 | GARAKAI | colt/horse, 2 | *52.5 kg | brown | 4.5\n8 | SAHARA KHAN | colt/horse, 4 | 56.5 kg | pink | 6.1\n9 | CHOEGANG BELT | colt/horse, 3 | *52.5 kg | purple | 7.3\n10 | UWA UN | filly/mare, 3 | *52.5 kg | light blue | 13.7\n11 | GEOSEN DAERO | colt/horse, 3 | 53.5 kg | light blue + white stripe (pom-pom) | 3.6\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:4d9b73b0aeac817c83094fd37ea82d9a2a54e903103a326e4919541efcc6144f"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:d6c741a78aea75033ed72f383bd80baa5dcc56c0c77960482c06e52ec35b6d01"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 19.0 to 26.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "4d9b73b0aeac817c83094fd37ea82d9a2a54e903103a326e4919541efcc6144f",
+   "source": "frame",
+   "chunk": 22,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261115-11.sys-video2text.masked/022",
+   "src_frame": 2367,
+   "t_video": 39.45
+  },
+  {
+   "sha256": "d6c741a78aea75033ed72f383bd80baa5dcc56c0c77960482c06e52ec35b6d01",
+   "source": "frame",
+   "chunk": 25,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-11.sys-video2text.masked/025",
+   "src_frame": 2577,
+   "t_video": 42.95
+  }
+ ]
+}

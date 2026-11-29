@@ -1,0 +1,74 @@
+{
+ "job": "1-20261115-09.sys-video2text.masked",
+ "chunk": 109,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 116.55,
+ "t_chunk_end": 125.55,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.4 seconds from the start: All 11 are in the gates for Seoul Race 9: 1 Daehan Power, 2 Smart Cat, 3 The Sun Story, 4 Best Thor, 5 Geuphaeng Yeolcha, 6 Cheongsan Jilju, 7 Stunning Flatter, 8 Mujeok Hamdae, 9 Seobu Champ, 10 Eclair Power and 11 Mullebanga, with jockey names not supplied.\nutterance generated at 18.7 seconds from the start: They’re off, and The Sun Story breaks quickly to establish an early lead over Smart Cat.\nutterance generated at 25.4 seconds from the start: Cheongsan Jilju settles into third behind the leading pair.\nutterance generated at 34.3 seconds from the start: Stunning Flatter moves up on the outside to challenge Cheongsan Jilju for third.\nutterance generated at 58.8 seconds from the start: The field is beginning to stretch out, with Mullebanga among the three runners detached at the rear.\nutterance generated at 66.4 seconds from the start: Smart Cat closes the gap on The Sun Story and begins to press the leader.\nutterance generated at 88.8 seconds from the start: Stunning Flatter edges past Cheongsan Jilju into third.\nutterance generated at 98.3 seconds from the start: The Sun Story has opened up a length’s advantage over Smart Cat.\nutterance generated at 105.4 seconds from the start: Stunning Flatter is closing on Smart Cat in the battle for second as they approach the final 300 metres.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 9, 2026-11-15, post time 16:55.\n1800 m on dirt, left-handed track. Class 3. 11 runners.\nConditions: Sunny, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | DAEHAN POWER | colt/horse, 3 | *52.5 kg | white | 4.5\n2 | SMART CAT | colt/horse, 5 | 52.5 kg | yellow | 59.1\n3 | THE SUN STORY | filly/mare, 3 | *52.5 kg | red | 2.3\n4 | BEST THOR | gelding, 5 | *52.5 kg | black | 30.8\n5 | GEUPHAENG YEOLCHA | filly/mare, 4 | *52.5 kg | blue | 13.2\n6 | CHEONGSAN JILJU | colt/horse, 4 | *52.5 kg | green | 39.8\n7 | STUNNING FLATTER | gelding, 5 | *52.5 kg | brown | 13.6\n8 | MUJEOK HAMDAE | colt/horse, 3 | *52.5 kg | pink | 13.3\n9 | SEOBU CHAMP | filly/mare, 5 | 54.5 kg | purple | 7.5\n10 | ECLAIR POWER | gelding, 5 | 57.5 kg | light blue | 18.5\n11 | MULLEBANGA | gelding, 5 | *52.5 kg | light blue + white stripe (pom-pom) | 10.1\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:e34a9fb9bf8fdef9b6173eaa0771444503900088e3c9a1aefc7d4095f2f14789"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:05b0832d619ca633ec13e8cadfbc1799b3701a7adf3296fe8c3a129f43974e17"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 101.0 to 110.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "e34a9fb9bf8fdef9b6173eaa0771444503900088e3c9a1aefc7d4095f2f14789",
+   "source": "frame",
+   "chunk": 105,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261115-09.sys-video2text.masked/105",
+   "src_frame": 7233,
+   "t_video": 120.55
+  },
+  {
+   "sha256": "05b0832d619ca633ec13e8cadfbc1799b3701a7adf3296fe8c3a129f43974e17",
+   "source": "frame",
+   "chunk": 109,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-09.sys-video2text.masked/109",
+   "src_frame": 7503,
+   "t_video": 125.05
+  }
+ ]
+}

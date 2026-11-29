@@ -1,0 +1,576 @@
+{
+ "run_dir": "/Users/seungtae.moon/work/92-worktree/onair-bench/terra-vercel/results/20261129-1825-terra-b3/s1/1-20261107-10.gpt-6.1-terra.sys-writer_ungated-masked.real-measured.re-low.via-openai.p1-5.queue-2.5",
+ "created": "2026-11-29T18:55:08+0900",
+ "this_attempt_started": "2026-11-29T18:55:09+0900",
+ "finished": "2026-11-29T18:56:44+0900",
+ "status": "done",
+ "attempts": 1,
+ "model": "openai/gpt-6.1-terra",
+ "model_versions": [
+  "None",
+  "openai/gpt-6.1-terra"
+ ],
+ "providers": [
+  "None",
+  "vercel-ai-gateway"
+ ],
+ "backend": "openrouter",
+ "routing": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "provider_routing": {
+   "only": [
+    "openai"
+   ],
+   "require_parameters": true,
+   "data_collection": "deny"
+  },
+  "schema_name": "race_call",
+  "privacy": "OpenRouter -> openai only, data_collection deny (providers that may train on data excluded); zdr not requested: the provider's own retention policy applies",
+  "reasoning_effort": "low",
+  "reasoning_param": {
+   "effort": "low"
+  },
+  "reasoning_from": "--reasoning-effort",
+  "media_resolution": "provider default (not settable)",
+  "fps_control": "frames extracted locally"
+ },
+ "stream_gate": {
+  "kind": "t_available",
+  "basis": "measured",
+  "rule": "realtime dispatch at video time t (schedule start + dispatch wall) for window [a, b): readings with t_available <= t and t_video <= b not shown to an earlier call",
+  "latency_s": null,
+  "latency_from": "t_available of each row (measured)"
+ },
+ "cli_args": {
+  "cmd": "run",
+  "run_dir": "/Users/seungtae.moon/work/92-worktree/onair-bench/terra-vercel/results/20261129-1825-terra-b3/s1/1-20261107-10.gpt-6.1-terra.sys-writer_ungated-masked.real-measured.re-low.via-openai.p1-5.queue-2.5",
+  "race": "1-20261107-10",
+  "jobs": "sys:writer_ungated:masked",
+  "backend": "openrouter",
+  "model": "openai/gpt-6.1-terra",
+  "input": "frames",
+  "chunk_s": 2.5,
+  "pre_s": 2.5,
+  "post_s": 2.0,
+  "fps": 4.0,
+  "media_resolution": "high",
+  "no_odds": false,
+  "price_in": 1.0,
+  "price_out": 5.0,
+  "tiles": null,
+  "confidence": false,
+  "thinking_level": null,
+  "reasoning_effort": "low",
+  "image_tokens": null,
+  "sys_opt": null,
+  "stream": "/Users/seungtae.moon/work/92-worktree/onair-bench/terra-vercel/results/20261129-1825-terra-stream/s1/stream.jsonl",
+  "oracle_stream": false,
+  "mock": false,
+  "budget_usd": 0.5,
+  "provider_only": [
+   "openai"
+  ],
+  "zdr": false,
+  "schema_name": "race_call",
+  "clip_fps": 24.0,
+  "crf": 23,
+  "jpeg_quality": 3,
+  "max_history": 60,
+  "chunk_index": null,
+  "resume": false,
+  "realtime": "queue",
+  "vision_latency_s": null,
+  "mock_latency_s": 0.0,
+  "mock_jitter_s": 0.0,
+  "allow_custom_base": true,
+  "save_media": true
+ },
+ "argv": [
+  "/Users/seungtae.moon/work/92-worktree/onair-bench/terra-vercel/commentary/run.py",
+  "run",
+  "/Users/seungtae.moon/work/92-worktree/onair-bench/terra-vercel/results/20261129-1825-terra-b3/s1/1-20261107-10.gpt-6.1-terra.sys-writer_ungated-masked.real-measured.re-low.via-openai.p1-5.queue-2.5",
+  "--race",
+  "1-20261107-10",
+  "--backend",
+  "openrouter",
+  "--jobs",
+  "sys:writer_ungated:masked",
+  "--realtime",
+  "queue",
+  "--chunk-s",
+  "2.5",
+  "--budget-usd",
+  "0.5000",
+  "--model",
+  "openai/gpt-6.1-terra",
+  "--price-in",
+  "1.0",
+  "--price-out",
+  "5.0",
+  "--reasoning-effort",
+  "low",
+  "--stream",
+  "/Users/seungtae.moon/work/92-worktree/onair-bench/terra-vercel/results/20261129-1825-terra-stream/s1/stream.jsonl",
+  "--provider-only",
+  "openai",
+  "--allow-custom-base"
+ ],
+ "in_flight": null,
+ "totals": {
+  "calls": 37,
+  "lines": 22,
+  "cost_usd": 0.019502,
+  "calls_cost_usd": 0.019502,
+  "maybe_billed_cost_usd": 0,
+  "maybe_billed_requests": 0,
+  "preflight_cost_usd": 0.0,
+  "tokens": {
+   "prompt_token_count": 14490,
+   "candidates_token_count": 358,
+   "thoughts_token_count": 293
+  },
+  "latency_s": {
+   "p50": 0.001,
+   "p90": 2.013,
+   "max": 3.762
+  }
+ },
+ "source": {
+  "video_id": "z1qqI3j7hKo",
+  "path": "/Users/seungtae.moon/work/00-personal/onair-bench/data/raw/video/mp4/z1qqI3j7hKo.mp4",
+  "sha256": null,
+  "bytes": null,
+  "probe": null,
+  "alignment": {
+   "video_id": "z1qqI3j7hKo",
+   "n_frames": "248",
+   "n_valid": "179",
+   "n_running": "169",
+   "n_inlier": "169",
+   "start_offset_s": "5.35",
+   "offset_mad_s": "0.0",
+   "offset_p10_s": "5.35",
+   "offset_p90_s": "5.35",
+   "offset_med_share": "0.982",
+   "clock_first_t": "5.75",
+   "clock_last_t": "92.25",
+   "clock_last": "86.9",
+   "clock_max": "86.9",
+   "clock_final": "87.1",
+   "clock_final_t": "92.75",
+   "note": ""
+  }
+ },
+ "code_sha256": {
+  "claims/extract.py": "4d6a31e78a206d9321b80c3294a6801264fd31b3d6bb4821e8e79f1092d87680",
+  "claims/names.py": "38d4f4c097027395fdcf35e8d1262f960edf4a641ec4d8199b17fef01d7c1944",
+  "llm.py": "bae52b85f137d6c36149b0ea013a1837aaa157da385623f836a9ea91b980d7ab",
+  "order_stream.py": "004a8cbce8b6af0189935e4a0cc3baddcfddcfb674dcbca9042f1e932c43a63f",
+  "prompt.py": "3594e7264ee7bdfbc9b438b801ca93e01c0d918144dabc005370a15c74389a4a",
+  "prompts/context.txt": "c5606125723c83342e06f1e8957edd056f9912174b4502d67c1cc7edbcddcd01",
+  "prompts/system_hybrid.txt": "14f9c9486856270751aee8ea662f7fe331ce883fcb7ac6b3c2a308af916e8e18",
+  "prompts/system_pipeline.txt": "0e10a78d7e354d4b537fc9e913ebaed05c65b59664f6352eb2a6ca349a89c4fd",
+  "prompts/system_vlm.txt": "52afa3ec64598c0641fd7941bfbd928ceda321669ec2537896e2828068bc1a16",
+  "prompts/systems/agentic_context.txt": "c5606125723c83342e06f1e8957edd056f9912174b4502d67c1cc7edbcddcd01",
+  "prompts/systems/agentic_system.txt": "781c09b94d747e2f6fe326f547bcf748955a499e1ac66edfc233fe13b8b31eba",
+  "prompts/systems/agentic_turn.txt": "6de9a52fddc802b5445f80540bc89616b42ff75ff6fc6f05a7af332ceee84b26",
+  "prompts/systems/confirmed_sheets.txt": "2c756de8efa7e942e18c852d2687958858b98658edb9eec1c0aeac81383d47cc",
+  "prompts/systems/verifier_retry.txt": "4ddbe9aa7d6e2add9726ab0e2b9a63f3ff4ae7259d20d77804ee75fe247fc489",
+  "prompts/systems/verifier_vocab.txt": "0b8176abe3c513a85d940b5d865fc21e8fd71f50cec5d6d10b582b934e286f06",
+  "prompts/systems/video2text_SOURCE.txt": "1ef609a2980087a1e9641488c57ab3af18aca1c9f60502e26e06827400c16ecf",
+  "prompts/systems/video2text_feedback.txt": "877a6443f76ec56611f94ad2c6e89b0204bb30c23f39a4af22257d761e8e4689",
+  "prompts/systems/video2text_force.txt": "daa2e6c1894b3714165a078e12d65ad99582810805d3d3bfa779b477da507521",
+  "prompts/systems/video2text_init.txt": "c623a172a60c2fb4991a7c548bdc0fb33caf9870f9324223b841ac0e2e0d53ba",
+  "prompts/systems/video2text_turn.txt": "5b9270bae8f4ab670cb0754376f5124465ca6b325c443254863f55005a7d76f5",
+  "prompts/systems/writer_context.txt": "c5606125723c83342e06f1e8957edd056f9912174b4502d67c1cc7edbcddcd01",
+  "prompts/systems/writer_system.txt": "6f357d6fd2279a549d97cdb33678b4184bd968640d8a09d617005386af349bd7",
+  "prompts/systems/writer_turn.txt": "b7b1d6c554f4b174573f46eac55470463dd995bdc1c5522ed91e9998e95b3ebb",
+  "prompts/turn_hybrid.txt": "20b61ab4e43fa388f44ec932cd10ba70db12001adb1e6bea32975627f1aea0d6",
+  "prompts/turn_pipeline.txt": "73c8a8b2316047088f8287185bc4ed2004a15d39b5eaa4fac55adcd2aacb34e3",
+  "prompts/turn_pipeline_confidence.txt": "7730738393db21893a7650ffb0ded79e327b3df7be4754e0b3c1608fc81c1fc2",
+  "prompts/turn_tiles.txt": "b1790e4d3ea9f0a5cc8e5db396dd71348ec660299f91883bec0d862b180a82fb",
+  "prompts/turn_vlm.txt": "fb8744198ea13d56a9e17020eb6221e72de26fbdb0dcb98e6f9d74fa7f7083bd",
+  "prompts/turn_vlm_confidence.txt": "98998ea043d8a52d5b9a5793a10ecfdabf11c16c7d53c17b97f9d34e8778a28c",
+  "prompts/turn_vlm_frames.txt": "7894737da42e4732c8dda51d45d3711bfbc735611b99e80d2d15817385a86fed",
+  "prompts/turn_vlm_frames_confidence.txt": "e435124404bc47d54bdc14b60229c9f8f8f4116084797a1ae2416bbe38ba401d",
+  "pyproject.toml": "4e74d3a6c2f148d1e44b8bd6dd834390983971580619a8ae0101516a8da786d2",
+  "racecard.py": "76e8a1c12385200040eda857d8432e38941e411153bf1043225d38e0516a5d78",
+  "realtime.py": "e41644840f647aef16d1b35774641e5f5e3cf1074fbc27047fa7f21bf45117b5",
+  "realtime_matrix.py": "386bbba13afccbe67afb836c1481e6796a2b3bd4d9e57341db6a8a592cacd667",
+  "repro.py": "795a28f3d3981a1302fe56488b32491b9b8247f2b70c6c81c39bf17242a0f106",
+  "run.py": "78509d50d76d57bc8afc91729ee3ae07d946ef7a85f79596d00232fbf2eefe05",
+  "systems/__init__.py": "4e44cc2029586958346f012f723c6cec288dd338278e41fd208919db179ff2a6",
+  "systems/agentic_vlm.py": "97ff9f9624bed97437ac4b6f309e47f58fb5b7e7c27960abb5e737739a1cc756",
+  "systems/base.py": "090c93bb90ea954fb9418a666c94a94f092548ecc36ce2d31626f382a623bff6",
+  "systems/fallback.py": "f6914d5a1efe7229741a8d3d3ca78e7481811e7933dd208f1fdec7cd3b74d281",
+  "systems/floor_colour.py": "36ae60c9e8a598c2c48e58f6b55195cbf5dd2890d1dcef3e9d722b3c36b97bdf",
+  "systems/oracle_template.py": "aea349bb8b755a64eee460750c471a052c4571694cca9813983f679aea2ed48c",
+  "systems/team_template.py": "7dc2543a1e22c7368b7c4773c86a1d3375849fb47f69cabb8faac218c362e985",
+  "systems/verifier_gated.py": "32dc719635a1179a1a7b6ad8ea643be799fe6ad24d2d31ca710b0bda59369be9",
+  "systems/video2text.py": "46341b4c817b8dfaade1c13ec0a96554c09c4a8cb9916818965c767ea4aa61a4",
+  "systems/writer_ungated.py": "3deec23109aacaad8cf93a578f5759788d02144bd8ae5118589f8627939bfe4e",
+  "uv.lock": "9f86a0cb79addc25700f100baea0be698e9ea3e7a8dd90d089731b5d80d0ab8b",
+  "video.py": "e24c6eccc27fbf8c9b49ec69bce65a5a1f020899d513cf39fe8f3de092386d92"
+ },
+ "nondeterminism": "Model replies are not regenerable bit-exactly: no temperature, top_p or seed is sent, and Gemini 3.x models served on Vertex / the Gemini API ignore sampling parameters, so re-sending the saved requests can return different text. Everything downstream of the saved raw responses (commentary lines, claims, scores) is deterministic and is re-derived by `run.py verify`. Media are bit-exact: stills are re-cut from the source MP4 with the recorded ffmpeg build and compared by sha256.",
+ "realtime_note": "Realtime timings (dispatch / response wall, latency, queue wait, lag) were measured on this machine's monotonic clock and cannot be re-derived: verify checks that they are consistent with each other and that the dispatches followed the policy; a rerun gives different lags. The OpenRouter backend opens a new HTTPS connection per call (urllib, no keep-alive), so latency includes connect and TLS setup; calls with attempts > 1 are listed in retried_calls.",
+ "verify": "cd /Users/seungtae.moon/work/92-worktree/onair-bench/terra-vercel/commentary && uv run python -I run.py verify /Users/seungtae.moon/work/92-worktree/onair-bench/terra-vercel/results/20261129-1825-terra-b3/s1/1-20261107-10.gpt-6.1-terra.sys-writer_ungated-masked.real-measured.re-low.via-openai.p1-5.queue-2.5",
+ "files": {
+  "1-20261107-10.order-stream.jsonl": {
+   "sha256": "fc1fdf7f670f09e350854b64094308fe302669c68b2d5441ad89561e069671df",
+   "bytes": 11296
+  },
+  "1-20261107-10.sys-writer_ungated.masked.jsonl": {
+   "sha256": "518a0f1eec9214464a0cc4e3ca97380b39516d9215ba4681cfe53e209022ed3a",
+   "bytes": 11559
+  },
+  "calls/1-20261107-10.sys-writer_ungated.masked.jsonl": {
+   "sha256": "fc616069316b952532bbe2fb6954c417c898aaee7b6a4efd7a43ffd5ce52cf40",
+   "bytes": 89289
+  },
+  "code/SHA256SUMS": {
+   "sha256": "b86a37693628899c12f45a6f809ab5cc0251e56af3bc7e38c12ac175face3fe6",
+   "bytes": 4447
+  },
+  "code/claims/extract.py": {
+   "sha256": "4d6a31e78a206d9321b80c3294a6801264fd31b3d6bb4821e8e79f1092d87680",
+   "bytes": 72359
+  },
+  "code/claims/names.py": {
+   "sha256": "38d4f4c097027395fdcf35e8d1262f960edf4a641ec4d8199b17fef01d7c1944",
+   "bytes": 14043
+  },
+  "code/llm.py": {
+   "sha256": "bae52b85f137d6c36149b0ea013a1837aaa157da385623f836a9ea91b980d7ab",
+   "bytes": 42152
+  },
+  "code/order_stream.py": {
+   "sha256": "004a8cbce8b6af0189935e4a0cc3baddcfddcfb674dcbca9042f1e932c43a63f",
+   "bytes": 53452
+  },
+  "code/prompt.py": {
+   "sha256": "3594e7264ee7bdfbc9b438b801ca93e01c0d918144dabc005370a15c74389a4a",
+   "bytes": 5733
+  },
+  "code/prompts/context.txt": {
+   "sha256": "c5606125723c83342e06f1e8957edd056f9912174b4502d67c1cc7edbcddcd01",
+   "bytes": 86
+  },
+  "code/prompts/system_hybrid.txt": {
+   "sha256": "14f9c9486856270751aee8ea662f7fe331ce883fcb7ac6b3c2a308af916e8e18",
+   "bytes": 687
+  },
+  "code/prompts/system_pipeline.txt": {
+   "sha256": "0e10a78d7e354d4b537fc9e913ebaed05c65b59664f6352eb2a6ca349a89c4fd",
+   "bytes": 1482
+  },
+  "code/prompts/system_vlm.txt": {
+   "sha256": "52afa3ec64598c0641fd7941bfbd928ceda321669ec2537896e2828068bc1a16",
+   "bytes": 1109
+  },
+  "code/prompts/systems/agentic_context.txt": {
+   "sha256": "c5606125723c83342e06f1e8957edd056f9912174b4502d67c1cc7edbcddcd01",
+   "bytes": 86
+  },
+  "code/prompts/systems/agentic_system.txt": {
+   "sha256": "781c09b94d747e2f6fe326f547bcf748955a499e1ac66edfc233fe13b8b31eba",
+   "bytes": 1543
+  },
+  "code/prompts/systems/agentic_turn.txt": {
+   "sha256": "6de9a52fddc802b5445f80540bc89616b42ff75ff6fc6f05a7af332ceee84b26",
+   "bytes": 427
+  },
+  "code/prompts/systems/confirmed_sheets.txt": {
+   "sha256": "2c756de8efa7e942e18c852d2687958858b98658edb9eec1c0aeac81383d47cc",
+   "bytes": 571605
+  },
+  "code/prompts/systems/verifier_retry.txt": {
+   "sha256": "4ddbe9aa7d6e2add9726ab0e2b9a63f3ff4ae7259d20d77804ee75fe247fc489",
+   "bytes": 115
+  },
+  "code/prompts/systems/verifier_vocab.txt": {
+   "sha256": "0b8176abe3c513a85d940b5d865fc21e8fd71f50cec5d6d10b582b934e286f06",
+   "bytes": 104014
+  },
+  "code/prompts/systems/video2text_SOURCE.txt": {
+   "sha256": "1ef609a2980087a1e9641488c57ab3af18aca1c9f60502e26e06827400c16ecf",
+   "bytes": 2316
+  },
+  "code/prompts/systems/video2text_feedback.txt": {
+   "sha256": "877a6443f76ec56611f94ad2c6e89b0204bb30c23f39a4af22257d761e8e4689",
+   "bytes": 706
+  },
+  "code/prompts/systems/video2text_force.txt": {
+   "sha256": "daa2e6c1894b3714165a078e12d65ad99582810805d3d3bfa779b477da507521",
+   "bytes": 559
+  },
+  "code/prompts/systems/video2text_init.txt": {
+   "sha256": "c623a172a60c2fb4991a7c548bdc0fb33caf9870f9324223b841ac0e2e0d53ba",
+   "bytes": 434
+  },
+  "code/prompts/systems/video2text_turn.txt": {
+   "sha256": "5b9270bae8f4ab670cb0754376f5124465ca6b325c443254863f55005a7d76f5",
+   "bytes": 151
+  },
+  "code/prompts/systems/writer_context.txt": {
+   "sha256": "c5606125723c83342e06f1e8957edd056f9912174b4502d67c1cc7edbcddcd01",
+   "bytes": 86
+  },
+  "code/prompts/systems/writer_system.txt": {
+   "sha256": "6f357d6fd2279a549d97cdb33678b4184bd968640d8a09d617005386af349bd7",
+   "bytes": 1116
+  },
+  "code/prompts/systems/writer_turn.txt": {
+   "sha256": "b7b1d6c554f4b174573f46eac55470463dd995bdc1c5522ed91e9998e95b3ebb",
+   "bytes": 131
+  },
+  "code/prompts/turn_hybrid.txt": {
+   "sha256": "20b61ab4e43fa388f44ec932cd10ba70db12001adb1e6bea32975627f1aea0d6",
+   "bytes": 70
+  },
+  "code/prompts/turn_pipeline.txt": {
+   "sha256": "73c8a8b2316047088f8287185bc4ed2004a15d39b5eaa4fac55adcd2aacb34e3",
+   "bytes": 186
+  },
+  "code/prompts/turn_pipeline_confidence.txt": {
+   "sha256": "7730738393db21893a7650ffb0ded79e327b3df7be4754e0b3c1608fc81c1fc2",
+   "bytes": 350
+  },
+  "code/prompts/turn_tiles.txt": {
+   "sha256": "b1790e4d3ea9f0a5cc8e5db396dd71348ec660299f91883bec0d862b180a82fb",
+   "bytes": 116
+  },
+  "code/prompts/turn_vlm.txt": {
+   "sha256": "fb8744198ea13d56a9e17020eb6221e72de26fbdb0dcb98e6f9d74fa7f7083bd",
+   "bytes": 180
+  },
+  "code/prompts/turn_vlm_confidence.txt": {
+   "sha256": "98998ea043d8a52d5b9a5793a10ecfdabf11c16c7d53c17b97f9d34e8778a28c",
+   "bytes": 344
+  },
+  "code/prompts/turn_vlm_frames.txt": {
+   "sha256": "7894737da42e4732c8dda51d45d3711bfbc735611b99e80d2d15817385a86fed",
+   "bytes": 241
+  },
+  "code/prompts/turn_vlm_frames_confidence.txt": {
+   "sha256": "e435124404bc47d54bdc14b60229c9f8f8f4116084797a1ae2416bbe38ba401d",
+   "bytes": 405
+  },
+  "code/pyproject.toml": {
+   "sha256": "4e74d3a6c2f148d1e44b8bd6dd834390983971580619a8ae0101516a8da786d2",
+   "bytes": 334
+  },
+  "code/racecard.py": {
+   "sha256": "76e8a1c12385200040eda857d8432e38941e411153bf1043225d38e0516a5d78",
+   "bytes": 4317
+  },
+  "code/realtime.py": {
+   "sha256": "e41644840f647aef16d1b35774641e5f5e3cf1074fbc27047fa7f21bf45117b5",
+   "bytes": 13206
+  },
+  "code/realtime_matrix.py": {
+   "sha256": "386bbba13afccbe67afb836c1481e6796a2b3bd4d9e57341db6a8a592cacd667",
+   "bytes": 23931
+  },
+  "code/repro.py": {
+   "sha256": "795a28f3d3981a1302fe56488b32491b9b8247f2b70c6c81c39bf17242a0f106",
+   "bytes": 4042
+  },
+  "code/run.py": {
+   "sha256": "78509d50d76d57bc8afc91729ee3ae07d946ef7a85f79596d00232fbf2eefe05",
+   "bytes": 179369
+  },
+  "code/systems/__init__.py": {
+   "sha256": "4e44cc2029586958346f012f723c6cec288dd338278e41fd208919db179ff2a6",
+   "bytes": 956
+  },
+  "code/systems/agentic_vlm.py": {
+   "sha256": "97ff9f9624bed97437ac4b6f309e47f58fb5b7e7c27960abb5e737739a1cc756",
+   "bytes": 21835
+  },
+  "code/systems/base.py": {
+   "sha256": "090c93bb90ea954fb9418a666c94a94f092548ecc36ce2d31626f382a623bff6",
+   "bytes": 19582
+  },
+  "code/systems/fallback.py": {
+   "sha256": "f6914d5a1efe7229741a8d3d3ca78e7481811e7933dd208f1fdec7cd3b74d281",
+   "bytes": 27359
+  },
+  "code/systems/floor_colour.py": {
+   "sha256": "36ae60c9e8a598c2c48e58f6b55195cbf5dd2890d1dcef3e9d722b3c36b97bdf",
+   "bytes": 2953
+  },
+  "code/systems/oracle_template.py": {
+   "sha256": "aea349bb8b755a64eee460750c471a052c4571694cca9813983f679aea2ed48c",
+   "bytes": 3139
+  },
+  "code/systems/team_template.py": {
+   "sha256": "7dc2543a1e22c7368b7c4773c86a1d3375849fb47f69cabb8faac218c362e985",
+   "bytes": 5797
+  },
+  "code/systems/verifier_gated.py": {
+   "sha256": "32dc719635a1179a1a7b6ad8ea643be799fe6ad24d2d31ca710b0bda59369be9",
+   "bytes": 23485
+  },
+  "code/systems/video2text.py": {
+   "sha256": "46341b4c817b8dfaade1c13ec0a96554c09c4a8cb9916818965c767ea4aa61a4",
+   "bytes": 11515
+  },
+  "code/systems/writer_ungated.py": {
+   "sha256": "3deec23109aacaad8cf93a578f5759788d02144bd8ae5118589f8627939bfe4e",
+   "bytes": 19300
+  },
+  "code/uv.lock": {
+   "sha256": "9f86a0cb79addc25700f100baea0be698e9ea3e7a8dd90d089731b5d80d0ab8b",
+   "bytes": 127326
+  },
+  "code/video.py": {
+   "sha256": "e24c6eccc27fbf8c9b49ec69bce65a5a1f020899d513cf39fe8f3de092386d92",
+   "bytes": 10252
+  },
+  "command.txt": {
+   "sha256": "14f7bdfbc1f8158cf3ed18e3d91cbdb1bb1bf383323589d5fead5c20d7706b46",
+   "bytes": 755
+  },
+  "config.json": {
+   "sha256": "c76bd7e8ad4df13aab0b4d71dbf9ac4ef01c411bbf9d3a90de040deeb8492857",
+   "bytes": 5441
+  },
+  "env.txt": {
+   "sha256": "b919ad5b059a5c6b7ddabb8571749ee9cdffbeff6336afa42a6a3f195686afa8",
+   "bytes": 769
+  },
+  "metrics.json": {
+   "sha256": "7fc1cbb27604941ec54a0b31222d22a8a34fc7ef7a1b5eb1b927f5d5ec1efc1b",
+   "bytes": 4203
+  },
+  "requests/1-20261107-10.sys-writer_ungated.masked/002.x0.r0.json": {
+   "sha256": "b5dd9340bd24bfce6732e6e68b60a6c56e400eb0190850334b6812bb2a3ca019",
+   "bytes": 3409
+  },
+  "requests/1-20261107-10.sys-writer_ungated.masked/005.x0.r0.json": {
+   "sha256": "5c01360909f6cd291fbdaedd3ba0f310318fd85793282c8bdc74e848a94c2039",
+   "bytes": 3705
+  },
+  "requests/1-20261107-10.sys-writer_ungated.masked/009.x0.r0.json": {
+   "sha256": "7b7522f007d334e14a2d916d31cba938d16fce1bf7815a41626da535d19ca3f9",
+   "bytes": 3807
+  },
+  "requests/1-20261107-10.sys-writer_ungated.masked/012.x0.r0.json": {
+   "sha256": "0cf068edad9ef3a8b44c3dadde0bebdc1fc716c4d862cfa8cc668f1b2612ee6a",
+   "bytes": 4123
+  },
+  "requests/1-20261107-10.sys-writer_ungated.masked/014.x0.r0.json": {
+   "sha256": "5b9078fcea147e7c944d62250507a7892ded3236d177ee1ed3993f3c4fdd6453",
+   "bytes": 3937
+  },
+  "requests/1-20261107-10.sys-writer_ungated.masked/017.x0.r0.json": {
+   "sha256": "65feb85189d5fc13a0bb06a3c50a5ebe52d02b043406062ff263fd9740cfd142",
+   "bytes": 4031
+  },
+  "requests/1-20261107-10.sys-writer_ungated.masked/019.x0.r0.json": {
+   "sha256": "84c0a59e1f6518e85542fcd418a46ef016123eb9b5262b0f97e6aac2164bd5f5",
+   "bytes": 4084
+  },
+  "requests/1-20261107-10.sys-writer_ungated.masked/021.x0.r0.json": {
+   "sha256": "142b52f216f0977c2b6e1e8e95776573c86048d120037eca483ab95cc5421691",
+   "bytes": 4050
+  },
+  "requests/1-20261107-10.sys-writer_ungated.masked/022.x0.r0.json": {
+   "sha256": "e97b3347e670c797b62b957f01000eca968865139e38145ab027fdb5a8696eb7",
+   "bytes": 4039
+  },
+  "requests/1-20261107-10.sys-writer_ungated.masked/025.x0.r0.json": {
+   "sha256": "101d0d7da61a77f0fb99cf95da2385f4f3795e6ef88f166b03d569aadb1ecdbd",
+   "bytes": 4154
+  },
+  "requests/1-20261107-10.sys-writer_ungated.masked/028.x0.r0.json": {
+   "sha256": "46cc1ab6e4215ce2ac94e31cb47df869df5d36dfe36762a3032e4e9837dc3f55",
+   "bytes": 4157
+  },
+  "requests/1-20261107-10.sys-writer_ungated.masked/032.x0.r0.json": {
+   "sha256": "05f2a72606bf36d22e64b65c65f16c837c046e8b1ea1c411338434e1059739ac",
+   "bytes": 4185
+  },
+  "requests/1-20261107-10.sys-writer_ungated.masked/033.x0.r0.json": {
+   "sha256": "c8790ef246a410a6f920a1b2ee4cb0d53f8097f0c435a03574832af28aeafd9a",
+   "bytes": 4102
+  },
+  "requests/1-20261107-10.sys-writer_ungated.masked/034.x0.r0.json": {
+   "sha256": "61a8ab07fa37a7bb619bc2c6c18e02c85fa63bcbd3f68759b77e823a0d517708",
+   "bytes": 4102
+  },
+  "requests/1-20261107-10.sys-writer_ungated.masked/036.x0.r0.json": {
+   "sha256": "07476d3fff12acdb09dd6f1b86d4783e187e8cdb5b1a87478cc677f39217d13b",
+   "bytes": 4179
+  },
+  "responses/1-20261107-10.sys-writer_ungated.masked/002.x0.r0.json": {
+   "sha256": "90eb8ec084aafded789847454e2e26d90d174b2385746d81e0e1bec2bdc674e5",
+   "bytes": 2211
+  },
+  "responses/1-20261107-10.sys-writer_ungated.masked/005.x0.r0.json": {
+   "sha256": "dee4b4f0f05d550e3548b7dae58eed47a3621e440e9f7e69e97bc35247c8973b",
+   "bytes": 2266
+  },
+  "responses/1-20261107-10.sys-writer_ungated.masked/009.x0.r0.json": {
+   "sha256": "e2525e4a2f50a518e7e27bfdb4095463ce613d2fcb61a4314eb9d2ae6ffa4426",
+   "bytes": 2253
+  },
+  "responses/1-20261107-10.sys-writer_ungated.masked/012.x0.r0.json": {
+   "sha256": "39feec4955ee7de9f1d03ad5384b607586d425db333d3ac7010fe77c923547be",
+   "bytes": 5232
+  },
+  "responses/1-20261107-10.sys-writer_ungated.masked/014.x0.r0.json": {
+   "sha256": "421d7545e86b1e452237eaa04994618bba3fa58528383b12aa527879c9180de1",
+   "bytes": 5410
+  },
+  "responses/1-20261107-10.sys-writer_ungated.masked/017.x0.r0.json": {
+   "sha256": "bf5aaad85ef0f3f4423d0c63a5a4c0640648a9eba75dd451dba5978d3e872421",
+   "bytes": 2272
+  },
+  "responses/1-20261107-10.sys-writer_ungated.masked/019.x0.r0.json": {
+   "sha256": "ed7c0c856678a844a2dc4423de227ea20a50e928f9ff764b70d0de42aab8025e",
+   "bytes": 5363
+  },
+  "responses/1-20261107-10.sys-writer_ungated.masked/021.x0.r0.json": {
+   "sha256": "cf460664227221335bdf854ae6d522a261bd63e4ccc41051bf1a5aedb0d50759",
+   "bytes": 5192
+  },
+  "responses/1-20261107-10.sys-writer_ungated.masked/022.x0.r0.json": {
+   "sha256": "852edd62adfb1c52b262689f4ba1e09420fcde304690aa904b20a42d9f13c8d6",
+   "bytes": 5127
+  },
+  "responses/1-20261107-10.sys-writer_ungated.masked/025.x0.r0.json": {
+   "sha256": "860a45d972549535a406bdbaa9e4a4a36afbd4e23b4e93791f0ceca2a091dea7",
+   "bytes": 5290
+  },
+  "responses/1-20261107-10.sys-writer_ungated.masked/028.x0.r0.json": {
+   "sha256": "f8cc3ce3950b332a1612c95ba75fd794df1ff0c82ee96f8b82a0ec4dd349ca71",
+   "bytes": 6669
+  },
+  "responses/1-20261107-10.sys-writer_ungated.masked/032.x0.r0.json": {
+   "sha256": "3509fc0ea2f1d61a70fd5778d57a4c256ffb51cfe64a153299b7ff8b6299ab0e",
+   "bytes": 6464
+  },
+  "responses/1-20261107-10.sys-writer_ungated.masked/033.x0.r0.json": {
+   "sha256": "ad013baad13986fcf0de679f50bacc3f625e7b8a7343de0559d23083e31d7ccc",
+   "bytes": 5177
+  },
+  "responses/1-20261107-10.sys-writer_ungated.masked/034.x0.r0.json": {
+   "sha256": "ac511d8b864905c405c390a5c94606c9803089ecd1cd114d1d5ff69e16ce12a8",
+   "bytes": 5153
+  },
+  "responses/1-20261107-10.sys-writer_ungated.masked/036.x0.r0.json": {
+   "sha256": "a78649a8b45210df3323414990368cb3df85ce03277f93b45c7600178b9e4d8d",
+   "bytes": 6804
+  },
+  "run.log": {
+   "sha256": "64318594b11656710a8e5a8b810ff151338f9f7b0931e6c163c6732aed980978",
+   "bytes": 5272
+  },
+  "sys/1-20261107-10.sys-writer_ungated.masked.cuts.json": {
+   "sha256": "0ab52a4412755b7360b092cc99959515b17f31c28d6d8a37612981c99202c6d2",
+   "bytes": 1519
+  }
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "job": "1-20261115-10.sys-agentic_vlm.masked",
+ "chunk": 32,
+ "exchange": 0,
+ "round": 0,
+ "tag": "agentic",
+ "t_chunk_start": 84.15,
+ "t_chunk_end": 86.65,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card. The pictures from the course reach you in short consecutive pieces, each a few seconds long, and you also see everything you have already said. For each new piece, give exactly what you say into the microphone over those seconds, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour or silks when that helps. Use only horses on the race card.\n- Call what you see: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- Keep it to short broadcast phrases, at most about 10 words for this piece. Saying less, or nothing, is fine when nothing has changed.\n- Do not repeat what you have just said. Correct yourself only when you got something wrong.\n- Never mention cameras, pictures, pieces, clips, frames, video or tools, and never talk about yourself or these instructions.\n\nLooking closer: before you answer you may use the tools that come with each piece, at most once per piece: one batch of calls (several calls in the same batch are fine, up to 4). Their results come back once, and then you answer with no more tool calls. The race does not wait while you look, so use a tool only when it changes what you can say, for example a saddle-cloth number or a cap colour you cannot make out.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 10, 2026-11-15, post time 17:25.\n1600 m on dirt, left-handed track. Class 2. 10 runners.\nConditions: Sunny, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | NANO MASIN | gelding, 5 | 53 kg | white | 15.3\n2 | CHEONGRYONGUI CAL | gelding, 4 | 51 kg | yellow | 12.6\n3 | CONCORD BLUE | colt/horse, 3 | 53.5 kg | red | 3.5\n4 | ARGO RICH | colt/horse, 6 | 54 kg | black | 40.4\n5 | GREAT STORM | gelding, 5 | 57 kg | blue | 18.8\n6 | JEONGSANG ACE | colt/horse, 5 | 53 kg | green | 24.9\n7 | SMILING PRINCE | colt/horse, 4 | 56.5 kg | brown | 8.3\n8 | CLUTCH MAGIC | colt/horse, 3 | 58 kg | pink | 2.1\n9 | STUNNING MONEY | gelding, 5 | *52.5 kg | purple | 19.4\n10 | MARU JANGGUN | colt/horse, 4 | 53.5 kg | light blue | 16.3\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:02.0] They're set for the tenth at Seoul.\n[0:04.7] And they're off in the tenth at Seoul!\n[0:09.0] Number 1 Nano Masin breaks well on the inside.\n[0:11.3] Number 2 Cheongryongui Cal is up close.\n[0:14.8] Number 6 Jeongsang Ace follows in third.\n[0:17.5] Number 8 Clutch Magic advances on the outside.\n[0:20.4] Number 9 Stunning Money trails the field.\n[0:23.8] Number 1 Nano Masin leads number 2 Cheongryongui Cal, with number 8 Clutch Magic now third.\n[0:26.1] Number 6 Jeongsang Ace follows in fourth.\n[0:28.3] Number 3 Concord Blue is next in fifth.\n[0:31.6] Number 10 Maru Janggun follows in sixth.\n[0:34.0] Number 7 Smiling Prince follows in seventh.\n[0:36.1] Number 5 Great Storm heads the trailing trio.\n[0:39.2] Number 4 Argo Rich is second last.\n[0:43.4] Number 1 Nano Masin holds a narrow lead.\n[0:46.3] Number 2 Cheongryongui Cal tracks the leader, with number 8 Clutch Magic wider out.\n[0:48.8] Number 3 Concord Blue sits just behind the leaders.\n[0:52.8] Number 6 Jeongsang Ace saves ground on the rail.\n[0:57.3] A gap opens back to number 5 Great Storm, with two runners behind him.\n[0:59.6] Number 8 Clutch Magic presses on the outside.\n[1:02.1] Number 1 Nano Masin leads them around the bend.\n[1:05.5] Nano Masin opens up a gap on the field.\n[1:08.8] Correction, number 8 Clutch Magic is right alongside number 1 Nano Masin, with number 2 Cheongryongui Cal close behind.\n[1:12.0] Number 10 Maru Janggun swings wide behind them.\n[1:15.1] Number 1 Nano Masin edges clear into the straight.\n[1:18.4] Number 8 Clutch Magic pursues, with a gap back to number 2 Cheongryongui Cal.\n[1:22.4] Number 3 Concord Blue is chasing on the outside.\n"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:26b02c69b482b1c73195b4a8c43210972212be2e809550764cefa0efd1089cd7"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:04c646d1b2ac123a9d9de81c43af1d5f086a88d306f4a6267ff27a968eda97a1"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:53630571ce361c561fbd7da7623a0b12b4785a3499ecacb450040d8ca1ebb1e3"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The next piece is above as 3 pictures in time order, numbered 0 to 2 (race times 1:18.0, 1:18.5, 1:19.5): race time 1:17.5 to 1:20.0 (2.5 seconds; negative = before the start).\nReturn JSON {\"commentary\": \"...\", \"confidence\": c} with what you say over it, or \"\" to stay silent; c is a number from 0 to 1: how sure you are that every horse named and every position stated in your words is right (1 if they state no position).\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       },
+       "confidence": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "commentary",
+       "confidence"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "crop_zoom",
+      "description": "Zoom into a region of one picture: returns that region enlarged 2x. Use it to read saddle-cloth numbers, caps or silks.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "frame_index": {
+         "type": "integer",
+         "description": "picture number as shown, 0 = oldest"
+        },
+        "box": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 4,
+         "maxItems": 4,
+         "description": "[x0, y0, x1, y1] as fractions of the picture width and height (0 to 1, top-left origin); each side 0.02 to 0.5"
+        }
+       },
+       "required": [
+        "frame_index",
+        "box"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "get_race_card",
+      "description": "The race card: runners with saddle number, name, cap colour and win odds.",
+      "parameters": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "tool_choice": "auto",
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "26b02c69b482b1c73195b4a8c43210972212be2e809550764cefa0efd1089cd7",
+   "source": "frame",
+   "chunk": 32,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-10.sys-agentic_vlm.masked/032",
+   "src_frame": 5079,
+   "t_video": 84.65
+  },
+  {
+   "sha256": "04c646d1b2ac123a9d9de81c43af1d5f086a88d306f4a6267ff27a968eda97a1",
+   "source": "frame",
+   "chunk": 32,
+   "file": "f_003.jpg",
+   "dir": "media/1-20261115-10.sys-agentic_vlm.masked/032",
+   "src_frame": 5109,
+   "t_video": 85.15
+  },
+  {
+   "sha256": "53630571ce361c561fbd7da7623a0b12b4785a3499ecacb450040d8ca1ebb1e3",
+   "source": "frame",
+   "chunk": 32,
+   "file": "f_005.jpg",
+   "dir": "media/1-20261115-10.sys-agentic_vlm.masked/032",
+   "src_frame": 5169,
+   "t_video": 86.15
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "job": "1-20261107-01.sys-video2text.masked",
+ "chunk": 65,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 75.75,
+ "t_chunk_end": 84.25,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 3.6 seconds from the start: Nine runners are set for Seoul Race 1: Ghost Wind, Haksan Wind, Saranggwa Jinsil, Haengun Star, Wild Caviar, Danaeun Queen, Silver Wave, Raon The Sky and Golden Rising, with jockey names not provided.\nutterance generated at 14.3 seconds from the start: They’re off, and Silver Wave moves into an early lead as the rest of the field bunches up behind.\nutterance generated at 21.7 seconds from the start: Raon The Sky closes on Silver Wave, while two runners have dropped several lengths behind the main group.\nutterance generated at 30.9 seconds from the start: Raon The Sky edges ahead of Silver Wave as the field begins to stretch out.\nutterance generated at 38.9 seconds from the start: Silver Wave fights back along the rail to regain the lead from Raon The Sky.\nutterance generated at 48.6 seconds from the start: Silver Wave opens up a clear lead over Raon The Sky, with Haengun Star and Wild Caviar chasing behind.\nutterance generated at 61.2 seconds from the start: With 100 metres to go, Silver Wave is well clear as Raon The Sky battles to hold second from two challengers.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 1, 2026-11-07, post time 10:35.\n1000 m on dirt, left-handed track. Class 6. 9 runners.\nConditions: Sunny, going Wet, moisture 11%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | GHOST WIND | filly/mare, 2 | 53 kg | white | 57.3\n2 | HAKSAN WIND | filly/mare, 2 | 53 kg | yellow | 78.4\n3 | SARANGGWA JINSIL | filly/mare, 2 | 51 kg | red | 47.9\n4 | HAENGUN STAR | filly/mare, 2 | 53 kg | black | 9.1\n5 | WILD CAVIAR | filly/mare, 2 | 53 kg | blue | 3.8\n6 | DANAEUN QUEEN | filly/mare, 2 | 53 kg | green | 12.1\n7 | SILVER WAVE | filly/mare, 2 | 53 kg | brown | 1.7\n8 | RAON THE SKY | filly/mare, 2 | 53 kg | pink | 7.4\n9 | GOLDEN RISING | filly/mare, 2 | 53 kg | purple | 35.7\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:4fbfb87ffcea4e15c8e12b245e1d985d63cdfd203b088fba5925002bebc5a28a"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:06167c469809a95852ff1ba58dbe6ab9c873f7fbd1d4d8d1378b1570e4a15531"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 57.0 to 65.5 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "4fbfb87ffcea4e15c8e12b245e1d985d63cdfd203b088fba5925002bebc5a28a",
+   "source": "frame",
+   "chunk": 61,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261107-01.sys-video2text.masked/061",
+   "src_frame": 4785,
+   "t_video": 79.75
+  },
+  {
+   "sha256": "06167c469809a95852ff1ba58dbe6ab9c873f7fbd1d4d8d1378b1570e4a15531",
+   "source": "frame",
+   "chunk": 65,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261107-01.sys-video2text.masked/065",
+   "src_frame": 5025,
+   "t_video": 83.75
+  }
+ ]
+}

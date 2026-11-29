@@ -204,6 +204,8 @@ def command(item, rd, budget, args):
            "--chunk-s", str(item["chunk_s"]), "--budget-usd", f"{budget:.4f}", *variant_flags(item)]
     if args.mock:
         cmd += ["--mock", "--mock-latency-s", str(args.mock_latency_s), "--mock-jitter-s", str(args.mock_jitter_s)]
+    if args.allow_custom_base:
+        cmd += ["--allow-custom-base"]
     return cmd
 
 
@@ -437,6 +439,8 @@ def main(argv=None):
     p.add_argument("--mock-jitter-s", type=float, default=1.0)
     p.add_argument("--skip-failed", action="store_true", help="skip dirs left by unfinished runs instead of stopping")
     p.add_argument("--dry-run", action="store_true", help="log the commands and budgets; run nothing")
+    p.add_argument("--allow-custom-base", action="store_true",
+                   help="pass --allow-custom-base to every run ($OPENROUTER_API_BASE redirects real runs)")
     a = p.parse_args(argv)
     a.races = [r.strip() for r in a.races.split(",") if r.strip()]
     return run_matrix(a)

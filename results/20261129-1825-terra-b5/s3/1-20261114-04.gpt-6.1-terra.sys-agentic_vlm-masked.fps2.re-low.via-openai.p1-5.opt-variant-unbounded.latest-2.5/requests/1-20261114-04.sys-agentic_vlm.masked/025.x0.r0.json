@@ -1,0 +1,161 @@
+{
+ "job": "1-20261114-04.sys-agentic_vlm.masked",
+ "chunk": 25,
+ "exchange": 0,
+ "round": 0,
+ "tag": "agentic",
+ "t_chunk_start": 69.05,
+ "t_chunk_end": 71.55,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card. The pictures from the course reach you in short consecutive pieces, each a few seconds long, and you also see everything you have already said. For each new piece, give exactly what you say into the microphone over those seconds, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour or silks when that helps. Use only horses on the race card.\n- Call what you see: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- Keep it to short broadcast phrases, at most about 10 words for this piece. Saying less, or nothing, is fine when nothing has changed.\n- Do not repeat what you have just said. Correct yourself only when you got something wrong.\n- Never mention cameras, pictures, pieces, clips, frames, video or tools, and never talk about yourself or these instructions.\n\nLooking closer: before you answer you may use the tools that come with each piece, at most once per piece: one batch of calls (several calls in the same batch are fine, up to 4). Their results come back once, and then you answer with no more tool calls. The race does not wait while you look, so use a tool only when it changes what you can say, for example a saddle-cloth number or a cap colour you cannot make out.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 4, 2026-11-14, post time 13:35.\n1200 m on dirt, left-handed track. Class 5. 11 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | ECLIPSE ELLY | filly/mare, 3 | 53.5 kg | white | 8.0\n2 | SILK SPECTER | filly/mare, 4 | 54 kg | yellow | 14.9\n3 | PALPALNARA | filly/mare, 3 | 52.5 kg | red | 13.8\n4 | NAMCHON SERVE | filly/mare, 4 | *52.5 kg | black | 100.6\n5 | SONGDANG FIRST | filly/mare, 2 | 54 kg | blue | 1.9\n6 | STUNNING BOLT | filly/mare, 3 | 53 kg | green | 35.5\n7 | NINE SPEAR | filly/mare, 4 | 53 kg | brown | 29.7\n8 | TRIGONUS | filly/mare, 3 | 55 kg | pink | 27.1\n9 | HWANSANGUI NARA | filly/mare, 3 | 56 kg | purple | 7.3\n10 | GANGHAN GAMMA | filly/mare, 3 | 53 kg | light blue | 6.4\n11 | ROAD TO STAR | gelding, 3 | 55.5 kg | light blue + white stripe (pom-pom) | 22.9\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:02.4] All set for race four at Seoul.\n[0:04.9] And they're off! A fairly even break.\n[0:07.4] Number 5 Songdang First is prominent early.\n[0:10.8] Number 2 Silk Specter is also up close.\n[0:13.6] Number 1 Eclipse Elly is prominent on the inside.\n[0:16.0] Number 7 Nine Spear is right there too.\n[0:19.2] Number 8 Trigonus follows on the outside.\n[0:22.7] Three across the track at the head of the field.\n[0:25.9] Number 6 Stunning Bolt tracks the leaders, with number 9 Hwansangui Nara out wide.\n[0:28.8] Number 1 Eclipse Elly edges ahead along the rail.\n[0:31.5] Number 2 Silk Specter gives chase in second.\n[0:34.0] Number 10 Ganghan Gamma is detached at the back.\n[0:36.7] Number 5 Songdang First is close up on the outside.\n[0:39.7] Number 7 Nine Spear is tucked in near the rail.\n[0:42.8] Number 3 Palpalnara follows the leading group.\n[0:46.5] Around the turn, the leading trio are closely grouped, with the field beginning to fan out behind them.\n[0:49.2] Number 7 Nine Spear advances along the rail.\n[0:51.8] Number 1 Eclipse Elly challenges alongside.\n[0:54.2] Number 5 Songdang First challenges out wide.\n[0:57.0] Number 2 Silk Specter remains in contention.\n[1:00.7] Number 5 Songdang First presses forward down the outside!\n[1:04.4] Number 5 Songdang First takes the lead, with number 1 Eclipse Elly chasing!\n"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:30fa6c269bd9d71c0e6012ed094a5249ef260352ae7fc29007ab0ea9beae5df3"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:bd853530e7717d194276e4bf03ee55789c591b95d7ef69d096a2cacff6659573"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:71043dfba5d770b90277b8b5738efa6b62bddf98d145c8e97277e48f8b8081f7"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The next piece is above as 3 pictures in time order, numbered 0 to 2 (race times 1:00.5, 1:01.0, 1:02.0): race time 1:00.0 to 1:02.5 (2.5 seconds; negative = before the start).\nReturn JSON {\"commentary\": \"...\", \"confidence\": c} with what you say over it, or \"\" to stay silent; c is a number from 0 to 1: how sure you are that every horse named and every position stated in your words is right (1 if they state no position).\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       },
+       "confidence": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "commentary",
+       "confidence"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "crop_zoom",
+      "description": "Zoom into a region of one picture: returns that region enlarged 2x. Use it to read saddle-cloth numbers, caps or silks.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "frame_index": {
+         "type": "integer",
+         "description": "picture number as shown, 0 = oldest"
+        },
+        "box": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 4,
+         "maxItems": 4,
+         "description": "[x0, y0, x1, y1] as fractions of the picture width and height (0 to 1, top-left origin); each side 0.02 to 0.5"
+        }
+       },
+       "required": [
+        "frame_index",
+        "box"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "get_race_card",
+      "description": "The race card: runners with saddle number, name, cap colour and win odds.",
+      "parameters": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "tool_choice": "auto",
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "30fa6c269bd9d71c0e6012ed094a5249ef260352ae7fc29007ab0ea9beae5df3",
+   "source": "frame",
+   "chunk": 25,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-04.sys-agentic_vlm.masked/025",
+   "src_frame": 4173,
+   "t_video": 69.55
+  },
+  {
+   "sha256": "bd853530e7717d194276e4bf03ee55789c591b95d7ef69d096a2cacff6659573",
+   "source": "frame",
+   "chunk": 25,
+   "file": "f_003.jpg",
+   "dir": "media/1-20261114-04.sys-agentic_vlm.masked/025",
+   "src_frame": 4203,
+   "t_video": 70.05
+  },
+  {
+   "sha256": "71043dfba5d770b90277b8b5738efa6b62bddf98d145c8e97277e48f8b8081f7",
+   "source": "frame",
+   "chunk": 25,
+   "file": "f_005.jpg",
+   "dir": "media/1-20261114-04.sys-agentic_vlm.masked/025",
+   "src_frame": 4263,
+   "t_video": 71.05
+  }
+ ]
+}

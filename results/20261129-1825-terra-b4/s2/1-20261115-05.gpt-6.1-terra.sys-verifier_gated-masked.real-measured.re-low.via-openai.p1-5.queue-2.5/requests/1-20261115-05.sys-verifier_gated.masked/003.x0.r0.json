@@ -1,0 +1,66 @@
+{
+ "job": "1-20261115-05.sys-verifier_gated.masked",
+ "chunk": 3,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 44.95,
+ "t_chunk_end": 47.45,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 5, 2026-11-15, post time 13:10.\n1300 m on dirt, left-handed track. Class 5. 11 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | DAREURI YEOWANG | filly/mare, 3 | 53 kg | white | 22.5\n2 | ANYANG TSUNAMI | filly/mare, 5 | *52.5 kg | yellow | 53.2\n3 | NAEMAMUI YEOLJEONG | filly/mare, 4 | 53 kg | red | 24.3\n4 | COWBOY QUEEN | filly/mare, 3 | 51.5 kg | black | 10.4\n5 | TIGER REVENGER | filly/mare, 3 | 52 kg | blue | 64.9\n6 | POETIC NUBI | filly/mare, 5 | 51 kg | green | 45.8\n7 | WHIZ DREAM | filly/mare, 3 | 53.5 kg | brown | 12.0\n8 | JERAQUEEN | filly/mare, 5 | 56 kg | pink | 15.3\n9 | ALPHA FEMALE | filly/mare, 4 | *52.5 kg | purple | 78.4\n10 | RAON THE CLARA | filly/mare, 3 | 56.5 kg | light blue | 1.6\n11 | LUNA SOCKS | filly/mare, 2 | *52.5 kg | light blue + white stripe (pom-pom) | 4.9\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n(nothing yet)\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 0:05.0 to 0:07.5\n[0:01.0] #11? leads, then #10?, #8?, #6?, #9?, #7?, #5?, #4?, #3?, #2?, #1?\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

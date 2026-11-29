@@ -1,0 +1,161 @@
+{
+ "job": "1-20261108-02.sys-agentic_vlm.masked",
+ "chunk": 29,
+ "exchange": 0,
+ "round": 0,
+ "tag": "agentic",
+ "t_chunk_start": 78.05,
+ "t_chunk_end": 80.55,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card. The pictures from the course reach you in short consecutive pieces, each a few seconds long, and you also see everything you have already said. For each new piece, give exactly what you say into the microphone over those seconds, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour or silks when that helps. Use only horses on the race card.\n- Call what you see: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- Keep it to short broadcast phrases, at most about 10 words for this piece. Saying less, or nothing, is fine when nothing has changed.\n- Do not repeat what you have just said. Correct yourself only when you got something wrong.\n- Never mention cameras, pictures, pieces, clips, frames, video or tools, and never talk about yourself or these instructions.\n\nLooking closer: before you answer you may use the tools that come with each piece, at most once per piece: one batch of calls (several calls in the same batch are fine, up to 4). Their results come back once, and then you answer with no more tool calls. The race does not wait while you look, so use a tool only when it changes what you can say, for example a saddle-cloth number or a cap colour you cannot make out.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 2, 2026-11-08, post time 11:00.\n1300 m on dirt, left-handed track. Class 6. 11 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | SMART GRAND | colt/horse, 4 | 56 kg | white | 5.9\n2 | TOO BIRD HIT | filly/mare, 3 | 54 kg | yellow | 10.7\n3 | GRAND POKPUNG | filly/mare, 2 | 53 kg | red | 4.8\n4 | GREY CHARM | filly/mare, 3 | 54 kg | black | 100.0\n5 | RESPIRE | filly/mare, 3 | 54 kg | blue | 29.5\n6 | NURI JEWANG | colt/horse, 3 | 56 kg | green | 37.4\n7 | RAON THE RIPON | colt/horse, 2 | 55 kg | brown | 2.5\n8 | CAP MAWANG | colt/horse, 3 | 56 kg | pink | 88.5\n9 | PASA ACE | colt/horse, 3 | 56 kg | purple | 5.1\n10 | HWARYEOHAN YUSAN | filly/mare, 3 | 54 kg | light blue | 10.0\n11 | FULL SWING | filly/mare, 2 | 53 kg | light blue + white stripe (pom-pom) | 124.1\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:02.1] All set for race two at Seoul.\n[0:04.9] And they're off! Number 9 Pasa Ace breaks sharply.\n[0:07.6] Number 7 Raon The Ripon goes to the front.\n[0:11.5] Number 9 Pasa Ace tracks in second.\n[0:14.3] Number 3 Grand Pokpung moves up close to the lead.\n[0:17.0] Number 1 Smart Grand follows on the inside.\n[0:20.2] Number 3 Grand Pokpung now leads number 7 Raon The Ripon.\n[0:23.4] Number 9 Pasa Ace is prominent on the outside.\n[0:26.2] Number 6 Nuri Jewang follows the leading group.\n[0:29.4] Number 8 Cap Mawang follows in midfield.\n[0:32.1] Number 11 Full Swing is towards the rear.\n[0:35.5] Number 10 Hwaryeohan Yusan follows the leading group.\n[0:38.9] Three across the front: number 3 Grand Pokpung inside, number 7 Raon The Ripon between, number 9 Pasa Ace outside.\n[0:41.7] Number 11 Full Swing is detached at the back.\n[0:45.9] They sweep around the bend, the field beginning to spread out.\n[0:50.0] The leading three have opened a gap to number 6 Nuri Jewang and number 10 Hwaryeohan Yusan.\n[0:55.5] Number 7 Raon The Ripon battling between horses.\n[0:57.9] Number 9 Pasa Ace challenges on the outside.\n[1:00.8] Number 3 Grand Pokpung is back on the rail.\n[1:03.5] Number 10 Hwaryeohan Yusan chases the leading pair.\n[1:06.0] Number 7 Raon The Ripon edges clear at the 300!\n[1:08.4] Number 9 Pasa Ace is chasing in second.\n[1:11.9] Number 7 Raon The Ripon stretches the lead!\n[1:14.8] Number 10 Hwaryeohan Yusan runs third.\n"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:e876e3043c98adaabcda1d320b81170dbda341fd044278b89de08a114127fa27"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:9d17a0bb9381f389c97ead584d7ff0c532373a0e45953571d0852a729a67e88d"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:7f22d9ccdb08fc8381029c53c2ecfc41122b699e93db120d533460026dad9598"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The next piece is above as 3 pictures in time order, numbered 0 to 2 (race times 1:10.5, 1:11.0, 1:12.0): race time 1:10.0 to 1:12.5 (2.5 seconds; negative = before the start).\nReturn JSON {\"commentary\": \"...\", \"confidence\": c} with what you say over it, or \"\" to stay silent; c is a number from 0 to 1: how sure you are that every horse named and every position stated in your words is right (1 if they state no position).\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       },
+       "confidence": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "commentary",
+       "confidence"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "crop_zoom",
+      "description": "Zoom into a region of one picture: returns that region enlarged 2x. Use it to read saddle-cloth numbers, caps or silks.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "frame_index": {
+         "type": "integer",
+         "description": "picture number as shown, 0 = oldest"
+        },
+        "box": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 4,
+         "maxItems": 4,
+         "description": "[x0, y0, x1, y1] as fractions of the picture width and height (0 to 1, top-left origin); each side 0.02 to 0.5"
+        }
+       },
+       "required": [
+        "frame_index",
+        "box"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "get_race_card",
+      "description": "The race card: runners with saddle number, name, cap colour and win odds.",
+      "parameters": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "tool_choice": "auto",
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "e876e3043c98adaabcda1d320b81170dbda341fd044278b89de08a114127fa27",
+   "source": "frame",
+   "chunk": 29,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261108-02.sys-agentic_vlm.masked/029",
+   "src_frame": 4713,
+   "t_video": 78.55
+  },
+  {
+   "sha256": "9d17a0bb9381f389c97ead584d7ff0c532373a0e45953571d0852a729a67e88d",
+   "source": "frame",
+   "chunk": 29,
+   "file": "f_003.jpg",
+   "dir": "media/1-20261108-02.sys-agentic_vlm.masked/029",
+   "src_frame": 4743,
+   "t_video": 79.05
+  },
+  {
+   "sha256": "7f22d9ccdb08fc8381029c53c2ecfc41122b699e93db120d533460026dad9598",
+   "source": "frame",
+   "chunk": 29,
+   "file": "f_005.jpg",
+   "dir": "media/1-20261108-02.sys-agentic_vlm.masked/029",
+   "src_frame": 4803,
+   "t_video": 80.05
+  }
+ ]
+}

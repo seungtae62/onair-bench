@@ -1,0 +1,66 @@
+{
+ "job": "1-20261114-03.sys-writer_ungated.masked",
+ "chunk": 29,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 88.45,
+ "t_chunk_end": 90.95,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 3, 2026-11-14, post time 12:45.\n1300 m on dirt, left-handed track. Class 5. 11 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | ECLIPSE EDGE | gelding, 4 | 51 kg | white | 32.3\n2 | ECO BOLT | colt/horse, 2 | 54.5 kg | yellow | 1.3\n3 | PARKA RACER | gelding, 3 | 55.5 kg | red | 10.7\n4 | STEPPING STONE | colt/horse, 3 | 54.5 kg | black | 11.1\n5 | ENTROPY | colt/horse, 5 | 54.5 kg | blue | 38.5\n6 | AMOS CHOEGANG | gelding, 4 | 55 kg | green | 11.2\n7 | MY WAY BOSS | gelding, 3 | 57 kg | brown | 17.4\n8 | HOMYEONG QUEEN | filly/mare, 5 | 53.5 kg | pink | 63.1\n9 | BLACK SPECTER | colt/horse, 5 | 53.5 kg | purple | 89.1\n10 | LUGE | gelding, 5 | 51 kg | light blue | 59.2\n11 | BINNALEEDS | filly/mare, 3 | *52.5 kg | light blue + white stripe (pom-pom) | 32.4\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:24.5] Number 3 Parka Racer third, number 4 Stepping Stone advancing.\n[0:27.5] Number 2, Eco Bolt, is ridden by Jeong Woo Ju.\n[0:31.9] Number 11 Binnaleeds advances; number 1 Eclipse Edge drops back.\n[0:32.5] Eco Bolt is trained by Ham Wan Sik.\n[0:41.7] Number 4 Stepping Stone moves into third!\n[0:45.0] Eco Bolt is a 2-year-old colt.\n[0:49.4] Number 10 Luge advances two places.\n[0:50.0] Eco Bolt carries 54.5 kilograms.\n[0:57.5] Number 3 Parka Racer second; number 9 Black Specter advances.\n[0:57.5] Eco Bolt is rated 30.\n[1:02.9] Number 5 Entropy advances two places.\n[1:07.5] Eco Bolt was bred in Korea.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 1:10.0 to 1:12.5\n[0:56.8] #2 leads, then #3, #6, #9, #4, #1, #11, #7, #8, #10, #5; #1 up 5 places, #9 up 2 places, #4 down 2 places since the previous reading\n[1:05.5] #2 leads, then #3, #9, #6, #4, #1, #11, #7, #8, #5, #10\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

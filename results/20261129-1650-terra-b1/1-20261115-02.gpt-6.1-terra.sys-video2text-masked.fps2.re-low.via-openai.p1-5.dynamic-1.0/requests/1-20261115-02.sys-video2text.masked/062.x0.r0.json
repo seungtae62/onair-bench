@@ -1,0 +1,74 @@
+{
+ "job": "1-20261115-02.sys-video2text.masked",
+ "chunk": 62,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 63.25,
+ "t_chunk_end": 71.25,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.0 seconds from the start: Seven runners are set for Seoul’s 1,200-metre second race: Storm Petrel, Bolt K, Namsan Bufalo, Forever K, Pink Boy, favourite Torrens and Geumeundong, with jockey names not provided.\nutterance generated at 13.2 seconds from the start: They’re off, and Storm Petrel takes the early lead, with Pink Boy and Torrens close behind.\nutterance generated at 21.0 seconds from the start: The leading trio begin to pull clear of the rest of the field.\nutterance generated at 28.8 seconds from the start: Pink Boy draws alongside Storm Petrel, with Torrens now just behind the leading pair.\nutterance generated at 42.8 seconds from the start: Torrens has dropped a couple of lengths behind the leading pair, with Geumeundong further back in fourth.\nutterance generated at 51.6 seconds from the start: Torrens closes back in on the outside, bringing the leading trio close together again.\nutterance generated at 59.0 seconds from the start: Torrens draws alongside Storm Petrel, and the pair pull clear as Pink Boy drops back in third.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 2, 2026-11-15, post time 11:00.\n1200 m on dirt, left-handed track. Class 4. 7 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | STORM PETREL | colt/horse, 2 | 55 kg | white | 5.7\n2 | BOLT K | colt/horse, 2 | 55 kg | yellow | 11.9\n3 | NAMSAN BUFALO | colt/horse, 2 | 55 kg | red | 59.7\n4 | FOREVER K | colt/horse, 2 | 55 kg | black | 21.8\n5 | PINK BOY | colt/horse, 2 | 55 kg | blue | 31.1\n6 | TORRENS | filly/mare, 2 | 53 kg | green | 1.2\n7 | GEUMEUNDONG | filly/mare, 2 | 53 kg | brown | 14.2\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:3df8bbb73efb35761ac73bf4c65665c28e85dd1bb2536cf84a8ed37a1b60ad9b"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:a17fbcccb24a8a6db553efb5061d6379007569aed6785e72a5641e06252b544c"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 55.0 to 63.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "3df8bbb73efb35761ac73bf4c65665c28e85dd1bb2536cf84a8ed37a1b60ad9b",
+   "source": "frame",
+   "chunk": 58,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-02.sys-video2text.masked/058",
+   "src_frame": 4005,
+   "t_video": 66.75
+  },
+  {
+   "sha256": "a17fbcccb24a8a6db553efb5061d6379007569aed6785e72a5641e06252b544c",
+   "source": "frame",
+   "chunk": 62,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-02.sys-video2text.masked/062",
+   "src_frame": 4245,
+   "t_video": 70.75
+  }
+ ]
+}

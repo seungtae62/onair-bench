@@ -1,0 +1,74 @@
+{
+ "job": "1-20261115-06.sys-video2text.masked",
+ "chunk": 38,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 47.45,
+ "t_chunk_end": 50.45,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.3 seconds from the start: The 11 runners are in the gates for Seoul’s 1,400-metre sixth race: Macheon World, Steeple, Saeroun Bisul, Golden Ball, My Music, Soul Beat, Seungni Barows, Queen Abigail, My Superman, Savers and Vincero King; jockey names have not been supplied.\nutterance generated at 17.3 seconds from the start: They’re away, and Steeple moves into an early lead with My Superman close up, while Golden Ball trails the field.\nutterance generated at 25.5 seconds from the start: Soul Beat is prominent just behind the leading pair as the field begins to string out.\nutterance generated at 33.4 seconds from the start: My Superman draws alongside Steeple, and the pair dispute the lead.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 6, 2026-11-15, post time 14:00.\n1400 m on dirt, left-handed track. Class 5. 11 runners.\nConditions: Sunny, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | MACHEON WORLD | filly/mare, 4 | 51 kg | white | 44.3\n2 | STEEPLE | filly/mare, 3 | *52.5 kg | yellow | 11.1\n3 | SAEROUN BISUL | colt/horse, 3 | 56 kg | red | 1.9\n4 | GOLDEN BALL | filly/mare, 5 | *52.5 kg | black | 23.9\n5 | MY MUSIC | colt/horse, 2 | 56 kg | blue | 47.4\n6 | SOUL BEAT | gelding, 5 | 56 kg | green | 83.3\n7 | SEUNGNI BAROWS | colt/horse, 4 | 56 kg | brown | 9.2\n8 | QUEEN ABIGAIL | filly/mare, 5 | *52.5 kg | pink | 35.1\n9 | MY SUPERMAN | colt/horse, 3 | 57 kg | purple | 6.3\n10 | SAVERS | colt/horse, 3 | 54 kg | light blue | 5.6\n11 | VINCERO KING | gelding, 7 | 53.5 kg | light blue + white stripe (pom-pom) | 21.1\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:ce57ae60f1e2ea55681ac44e02e8a25bf3e772279b53ed3ddb6158a18766dcd5"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:233f94854f8bbfe808e890d27bbaa28ebbaa205ba62fa419ca2031877544b00d"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 36.0 to 39.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "ce57ae60f1e2ea55681ac44e02e8a25bf3e772279b53ed3ddb6158a18766dcd5",
+   "source": "frame",
+   "chunk": 37,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261115-06.sys-video2text.masked/037",
+   "src_frame": 2907,
+   "t_video": 48.45
+  },
+  {
+   "sha256": "233f94854f8bbfe808e890d27bbaa28ebbaa205ba62fa419ca2031877544b00d",
+   "source": "frame",
+   "chunk": 38,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-06.sys-video2text.masked/038",
+   "src_frame": 2997,
+   "t_video": 49.95
+  }
+ ]
+}

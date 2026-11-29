@@ -1,0 +1,161 @@
+{
+ "job": "1-20261114-10.sys-agentic_vlm.masked",
+ "chunk": 22,
+ "exchange": 0,
+ "round": 0,
+ "tag": "agentic",
+ "t_chunk_start": 63.05,
+ "t_chunk_end": 68.05,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card. The pictures from the course reach you in short consecutive pieces, each a few seconds long, and you also see everything you have already said. For each new piece, give exactly what you say into the microphone over those seconds, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour or silks when that helps. Use only horses on the race card.\n- Call what you see: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- Keep it to short broadcast phrases, at most about 20 words for this piece. Saying less, or nothing, is fine when nothing has changed.\n- Do not repeat what you have just said. Correct yourself only when you got something wrong.\n- Never mention cameras, pictures, pieces, clips, frames, video or tools, and never talk about yourself or these instructions.\n\nLooking closer: before you answer you may use the tools that come with each piece, at most once per piece: one batch of calls (several calls in the same batch are fine, up to 4). Their results come back once, and then you answer with no more tool calls. The race does not wait while you look, so use a tool only when it changes what you can say, for example a saddle-cloth number or a cap colour you cannot make out.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 10, 2026-11-14, post time 17:55.\n1200 m on dirt, left-handed track. Class 3. 11 runners.\nConditions: Cloudy, going Wet, moisture 13%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | BULTANEUN SIMJANG | gelding, 5 | *52.5 kg | white | 13.4\n2 | HWASAN POKPAL | colt/horse, 3 | 53 kg | yellow | 8.4\n3 | BONGHWA STAY | gelding, 5 | 55.5 kg | red | 13.1\n4 | MIRACLE HANGANG | gelding, 5 | 58 kg | black | 44.3\n5 | STORM CROWN | gelding, 4 | 54.5 kg | blue | 2.9\n6 | ANYANG GIPPEUM | filly/mare, 4 | *52.5 kg | green | 15.6\n7 | GEOSEN BIGMAN | colt/horse, 4 | 51 kg | brown | 16.6\n8 | TOHO SKY | colt/horse, 6 | *52.5 kg | pink | 68.4\n9 | MUCHO MACHO RAPIDO | colt/horse, 3 | 55.5 kg | purple | 4.2\n10 | HWASANGWIHWAN | colt/horse, 5 | 52 kg | light blue | 25.7\n11 | DUSON EUTTEUM | filly/mare, 4 | 53.5 kg | light blue + white stripe (pom-pom) | 4.9\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:02.1] They're set for the tenth at Seoul.\n[0:05.1] And they're off! Number 5 Storm Crown is slow away.\n[0:08.0] Number 1 Bultaneun Simjang is prominent on the inside.\n[0:11.5] Number 3 Bonghwa Stay is also up close.\n[0:14.3] Number 9 Mucho Macho Rapido is prominent out wide.\n[0:18.8] Number 7 Geosen Bigman is right there too.\n[0:22.2] Number 11 Duson Eutteum moves to the front, with the field spreading across the track.\n[0:25.8] Number 7 Geosen Bigman gives chase.\n[0:29.2] Duson Eutteum opens up a clear lead, with number 9 Mucho Macho Rapido among the chasers.\n[0:32.5] Number 8 Toho Sky trails the field.\n[0:35.6] Number 5 Storm Crown is towards the rear.\n[0:39.1] Number 3 Bonghwa Stay follows the leading group along the inside.\n[0:41.9] Number 9 Mucho Macho Rapido closes on the leader.\n[0:44.5] Now number 9 Mucho Macho Rapido draws alongside Duson Eutteum!\n[0:48.2] The leading pair swing into the straight together!\n[0:51.3] Number 4 Miracle Hangang moves up along the rail behind them!\n[0:56.4] Number 10 Hwasangwihwan is chasing out wide!\n"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:6be09e59f6a2c57dbdd144e524e85df34d1188b8a18926e8bfdf53fd2405bb44"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:58c6c0f79edca452b2f58b10c9c7efb7657722216cba5b6140d93bc42a96bb6a"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:668720456616ce5a7cf10af37594778b035bd3e964d0adc441e55f199493c759"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The next piece is above as 3 pictures in time order, numbered 0 to 2 (race times 0:51.0, 0:53.0, 0:54.5): race time 0:50.0 to 0:55.0 (5.0 seconds; negative = before the start).\nReturn JSON {\"commentary\": \"...\", \"confidence\": c} with what you say over it, or \"\" to stay silent; c is a number from 0 to 1: how sure you are that every horse named and every position stated in your words is right (1 if they state no position).\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       },
+       "confidence": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "commentary",
+       "confidence"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "crop_zoom",
+      "description": "Zoom into a region of one picture: returns that region enlarged 2x. Use it to read saddle-cloth numbers, caps or silks.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "frame_index": {
+         "type": "integer",
+         "description": "picture number as shown, 0 = oldest"
+        },
+        "box": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 4,
+         "maxItems": 4,
+         "description": "[x0, y0, x1, y1] as fractions of the picture width and height (0 to 1, top-left origin); each side 0.02 to 0.5"
+        }
+       },
+       "required": [
+        "frame_index",
+        "box"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "get_race_card",
+      "description": "The race card: runners with saddle number, name, cap colour and win odds.",
+      "parameters": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "tool_choice": "auto",
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "6be09e59f6a2c57dbdd144e524e85df34d1188b8a18926e8bfdf53fd2405bb44",
+   "source": "frame",
+   "chunk": 21,
+   "file": "f_003.jpg",
+   "dir": "media/1-20261114-10.sys-agentic_vlm.masked/021",
+   "src_frame": 3843,
+   "t_video": 64.05
+  },
+  {
+   "sha256": "58c6c0f79edca452b2f58b10c9c7efb7657722216cba5b6140d93bc42a96bb6a",
+   "source": "frame",
+   "chunk": 22,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-10.sys-agentic_vlm.masked/022",
+   "src_frame": 3963,
+   "t_video": 66.05
+  },
+  {
+   "sha256": "668720456616ce5a7cf10af37594778b035bd3e964d0adc441e55f199493c759",
+   "source": "frame",
+   "chunk": 22,
+   "file": "f_005.jpg",
+   "dir": "media/1-20261114-10.sys-agentic_vlm.masked/022",
+   "src_frame": 4053,
+   "t_video": 67.55
+  }
+ ]
+}

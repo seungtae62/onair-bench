@@ -1,0 +1,74 @@
+{
+ "job": "1-20261107-04.sys-video2text.masked",
+ "chunk": 85,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 79.35,
+ "t_chunk_end": 90.35,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.7 seconds from the start: Nine runners are set for Seoul Race 4: 1 Global Hanam, 2 Centi Force, 3 Road to Spear, 4 Wonderful Tune Up, 5 Unicorn Prince, 6 Into the Galaxy, 7 PNS Work, 8 Taegwang Prince and 9 Senna K; their jockeys are not listed.\nutterance generated at 18.1 seconds from the start: They’re underway, and Senna K has opened an early lead over the chasing pack.\nutterance generated at 23.9 seconds from the start: Unicorn Prince moves into second, with Centi Force and Into the Galaxy next in pursuit.\nutterance generated at 36.6 seconds from the start: Taegwang Prince advances on the outside to join the leading group.\nutterance generated at 41.7 seconds from the start: Taegwang Prince moves to the front, edging ahead of Senna K.\nutterance generated at 48.8 seconds from the start: Into the Galaxy and Unicorn Prince close in behind Taegwang Prince as Senna K drops back into the chasing group.\nutterance generated at 58.4 seconds from the start: Senna K rallies along the inside to challenge Taegwang Prince for the lead.\nutterance generated at 67.4 seconds from the start: Senna K takes the lead and opens a clear advantage, with Centi Force, Taegwang Prince and Unicorn Prince chasing.\nutterance generated at 80.9 seconds from the start: Centi Force closes on Senna K, and the pair are locked in a battle for the lead approaching the final 300 metres.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 4, 2026-11-07, post time 13:35.\n1400 m on dirt, left-handed track. Class 6. 9 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | GLOBAL HANAM | gelding, 3 | 52 kg | white | 16.6\n2 | CENTI FORCE | colt/horse, 2 | 55 kg | yellow | 7.0\n3 | ROAD TO SPEAR | filly/mare, 4 | 54 kg | red | 12.5\n4 | WONDERFUL TUNE UP | filly/mare, 4 | 54 kg | black | 25.6\n5 | UNICORN PRINCE | gelding, 3 | 56 kg | blue | 6.1\n6 | INTO THE GALAXY | colt/horse, 2 | 55 kg | green | 5.1\n7 | PNS WORK | filly/mare, 4 | 53 kg | brown | 32.6\n8 | TAEGWANG PRINCE | colt/horse, 3 | 56 kg | pink | 78.5\n9 | SENNA K | filly/mare, 2 | 53 kg | purple | 1.9\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:f3e3ead4c9f5fd9050ee64287771a47e64a3f037fc0318263c9e25361eb641a1"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:7f78c4e0daf2e4f688ca56ef6baf4a8e2037424fc251d8815fe72aad981027b4"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 75.0 to 86.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "f3e3ead4c9f5fd9050ee64287771a47e64a3f037fc0318263c9e25361eb641a1",
+   "source": "frame",
+   "chunk": 80,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261107-04.sys-video2text.masked/080",
+   "src_frame": 5061,
+   "t_video": 84.35
+  },
+  {
+   "sha256": "7f78c4e0daf2e4f688ca56ef6baf4a8e2037424fc251d8815fe72aad981027b4",
+   "source": "frame",
+   "chunk": 85,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261107-04.sys-video2text.masked/085",
+   "src_frame": 5391,
+   "t_video": 89.85
+  }
+ ]
+}

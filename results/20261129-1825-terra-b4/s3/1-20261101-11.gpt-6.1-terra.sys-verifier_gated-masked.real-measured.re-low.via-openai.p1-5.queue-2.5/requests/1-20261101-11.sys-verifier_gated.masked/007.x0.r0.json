@@ -1,0 +1,66 @@
+{
+ "job": "1-20261101-11.sys-verifier_gated.masked",
+ "chunk": 7,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 24.15,
+ "t_chunk_end": 26.65,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 11, 2026-11-01, post time 17:55.\n1400 m on dirt, left-handed track. Class 3. 11 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | TOHOMARKET | filly/mare, 5 | 55.5 kg | white | 21.9\n2 | RAON FINALLE | filly/mare, 3 | *52.5 kg | yellow | 5.2\n3 | NAMSAN BELT | filly/mare, 3 | 53.5 kg | red | 5.7\n4 | MIGHTY SHONE | filly/mare, 5 | 54.5 kg | black | 19.8\n5 | LOVE IN SEOUL | filly/mare, 3 | 53.5 kg | blue | 5.2\n6 | GOLD CATCHER | filly/mare, 4 | 57 kg | green | 10.2\n7 | MEGA STEP | filly/mare, 5 | *52.5 kg | brown | 35.5\n8 | CLUB Q | filly/mare, 4 | 57 kg | pink | 6.7\n9 | HEALING HAVEN | filly/mare, 6 | *52.5 kg | purple | 24.5\n10 | PINE PINK | filly/mare, 4 | *52.5 kg | light blue | 31.8\n11 | YONGBIGYO | filly/mare, 3 | 52.5 kg | light blue + white stripe (pom-pom) | 4.1\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:16.1] There are 11 runners in the field.\n[0:19.6] Number 3 Namsan Belt leads, with number 9 Healing Haven close up.\n[0:23.1] Number 6 Gold Catcher moves into second; number 9 Healing Haven slips back.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 0:15.0 to 0:17.5\n(no new reading) [0:12.2] #3 leads, then #6, #5, #1, #9, #2, #8, ?, #4?, ?, #7?\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

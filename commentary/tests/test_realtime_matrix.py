@@ -95,3 +95,12 @@ def test_dry_run_logs_commands_and_runs_nothing(tmp_path, monkeypatch, offline):
     rows = [r for r in _log(tmp_path) if r["event"] == "dry-run"]
     assert len(rows) == 5 and all("--mock" in r["cmd"] and "--mock-latency-s" in r["cmd"] for r in rows)
     assert not [p for p in tmp_path.iterdir() if p.is_dir()]
+
+
+def test_allow_custom_base_passed_to_runs():
+    from types import SimpleNamespace
+    item = {"race": "1-20261107-04", "job": "sys:video2text:masked", "policy": "dynamic", "chunk_s": 1.0}
+    args = SimpleNamespace(backend="openrouter", mock=False, allow_custom_base=True)
+    assert rm.command(item, Path("/nonexistent/rd"), 1.0, args)[-1] == "--allow-custom-base"
+    args.allow_custom_base = False
+    assert "--allow-custom-base" not in rm.command(item, Path("/nonexistent/rd"), 1.0, args)

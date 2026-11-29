@@ -1,0 +1,161 @@
+{
+ "job": "1-20261115-04.sys-agentic_vlm.masked",
+ "chunk": 30,
+ "exchange": 0,
+ "round": 0,
+ "tag": "agentic",
+ "t_chunk_start": 79.05,
+ "t_chunk_end": 84.05,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card. The pictures from the course reach you in short consecutive pieces, each a few seconds long, and you also see everything you have already said. For each new piece, give exactly what you say into the microphone over those seconds, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour or silks when that helps. Use only horses on the race card.\n- Call what you see: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- Keep it to short broadcast phrases, at most about 20 words for this piece. Saying less, or nothing, is fine when nothing has changed.\n- Do not repeat what you have just said. Correct yourself only when you got something wrong.\n- Never mention cameras, pictures, pieces, clips, frames, video or tools, and never talk about yourself or these instructions.\n\nLooking closer: before you answer you may use the tools that come with each piece, at most once per piece: one batch of calls (several calls in the same batch are fine, up to 4). Their results come back once, and then you answer with no more tool calls. The race does not wait while you look, so use a tool only when it changes what you can say, for example a saddle-cloth number or a cap colour you cannot make out.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 4, 2026-11-15, post time 12:05.\n1300 m on dirt, left-handed track. Class 6. 11 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | GANGHAN PRINCESS | filly/mare, 3 | 54 kg | white | 53.0\n2 | SEMYEONG FAKER | colt/horse, 2 | 55 kg | yellow | 8.6\n3 | MASK GIRL | filly/mare, 3 | 54 kg | red | 5.2\n4 | YEONGWONHAN LUCEA | filly/mare, 3 | 54 kg | black | 2.8\n5 | WALLSTREET | filly/mare, 3 | 54 kg | blue | 70.7\n6 | MYSTIC GLOW | filly/mare, 3 | 54 kg | green | 50.2\n7 | CHEONSANGGEOMNYONG | colt/horse, 2 | 55 kg | brown | 8.6\n8 | GOD SPEED | filly/mare, 3 | 54 kg | pink | 20.9\n9 | METAL INVADER | gelding, 3 | 56 kg | purple | 5.7\n10 | TIGHT PLAY | colt/horse, 3 | 56 kg | light blue | 9.7\n11 | SMART RISE | colt/horse, 3 | 56 kg | light blue + white stripe (pom-pom) | 10.7\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:02.2] All set for the fourth at Seoul.\n[0:04.7] And they're off! Number 9 Metal Invader breaks well.\n[0:07.6] Number 1 Ganghan Princess is slow away.\n[0:10.8] Number 3 Mask Girl is right up there.\n[0:13.3] Number 2 Semyeong Faker is prominent on the inside.\n[0:15.7] Number 3 Mask Girl shows the way.\n[0:19.1] The field is stretching out, one runner well adrift.\n[0:22.7] Number 7 Cheonsanggeomnyong is right there outside.\n[0:27.6] Number 9 Metal Invader tracks the leaders on the outside.\n[0:30.7] Number 4 Yeongwonhan Lucea follows just behind the leading group.\n[0:33.7] Number 8 God Speed is in midfield.\n[0:37.4] Number 6 Mystic Glow is towards the rear.\n[0:41.2] Number 7 Cheonsanggeomnyong challenges for the lead.\n[0:45.2] Number 2 Semyeong Faker follows on the rail, with number 9 Metal Invader close behind the leading pair.\n[0:49.2] Number 7 Cheonsanggeomnyong edges ahead of number 3 Mask Girl.\n[0:52.2] They swing around the turn, the field spreading out.\n[0:55.0] Number 10 Tight Play is out wide.\n[0:58.1] The leading pair have opened a gap on the chasers.\n[1:02.5] Number 9 Metal Invader and number 10 Tight Play lead the pursuit out wide.\n[1:05.6] Past the 300 metres, number 7 Cheonsanggeomnyong leads, with number 3 Mask Girl battling on nearer the rail.\n[1:09.4] Number 4 Yeongwonhan Lucea is struggling along the rail.\n[1:15.2] Two hundred metres to go, the leading pair battle on!\n"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:35116db481cca340119ef461bc475b85a7d3e76ead878b5b3d02418732021ec8"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:7a5bd40ed820a5e2f5a8887ed4bc6d836f38a7b16f839d73bcfd6ae779b7c28a"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:434c2abc4115b1660ee8e75d7aeae37db8f1c1bde1b11379423a2bb7e3ff2735"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The next piece is above as 3 pictures in time order, numbered 0 to 2 (race times 1:11.0, 1:13.0, 1:14.5): race time 1:10.0 to 1:15.0 (5.0 seconds; negative = before the start).\nReturn JSON {\"commentary\": \"...\", \"confidence\": c} with what you say over it, or \"\" to stay silent; c is a number from 0 to 1: how sure you are that every horse named and every position stated in your words is right (1 if they state no position).\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       },
+       "confidence": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "commentary",
+       "confidence"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "crop_zoom",
+      "description": "Zoom into a region of one picture: returns that region enlarged 2x. Use it to read saddle-cloth numbers, caps or silks.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "frame_index": {
+         "type": "integer",
+         "description": "picture number as shown, 0 = oldest"
+        },
+        "box": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 4,
+         "maxItems": 4,
+         "description": "[x0, y0, x1, y1] as fractions of the picture width and height (0 to 1, top-left origin); each side 0.02 to 0.5"
+        }
+       },
+       "required": [
+        "frame_index",
+        "box"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "get_race_card",
+      "description": "The race card: runners with saddle number, name, cap colour and win odds.",
+      "parameters": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "tool_choice": "auto",
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "35116db481cca340119ef461bc475b85a7d3e76ead878b5b3d02418732021ec8",
+   "source": "frame",
+   "chunk": 29,
+   "file": "f_003.jpg",
+   "dir": "media/1-20261115-04.sys-agentic_vlm.masked/029",
+   "src_frame": 4803,
+   "t_video": 80.05
+  },
+  {
+   "sha256": "7a5bd40ed820a5e2f5a8887ed4bc6d836f38a7b16f839d73bcfd6ae779b7c28a",
+   "source": "frame",
+   "chunk": 30,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-04.sys-agentic_vlm.masked/030",
+   "src_frame": 4923,
+   "t_video": 82.05
+  },
+  {
+   "sha256": "434c2abc4115b1660ee8e75d7aeae37db8f1c1bde1b11379423a2bb7e3ff2735",
+   "source": "frame",
+   "chunk": 30,
+   "file": "f_005.jpg",
+   "dir": "media/1-20261115-04.sys-agentic_vlm.masked/030",
+   "src_frame": 5013,
+   "t_video": 83.55
+  }
+ ]
+}

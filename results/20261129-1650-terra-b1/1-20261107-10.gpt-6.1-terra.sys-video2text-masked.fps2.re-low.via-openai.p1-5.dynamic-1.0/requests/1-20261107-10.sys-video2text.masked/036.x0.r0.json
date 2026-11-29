@@ -1,0 +1,74 @@
+{
+ "job": "1-20261107-10.sys-video2text.masked",
+ "chunk": 36,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 37.85,
+ "t_chunk_end": 39.85,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 3.8 seconds from the start: Eleven runners are set for Seoul’s 1,400-metre Race 10: Spark Thunder, Gamsaui Him, Sling Star, Blue Piora, Saenae Town, Daesari, Dokki Dragon, Ssoara Star, Mighty Ever, Fair Skies and Tap Tier, with jockey names not provided.\nutterance generated at 15.2 seconds from the start: They’re off, and Daesari moves up to lead narrowly as the field remains tightly bunched in the early stages.\nutterance generated at 24.6 seconds from the start: The field is beginning to stretch out, with Blue Piora among those chasing the leading group.\nutterance generated at 33.1 seconds from the start: Tap Tier moves to the front, with Daesari chasing just behind.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 10, 2026-11-07, post time 17:55.\n1400 m on dirt, left-handed track. Class 2. 11 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | SPARK THUNDER | filly/mare, 5 | 53 kg | white | 5.6\n2 | GAMSAUI HIM | colt/horse, 3 | 53 kg | yellow | 2.9\n3 | SLING STAR | gelding, 4 | 52.5 kg | red | 5.1\n4 | BLUE PIORA | filly/mare, 4 | *52.5 kg | black | 12.2\n5 | SAENAE TOWN | colt/horse, 6 | 54.5 kg | blue | 56.1\n6 | DAESARI | gelding, 7 | 55.5 kg | green | 58.5\n7 | DOKKI DRAGON | gelding, 5 | 53.5 kg | brown | 8.3\n8 | SSOARA STAR | colt/horse, 4 | 55.5 kg | pink | 49.5\n9 | MIGHTY EVER | colt/horse, 4 | 53 kg | purple | 12.7\n10 | FAIR SKIES | gelding, 5 | 51 kg | light blue | 36.1\n11 | TAP TIER | colt/horse, 4 | 54 kg | light blue + white stripe (pom-pom) | 5.9\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:cd25a77126d73f99dd353c833f218972abf530c49b32f58ff3bd020ee8d334de"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:21dff7e343fc171d776a18fa2274c83749fd7c4a5d1eef07c8350bdca8b01d24"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 35.0 to 37.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "cd25a77126d73f99dd353c833f218972abf530c49b32f58ff3bd020ee8d334de",
+   "source": "frame",
+   "chunk": 35,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261107-10.sys-video2text.masked/035",
+   "src_frame": 2301,
+   "t_video": 38.35
+  },
+  {
+   "sha256": "21dff7e343fc171d776a18fa2274c83749fd7c4a5d1eef07c8350bdca8b01d24",
+   "source": "frame",
+   "chunk": 36,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261107-10.sys-video2text.masked/036",
+   "src_frame": 2361,
+   "t_video": 39.35
+  }
+ ]
+}

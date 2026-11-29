@@ -1,0 +1,161 @@
+{
+ "job": "1-20261114-03.sys-agentic_vlm.masked",
+ "chunk": 31,
+ "exchange": 0,
+ "round": 0,
+ "tag": "agentic",
+ "t_chunk_start": 93.45,
+ "t_chunk_end": 95.95,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card. The pictures from the course reach you in short consecutive pieces, each a few seconds long, and you also see everything you have already said. For each new piece, give exactly what you say into the microphone over those seconds, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour or silks when that helps. Use only horses on the race card.\n- Call what you see: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- Keep it to short broadcast phrases, at most about 10 words for this piece. Saying less, or nothing, is fine when nothing has changed.\n- Do not repeat what you have just said. Correct yourself only when you got something wrong.\n- Never mention cameras, pictures, pieces, clips, frames, video or tools, and never talk about yourself or these instructions.\n\nLooking closer: before you answer you may use the tools that come with each piece, at most once per piece: one batch of calls (several calls in the same batch are fine, up to 4). Their results come back once, and then you answer with no more tool calls. The race does not wait while you look, so use a tool only when it changes what you can say, for example a saddle-cloth number or a cap colour you cannot make out.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 3, 2026-11-14, post time 12:45.\n1300 m on dirt, left-handed track. Class 5. 11 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | ECLIPSE EDGE | gelding, 4 | 51 kg | white | 32.3\n2 | ECO BOLT | colt/horse, 2 | 54.5 kg | yellow | 1.3\n3 | PARKA RACER | gelding, 3 | 55.5 kg | red | 10.7\n4 | STEPPING STONE | colt/horse, 3 | 54.5 kg | black | 11.1\n5 | ENTROPY | colt/horse, 5 | 54.5 kg | blue | 38.5\n6 | AMOS CHOEGANG | gelding, 4 | 55 kg | green | 11.2\n7 | MY WAY BOSS | gelding, 3 | 57 kg | brown | 17.4\n8 | HOMYEONG QUEEN | filly/mare, 5 | 53.5 kg | pink | 63.1\n9 | BLACK SPECTER | colt/horse, 5 | 53.5 kg | purple | 89.1\n10 | LUGE | gelding, 5 | 51 kg | light blue | 59.2\n11 | BINNALEEDS | filly/mare, 3 | *52.5 kg | light blue + white stripe (pom-pom) | 32.4\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:02.2] They're set for race three at Seoul.\n[0:05.4] And they're off! A closely matched start.\n[0:07.6] Number 2 Eco Bolt takes the early lead!\n[0:10.3] Number 6 Amos Choegang gives chase in second.\n[0:13.6] Number 5 Entropy is detached at the back.\n[0:16.7] Number 2 Eco Bolt is clear by two lengths.\n[0:21.3] Number 3 Parka Racer races third, just behind Amos Choegang.\n[0:24.9] Number 7 My Way Boss is among the chasing group, racing wide.\n[0:28.2] Number 11 Binnaleeds is prominent on the outside.\n[0:31.9] Number 3 Parka Racer moves into second, with number 6 Amos Choegang just outside.\n[0:34.6] Number 4 Stepping Stone tracks the leaders on the inside.\n[0:37.2] The field is beginning to string out.\n[0:40.0] Number 3 Parka Racer is closing on Eco Bolt.\n[0:44.2] The front pair have opened a gap on the chasers.\n[0:47.4] Number 4 Stepping Stone is third, with number 6 Amos Choegang next.\n[0:50.7] Number 9 Black Specter follows in fifth.\n[0:53.7] Number 2 Eco Bolt holds the advantage over number 3 Parka Racer as they round the turn.\n[0:56.6] Number 2 Eco Bolt is pulling away!\n[0:58.8] They're straightening up, with number 3 Parka Racer chasing in second.\n[1:01.4] Number 4 Stepping Stone follows in third.\n[1:05.3] Number 2 Eco Bolt has a commanding lead down the straight!\n[1:09.7] Number 9 Black Specter is making ground behind number 3 Parka Racer.\n[1:12.7] Two hundred metres to go!\n[1:15.9] Number 9 Black Specter has moved into third, but number 2 Eco Bolt is well clear!\n[1:18.2] Into the final hundred metres!\n"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:0ce45baa332cc39d047cfc186f123bd51ddd23015cff838ab667ee9019bdff45"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:5e75ad0ebb3c9d417161d031cfd0502e7e5c272b2fcc2df41bae1cffed22c610"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:6d8c54b6f5453c6f1e38ccc32d76b6629e4e76cfc8b0da222bf214f9f54b9d32"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The next piece is above as 3 pictures in time order, numbered 0 to 2 (race times 1:15.5, 1:16.0, 1:17.0): race time 1:15.0 to 1:17.5 (2.5 seconds; negative = before the start).\nReturn JSON {\"commentary\": \"...\", \"confidence\": c} with what you say over it, or \"\" to stay silent; c is a number from 0 to 1: how sure you are that every horse named and every position stated in your words is right (1 if they state no position).\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       },
+       "confidence": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "commentary",
+       "confidence"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "crop_zoom",
+      "description": "Zoom into a region of one picture: returns that region enlarged 2x. Use it to read saddle-cloth numbers, caps or silks.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "frame_index": {
+         "type": "integer",
+         "description": "picture number as shown, 0 = oldest"
+        },
+        "box": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 4,
+         "maxItems": 4,
+         "description": "[x0, y0, x1, y1] as fractions of the picture width and height (0 to 1, top-left origin); each side 0.02 to 0.5"
+        }
+       },
+       "required": [
+        "frame_index",
+        "box"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "get_race_card",
+      "description": "The race card: runners with saddle number, name, cap colour and win odds.",
+      "parameters": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "tool_choice": "auto",
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "0ce45baa332cc39d047cfc186f123bd51ddd23015cff838ab667ee9019bdff45",
+   "source": "frame",
+   "chunk": 31,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-03.sys-agentic_vlm.masked/031",
+   "src_frame": 5637,
+   "t_video": 93.95
+  },
+  {
+   "sha256": "5e75ad0ebb3c9d417161d031cfd0502e7e5c272b2fcc2df41bae1cffed22c610",
+   "source": "frame",
+   "chunk": 31,
+   "file": "f_003.jpg",
+   "dir": "media/1-20261114-03.sys-agentic_vlm.masked/031",
+   "src_frame": 5667,
+   "t_video": 94.45
+  },
+  {
+   "sha256": "6d8c54b6f5453c6f1e38ccc32d76b6629e4e76cfc8b0da222bf214f9f54b9d32",
+   "source": "frame",
+   "chunk": 31,
+   "file": "f_005.jpg",
+   "dir": "media/1-20261114-03.sys-agentic_vlm.masked/031",
+   "src_frame": 5727,
+   "t_video": 95.45
+  }
+ ]
+}

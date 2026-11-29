@@ -1,0 +1,74 @@
+{
+ "job": "1-20261108-07.sys-video2text.masked",
+ "chunk": 78,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 82.25,
+ "t_chunk_end": 83.95,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.3 seconds from the start: Ten runners are set for Seoul’s 1,200-metre seventh: The Classic, Unicorn Ace, Daewonyongma, Yongbi King, Wangchoego, B Work, K Simon, Highlight, Macheon Mama and Haneul Gamdong, with jockey names not provided.\nutterance generated at 14.7 seconds from the start: They’re off, and Daewonyongma shows early speed, with Unicorn Ace prominent near the inside and Macheon Mama close up.\nutterance generated at 22.8 seconds from the start: Unicorn Ace moves to the lead along the inside, with Daewonyongma and Macheon Mama chasing.\nutterance generated at 30.3 seconds from the start: The Classic and Highlight are tracking the leading trio as the field begins to string out.\nutterance generated at 43.4 seconds from the start: Highlight moves ahead of The Classic into fourth, while Macheon Mama draws alongside Daewonyongma in pursuit of the leader.\nutterance generated at 55.9 seconds from the start: Unicorn Ace opens a clear lead as they straighten, with Daewonyongma narrowly ahead of Macheon Mama in the chase.\nutterance generated at 65.8 seconds from the start: Unicorn Ace stretches further clear approaching the 200-metre mark, while Daewonyongma opens a gap over Macheon Mama in second.\nutterance generated at 73.1 seconds from the start: Highlight is closing on Macheon Mama in the battle for third as they approach the final 100 metres.\nutterance generated at 80.9 seconds from the start: Unicorn Ace wins convincingly, with Highlight surging into second ahead of Macheon Mama.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 7, 2026-11-08, post time 14:50.\n1200 m on dirt, left-handed track. Class 5. 10 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | THE CLASSIC | colt/horse, 3 | 55 kg | white | 9.2\n2 | UNICORN ACE | colt/horse, 2 | 53 kg | yellow | 3.4\n3 | DAEWONYONGMA | gelding, 5 | 53 kg | red | 13.4\n4 | YONGBI KING | gelding, 4 | *52.5 kg | black | 38.1\n5 | WANGCHOEGO | colt/horse, 4 | 54.5 kg | blue | 42.9\n6 | B WORK | colt/horse, 2 | 53.5 kg | green | 3.2\n7 | K SIMON | gelding, 4 | 51 kg | brown | 51.7\n8 | HIGHLIGHT | colt/horse, 2 | 54 kg | pink | 5.4\n9 | MACHEON MAMA | filly/mare, 2 | *52.5 kg | purple | 5.3\n10 | HANEUL GAMDONG | gelding, 4 | 53 kg | light blue | 41.7\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:4b36085c6abf4b393619266041fe62458ce59ec911f924227d5dfc592a21e109"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:6cd3404679fdb9be65c821ccd932d06d39eaca03bd2c16934d62e5753e8a3bef"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 77.0 to 78.7 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "4b36085c6abf4b393619266041fe62458ce59ec911f924227d5dfc592a21e109",
+   "source": "frame",
+   "chunk": 77,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261108-07.sys-video2text.masked/077",
+   "src_frame": 4965,
+   "t_video": 82.75
+  },
+  {
+   "sha256": "6cd3404679fdb9be65c821ccd932d06d39eaca03bd2c16934d62e5753e8a3bef",
+   "source": "frame",
+   "chunk": 78,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261108-07.sys-video2text.masked/078",
+   "src_frame": 4995,
+   "t_video": 83.25
+  }
+ ]
+}

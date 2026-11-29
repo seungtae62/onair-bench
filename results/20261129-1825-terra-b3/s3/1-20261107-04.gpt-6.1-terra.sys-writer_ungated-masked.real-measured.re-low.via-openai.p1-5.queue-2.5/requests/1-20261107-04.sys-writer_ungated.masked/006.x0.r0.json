@@ -1,0 +1,66 @@
+{
+ "job": "1-20261107-04.sys-writer_ungated.masked",
+ "chunk": 6,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 19.35,
+ "t_chunk_end": 21.85,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 4, 2026-11-07, post time 13:35.\n1400 m on dirt, left-handed track. Class 6. 9 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | GLOBAL HANAM | gelding, 3 | 52 kg | white | 16.6\n2 | CENTI FORCE | colt/horse, 2 | 55 kg | yellow | 7.0\n3 | ROAD TO SPEAR | filly/mare, 4 | 54 kg | red | 12.5\n4 | WONDERFUL TUNE UP | filly/mare, 4 | 54 kg | black | 25.6\n5 | UNICORN PRINCE | gelding, 3 | 56 kg | blue | 6.1\n6 | INTO THE GALAXY | colt/horse, 2 | 55 kg | green | 5.1\n7 | PNS WORK | filly/mare, 4 | 53 kg | brown | 32.6\n8 | TAEGWANG PRINCE | colt/horse, 3 | 56 kg | pink | 78.5\n9 | SENNA K | filly/mare, 2 | 53 kg | purple | 1.9\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:02.5] There are 9 runners in the field.\n[0:05.0] The race is over 1400 metres.\n[0:07.5] This is a Class 6 race.\n[0:10.0] The weather is sunny.\n[0:14.3] Number 9 Senna K leads number 8 Taegwang Prince.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 0:12.5 to 0:15.0\n(no new reading) [0:05.0] #9 leads, then #8, #6, #5?, #7?, #3?, #2?, #4, #1\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

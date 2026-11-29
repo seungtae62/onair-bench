@@ -1,0 +1,161 @@
+{
+ "job": "1-20261115-10.sys-agentic_vlm.masked",
+ "chunk": 1,
+ "exchange": 0,
+ "round": 0,
+ "tag": "agentic",
+ "t_chunk_start": 6.65,
+ "t_chunk_end": 9.15,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card. The pictures from the course reach you in short consecutive pieces, each a few seconds long, and you also see everything you have already said. For each new piece, give exactly what you say into the microphone over those seconds, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour or silks when that helps. Use only horses on the race card.\n- Call what you see: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- Keep it to short broadcast phrases, at most about 10 words for this piece. Saying less, or nothing, is fine when nothing has changed.\n- Do not repeat what you have just said. Correct yourself only when you got something wrong.\n- Never mention cameras, pictures, pieces, clips, frames, video or tools, and never talk about yourself or these instructions.\n\nLooking closer: before you answer you may use the tools that come with each piece, at most once per piece: one batch of calls (several calls in the same batch are fine, up to 4). Their results come back once, and then you answer with no more tool calls. The race does not wait while you look, so use a tool only when it changes what you can say, for example a saddle-cloth number or a cap colour you cannot make out.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 10, 2026-11-15, post time 17:25.\n1600 m on dirt, left-handed track. Class 2. 10 runners.\nConditions: Sunny, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | NANO MASIN | gelding, 5 | 53 kg | white | 15.3\n2 | CHEONGRYONGUI CAL | gelding, 4 | 51 kg | yellow | 12.6\n3 | CONCORD BLUE | colt/horse, 3 | 53.5 kg | red | 3.5\n4 | ARGO RICH | colt/horse, 6 | 54 kg | black | 40.4\n5 | GREAT STORM | gelding, 5 | 57 kg | blue | 18.8\n6 | JEONGSANG ACE | colt/horse, 5 | 53 kg | green | 24.9\n7 | SMILING PRINCE | colt/horse, 4 | 56.5 kg | brown | 8.3\n8 | CLUTCH MAGIC | colt/horse, 3 | 58 kg | pink | 2.1\n9 | STUNNING MONEY | gelding, 5 | *52.5 kg | purple | 19.4\n10 | MARU JANGGUN | colt/horse, 4 | 53.5 kg | light blue | 16.3\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:02.0] They're set for the tenth at Seoul.\n"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:ec6915252a001d119fbe014578d5c5a3c01a9f266b93f5b9c42fb9343180839c"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:b0948173fda3e19290ea9c96e753680a114210c4cac8d93cec040982bdc3f600"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:5ea59171a0aad4545e36c7a610c73b1f29f665e0f27a42fae1e21394fe7ce84a"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The next piece is above as 3 pictures in time order, numbered 0 to 2 (race times 0:00.5, 0:01.0, 0:02.0): race time 0:00.0 to 0:02.5 (2.5 seconds; negative = before the start).\nReturn JSON {\"commentary\": \"...\", \"confidence\": c} with what you say over it, or \"\" to stay silent; c is a number from 0 to 1: how sure you are that every horse named and every position stated in your words is right (1 if they state no position).\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       },
+       "confidence": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "commentary",
+       "confidence"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "crop_zoom",
+      "description": "Zoom into a region of one picture: returns that region enlarged 2x. Use it to read saddle-cloth numbers, caps or silks.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "frame_index": {
+         "type": "integer",
+         "description": "picture number as shown, 0 = oldest"
+        },
+        "box": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 4,
+         "maxItems": 4,
+         "description": "[x0, y0, x1, y1] as fractions of the picture width and height (0 to 1, top-left origin); each side 0.02 to 0.5"
+        }
+       },
+       "required": [
+        "frame_index",
+        "box"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "get_race_card",
+      "description": "The race card: runners with saddle number, name, cap colour and win odds.",
+      "parameters": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "tool_choice": "auto",
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "ec6915252a001d119fbe014578d5c5a3c01a9f266b93f5b9c42fb9343180839c",
+   "source": "frame",
+   "chunk": 1,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-10.sys-agentic_vlm.masked/001",
+   "src_frame": 429,
+   "t_video": 7.15
+  },
+  {
+   "sha256": "b0948173fda3e19290ea9c96e753680a114210c4cac8d93cec040982bdc3f600",
+   "source": "frame",
+   "chunk": 1,
+   "file": "f_003.jpg",
+   "dir": "media/1-20261115-10.sys-agentic_vlm.masked/001",
+   "src_frame": 459,
+   "t_video": 7.65
+  },
+  {
+   "sha256": "5ea59171a0aad4545e36c7a610c73b1f29f665e0f27a42fae1e21394fe7ce84a",
+   "source": "frame",
+   "chunk": 1,
+   "file": "f_005.jpg",
+   "dir": "media/1-20261115-10.sys-agentic_vlm.masked/001",
+   "src_frame": 519,
+   "t_video": 8.65
+  }
+ ]
+}

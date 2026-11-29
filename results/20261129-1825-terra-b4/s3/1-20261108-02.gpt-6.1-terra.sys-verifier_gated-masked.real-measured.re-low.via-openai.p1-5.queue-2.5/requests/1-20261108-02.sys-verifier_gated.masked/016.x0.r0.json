@@ -1,0 +1,66 @@
+{
+ "job": "1-20261108-02.sys-verifier_gated.masked",
+ "chunk": 16,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 45.55,
+ "t_chunk_end": 48.05,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 2, 2026-11-08, post time 11:00.\n1300 m on dirt, left-handed track. Class 6. 11 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | SMART GRAND | colt/horse, 4 | 56 kg | white | 5.9\n2 | TOO BIRD HIT | filly/mare, 3 | 54 kg | yellow | 10.7\n3 | GRAND POKPUNG | filly/mare, 2 | 53 kg | red | 4.8\n4 | GREY CHARM | filly/mare, 3 | 54 kg | black | 100.0\n5 | RESPIRE | filly/mare, 3 | 54 kg | blue | 29.5\n6 | NURI JEWANG | colt/horse, 3 | 56 kg | green | 37.4\n7 | RAON THE RIPON | colt/horse, 2 | 55 kg | brown | 2.5\n8 | CAP MAWANG | colt/horse, 3 | 56 kg | pink | 88.5\n9 | PASA ACE | colt/horse, 3 | 56 kg | purple | 5.1\n10 | HWARYEOHAN YUSAN | filly/mare, 3 | 54 kg | light blue | 10.0\n11 | FULL SWING | filly/mare, 2 | 53 kg | light blue + white stripe (pom-pom) | 124.1\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:12.0] They're off! Number 9 Pasa Ace leads number 7 Raon The Ripon.\n[0:16.8] Number 7 Raon The Ripon leads, number 3 Grand Pokpung second.\n[0:22.0] Number 3 Grand Pokpung takes the lead from number 7 Raon The Ripon!\n[0:28.6] Number 1 Smart Grand is third, number 9 Pasa Ace fourth.\n[0:37.6] Number 9 Pasa Ace third, number 6 Nuri Jewang fourth.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 0:37.5 to 0:40.0\n[0:33.5] #9 leads, then #7, #3, #6, #10, #1, #5, #8, #2, #4, #11; #9 up 2 places, #3 down 2 places since the previous reading; new leader #9 (was #3)\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

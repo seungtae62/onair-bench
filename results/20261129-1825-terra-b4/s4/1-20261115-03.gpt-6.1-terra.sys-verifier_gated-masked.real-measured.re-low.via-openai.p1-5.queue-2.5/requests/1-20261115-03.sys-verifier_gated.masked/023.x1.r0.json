@@ -1,0 +1,66 @@
+{
+ "job": "1-20261115-03.sys-verifier_gated.masked",
+ "chunk": 23,
+ "exchange": 1,
+ "round": 0,
+ "tag": "retry1",
+ "t_chunk_start": 64.25,
+ "t_chunk_end": 66.75,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 3, 2026-11-15, post time 11:25.\n1200 m on dirt, left-handed track. Class 6. 11 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | NURI DOLPUNG | colt/horse, 3 | 56 kg | white | 61.4\n2 | EUNHA KALAS | filly/mare, 4 | 54 kg | yellow | 15.3\n3 | HWANSANGUI LUNA | filly/mare, 2 | 53 kg | red | 5.4\n4 | SSOARA TATA | filly/mare, 2 | 53 kg | black | 129.6\n5 | RISE POWER | colt/horse, 3 | 55 kg | blue | 59.9\n6 | HOT SUGAR MAGIC | filly/mare, 3 | 54 kg | green | 3.6\n7 | SUMIGANGJA | filly/mare, 2 | 53 kg | brown | 40.6\n8 | COMPASS FORCE | filly/mare, 3 | 54 kg | pink | 115.0\n9 | BOLSTER | colt/horse, 2 | 55 kg | purple | 2.8\n10 | ONLY YOU | filly/mare, 3 | 54 kg | light blue | 15.8\n11 | JS LOVE | filly/mare, 3 | 52 kg | light blue + white stripe (pom-pom) | 4.5\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:11.8] Number 3 Hwansangui Luna leads, number 6 Hot Sugar Magic close.\n[0:25.7] Number 3, Hwansangui Luna, is in front.\n[0:27.6] Number 6 Hot Sugar Magic leads, number 11 JS Love second.\n[0:31.1] Number 9 Bolster advances; number 3 Hwansangui Luna drops back.\n[0:37.8] Number 1 Nuri Dolpung second, number 9 Bolster third.\n[0:46.2] Number 9 Bolster takes the lead from number 6 Hot Sugar Magic!\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 0:55.0 to 0:57.5\n[0:49.5] #6 leads, then #9, #3, #11, #1, #4, #7, #2, #8, #10, #5; #11 up 3 places, #1 down 2 places since the previous reading; new leader #6 (was #9)\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n\n\nYOUR PREVIOUS ANSWER WAS NOT USED\nYou said: \"Number 6 Hot Sugar Magic retakes the lead from number 9 Bolster!\"\nIt states no running position that the events above confirm.\nAnswer again with JSON {\"commentary\": \"...\"}: state at least one position the events show and none they contradict.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

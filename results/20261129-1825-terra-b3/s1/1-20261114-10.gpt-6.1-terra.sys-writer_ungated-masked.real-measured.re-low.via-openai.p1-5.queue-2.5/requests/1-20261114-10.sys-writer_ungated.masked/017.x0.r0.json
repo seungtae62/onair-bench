@@ -1,0 +1,66 @@
+{
+ "job": "1-20261114-10.sys-writer_ungated.masked",
+ "chunk": 17,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 53.05,
+ "t_chunk_end": 55.55,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 10, 2026-11-14, post time 17:55.\n1200 m on dirt, left-handed track. Class 3. 11 runners.\nConditions: Cloudy, going Wet, moisture 13%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | BULTANEUN SIMJANG | gelding, 5 | *52.5 kg | white | 13.4\n2 | HWASAN POKPAL | colt/horse, 3 | 53 kg | yellow | 8.4\n3 | BONGHWA STAY | gelding, 5 | 55.5 kg | red | 13.1\n4 | MIRACLE HANGANG | gelding, 5 | 58 kg | black | 44.3\n5 | STORM CROWN | gelding, 4 | 54.5 kg | blue | 2.9\n6 | ANYANG GIPPEUM | filly/mare, 4 | *52.5 kg | green | 15.6\n7 | GEOSEN BIGMAN | colt/horse, 4 | 51 kg | brown | 16.6\n8 | TOHO SKY | colt/horse, 6 | *52.5 kg | pink | 68.4\n9 | MUCHO MACHO RAPIDO | colt/horse, 3 | 55.5 kg | purple | 4.2\n10 | HWASANGWIHWAN | colt/horse, 5 | 52 kg | light blue | 25.7\n11 | DUSON EUTTEUM | filly/mare, 4 | 53.5 kg | light blue + white stripe (pom-pom) | 4.9\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:07.5] The race is over 1200 metres.\n[0:15.4] Number 9 Mucho Macho Rapido leads number 11 Duson Eutteum.\n[0:15.5] This is a Class 3 race.\n[0:17.5] Number 11, Duson Eutteum, is ridden by Lim Da Bin.\n[0:21.6] Number 11 Duson Eutteum leads number 7 Geosen Bigman.\n[0:22.5] Duson Eutteum is trained by Jung Ho Ik.\n[0:25.0] The weather is cloudy.\n[0:29.2] Number 10 Hwasangwihwan is gaining ground.\n[0:30.0] Duson Eutteum is a 4-year-old filly.\n[0:34.8] Number 1 Bultaneun Simjang has dropped back three places.\n[0:35.0] Duson Eutteum carries 53.5 kilograms.\n[0:42.2] Duson Eutteum is rated 60.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 0:40.0 to 0:42.5\n[0:33.2] #11 leads, then #9, #7?, #3, #10, #1, #6, #4, #2, #5, #8\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

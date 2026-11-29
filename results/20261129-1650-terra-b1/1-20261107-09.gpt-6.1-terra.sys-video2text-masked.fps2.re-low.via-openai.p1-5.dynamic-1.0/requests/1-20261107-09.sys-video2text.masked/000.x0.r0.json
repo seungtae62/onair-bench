@@ -1,0 +1,74 @@
+{
+ "job": "1-20261107-09.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 12.65,
+ "t_chunk_end": 13.65,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 9, 2026-11-07, post time 17:25.\n1800 m on dirt, left-handed track. Class 3. 8 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | POWER ETCHED | gelding, 6 | 51 kg | white | 13.6\n2 | ULTRA DRAGON | colt/horse, 5 | 55 kg | yellow | 5.1\n3 | SUPER BLUEMOON | gelding, 5 | 53.5 kg | red | 4.7\n4 | MY MUNNINGS | colt/horse, 3 | 53.5 kg | black | 2.7\n5 | GEOSEN GANGHO | colt/horse, 4 | 55 kg | blue | 8.8\n6 | KING DIA | gelding, 6 | 53.5 kg | green | 10.5\n7 | TRISTAN WANGJA | gelding, 5 | *52.5 kg | brown | 19.0\n8 | GRACE ROUTE | filly/mare, 4 | 51.5 kg | pink | 7.5\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:3275b17b25358f689c018300b2738f7dcec0ebe2f823b410cb992ff27faa4bbf"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:16e652cc17c9d542e58a4cfe85295880239412c88493d2553dd591e61527dfde"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "3275b17b25358f689c018300b2738f7dcec0ebe2f823b410cb992ff27faa4bbf",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261107-09.sys-video2text.masked/000",
+   "src_frame": 759,
+   "t_video": 12.65
+  },
+  {
+   "sha256": "16e652cc17c9d542e58a4cfe85295880239412c88493d2553dd591e61527dfde",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261107-09.sys-video2text.masked/000",
+   "src_frame": 789,
+   "t_video": 13.15
+  }
+ ]
+}

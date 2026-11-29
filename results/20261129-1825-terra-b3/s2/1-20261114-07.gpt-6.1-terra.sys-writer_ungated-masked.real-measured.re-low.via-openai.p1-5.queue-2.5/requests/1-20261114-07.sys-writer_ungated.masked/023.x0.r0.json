@@ -1,0 +1,66 @@
+{
+ "job": "1-20261114-07.sys-writer_ungated.masked",
+ "chunk": 23,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 60.35,
+ "t_chunk_end": 62.85,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 7, 2026-11-14, post time 16:10.\n1800 m on dirt, left-handed track. Class 4. 11 runners.\nConditions: Rain, going Wet, moisture 13%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | HAKSAN PRINCE | colt/horse, 4 | *52.5 kg | white | 20.5\n2 | BREEDO CUPID | gelding, 3 | 51 kg | yellow | 70.0\n3 | WINNERSUN | gelding, 4 | 51 kg | red | 75.4\n4 | HANAM ELDORADO | colt/horse, 4 | *52.5 kg | black | 31.4\n5 | NAMSAN MUJEOK | colt/horse, 7 | 52.5 kg | blue | 31.0\n6 | GOJU ILCHEOK | gelding, 3 | 53.5 kg | green | 2.9\n7 | REFLECT | colt/horse, 3 | 55 kg | brown | 5.1\n8 | BEONGAE LEWIS | colt/horse, 3 | 56.5 kg | pink | 2.6\n9 | MY THERN | colt/horse, 3 | *52.5 kg | purple | 7.9\n10 | GLORY CITY | colt/horse, 5 | 52.5 kg | light blue | 49.5\n11 | COMPLETE LEADER | gelding, 6 | 57.5 kg | light blue + white stripe (pom-pom) | 24.4\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:12.5] The weather is rainy.\n[0:16.8] Number 8 Beongae Lewis leads, number 4 Hanam Eldorado close.\n[0:20.0] Number 9, My Thern, is ridden by Francisco Da Silva.\n[0:22.5] The going is wet, with 13 percent moisture.\n[0:25.0] Number 8, Beongae Lewis, is ridden by Kazuya Asano.\n[0:29.5] Number 9 My Thern runs second behind number 8 Beongae Lewis.\n[0:30.0] Number 1, Haksan Prince, is ridden by Yoo Seung Wan.\n[0:34.1] Number 1 Haksan Prince leads number 5 Namsan Mujeok.\n[0:37.6] This is race 7 at Seoul.\n[0:45.0] My Thern is trained by Jung Ho Ik.\n[0:50.9] Number 9 My Thern leads, number 6 Goju Ilcheok third.\n[0:55.0] Beongae Lewis is trained by Tony Castanheira.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 0:55.0 to 0:57.5\n[0:44.5] #8 leads, then #9, #7, #6, #4, #1, #3, #5, #2, #10, #11; #7 up 5 places, #3 down 2 places since the previous reading; new leader #8 (was #9)\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

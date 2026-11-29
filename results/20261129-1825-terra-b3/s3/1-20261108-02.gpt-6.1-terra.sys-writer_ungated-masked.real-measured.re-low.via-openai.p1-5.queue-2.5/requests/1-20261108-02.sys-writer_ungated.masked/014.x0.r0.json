@@ -1,0 +1,66 @@
+{
+ "job": "1-20261108-02.sys-writer_ungated.masked",
+ "chunk": 14,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 40.55,
+ "t_chunk_end": 43.05,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 2, 2026-11-08, post time 11:00.\n1300 m on dirt, left-handed track. Class 6. 11 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | SMART GRAND | colt/horse, 4 | 56 kg | white | 5.9\n2 | TOO BIRD HIT | filly/mare, 3 | 54 kg | yellow | 10.7\n3 | GRAND POKPUNG | filly/mare, 2 | 53 kg | red | 4.8\n4 | GREY CHARM | filly/mare, 3 | 54 kg | black | 100.0\n5 | RESPIRE | filly/mare, 3 | 54 kg | blue | 29.5\n6 | NURI JEWANG | colt/horse, 3 | 56 kg | green | 37.4\n7 | RAON THE RIPON | colt/horse, 2 | 55 kg | brown | 2.5\n8 | CAP MAWANG | colt/horse, 3 | 56 kg | pink | 88.5\n9 | PASA ACE | colt/horse, 3 | 56 kg | purple | 5.1\n10 | HWARYEOHAN YUSAN | filly/mare, 3 | 54 kg | light blue | 10.0\n11 | FULL SWING | filly/mare, 2 | 53 kg | light blue + white stripe (pom-pom) | 124.1\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:02.5] The race is over 1300 metres.\n[0:05.0] This is a Class 6 race.\n[0:07.5] The weather is cloudy.\n[0:10.0] Number 9, Pasa Ace, is ridden by Francisco Da Silva.\n[0:15.9] Number 9 Pasa Ace leads number 7 Raon The Ripon.\n[0:17.5] Number 7 Raon The Ripon takes over from number 3 Grand Pokpung.\n[0:17.5] The going is good, with 8 percent moisture.\n[0:22.1] Number 3 Grand Pokpung retakes the lead!\n[0:25.0] Number 3, Grand Pokpung, is ridden by Ruan Merari Maia.\n[0:29.0] Number 1 Smart Grand is close up in third.\n[0:30.0] Grand Pokpung is trained by Park Jae Woo.\n[0:34.8] Number 9 Pasa Ace runs third behind number 7 Raon The Ripon.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 0:32.5 to 0:35.0\n[0:28.7] #3 leads, then #7, #9, #6, #1, #10, #8, #5, #2, #4, #11\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

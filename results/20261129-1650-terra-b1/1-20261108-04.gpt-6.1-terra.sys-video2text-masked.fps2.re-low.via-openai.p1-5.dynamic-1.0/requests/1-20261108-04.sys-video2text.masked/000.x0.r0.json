@@ -1,0 +1,74 @@
+{
+ "job": "1-20261108-04.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 6.15,
+ "t_chunk_end": 7.15,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 4, 2026-11-08, post time 12:05.\n1400 m on dirt, left-handed track. Class 5. 8 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | CHRYSOL NIKE | filly/mare, 5 | *52.5 kg | white | 15.9\n2 | EXCALIBUR | gelding, 3 | 53.5 kg | yellow | 5.6\n3 | G B ACE | colt/horse, 2 | 53.5 kg | red | 1.9\n4 | SESANG NEOMEORO | filly/mare, 3 | 53 kg | black | 37.8\n5 | HAKSAN SWORD | colt/horse, 3 | 57 kg | blue | 4.8\n6 | POWER BEST | colt/horse, 3 | 53 kg | green | 7.5\n7 | HANGANG CAPTAIN | gelding, 5 | 56 kg | brown | 40.9\n8 | KARA K | filly/mare, 4 | *52.5 kg | pink | 12.6\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:1ef898da756cb24d1b26384186c7d65a6cac0db2909798a721885bd46d7efbc5"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:b0a245c8093242619ee03b05575e69d12c847af50a471d39ccdf573ae91ae322"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "1ef898da756cb24d1b26384186c7d65a6cac0db2909798a721885bd46d7efbc5",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261108-04.sys-video2text.masked/000",
+   "src_frame": 369,
+   "t_video": 6.15
+  },
+  {
+   "sha256": "b0a245c8093242619ee03b05575e69d12c847af50a471d39ccdf573ae91ae322",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261108-04.sys-video2text.masked/000",
+   "src_frame": 399,
+   "t_video": 6.65
+  }
+ ]
+}

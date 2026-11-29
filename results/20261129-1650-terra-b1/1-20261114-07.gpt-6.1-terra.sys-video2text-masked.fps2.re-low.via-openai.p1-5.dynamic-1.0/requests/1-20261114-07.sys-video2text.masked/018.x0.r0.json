@@ -1,0 +1,74 @@
+{
+ "job": "1-20261114-07.sys-video2text.masked",
+ "chunk": 18,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 14.85,
+ "t_chunk_end": 21.85,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 3.3 seconds from the start: The 11 runners are set for Seoul’s 1,800-metre Race 7: Haksan Prince, Breedo Cupid, Winnersun, Hanam Eldorado, Namsan Mujeok, Goju Ilcheok, Reflect, Beongae Lewis, My Thern, Glory City and Complete Leader; jockey names were not provided.\nutterance generated at 15.0 seconds from the start: They’re away, and Beongae Lewis is prominent early alongside My Thern, with the field spread across the track.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 7, 2026-11-14, post time 16:10.\n1800 m on dirt, left-handed track. Class 4. 11 runners.\nConditions: Rain, going Wet, moisture 13%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | HAKSAN PRINCE | colt/horse, 4 | *52.5 kg | white | 20.5\n2 | BREEDO CUPID | gelding, 3 | 51 kg | yellow | 70.0\n3 | WINNERSUN | gelding, 4 | 51 kg | red | 75.4\n4 | HANAM ELDORADO | colt/horse, 4 | *52.5 kg | black | 31.4\n5 | NAMSAN MUJEOK | colt/horse, 7 | 52.5 kg | blue | 31.0\n6 | GOJU ILCHEOK | gelding, 3 | 53.5 kg | green | 2.9\n7 | REFLECT | colt/horse, 3 | 55 kg | brown | 5.1\n8 | BEONGAE LEWIS | colt/horse, 3 | 56.5 kg | pink | 2.6\n9 | MY THERN | colt/horse, 3 | *52.5 kg | purple | 7.9\n10 | GLORY CITY | colt/horse, 5 | 52.5 kg | light blue | 49.5\n11 | COMPLETE LEADER | gelding, 6 | 57.5 kg | light blue + white stripe (pom-pom) | 24.4\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:314fb1a4aea17a42a8aac2e8466d685f81906758af7b44dee55f92a6f75c4eb1"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:d0320e5f3dc1c23ab9e3e76f82386e9bf30ef5ccadf1f6b5405f341933691bed"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 12.0 to 19.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "314fb1a4aea17a42a8aac2e8466d685f81906758af7b44dee55f92a6f75c4eb1",
+   "source": "frame",
+   "chunk": 15,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261114-07.sys-video2text.masked/015",
+   "src_frame": 1071,
+   "t_video": 17.85
+  },
+  {
+   "sha256": "d0320e5f3dc1c23ab9e3e76f82386e9bf30ef5ccadf1f6b5405f341933691bed",
+   "source": "frame",
+   "chunk": 18,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-07.sys-video2text.masked/018",
+   "src_frame": 1281,
+   "t_video": 21.35
+  }
+ ]
+}

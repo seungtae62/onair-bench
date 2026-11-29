@@ -1,0 +1,59 @@
+{
+ "job": "1-20261115-03.sys-video2text.masked",
+ "chunk": 79,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 85.75,
+ "t_chunk_end": 86.35,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.5 seconds from the start: All 11 are set for Seoul’s 1,200-metre Race 3: 1 Nuri Dolpung, 2 Eunha Kalas, 3 Hwansangui Luna, 4 Ssoara Tata, 5 Rise Power, 6 Hot Sugar Magic, 7 Sumigangja, 8 Compass Force, 9 Bolster, 10 Only You and 11 JS Love, with jockey names not supplied.\nutterance generated at 19.9 seconds from the start: They’re underway, with Hot Sugar Magic and JS Love prominent early and Hwansangui Luna close behind.\nutterance generated at 27.9 seconds from the start: Hot Sugar Magic edges ahead, with Nuri Dolpung giving chase and Bolster prominent on the outside.\nutterance generated at 35.2 seconds from the start: Bolster moves up on the outside to challenge Hot Sugar Magic for the lead.\nutterance generated at 41.2 seconds from the start: Nuri Dolpung drops back to third as the leading pair begin to separate from the field.\nutterance generated at 54.6 seconds from the start: As they turn for home, Hwansangui Luna moves into third behind the leading pair.\nutterance generated at 65.5 seconds from the start: Hot Sugar Magic holds a length’s advantage over Bolster as they race past the 300-metre mark.\nutterance generated at 74.0 seconds from the start: Hot Sugar Magic extends her lead over Bolster inside the final 200 metres, with Nuri Dolpung moving into a distant third.\nutterance generated at 81.8 seconds from the start: Hot Sugar Magic wins decisively from Bolster, with Nuri Dolpung finishing third.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 3, 2026-11-15, post time 11:25.\n1200 m on dirt, left-handed track. Class 6. 11 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | NURI DOLPUNG | colt/horse, 3 | 56 kg | white | 61.4\n2 | EUNHA KALAS | filly/mare, 4 | 54 kg | yellow | 15.3\n3 | HWANSANGUI LUNA | filly/mare, 2 | 53 kg | red | 5.4\n4 | SSOARA TATA | filly/mare, 2 | 53 kg | black | 129.6\n5 | RISE POWER | colt/horse, 3 | 55 kg | blue | 59.9\n6 | HOT SUGAR MAGIC | filly/mare, 3 | 54 kg | green | 3.6\n7 | SUMIGANGJA | filly/mare, 2 | 53 kg | brown | 40.6\n8 | COMPASS FORCE | filly/mare, 3 | 54 kg | pink | 115.0\n9 | BOLSTER | colt/horse, 2 | 55 kg | purple | 2.8\n10 | ONLY YOU | filly/mare, 3 | 54 kg | light blue | 15.8\n11 | JS LOVE | filly/mare, 3 | 52 kg | light blue + white stripe (pom-pom) | 4.5\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:a9aa7b30b5e19458737d4f7e416d6fad8e73a6d74f629b2af43e91f363742be9"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 1 frames from 79.0 to 79.6 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "a9aa7b30b5e19458737d4f7e416d6fad8e73a6d74f629b2af43e91f363742be9",
+   "source": "frame",
+   "chunk": 79,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261115-03.sys-video2text.masked/079",
+   "src_frame": 5145,
+   "t_video": 85.75
+  }
+ ]
+}

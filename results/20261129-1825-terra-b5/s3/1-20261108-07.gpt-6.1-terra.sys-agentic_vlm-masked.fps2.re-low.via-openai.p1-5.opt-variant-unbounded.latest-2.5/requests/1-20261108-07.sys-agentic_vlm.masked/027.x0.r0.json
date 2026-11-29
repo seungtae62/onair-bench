@@ -1,0 +1,161 @@
+{
+ "job": "1-20261108-07.sys-agentic_vlm.masked",
+ "chunk": 27,
+ "exchange": 0,
+ "round": 0,
+ "tag": "agentic",
+ "t_chunk_start": 72.75,
+ "t_chunk_end": 75.25,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card. The pictures from the course reach you in short consecutive pieces, each a few seconds long, and you also see everything you have already said. For each new piece, give exactly what you say into the microphone over those seconds, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour or silks when that helps. Use only horses on the race card.\n- Call what you see: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- Keep it to short broadcast phrases, at most about 10 words for this piece. Saying less, or nothing, is fine when nothing has changed.\n- Do not repeat what you have just said. Correct yourself only when you got something wrong.\n- Never mention cameras, pictures, pieces, clips, frames, video or tools, and never talk about yourself or these instructions.\n\nLooking closer: before you answer you may use the tools that come with each piece, at most once per piece: one batch of calls (several calls in the same batch are fine, up to 4). Their results come back once, and then you answer with no more tool calls. The race does not wait while you look, so use a tool only when it changes what you can say, for example a saddle-cloth number or a cap colour you cannot make out.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 7, 2026-11-08, post time 14:50.\n1200 m on dirt, left-handed track. Class 5. 10 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | THE CLASSIC | colt/horse, 3 | 55 kg | white | 9.2\n2 | UNICORN ACE | colt/horse, 2 | 53 kg | yellow | 3.4\n3 | DAEWONYONGMA | gelding, 5 | 53 kg | red | 13.4\n4 | YONGBI KING | gelding, 4 | *52.5 kg | black | 38.1\n5 | WANGCHOEGO | colt/horse, 4 | 54.5 kg | blue | 42.9\n6 | B WORK | colt/horse, 2 | 53.5 kg | green | 3.2\n7 | K SIMON | gelding, 4 | 51 kg | brown | 51.7\n8 | HIGHLIGHT | colt/horse, 2 | 54 kg | pink | 5.4\n9 | MACHEON MAMA | filly/mare, 2 | *52.5 kg | purple | 5.3\n10 | HANEUL GAMDONG | gelding, 4 | 53 kg | light blue | 41.7\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:02.4] All set for race seven at Seoul.\n[0:05.0] They're off! Number 3 Daewonyongma breaks sharply.\n[0:08.2] Number 2 Unicorn Ace is close up.\n[0:10.7] Number 9 Macheon Mama follows in third.\n[0:14.4] Number 6 B Work is towards the rear.\n[0:16.9] Number 2 Unicorn Ace takes the lead on the inside.\n[0:19.1] Number 3 Daewonyongma holds second.\n[0:21.8] Number 8 Highlight tracks the leading trio.\n[0:24.9] Number 1 The Classic follows on the inside.\n[0:27.6] Number 7 K Simon follows in midfield.\n[0:31.1] Number 5 Wangchoego is next, with number 6 B Work further back.\n[0:33.5] Number 9 Macheon Mama challenges on the outside.\n[0:36.0] Number 4 Yongbi King is at the back.\n[0:38.3] Number 2 Unicorn Ace edges clear on the rail.\n[0:41.6] Number 3 Daewonyongma and number 9 Macheon Mama chase together.\n[0:45.8] The field is well strung out behind the leaders.\n[0:48.7] Number 8 Highlight is just behind the leading three as they round the turn.\n[0:52.0] Number 2 Unicorn Ace leads them into the straight.\n[0:55.2] Number 3 Daewonyongma holds second, ahead of number 9 Macheon Mama.\n[0:58.7] Number 8 Highlight is racing wide, trying to make ground.\n[1:01.4] Number 2 Unicorn Ace opens up a clear lead!\n[1:05.8] Approaching the final 200 metres, number 3 Daewonyongma gives chase.\n[1:09.6] Number 9 Macheon Mama holds third, with number 8 Highlight wider out.\n"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:f3abb1ae12d5f759b0f45582ba5030e5a4fa7e86f266c4968cbd32fa040d6185"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:f99aff3141249cec8bfceb7964ac7bc1f86cae5d8baff9cb2f8bdf923de7ac82"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:f5920ae4dbe9d5795db64af24b1b97b54b02a6ea11309b822b010ba91e3b1b55"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The next piece is above as 3 pictures in time order, numbered 0 to 2 (race times 1:05.5, 1:06.0, 1:07.0): race time 1:05.0 to 1:07.5 (2.5 seconds; negative = before the start).\nReturn JSON {\"commentary\": \"...\", \"confidence\": c} with what you say over it, or \"\" to stay silent; c is a number from 0 to 1: how sure you are that every horse named and every position stated in your words is right (1 if they state no position).\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       },
+       "confidence": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "commentary",
+       "confidence"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "crop_zoom",
+      "description": "Zoom into a region of one picture: returns that region enlarged 2x. Use it to read saddle-cloth numbers, caps or silks.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "frame_index": {
+         "type": "integer",
+         "description": "picture number as shown, 0 = oldest"
+        },
+        "box": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 4,
+         "maxItems": 4,
+         "description": "[x0, y0, x1, y1] as fractions of the picture width and height (0 to 1, top-left origin); each side 0.02 to 0.5"
+        }
+       },
+       "required": [
+        "frame_index",
+        "box"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "get_race_card",
+      "description": "The race card: runners with saddle number, name, cap colour and win odds.",
+      "parameters": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "tool_choice": "auto",
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "f3abb1ae12d5f759b0f45582ba5030e5a4fa7e86f266c4968cbd32fa040d6185",
+   "source": "frame",
+   "chunk": 27,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261108-07.sys-agentic_vlm.masked/027",
+   "src_frame": 4395,
+   "t_video": 73.25
+  },
+  {
+   "sha256": "f99aff3141249cec8bfceb7964ac7bc1f86cae5d8baff9cb2f8bdf923de7ac82",
+   "source": "frame",
+   "chunk": 27,
+   "file": "f_003.jpg",
+   "dir": "media/1-20261108-07.sys-agentic_vlm.masked/027",
+   "src_frame": 4425,
+   "t_video": 73.75
+  },
+  {
+   "sha256": "f5920ae4dbe9d5795db64af24b1b97b54b02a6ea11309b822b010ba91e3b1b55",
+   "source": "frame",
+   "chunk": 27,
+   "file": "f_005.jpg",
+   "dir": "media/1-20261108-07.sys-agentic_vlm.masked/027",
+   "src_frame": 4485,
+   "t_video": 74.75
+  }
+ ]
+}

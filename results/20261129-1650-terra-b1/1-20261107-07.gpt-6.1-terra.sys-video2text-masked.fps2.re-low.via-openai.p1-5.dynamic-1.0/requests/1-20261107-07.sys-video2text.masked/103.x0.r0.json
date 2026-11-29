@@ -1,0 +1,74 @@
+{
+ "job": "1-20261107-07.sys-video2text.masked",
+ "chunk": 103,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 106.95,
+ "t_chunk_end": 109.95,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.2 seconds from the start: Ten runners are set for Seoul’s 1,600-metre Race 7: Nunkkot, Myungjinbullpai, Semyeong Dia, M J Best, Beolgyo Lava, Ddatteuthan Wiro, Wonpyeong Gangja, Unica, J One Power and Purple Shinhwa, with their jockeys not named on the race card.\nutterance generated at 15.9 seconds from the start: They’re off, and Ddatteuthan Wiro takes the early lead from Semyeong Dia, with the rest of the field bunching behind.\nutterance generated at 23.6 seconds from the start: The leading pair have opened a gap, with Unica heading the chasing pack and J One Power trailing the field.\nutterance generated at 31.3 seconds from the start: Semyeong Dia draws alongside Ddatteuthan Wiro, and the leading pair are now virtually level.\nutterance generated at 37.8 seconds from the start: Semyeong Dia edges ahead of Ddatteuthan Wiro to take the lead.\nutterance generated at 52.5 seconds from the start: Beolgyo Lava moves up behind the leading pair as the chasing pack closes in.\nutterance generated at 58.4 seconds from the start: Unica moves up on the outside to challenge the leading pair.\nutterance generated at 64.2 seconds from the start: Unica sweeps to the front and opens a clear advantage over the chasing group.\nutterance generated at 73.2 seconds from the start: Wonpyeong Gangja moves up alongside Ddatteuthan Wiro in pursuit of Unica, with Semyeong Dia just behind them.\nutterance generated at 84.0 seconds from the start: Ddatteuthan Wiro edges into second, with Wonpyeong Gangja chasing just behind.\nutterance generated at 91.3 seconds from the start: Beolgyo Lava is making ground on the inside, joining the battle for the minor placings.\nutterance generated at 97.9 seconds from the start: Beolgyo Lava has moved into second behind Unica, with Ddatteuthan Wiro now in third.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 7, 2026-11-07, post time 16:05.\n1600 m on dirt, left-handed track. Class 4. 10 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | NUNKKOT | filly/mare, 3 | *52.5 kg | white | 7.2\n2 | MYUNGJINBULLPAI | filly/mare, 5 | 55 kg | yellow | 13.0\n3 | SEMYEONG DIA | filly/mare, 4 | 53.5 kg | red | 6.5\n4 | M J BEST | colt/horse, 8 | 55 kg | black | 47.0\n5 | BEOLGYO LAVA | filly/mare, 4 | 53.5 kg | blue | 26.3\n6 | DDATTEUTHAN WIRO | colt/horse, 3 | *52.5 kg | green | 6.1\n7 | WONPYEONG GANGJA | gelding, 5 | 57.5 kg | brown | 3.3\n8 | UNICA | filly/mare, 3 | 52.5 kg | pink | 3.7\n9 | J ONE POWER | colt/horse, 4 | 53.5 kg | purple | 20.7\n10 | PURPLE SHINHWA | gelding, 6 | 53 kg | light blue | 26.8\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:06c5d4ca8f11a4cc883e5fe7d0d713392326b73c92c8e73c74365f9b318627c4"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:4ad599713be902373d83e9387e5f5a6206365f6b5b263504ffd2e496bd2703f1"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 101.0 to 104.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "06c5d4ca8f11a4cc883e5fe7d0d713392326b73c92c8e73c74365f9b318627c4",
+   "source": "frame",
+   "chunk": 102,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261107-07.sys-video2text.masked/102",
+   "src_frame": 6477,
+   "t_video": 107.95
+  },
+  {
+   "sha256": "4ad599713be902373d83e9387e5f5a6206365f6b5b263504ffd2e496bd2703f1",
+   "source": "frame",
+   "chunk": 103,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261107-07.sys-video2text.masked/103",
+   "src_frame": 6567,
+   "t_video": 109.45
+  }
+ ]
+}

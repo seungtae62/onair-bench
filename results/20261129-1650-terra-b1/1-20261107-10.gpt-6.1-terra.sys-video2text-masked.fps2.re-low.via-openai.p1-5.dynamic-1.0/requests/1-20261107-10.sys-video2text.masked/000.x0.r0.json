@@ -1,0 +1,74 @@
+{
+ "job": "1-20261107-10.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 2.85,
+ "t_chunk_end": 3.85,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 10, 2026-11-07, post time 17:55.\n1400 m on dirt, left-handed track. Class 2. 11 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | SPARK THUNDER | filly/mare, 5 | 53 kg | white | 5.6\n2 | GAMSAUI HIM | colt/horse, 3 | 53 kg | yellow | 2.9\n3 | SLING STAR | gelding, 4 | 52.5 kg | red | 5.1\n4 | BLUE PIORA | filly/mare, 4 | *52.5 kg | black | 12.2\n5 | SAENAE TOWN | colt/horse, 6 | 54.5 kg | blue | 56.1\n6 | DAESARI | gelding, 7 | 55.5 kg | green | 58.5\n7 | DOKKI DRAGON | gelding, 5 | 53.5 kg | brown | 8.3\n8 | SSOARA STAR | colt/horse, 4 | 55.5 kg | pink | 49.5\n9 | MIGHTY EVER | colt/horse, 4 | 53 kg | purple | 12.7\n10 | FAIR SKIES | gelding, 5 | 51 kg | light blue | 36.1\n11 | TAP TIER | colt/horse, 4 | 54 kg | light blue + white stripe (pom-pom) | 5.9\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:585a26e0fe892d7eb54dc4eed4b2866a316069ebe4347fa5a1531ab7b1749afd"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:aaa2412856cc5bafae28f93446973e148caedaa7fa8f5a5fcd4d889e7e0c786e"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "585a26e0fe892d7eb54dc4eed4b2866a316069ebe4347fa5a1531ab7b1749afd",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261107-10.sys-video2text.masked/000",
+   "src_frame": 171,
+   "t_video": 2.85
+  },
+  {
+   "sha256": "aaa2412856cc5bafae28f93446973e148caedaa7fa8f5a5fcd4d889e7e0c786e",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261107-10.sys-video2text.masked/000",
+   "src_frame": 201,
+   "t_video": 3.35
+  }
+ ]
+}

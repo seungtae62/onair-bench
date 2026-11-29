@@ -1,0 +1,74 @@
+{
+ "job": "1-20261101-01.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 20.45,
+ "t_chunk_end": 21.45,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 1, 2026-11-01, post time 10:35.\n1000 m on dirt, left-handed track. Class 6. 11 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | BOSTON HARBOR | colt/horse, 2 | 55 kg | white | 93.9\n2 | RISING STORM | colt/horse, 2 | 55 kg | yellow | 18.8\n3 | RUSH QUEEN | filly/mare, 2 | 53 kg | red | 31.5\n4 | NOW DAYS | filly/mare, 2 | 53 kg | black | 19.4\n5 | WINNER RISING | filly/mare, 2 | 53 kg | blue | 6.7\n6 | MORNING BELL | colt/horse, 2 | 55 kg | green | 5.0\n7 | NARU PARK | filly/mare, 2 | 52 kg | brown | 80.6\n8 | COWBOY STAR | colt/horse, 2 | 55 kg | pink | 63.3\n9 | NURI CHAMP | colt/horse, 2 | 55 kg | purple | 19.1\n10 | AWESOME MORNING | colt/horse, 2 | 55 kg | light blue | 1.8\n11 | WAWA SOCKS | filly/mare, 2 | 53 kg | light blue + white stripe (pom-pom) | 8.5\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:9eb5fa124363a503d01b8015183e8de06ff34be69f3a263db8a3a87743409058"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:532e0c85f79de48b875e961a41d520710018e728b50f436bafe09c9035ad022a"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "9eb5fa124363a503d01b8015183e8de06ff34be69f3a263db8a3a87743409058",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261101-01.sys-video2text.masked/000",
+   "src_frame": 1227,
+   "t_video": 20.45
+  },
+  {
+   "sha256": "532e0c85f79de48b875e961a41d520710018e728b50f436bafe09c9035ad022a",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-01.sys-video2text.masked/000",
+   "src_frame": 1257,
+   "t_video": 20.95
+  }
+ ]
+}

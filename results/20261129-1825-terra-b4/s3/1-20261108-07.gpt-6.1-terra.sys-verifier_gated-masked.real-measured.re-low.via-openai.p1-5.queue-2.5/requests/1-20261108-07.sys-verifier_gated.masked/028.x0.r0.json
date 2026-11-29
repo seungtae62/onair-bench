@@ -1,0 +1,66 @@
+{
+ "job": "1-20261108-07.sys-verifier_gated.masked",
+ "chunk": 28,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 75.25,
+ "t_chunk_end": 77.75,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 7, 2026-11-08, post time 14:50.\n1200 m on dirt, left-handed track. Class 5. 10 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | THE CLASSIC | colt/horse, 3 | 55 kg | white | 9.2\n2 | UNICORN ACE | colt/horse, 2 | 53 kg | yellow | 3.4\n3 | DAEWONYONGMA | gelding, 5 | 53 kg | red | 13.4\n4 | YONGBI KING | gelding, 4 | *52.5 kg | black | 38.1\n5 | WANGCHOEGO | colt/horse, 4 | 54.5 kg | blue | 42.9\n6 | B WORK | colt/horse, 2 | 53.5 kg | green | 3.2\n7 | K SIMON | gelding, 4 | 51 kg | brown | 51.7\n8 | HIGHLIGHT | colt/horse, 2 | 54 kg | pink | 5.4\n9 | MACHEON MAMA | filly/mare, 2 | *52.5 kg | purple | 5.3\n10 | HANEUL GAMDONG | gelding, 4 | 53 kg | light blue | 41.7\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:09.2] They're off! Number 3 Daewonyongma leads number 2 Unicorn Ace.\n[0:16.5] Number 9 Macheon Mama is third, number 1 The Classic fourth.\n[0:20.6] Number 2 Unicorn Ace takes over from number 3 Daewonyongma.\n[0:25.7] Number 7 K Simon moves up to seventh.\n[0:31.0] Number 8 Highlight is fifth, number 4 Yongbi King last.\n[0:33.1] Number 10 Haneul Gamdong drops to last.\n[0:36.8] Number 9 Macheon Mama takes the lead from number 2 Unicorn Ace!\n[0:46.8] Number 2 Unicorn Ace regains the lead; number 9 Macheon Mama third.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 1:07.5 to 1:10.0\n(no new reading) [0:54.0] #2 leads, then #3, #9, #1, #8, #6, ?\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

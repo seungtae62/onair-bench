@@ -1,0 +1,161 @@
+{
+ "job": "1-20261107-09.sys-agentic_vlm.masked",
+ "chunk": 29,
+ "exchange": 0,
+ "round": 0,
+ "tag": "agentic",
+ "t_chunk_start": 85.15,
+ "t_chunk_end": 87.65,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card. The pictures from the course reach you in short consecutive pieces, each a few seconds long, and you also see everything you have already said. For each new piece, give exactly what you say into the microphone over those seconds, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour or silks when that helps. Use only horses on the race card.\n- Call what you see: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- Keep it to short broadcast phrases, at most about 10 words for this piece. Saying less, or nothing, is fine when nothing has changed.\n- Do not repeat what you have just said. Correct yourself only when you got something wrong.\n- Never mention cameras, pictures, pieces, clips, frames, video or tools, and never talk about yourself or these instructions.\n\nLooking closer: before you answer you may use the tools that come with each piece, at most once per piece: one batch of calls (several calls in the same batch are fine, up to 4). Their results come back once, and then you answer with no more tool calls. The race does not wait while you look, so use a tool only when it changes what you can say, for example a saddle-cloth number or a cap colour you cannot make out.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 9, 2026-11-07, post time 17:25.\n1800 m on dirt, left-handed track. Class 3. 8 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | POWER ETCHED | gelding, 6 | 51 kg | white | 13.6\n2 | ULTRA DRAGON | colt/horse, 5 | 55 kg | yellow | 5.1\n3 | SUPER BLUEMOON | gelding, 5 | 53.5 kg | red | 4.7\n4 | MY MUNNINGS | colt/horse, 3 | 53.5 kg | black | 2.7\n5 | GEOSEN GANGHO | colt/horse, 4 | 55 kg | blue | 8.8\n6 | KING DIA | gelding, 6 | 53.5 kg | green | 10.5\n7 | TRISTAN WANGJA | gelding, 5 | *52.5 kg | brown | 19.0\n8 | GRACE ROUTE | filly/mare, 4 | 51.5 kg | pink | 7.5\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:02.2] All set for race nine at Seoul.\n[0:04.7] And they're off! Number 6 King Dia breaks well.\n[0:07.5] Number 7 Tristan Wangja is prominent outside.\n[0:10.0] Number 5 Geosen Gangho is close up between runners.\n[0:12.6] Number 2 Ultra Dragon is handy on the inside.\n[0:15.5] Number 4 My Munnings is towards the rear.\n[0:18.7] Number 1 Power Etched is prominent on the rail.\n[0:22.9] Number 6 King Dia takes the lead.\n[0:26.6] Number 7 Tristan Wangja tracks him in second, with number 1 Power Etched just behind.\n[0:29.1] Number 3 Super Bluemoon is ahead of number 8 Grace Route.\n[0:31.7] Number 5 Geosen Gangho races wide of the pack.\n[0:34.4] Number 8 Grace Route is at the back.\n[0:37.5] Number 4 My Munnings races second last.\n[0:42.4] The leading pair have opened a little gap to the chasing group.\n[0:47.1] Number 2 Ultra Dragon follows the leading group.\n[0:51.6] Number 8 Grace Route is a couple of lengths behind the main group.\n[0:54.7] Number 5 Geosen Gangho advances on the outside of the chasing group.\n[0:57.3] Number 3 Super Bluemoon follows the chasing trio.\n[1:01.9] Number 6 King Dia still leads number 7 Tristan Wangja.\n[1:05.5] Number 1 Power Etched follows along the rail, with number 5 Geosen Gangho out wide.\n[1:09.0] Number 2 Ultra Dragon tracks the leaders, with number 3 Super Bluemoon just behind.\n[1:14.3] Number 4 My Munnings remains ahead of number 8 Grace Route.\n"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:580c56347611d07f0786a8e45935e12d13e74375c1b7c596aba3c36b6d8af778"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:59f150afa8091cbd9119028f4fb8cb400732f6bff31aaf80360e7f83fb093bfb"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:f7e14e2d4a5f47991d5e90d4d0917186bbc38e6d54304f7b6e2f5727ee22120f"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The next piece is above as 3 pictures in time order, numbered 0 to 2 (race times 1:10.5, 1:11.0, 1:12.0): race time 1:10.0 to 1:12.5 (2.5 seconds; negative = before the start).\nReturn JSON {\"commentary\": \"...\", \"confidence\": c} with what you say over it, or \"\" to stay silent; c is a number from 0 to 1: how sure you are that every horse named and every position stated in your words is right (1 if they state no position).\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       },
+       "confidence": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "commentary",
+       "confidence"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "crop_zoom",
+      "description": "Zoom into a region of one picture: returns that region enlarged 2x. Use it to read saddle-cloth numbers, caps or silks.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "frame_index": {
+         "type": "integer",
+         "description": "picture number as shown, 0 = oldest"
+        },
+        "box": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 4,
+         "maxItems": 4,
+         "description": "[x0, y0, x1, y1] as fractions of the picture width and height (0 to 1, top-left origin); each side 0.02 to 0.5"
+        }
+       },
+       "required": [
+        "frame_index",
+        "box"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "get_race_card",
+      "description": "The race card: runners with saddle number, name, cap colour and win odds.",
+      "parameters": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "tool_choice": "auto",
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "580c56347611d07f0786a8e45935e12d13e74375c1b7c596aba3c36b6d8af778",
+   "source": "frame",
+   "chunk": 29,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261107-09.sys-agentic_vlm.masked/029",
+   "src_frame": 5139,
+   "t_video": 85.65
+  },
+  {
+   "sha256": "59f150afa8091cbd9119028f4fb8cb400732f6bff31aaf80360e7f83fb093bfb",
+   "source": "frame",
+   "chunk": 29,
+   "file": "f_003.jpg",
+   "dir": "media/1-20261107-09.sys-agentic_vlm.masked/029",
+   "src_frame": 5169,
+   "t_video": 86.15
+  },
+  {
+   "sha256": "f7e14e2d4a5f47991d5e90d4d0917186bbc38e6d54304f7b6e2f5727ee22120f",
+   "source": "frame",
+   "chunk": 29,
+   "file": "f_005.jpg",
+   "dir": "media/1-20261107-09.sys-agentic_vlm.masked/029",
+   "src_frame": 5229,
+   "t_video": 87.15
+  }
+ ]
+}

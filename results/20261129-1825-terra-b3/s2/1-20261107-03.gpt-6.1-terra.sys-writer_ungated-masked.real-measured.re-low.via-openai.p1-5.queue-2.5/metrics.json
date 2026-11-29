@@ -1,0 +1,198 @@
+{
+  "status": "done",
+  "total_cost_usd": 0.024424,
+  "calls_cost_usd": 0.024424,
+  "maybe_billed_cost_usd": 0,
+  "preflight_cost_usd": 0.0,
+  "this_attempt_cost_usd": 0.024423,
+  "in_flight": null,
+  "jobs": [
+    {
+      "job": "1-20261107-03.sys-writer_ungated.masked",
+      "source": "sys:writer_ungated:openai/gpt-6.1-terra:masked",
+      "input": "text+stream:t_available",
+      "system": "writer_ungated",
+      "params": {
+        "policy": "prior",
+        "seed": 20261123,
+        "colour_p": 0.591,
+        "request_max_tokens": 1024
+      },
+      "complete": true,
+      "n_chunks": 48,
+      "n_calls": 48,
+      "n_steps": 48,
+      "n_exchanges": 19,
+      "n_rounds": 19,
+      "n_tool_rounds": 0,
+      "n_lines": 23,
+      "lines_by_kind": {
+        "claim": 9,
+        "fallback": 0,
+        "colour": 14,
+        "wait": 0
+      },
+      "flagged_calls": 0,
+      "json_fail": 0,
+      "tokens": {
+        "prompt_token_count": 18087,
+        "candidates_token_count": 412,
+        "thoughts_token_count": 423
+      },
+      "cost_usd": 0.024424,
+      "latency_s": {
+        "p50": 0.001,
+        "p90": 2.129,
+        "max": 3.677
+      },
+      "window": [
+        11.95,
+        130.95
+      ],
+      "realtime": {
+        "policy": "queue",
+        "chunk_s": 2.5,
+        "n_chunks": 48,
+        "n_calls": 48,
+        "n_flagged": 0,
+        "n_silent": 25,
+        "n_skipped": 0,
+        "lag_s": {
+          "p50": 0.006,
+          "p90": 2.96,
+          "max": 3.682,
+          "mean": 1.11
+        },
+        "lag_from_window_start_s": {
+          "p50": 2.506,
+          "p90": 5.182,
+          "max": 6.055
+        },
+        "lag_slope_s_per_s": 0.006,
+        "lag_at_g1f": null,
+        "lag_at_finish": null,
+        "lag_series": [
+          [
+            0.0,
+            0.003
+          ],
+          [
+            2.5,
+            0.003
+          ],
+          [
+            7.5,
+            0.006
+          ],
+          [
+            10.0,
+            1.686
+          ],
+          [
+            12.5,
+            0.001
+          ],
+          [
+            15.0,
+            0.003
+          ],
+          [
+            17.5,
+            2.13
+          ],
+          [
+            20.0,
+            0.001
+          ],
+          [
+            22.5,
+            0.002
+          ],
+          [
+            25.0,
+            2.96
+          ],
+          [
+            27.5,
+            0.46
+          ],
+          [
+            30.0,
+            3.555
+          ],
+          [
+            35.0,
+            1.726
+          ],
+          [
+            50.0,
+            2.128
+          ],
+          [
+            60.0,
+            0.003
+          ],
+          [
+            65.0,
+            1.805
+          ],
+          [
+            70.0,
+            3.387
+          ],
+          [
+            87.5,
+            0.001
+          ],
+          [
+            92.5,
+            0.002
+          ],
+          [
+            97.5,
+            1.987
+          ],
+          [
+            102.5,
+            0.002
+          ],
+          [
+            112.5,
+            0.003
+          ],
+          [
+            116.5,
+            3.682
+          ]
+        ],
+        "final_lag_s": 3.682,
+        "final_lag_below_chunk": false,
+        "backlog_wait_s": 0.002,
+        "backlog_bounded": true,
+        "coverage": 1.0,
+        "frames_sent": 0,
+        "frames_available": 0,
+        "latency_s": {
+          "p50": 0.001,
+          "p90": 2.129,
+          "max": 3.677
+        },
+        "queue_wait_s": {
+          "p50": 0.003,
+          "max": 1.726
+        },
+        "history_staleness_s": {
+          "mean": 2.979,
+          "max": 15.0,
+          "n": 47
+        },
+        "max_in_flight": 1,
+        "retried_calls": [],
+        "flag_resent_calls": [],
+        "last_line_after_video_end_s": 3.682,
+        "precut_s": null,
+        "replay_wall_s": 122.682
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+ "job": "1-20261108-10.sys-video2text.masked",
+ "chunk": 49,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 49.25,
+ "t_chunk_end": 51.25,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.2 seconds from the start: Eleven runners are set for Seoul’s 1,200-metre tenth race: 1 Jeongwangseokhwa, 2 Unju Time, 3 Haksan Taepung, 4 Nareusya Lucky, 5 Glory and Honor, 6 Eclipse the Queen, 7 Mighty Love, 8 Raon Final, 9 Chaos, 10 Byeoksong and 11 Rapture, with jockey names not provided.\nutterance generated at 18.0 seconds from the start: They’re away, and Chaos is prominent early as the field spreads across the track, with Jeongwangseokhwa and Unju Time also close up.\nutterance generated at 27.1 seconds from the start: Chaos moves into a clear lead, with Haksan Taepung and Rapture among the pursuers.\nutterance generated at 33.3 seconds from the start: Raon Final moves up on the outside, challenging Chaos as the leaders bunch together.\nutterance generated at 42.3 seconds from the start: Chaos edges clear again, with Haksan Taepung and Raon Final chasing.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 10, 2026-11-08, post time 17:25.\n1200 m on dirt, left-handed track. Class 4. 11 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | JEONGWANGSEOKHWA | filly/mare, 3 | 54.5 kg | white | 6.6\n2 | UNJU TIME | filly/mare, 4 | 53 kg | yellow | 9.0\n3 | HAKSAN TAEPUNG | filly/mare, 4 | 53 kg | red | 5.4\n4 | NAREUSYA LUCKY | filly/mare, 2 | *52.5 kg | black | 27.6\n5 | GLORY AND HONOR | filly/mare, 6 | 53.5 kg | blue | 10.6\n6 | ECLIPSE THE QUEEN | filly/mare, 4 | 55 kg | green | 28.9\n7 | MIGHTY LOVE | filly/mare, 4 | 54.5 kg | brown | 13.8\n8 | RAON FINAL | filly/mare, 3 | 55.5 kg | pink | 7.5\n9 | CHAOS | filly/mare, 3 | 55.5 kg | purple | 5.1\n10 | BYEOKSONG | filly/mare, 4 | 51.5 kg | light blue | 21.6\n11 | RAPTURE | filly/mare, 3 | 55 kg | light blue + white stripe (pom-pom) | 5.2\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:3437494649ca8583787cb3d1a3d3e9ec69501e5caf6e5ebb2033e9f3841a5c06"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:9809684550622715c8cb9e9789aa4cdd87b01d81196b982a31cf9b3e992a58af"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 48.0 to 50.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "3437494649ca8583787cb3d1a3d3e9ec69501e5caf6e5ebb2033e9f3841a5c06",
+   "source": "frame",
+   "chunk": 48,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261108-10.sys-video2text.masked/048",
+   "src_frame": 2985,
+   "t_video": 49.75
+  },
+  {
+   "sha256": "9809684550622715c8cb9e9789aa4cdd87b01d81196b982a31cf9b3e992a58af",
+   "source": "frame",
+   "chunk": 49,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261108-10.sys-video2text.masked/049",
+   "src_frame": 3045,
+   "t_video": 50.75
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "job": "1-20261107-02.sys-video2text.masked",
+ "chunk": 78,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 90.75,
+ "t_chunk_end": 97.75,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 3.8 seconds from the start: Nine runners are set for Seoul’s 1,400-metre Race 2: No. 1 Golden Warrior, 2 Cheonmaui Hanseong, 3 Blitz Cara, 4 Wonderful Cathy, 5 Perfect Game, 6 Rising Wind, 7 Burgundy, 8 Blue Horizon and 9 Opus One; jockey names have not been supplied.\nutterance generated at 17.1 seconds from the start: They’re away, and Blitz Cara takes the early lead from Cheonmaui Hanseong, with Blue Horizon and Opus One close behind.\nutterance generated at 25.8 seconds from the start: Blitz Cara opens up a length on Cheonmaui Hanseong as the field begins to string out.\nutterance generated at 41.2 seconds from the start: Perfect Game moves up along the rail to join the chasing group behind Blitz Cara.\nutterance generated at 49.5 seconds from the start: Perfect Game loses ground and drops behind the tightly packed leading group.\nutterance generated at 57.3 seconds from the start: Cheonmaui Hanseong draws alongside Blitz Cara to challenge for the lead.\nutterance generated at 68.4 seconds from the start: Cheonmaui Hanseong edges ahead of Blitz Cara as they straighten up, with Perfect Game and Blue Horizon chasing.\nutterance generated at 76.3 seconds from the start: Cheonmaui Hanseong opens up a clear lead, with Blitz Cara and Perfect Game chasing.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 2, 2026-11-07, post time 11:25.\n1400 m on dirt, left-handed track. Class 6. 9 runners.\nConditions: Sunny, going Wet, moisture 11%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | GOLDEN WARRIOR | filly/mare, 3 | 54 kg | white | 7.7\n2 | CHEONMAUI HANSEONG | colt/horse, 2 | 54 kg | yellow | 5.9\n3 | BLITZ CARA | colt/horse, 2 | 55 kg | red | 2.3\n4 | WONDERFUL CATHY | filly/mare, 4 | 54 kg | black | 5.4\n5 | PERFECT GAME | gelding, 4 | 56 kg | blue | 11.0\n6 | RISING WIND | filly/mare, 3 | 54 kg | green | 13.0\n7 | BURGUNDY | gelding, 4 | 52 kg | brown | 43.7\n8 | BLUE HORIZON | filly/mare, 2 | 53 kg | pink | 29.2\n9 | OPUS ONE | gelding, 3 | 56 kg | purple | 9.1\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:412210b35f504e582222c4160f4451c44f5ae8e4dbaa5ef771ef0d5a661eca8c"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:15da40695ed4dee715b75b854084476c61416f17430a7d806b61284ff5cb5355"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 72.0 to 79.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "412210b35f504e582222c4160f4451c44f5ae8e4dbaa5ef771ef0d5a661eca8c",
+   "source": "frame",
+   "chunk": 75,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261107-02.sys-video2text.masked/075",
+   "src_frame": 5625,
+   "t_video": 93.75
+  },
+  {
+   "sha256": "15da40695ed4dee715b75b854084476c61416f17430a7d806b61284ff5cb5355",
+   "source": "frame",
+   "chunk": 78,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261107-02.sys-video2text.masked/078",
+   "src_frame": 5835,
+   "t_video": 97.25
+  }
+ ]
+}

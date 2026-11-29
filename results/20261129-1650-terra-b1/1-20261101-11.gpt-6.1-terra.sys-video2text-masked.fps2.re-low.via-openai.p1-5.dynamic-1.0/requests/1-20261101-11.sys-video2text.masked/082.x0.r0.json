@@ -1,0 +1,74 @@
+{
+ "job": "1-20261101-11.sys-video2text.masked",
+ "chunk": 82,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 86.65,
+ "t_chunk_end": 89.65,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 3.7 seconds from the start: Eleven runners are set for Seoul Race 11: Tohomarket, Raon Finalle, Namsan Belt, Mighty Shone, Love in Seoul, Gold Catcher, Mega Step, Club Q, Healing Haven, Pine Pink and Yongbigyo, with jockey names not provided.\nutterance generated at 15.8 seconds from the start: They’re off, with Gold Catcher and Namsan Belt prominent in the early running.\nutterance generated at 21.5 seconds from the start: Namsan Belt takes the lead, with Gold Catcher chasing in second and Love in Seoul close behind.\nutterance generated at 43.3 seconds from the start: Namsan Belt opens up a clear lead as the field begins to string out behind her.\nutterance generated at 56.6 seconds from the start: Gold Catcher is closing on Namsan Belt, with Love in Seoul tracking them in third.\nutterance generated at 64.8 seconds from the start: Gold Catcher draws alongside Namsan Belt as they turn for home.\nutterance generated at 75.8 seconds from the start: Namsan Belt and Gold Catcher battle on together in the straight, pulling clear of Love in Seoul in third.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 11, 2026-11-01, post time 17:55.\n1400 m on dirt, left-handed track. Class 3. 11 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | TOHOMARKET | filly/mare, 5 | 55.5 kg | white | 21.9\n2 | RAON FINALLE | filly/mare, 3 | *52.5 kg | yellow | 5.2\n3 | NAMSAN BELT | filly/mare, 3 | 53.5 kg | red | 5.7\n4 | MIGHTY SHONE | filly/mare, 5 | 54.5 kg | black | 19.8\n5 | LOVE IN SEOUL | filly/mare, 3 | 53.5 kg | blue | 5.2\n6 | GOLD CATCHER | filly/mare, 4 | 57 kg | green | 10.2\n7 | MEGA STEP | filly/mare, 5 | *52.5 kg | brown | 35.5\n8 | CLUB Q | filly/mare, 4 | 57 kg | pink | 6.7\n9 | HEALING HAVEN | filly/mare, 6 | *52.5 kg | purple | 24.5\n10 | PINE PINK | filly/mare, 4 | *52.5 kg | light blue | 31.8\n11 | YONGBIGYO | filly/mare, 3 | 52.5 kg | light blue + white stripe (pom-pom) | 4.1\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:29b8feb3d9339007cf6540cc787a7a343977044fefbb00b95d7a3a0dbc2ae20b"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:7221ec33f08dd4868b6058d7298d5a161c9844c7ab99166e86bb3501836c2b23"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 80.0 to 83.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "29b8feb3d9339007cf6540cc787a7a343977044fefbb00b95d7a3a0dbc2ae20b",
+   "source": "frame",
+   "chunk": 81,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261101-11.sys-video2text.masked/081",
+   "src_frame": 5259,
+   "t_video": 87.65
+  },
+  {
+   "sha256": "7221ec33f08dd4868b6058d7298d5a161c9844c7ab99166e86bb3501836c2b23",
+   "source": "frame",
+   "chunk": 82,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-11.sys-video2text.masked/082",
+   "src_frame": 5349,
+   "t_video": 89.15
+  }
+ ]
+}

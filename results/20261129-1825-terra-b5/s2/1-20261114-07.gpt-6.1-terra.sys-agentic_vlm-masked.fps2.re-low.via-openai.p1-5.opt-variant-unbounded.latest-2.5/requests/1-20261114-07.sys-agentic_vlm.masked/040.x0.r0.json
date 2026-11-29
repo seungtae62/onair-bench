@@ -1,0 +1,161 @@
+{
+ "job": "1-20261114-07.sys-agentic_vlm.masked",
+ "chunk": 40,
+ "exchange": 0,
+ "round": 0,
+ "tag": "agentic",
+ "t_chunk_start": 102.85,
+ "t_chunk_end": 105.35,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card. The pictures from the course reach you in short consecutive pieces, each a few seconds long, and you also see everything you have already said. For each new piece, give exactly what you say into the microphone over those seconds, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour or silks when that helps. Use only horses on the race card.\n- Call what you see: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- Keep it to short broadcast phrases, at most about 10 words for this piece. Saying less, or nothing, is fine when nothing has changed.\n- Do not repeat what you have just said. Correct yourself only when you got something wrong.\n- Never mention cameras, pictures, pieces, clips, frames, video or tools, and never talk about yourself or these instructions.\n\nLooking closer: before you answer you may use the tools that come with each piece, at most once per piece: one batch of calls (several calls in the same batch are fine, up to 4). Their results come back once, and then you answer with no more tool calls. The race does not wait while you look, so use a tool only when it changes what you can say, for example a saddle-cloth number or a cap colour you cannot make out.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 7, 2026-11-14, post time 16:10.\n1800 m on dirt, left-handed track. Class 4. 11 runners.\nConditions: Rain, going Wet, moisture 13%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | HAKSAN PRINCE | colt/horse, 4 | *52.5 kg | white | 20.5\n2 | BREEDO CUPID | gelding, 3 | 51 kg | yellow | 70.0\n3 | WINNERSUN | gelding, 4 | 51 kg | red | 75.4\n4 | HANAM ELDORADO | colt/horse, 4 | *52.5 kg | black | 31.4\n5 | NAMSAN MUJEOK | colt/horse, 7 | 52.5 kg | blue | 31.0\n6 | GOJU ILCHEOK | gelding, 3 | 53.5 kg | green | 2.9\n7 | REFLECT | colt/horse, 3 | 55 kg | brown | 5.1\n8 | BEONGAE LEWIS | colt/horse, 3 | 56.5 kg | pink | 2.6\n9 | MY THERN | colt/horse, 3 | *52.5 kg | purple | 7.9\n10 | GLORY CITY | colt/horse, 5 | 52.5 kg | light blue | 49.5\n11 | COMPLETE LEADER | gelding, 6 | 57.5 kg | light blue + white stripe (pom-pom) | 24.4\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:02.6] All set for race seven at Seoul.\n[0:05.1] And they're off! A fairly even break across the track.\n[0:11.9] Number 4 Hanam Eldorado is prominent early.\n[0:15.4] Number 8 Beongae Lewis and number 9 My Thern are prominent out wide, with number 3 Winnersun closer to the rail.\n[0:19.0] Number 7 Reflect is right there among the leading group.\n[0:21.6] Number 8 Beongae Lewis moves to the front.\n[0:23.8] Number 9 My Thern tracks the leader in second.\n[0:27.8] Number 6 Goju Ilcheok runs ahead of number 3 Winnersun.\n[0:30.8] Number 7 Reflect follows the leading pair, with number 4 Hanam Eldorado next.\n[0:33.5] The field is already well strung out.\n[0:36.6] Number 1 Haksan Prince follows Winnersun.\n[0:39.5] Number 11 Complete Leader is at the back.\n[0:50.3] Number 8 Beongae Lewis leads by half a length.\n[0:53.2] Number 9 My Thern is alongside, with number 7 Reflect and number 6 Goju Ilcheok tracking the leading pair.\n[1:03.6] Number 4 Hanam Eldorado follows the leading group.\n[1:11.1] Number 3 Winnersun and number 1 Haksan Prince follow.\n[1:18.3] Number 8 Beongae Lewis holds the rail around the turn.\n[1:20.6] Number 9 My Thern presses alongside the leader.\n[1:23.6] Number 6 Goju Ilcheok is clear in third.\n[1:25.9] Number 7 Reflect follows in fourth.\n[1:28.5] Number 2 Breedo Cupid trails the field.\n[1:31.6] They straighten up with the leading pair together.\n[1:36.1] Number 6 Goju Ilcheok is out wide in pursuit.\n[1:38.7] Number 8 Beongae Lewis edges clear on the rail!\n[1:42.0] The leading three have drawn well clear of the rest.\n"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:55bafc19df2c54dd07c2674c7df0ed202fdd51ceb7d42adc0d5b17bd5a228575"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:e97aa82361611844af01d2d968b91fdd9f17b3bcd9b83379e4813a04493f0237"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:9fa622f94257b91915c4ef6ecde4afa31d0529aa33b7c6dae9a30f419e3feb93"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The next piece is above as 3 pictures in time order, numbered 0 to 2 (race times 1:38.0, 1:38.5, 1:39.5): race time 1:37.5 to 1:40.0 (2.5 seconds; negative = before the start).\nReturn JSON {\"commentary\": \"...\", \"confidence\": c} with what you say over it, or \"\" to stay silent; c is a number from 0 to 1: how sure you are that every horse named and every position stated in your words is right (1 if they state no position).\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       },
+       "confidence": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "commentary",
+       "confidence"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "crop_zoom",
+      "description": "Zoom into a region of one picture: returns that region enlarged 2x. Use it to read saddle-cloth numbers, caps or silks.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "frame_index": {
+         "type": "integer",
+         "description": "picture number as shown, 0 = oldest"
+        },
+        "box": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 4,
+         "maxItems": 4,
+         "description": "[x0, y0, x1, y1] as fractions of the picture width and height (0 to 1, top-left origin); each side 0.02 to 0.5"
+        }
+       },
+       "required": [
+        "frame_index",
+        "box"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "get_race_card",
+      "description": "The race card: runners with saddle number, name, cap colour and win odds.",
+      "parameters": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "tool_choice": "auto",
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "55bafc19df2c54dd07c2674c7df0ed202fdd51ceb7d42adc0d5b17bd5a228575",
+   "source": "frame",
+   "chunk": 40,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-07.sys-agentic_vlm.masked/040",
+   "src_frame": 6201,
+   "t_video": 103.35
+  },
+  {
+   "sha256": "e97aa82361611844af01d2d968b91fdd9f17b3bcd9b83379e4813a04493f0237",
+   "source": "frame",
+   "chunk": 40,
+   "file": "f_003.jpg",
+   "dir": "media/1-20261114-07.sys-agentic_vlm.masked/040",
+   "src_frame": 6231,
+   "t_video": 103.85
+  },
+  {
+   "sha256": "9fa622f94257b91915c4ef6ecde4afa31d0529aa33b7c6dae9a30f419e3feb93",
+   "source": "frame",
+   "chunk": 40,
+   "file": "f_005.jpg",
+   "dir": "media/1-20261114-07.sys-agentic_vlm.masked/040",
+   "src_frame": 6291,
+   "t_video": 104.85
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+  "race_key": "1-20261107-03",
+  "video_id": "dP71RHHIHBA",
+  "start_offset_s": 14.45,
+  "win_time_s": 114.5,
+  "jobs": [
+    "sys:agentic_vlm:masked"
+  ],
+  "model": "openai/gpt-6.1-terra",
+  "backend": "openrouter",
+  "backend_config": {
+    "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+    "provider_routing": {
+      "only": [
+        "openai"
+      ],
+      "require_parameters": true,
+      "data_collection": "deny"
+    },
+    "schema_name": "race_call",
+    "privacy": "OpenRouter -> openai only, data_collection deny (providers that may train on data excluded); zdr not requested: the provider's own retention policy applies",
+    "reasoning_effort": "low",
+    "reasoning_param": {
+      "effort": "low"
+    },
+    "reasoning_from": "--reasoning-effort",
+    "media_resolution": "provider default (not settable)",
+    "fps_control": "frames extracted locally"
+  },
+  "input": "frames",
+  "chunk_s": 2.5,
+  "pre_s": 2.5,
+  "post_s": 2.0,
+  "fps": 2.0,
+  "clip_fps": 24.0,
+  "crf": 23,
+  "jpeg_quality": 3,
+  "save_media": true,
+  "preflight": {
+    "check": "openrouter key",
+    "is_free_tier": false,
+    "limit_remaining": null,
+    "usage": 70854.8485020017,
+    "cost_usd": 0.0
+  },
+  "chunk_index": null,
+  "thinking_level": null,
+  "media_resolution": "high",
+  "base_url": "http://127.0.0.1:18787/v1",
+  "max_history": 60,
+  "odds_on_card": true,
+  "audio": "removed (source audio is the human commentary)",
+  "ticker_band_xyxy": [
+    540,
+    962,
+    1740,
+    1052
+  ],
+  "tiles": null,
+  "confidence": false,
+  "schema_name": "race_call",
+  "input_labels": {
+    "sys:agentic_vlm": "frames@2fps"
+  },
+  "budget_estimate": {
+    "image_tokens": 2700,
+    "out_tokens": 512,
+    "image_tokens_from": "default"
+  },
+  "budget_usd": 3.0,
+  "list_prices_per_1M": [
+    1.0,
+    5.0
+  ],
+  "price_source": "--price-in / --price-out",
+  "realtime": "latest",
+  "mock_latency": null,
+  "prompt_sha256": {},
+  "sys_opt": [
+    "variant=unbounded"
+  ],
+  "systems": {
+    "sys:agentic_vlm": {
+      "name": "agentic_vlm",
+      "params": {
+        "variant": "unbounded",
+        "n_stills": 3,
+        "deadline_s": 3.0,
+        "max_calls": 4,
+        "stream": false,
+        "request_max_tokens": 1024
+      },
+      "uses_llm": true,
+      "needs_frames": true,
+      "needs_feed": false,
+      "code_sha256": "97ff9f9624bed97437ac4b6f309e47f58fb5b7e7c27960abb5e737739a1cc756",
+      "prompt_sha256": {
+        "agentic_system.txt": "781c09b94d747e2f6fe326f547bcf748955a499e1ac66edfc233fe13b8b31eba",
+        "agentic_context.txt": "c5606125723c83342e06f1e8957edd056f9912174b4502d67c1cc7edbcddcd01",
+        "agentic_turn.txt": "6de9a52fddc802b5445f80540bc89616b42ff75ff6fc6f05a7af332ceee84b26",
+        "confirmed_sheets.txt": "2c756de8efa7e942e18c852d2687958858b98658edb9eec1c0aeac81383d47cc"
+      }
+    }
+  },
+  "oracle_stream": false,
+  "source": {
+    "video_id": "dP71RHHIHBA",
+    "path": "/Users/seungtae.moon/work/00-personal/onair-bench/data/raw/video/mp4/dP71RHHIHBA.mp4",
+    "alignment": {
+      "video_id": "dP71RHHIHBA",
+      "n_frames": "320",
+      "n_valid": "246",
+      "n_running": "221",
+      "n_inlier": "221",
+      "start_offset_s": "14.45",
+      "offset_mad_s": "0.0",
+      "offset_p10_s": "14.35",
+      "offset_p90_s": "14.45",
+      "offset_med_share": "0.538",
+      "clock_first_t": "14.75",
+      "clock_last_t": "128.75",
+      "clock_last": "114.3",
+      "clock_max": "114.3",
+      "clock_final": "114.5",
+      "clock_final_t": "129.25",
+      "note": ""
+    },
+    "video_index": {
+      "race_key": "1-20261107-03",
+      "meet_name": "Seoul",
+      "meet": "1",
+      "rc_date": "20261107",
+      "rc_no": "3",
+      "class_hint": "",
+      "distance_hint_m": "",
+      "title_rest": "",
+      "video_id": "dP71RHHIHBA",
+      "duration_s": "160",
+      "playlist_pos": "39",
+      "title": "(Seoul) 2026.11.07 R3",
+      "url": "https://www.youtube.com/watch?v=dP71RHHIHBA",
+      "videos_for_race": "1"
+    },
+    "sha256": "26c8c47bc5be60aef84710187876b6f494f9c724de5fc8b5c284369f74378d19",
+    "bytes": 118697957,
+    "probe": {
+      "fps": 60.0,
+      "size": [
+        1920,
+        1080
+      ],
+      "duration": 159.99,
+      "codec": "h264",
+      "start": 0.0
+    }
+  },
+  "data_files": {
+    "video_index.csv": "362ac000399f457d4dd24aa6c9be5b514391d30721f88e5857849fb1f6a722e2",
+    "video_alignment.csv": "6048e8d09a64e53fc3e9d87e568f28a4b650cd2f6ed94bd9ff9ad0a129d1574f",
+    "records/races.csv": "5f6bbf88cc159c8ad5aed16abdc46e891015afa6a6c58d59009947e8fba01f38",
+    "records/runners.csv": "e1fd70621317e3472b8ee98442cd9e64a02e3bf3b8453050434cc69477357e9d",
+    "cap_colors.csv": "f1ba249125d95bb1573dc2874a6fd38fa03b9e550f5e3f3ff147ddbad0413547",
+    "checkpoint_timeline.csv": "562c66b7af5f53e90ea25fc561ee0b7bf1674e1c9ef8b7dc62821bd830ff8c85"
+  },
+  "ffmpeg": "ffmpeg version 9.0 Copyright (c) 2000-2026 the FFmpeg developers",
+  "stream": null,
+  "media_transport": "inline (base64 data URL on OpenRouter)",
+  "files_uploaded": 0,
+  "created": "2026-11-29T18:30:52+0900"
+}

@@ -1,0 +1,74 @@
+{
+ "job": "1-20261107-08.sys-video2text.masked",
+ "chunk": 68,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 69.85,
+ "t_chunk_end": 72.85,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 3.6 seconds from the start: Nine runners are set for Seoul’s 1,700-metre eighth race: Gyeoul Jangmi, Bulgeuntaeyang, Saint Runner, Wonpyeong Cod, Chumchuneun Jangmi, Khan Max, Chang Chang Socks, Black Mama and Mangeum Crown; jockey names are not provided.\nutterance generated at 14.6 seconds from the start: They’re away, and Mangeum Crown breaks sharply to take the early lead, with Chumchuneun Jangmi among the closest pursuers.\nutterance generated at 21.9 seconds from the start: Black Mama moves up alongside Chumchuneun Jangmi in the chasing group.\nutterance generated at 27.4 seconds from the start: Black Mama moves into a clear second behind Mangeum Crown, while Wonpyeong Cod trails the field.\nutterance generated at 35.6 seconds from the start: Black Mama draws alongside Mangeum Crown to challenge for the lead, with Chang Chang Socks chasing in third.\nutterance generated at 46.8 seconds from the start: Mangeum Crown edges about half a length clear of Black Mama.\nutterance generated at 63.4 seconds from the start: Black Mama closes again on Mangeum Crown, and the front pair are nearly level.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 8, 2026-11-07, post time 16:55.\n1700 m on dirt, left-handed track. Class 4. 9 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | GYEOUL JANGMI | filly/mare, 4 | *52.5 kg | white | 21.5\n2 | BULGEUNTAEYANG | gelding, 5 | 52.5 kg | yellow | 5.1\n3 | SAINT RUNNER | colt/horse, 4 | 51 kg | red | 21.3\n4 | WONPYEONG COD | gelding, 7 | 53.5 kg | black | 70.7\n5 | CHUMCHUNEUN JANGMI | filly/mare, 4 | *52.5 kg | blue | 17.4\n6 | KHAN MAX | gelding, 4 | 57 kg | green | 4.9\n7 | CHANG CHANG SOCKS | colt/horse, 5 | 57 kg | brown | 20.0\n8 | BLACK MAMA | filly/mare, 3 | *52.5 kg | pink | 4.8\n9 | MANGEUM CROWN | colt/horse, 3 | 54 kg | purple | 2.3\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:a23728a8d18fd4309ee315b1eed285c24e5d77eb9aa81abaa1a9f117e3c96773"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:7df54c528698b2635bde2f5c26002f762b696201a213fb4051ea264ddd9c4ffa"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 66.0 to 69.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "a23728a8d18fd4309ee315b1eed285c24e5d77eb9aa81abaa1a9f117e3c96773",
+   "source": "frame",
+   "chunk": 67,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261107-08.sys-video2text.masked/067",
+   "src_frame": 4251,
+   "t_video": 70.85
+  },
+  {
+   "sha256": "7df54c528698b2635bde2f5c26002f762b696201a213fb4051ea264ddd9c4ffa",
+   "source": "frame",
+   "chunk": 68,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261107-08.sys-video2text.masked/068",
+   "src_frame": 4341,
+   "t_video": 72.35
+  }
+ ]
+}

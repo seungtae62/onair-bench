@@ -1,0 +1,74 @@
+{
+ "job": "1-20261115-02.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 8.25,
+ "t_chunk_end": 9.25,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 2, 2026-11-15, post time 11:00.\n1200 m on dirt, left-handed track. Class 4. 7 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | STORM PETREL | colt/horse, 2 | 55 kg | white | 5.7\n2 | BOLT K | colt/horse, 2 | 55 kg | yellow | 11.9\n3 | NAMSAN BUFALO | colt/horse, 2 | 55 kg | red | 59.7\n4 | FOREVER K | colt/horse, 2 | 55 kg | black | 21.8\n5 | PINK BOY | colt/horse, 2 | 55 kg | blue | 31.1\n6 | TORRENS | filly/mare, 2 | 53 kg | green | 1.2\n7 | GEUMEUNDONG | filly/mare, 2 | 53 kg | brown | 14.2\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:314c6945702300adaf893bc9204500806d4df79a4924cf8bcb4658e1a5b5f3e5"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:73a3b82a71b69dec2ed611ff5085fc37bc6038bc52ad74837a4e4f3708d9045b"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "314c6945702300adaf893bc9204500806d4df79a4924cf8bcb4658e1a5b5f3e5",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261115-02.sys-video2text.masked/000",
+   "src_frame": 495,
+   "t_video": 8.25
+  },
+  {
+   "sha256": "73a3b82a71b69dec2ed611ff5085fc37bc6038bc52ad74837a4e4f3708d9045b",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-02.sys-video2text.masked/000",
+   "src_frame": 525,
+   "t_video": 8.75
+  }
+ ]
+}

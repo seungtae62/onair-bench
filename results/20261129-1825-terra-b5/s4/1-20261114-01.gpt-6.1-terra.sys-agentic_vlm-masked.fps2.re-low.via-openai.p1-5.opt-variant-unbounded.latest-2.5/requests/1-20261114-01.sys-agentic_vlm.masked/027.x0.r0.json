@@ -1,0 +1,161 @@
+{
+ "job": "1-20261114-01.sys-agentic_vlm.masked",
+ "chunk": 27,
+ "exchange": 0,
+ "round": 0,
+ "tag": "agentic",
+ "t_chunk_start": 82.75,
+ "t_chunk_end": 87.75,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card. The pictures from the course reach you in short consecutive pieces, each a few seconds long, and you also see everything you have already said. For each new piece, give exactly what you say into the microphone over those seconds, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour or silks when that helps. Use only horses on the race card.\n- Call what you see: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- Keep it to short broadcast phrases, at most about 20 words for this piece. Saying less, or nothing, is fine when nothing has changed.\n- Do not repeat what you have just said. Correct yourself only when you got something wrong.\n- Never mention cameras, pictures, pieces, clips, frames, video or tools, and never talk about yourself or these instructions.\n\nLooking closer: before you answer you may use the tools that come with each piece, at most once per piece: one batch of calls (several calls in the same batch are fine, up to 4). Their results come back once, and then you answer with no more tool calls. The race does not wait while you look, so use a tool only when it changes what you can say, for example a saddle-cloth number or a cap colour you cannot make out.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 1, 2026-11-14, post time 10:35.\n1200 m on dirt, left-handed track. Class 6. 10 runners.\nConditions: Rain, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | RED HORSE | filly/mare, 2 | 53 kg | white | 30.2\n2 | ART PITCHER | colt/horse, 2 | 55 kg | yellow | 45.7\n3 | BEAT PLAY | filly/mare, 2 | 53 kg | red | 15.9\n4 | MEMENTO | filly/mare, 2 | 53 kg | black | 2.5\n5 | CUPID CHEONGUNG | colt/horse, 2 | 55 kg | blue | 2.1\n6 | GEOLJAK YUNSEUL | filly/mare, 2 | 53 kg | green | 9.6\n7 | GYEONGA QUEEN | filly/mare, 2 | 53 kg | brown | 84.3\n8 | STAR A.I | gelding, 2 | 55 kg | pink | 46.9\n9 | CUPID LUCKY | colt/horse, 2 | 55 kg | purple | 13.1\n10 | CAREI KHAN | colt/horse, 2 | 55 kg | light blue | 16.8\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:02.3] They're all in, set for the start at Seoul.\n[0:04.6] And they're off! Number 2 Art Pitcher breaks sharply.\n[0:07.5] Number 5 Cupid Cheongung is right there.\n[0:10.1] Number 4 Memento is prominent too.\n[0:12.8] Number 1 Red Horse is close up on the inside.\n[0:15.6] Number 9 Cupid Lucky follows in midfield.\n[0:19.7] Number 8 Star A.I is towards the rear.\n[0:22.9] Number 2 Art Pitcher leads, with number 4 Memento pursuing.\n[0:26.1] Number 5 Cupid Cheongung is close up on the outside of the leading pair.\n[0:29.4] Number 6 Geoljak Yunseul follows the leading trio.\n[0:33.0] Number 8 Star A.I is dropping well behind the field.\n[0:36.2] Number 9 Cupid Lucky tracks the leaders, with number 10 Carei Khan wider out.\n[0:39.8] The leading three begin to draw clear.\n[0:43.4] Number 2 Art Pitcher holds the rail around the bend.\n[0:47.7] Number 5 Cupid Cheongung moves up on the outside, with number 4 Memento between the leaders.\n[0:50.9] Number 2 Art Pitcher drops back to third as the front pair edge away.\n[0:53.6] They straighten for home, the front pair clear.\n[0:57.0] Number 5 Cupid Cheongung edges ahead on the outside!\n[1:01.1] Number 4 Memento chases as the lead grows!\n[1:04.1] Number 6 Geoljak Yunseul leads the pursuit for third, with number 9 Cupid Lucky next.\n[1:07.9] 200 metres to go, number 5 Cupid Cheongung well clear!\n"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:9604ec212f98335718cfde95ae6e38fdd2c50cb78a0700f6c8fa3366beae3232"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:f32a4548c75abc48c752cf804ad7c33f3cd1c5cb5f0104f7a8bcae3206b50d43"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:156879d4a09893e9ea73e3a24713efcae6d5268e9033f8b8d65e22905224e767"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The next piece is above as 3 pictures in time order, numbered 0 to 2 (race times 1:03.5, 1:05.5, 1:07.0): race time 1:02.5 to 1:07.5 (5.0 seconds; negative = before the start).\nReturn JSON {\"commentary\": \"...\", \"confidence\": c} with what you say over it, or \"\" to stay silent; c is a number from 0 to 1: how sure you are that every horse named and every position stated in your words is right (1 if they state no position).\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       },
+       "confidence": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "commentary",
+       "confidence"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "crop_zoom",
+      "description": "Zoom into a region of one picture: returns that region enlarged 2x. Use it to read saddle-cloth numbers, caps or silks.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "frame_index": {
+         "type": "integer",
+         "description": "picture number as shown, 0 = oldest"
+        },
+        "box": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 4,
+         "maxItems": 4,
+         "description": "[x0, y0, x1, y1] as fractions of the picture width and height (0 to 1, top-left origin); each side 0.02 to 0.5"
+        }
+       },
+       "required": [
+        "frame_index",
+        "box"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "get_race_card",
+      "description": "The race card: runners with saddle number, name, cap colour and win odds.",
+      "parameters": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "tool_choice": "auto",
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "9604ec212f98335718cfde95ae6e38fdd2c50cb78a0700f6c8fa3366beae3232",
+   "source": "frame",
+   "chunk": 26,
+   "file": "f_003.jpg",
+   "dir": "media/1-20261114-01.sys-agentic_vlm.masked/026",
+   "src_frame": 5025,
+   "t_video": 83.75
+  },
+  {
+   "sha256": "f32a4548c75abc48c752cf804ad7c33f3cd1c5cb5f0104f7a8bcae3206b50d43",
+   "source": "frame",
+   "chunk": 27,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-01.sys-agentic_vlm.masked/027",
+   "src_frame": 5145,
+   "t_video": 85.75
+  },
+  {
+   "sha256": "156879d4a09893e9ea73e3a24713efcae6d5268e9033f8b8d65e22905224e767",
+   "source": "frame",
+   "chunk": 27,
+   "file": "f_005.jpg",
+   "dir": "media/1-20261114-01.sys-agentic_vlm.masked/027",
+   "src_frame": 5235,
+   "t_video": 87.25
+  }
+ ]
+}

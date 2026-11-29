@@ -1,0 +1,74 @@
+{
+ "job": "1-20261107-07.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 5.95,
+ "t_chunk_end": 6.95,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 7, 2026-11-07, post time 16:05.\n1600 m on dirt, left-handed track. Class 4. 10 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | NUNKKOT | filly/mare, 3 | *52.5 kg | white | 7.2\n2 | MYUNGJINBULLPAI | filly/mare, 5 | 55 kg | yellow | 13.0\n3 | SEMYEONG DIA | filly/mare, 4 | 53.5 kg | red | 6.5\n4 | M J BEST | colt/horse, 8 | 55 kg | black | 47.0\n5 | BEOLGYO LAVA | filly/mare, 4 | 53.5 kg | blue | 26.3\n6 | DDATTEUTHAN WIRO | colt/horse, 3 | *52.5 kg | green | 6.1\n7 | WONPYEONG GANGJA | gelding, 5 | 57.5 kg | brown | 3.3\n8 | UNICA | filly/mare, 3 | 52.5 kg | pink | 3.7\n9 | J ONE POWER | colt/horse, 4 | 53.5 kg | purple | 20.7\n10 | PURPLE SHINHWA | gelding, 6 | 53 kg | light blue | 26.8\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:e68b15c6f242b28b344ea52877aa4a67226aff9024929ed425e385b275046e3a"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:577d7a18deb8c807b8428034060df184e8e401a1d6fbbaf41f3462f2afb681ef"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "e68b15c6f242b28b344ea52877aa4a67226aff9024929ed425e385b275046e3a",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261107-07.sys-video2text.masked/000",
+   "src_frame": 357,
+   "t_video": 5.95
+  },
+  {
+   "sha256": "577d7a18deb8c807b8428034060df184e8e401a1d6fbbaf41f3462f2afb681ef",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261107-07.sys-video2text.masked/000",
+   "src_frame": 387,
+   "t_video": 6.45
+  }
+ ]
+}

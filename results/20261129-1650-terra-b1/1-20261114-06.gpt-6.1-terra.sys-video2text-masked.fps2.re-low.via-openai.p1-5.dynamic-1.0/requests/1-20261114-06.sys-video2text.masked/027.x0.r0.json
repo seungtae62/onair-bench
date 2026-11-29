@@ -1,0 +1,74 @@
+{
+ "job": "1-20261114-06.sys-video2text.masked",
+ "chunk": 27,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 38.35,
+ "t_chunk_end": 40.35,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.7 seconds from the start: The 11 runners are set for Seoul’s 1,800-metre sixth race: Katarinara, Naegilui Yeojeong, Soft Power, Wonderful Darshaan, Super Ecton, Eclipse Bay, Sharkten, Powerful Slew, Hwarangsan Jeonggi, Chrysol Peace and With Dis Kuro; jockey names have not been provided.\nutterance generated at 16.6 seconds from the start: They’re off, with Naegilui Yeojeong prominent near the inside and Eclipse Bay moving forward among a closely grouped field.\nutterance generated at 23.7 seconds from the start: Naegilui Yeojeong edges ahead, with Eclipse Bay and Powerful Slew pressing close behind.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 6, 2026-11-14, post time 15:15.\n1800 m on dirt, left-handed track. Class 5. 11 runners.\nConditions: Rain, going Wet, moisture 11%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | KATARINARA | filly/mare, 3 | *52.5 kg | white | 9.8\n2 | NAEGILUI YEOJEONG | gelding, 4 | 56 kg | yellow | 32.0\n3 | SOFT POWER | filly/mare, 5 | 55 kg | red | 14.8\n4 | WONDERFUL DARSHAAN | colt/horse, 4 | *52.5 kg | black | 21.8\n5 | SUPER ECTON | gelding, 9 | 54.5 kg | blue | 53.7\n6 | ECLIPSE BAY | colt/horse, 3 | 54 kg | green | 5.0\n7 | SHARKTEN | gelding, 5 | 57 kg | brown | 20.5\n8 | POWERFUL SLEW | colt/horse, 3 | 56 kg | pink | 2.8\n9 | HWARANGSAN JEONGGI | colt/horse, 4 | *52.5 kg | purple | 33.9\n10 | CHRYSOL PEACE | colt/horse, 4 | 54.5 kg | light blue | 3.8\n11 | WITH DIS KURO | colt/horse, 5 | 56.5 kg | light blue + white stripe (pom-pom) | 11.8\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:674fb4533003e954b06409af598b089ef60d5f6a69a526e2df093ddcac021b89"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:33a7d11adbe7be4a16fd990697b18156e31a2a781527696105c05439933e579f"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 26.0 to 28.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "674fb4533003e954b06409af598b089ef60d5f6a69a526e2df093ddcac021b89",
+   "source": "frame",
+   "chunk": 26,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-06.sys-video2text.masked/026",
+   "src_frame": 2331,
+   "t_video": 38.85
+  },
+  {
+   "sha256": "33a7d11adbe7be4a16fd990697b18156e31a2a781527696105c05439933e579f",
+   "source": "frame",
+   "chunk": 27,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-06.sys-video2text.masked/027",
+   "src_frame": 2391,
+   "t_video": 39.85
+  }
+ ]
+}

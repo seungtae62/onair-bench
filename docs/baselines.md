@@ -35,6 +35,11 @@ part of the public repository, `docs/data.md` section 5), a floor
   wrong orders, so the stream's unsure flag is uninformative; confidences are kept as reported (no calibration, no
   override).
 - Faithfulness rows, optional: B1 on the paper's GPT-4.1 for a few races; B5 with o3 offline on a few races.
+- Terra run set (2026-11-29): B1, B3, B4, B5 and the shared order stream with backbone `openai/gpt-6.1-terra` at
+  reasoning effort low, provider openai, list price $1 / $5 per M tokens; every other setting as in the luna
+  commands of `README.md`. Requests went through the Vercel AI Gateway via `scripts/vercel_gateway_shim.py` (same
+  request body, `--allow-custom-base`); the recorded cost is the gateway's billed cost (market price plus a
+  $0.0001 per-request surcharge). Records and scores: `results/20261129-terra-runs.md`.
 
 ## Shared order stream (B3, B4)
 

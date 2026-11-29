@@ -1,0 +1,66 @@
+{
+ "job": "1-20261101-10.sys-verifier_gated.masked",
+ "chunk": 12,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 36.35,
+ "t_chunk_end": 38.85,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 10, 2026-11-01, post time 17:25.\n1200 m on dirt, left-handed track. Class 3. 9 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | BRAVO PLAY | colt/horse, 5 | 54 kg | white | 39.0\n2 | THE SUN BULSAJO | filly/mare, 3 | 56.5 kg | yellow | 3.8\n3 | GLOBAL SERVE | gelding, 4 | 54.5 kg | red | 14.8\n4 | DIANA | filly/mare, 5 | 55 kg | black | 18.0\n5 | TOHO SKY | colt/horse, 6 | *52.5 kg | blue | 23.8\n6 | CRAZY MANGO | colt/horse, 4 | *52.5 kg | green | 35.5\n7 | MISS WIN STAR | colt/horse, 6 | 55.5 kg | brown | 38.3\n8 | EVERY TIME | colt/horse, 3 | 54 kg | pink | 1.6\n9 | WORLD SHANNONS | gelding, 5 | 54 kg | purple | 10.1\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:15.2] There are 9 runners in the field.\n[0:16.9] Number 8 Every Time leads, with number 1 Bravo Play second.\n[0:25.6] Number 2 The Sun Bulsajo is up into second.\n[0:29.0] Number 9 World Shannons drops back to eighth.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 0:27.5 to 0:30.0\n[0:26.2] #8 leads, then #2, #4, #7, #3, #6, #1, #9, #5; #1 down 3 places since the previous reading\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}
