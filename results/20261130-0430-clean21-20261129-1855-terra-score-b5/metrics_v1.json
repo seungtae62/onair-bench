@@ -1,0 +1,1996 @@
+{
+ "metrics_version": "metrics-v1.3",
+ "spec": "notes/metrics_spec.md v1 + amendments v1.1, v1.2 (2026-11-23) + v1.3 (2026-11-28)",
+ "params": {
+  "race_window": [
+   -2.5,
+   2.0
+  ],
+  "judge_window": [
+   3.0,
+   1.0
+  ],
+  "cir_lead": 1.0,
+  "cir_w": 5.0,
+  "cir_w_sensitivity": [
+   3.0,
+   5.0,
+   8.0
+  ],
+  "tcr": {
+   "w": 10.0,
+   "h": 5.0
+  },
+  "finish_early_lead": 3.0,
+  "line_kinds_descriptive": [
+   "fallback",
+   "colour"
+  ],
+  "alpha": 0.5,
+  "hedged_pain": 0.5,
+  "state_delays": [
+   0.0,
+   1.0,
+   2.0
+  ],
+  "fagin_p": 0.5,
+  "trace": {
+   "tau_s": 3.0,
+   "prune_s": 5.0
+  },
+  "human_caption_lines": {
+   "pause_s": 0.6,
+   "max_s": 4.0
+  },
+  "rouge_bin_s": 10.0,
+  "ece_bins": 10,
+  "boot_reps": 10000,
+  "boot_seed": 0,
+  "extractor": "v3.3",
+  "text_reference": "whisper (v1.3, data/raw/krbc_whisper)",
+  "ciu": {
+   "unit_predicates": [
+    "ahead_of",
+    "finish_rank",
+    "last",
+    "leads",
+    "rank",
+    "top_k",
+    "wins"
+   ],
+   "b4_outcome": {
+    "pass": "order",
+    "retried_pass": "order"
+   },
+   "gated_systems": {
+    "verifier_gated": "b4"
+   },
+   "relevance_window": [
+    3.0,
+    1.0
+   ],
+   "relevance_top": 3,
+   "ambiguity_threshold": 0.5,
+   "matcher_sha256": "8d445254ca7ee99abdaf4d89aba4283398013b475a7acae0f9afd9522350fb15"
+  }
+ },
+ "interpretations": [
+  "races (v1.2): every requested eval race is scored for every source; a race without lines scores CIR = U = heard order = 0, TRACE 0 (n_model 0) and counts in the macro (first-line latency / TTM stay empty there); races_without_lines and the analysis dir's failed runs are listed",
+  "facts: position 1 at 4C / G1F is the leader fact (no duplicate); FIN gets winner + placings 2-3 and no separate leader@FIN; lead change = the top abreast groups of consecutive checkpoints share no runner (G1F -> FIN included)",
+  "CIR matching is fact-centric: a claim earns credit when its statement is true for f under the tie-aware rules (the facts.py matcher) and e lies in [a_f - 1, a_f + W]; judge.py's nearest-checkpoint window would cap W at 3 s, so the judge-gated reading (v0 supported AND matched to f's checkpoint) is kept as column cir_v0_gated",
+  "scope (v1.2): W_r applies to the content time b (line t_chunk_end; the human: b = e), so a line about in-race frames earns credit when emitted up to a_f + W; v1.1 sensitivity cir_finish_early opens the window to a_f - 3 s for every fact whose matcher has finish = true (winner, placings 2-3 and lead_change@FIN; lead decision)",
+  "order predicates (leads / rank) may match finish facts (lead decision 2026-11-23: kept; e.g. 'X is well clear' at the line credits the winner); finish predicates (wins / finish_rank) match finish facts only; a multi-subject leads / top_k states a set: it matches leader@c / lead_change@c only when its subjects are exactly the abreast top group",
+  "premature mentions (before a_f - 1 s) earn nothing and do not block a later timely mention; they are counted",
+  "U uses binary c_f (W = 5 s) as primary; utility_tcr uses the decayed c_f; N_contradicted_assertive = contradicted assertive claims of the headline order + finish set selected on the content time b (as the gains); utility_hedged_pain adds 0.5 x contradicted hedged claims of that set. p_assert = the score.py pass-through (emission time); p_assert_b = the same set selected on b (v1.2); verdicts are judge.py's on e in both",
+  "line classes (v1.1, lead decision): fallback / colour = lines a system marked with that kind (commentary/systems/base.py); kind is self-reported and descriptive only: every claim of every emitted line counts for CIR gain, U pain and P_assert whatever its kind (n_claims_on_fallback_or_colour is a diagnostic); confirmed = a claim of the line is a timely correct mention of a fact (first or repeat); neither = the rest; lines in scope by content time. non_checkable (style statistic) = no checkable claim, as filler_analyze. Human lines = human caption lines",
+  "TTM median is pooled over uttered facts of all races (race-cluster bootstrap CI); miss rate = 1 - CIR",
+  "first-line latency = first line with b >= W_r start: its e minus t_start; rtf = median latency / media seconds of the call window; emission lag p50/p90 pooled over the emitted lines with the realtime.py percentile rule (calls that returned no line are left out; the call-level lags per race are in realtime_passthrough)",
+  "3a: stream rows must carry t_available; only rows marked stub or a stub / oracle stream fall back to t_video; line states are available at e_l; the source is recorded per race; a system with a state stream scores a race without one as empty states. Missing state at a checkpoint (no row available by t_c + D) scores as an empty list (top-1 0, top-3 0, Fagin 0, coverage 0), as realtime_stream.cmd_causal; tau_b (primary) only for full states (every ranked runner named; full_state_rate reported), tau_b_legacy = rankeval tie_tau_b on every state; top3 = rankeval tie_top3; top3_ordered = first three units each at a position its abreast group allows; truth groups from truth.py (G3F time ties, FIN strict)",
+  "3a Fagin K^(p) on state lists (top-k list semantics): pairs tied in the official order cost 0 when both are named; a named runner ahead of an unnamed one costs 1 only if the unnamed one is strictly ahead officially; pairs with neither named cost p = 1/2; normalised value 1 - 2K / C(n, 2), n = runners ranked at the checkpoint; coverage = named / n",
+  "3b (v1.2): claims matched to c = order claims whose judge.py checkpoint is c (supported or contradicted) plus finish claims at FIN with b in W_r and e in [t_win - 1, t_win + W]; implied statements = single positions (a later claim replaces earlier statements of its runners and positions; a multi-subject rank keeps its subjects tied), 'last' left out; heard Fagin is position-aware: stated x at k vs unstated y costs 1 iff (y's first possible official rank < k) differs from (y officially strictly ahead of x), 0 when x and y are abreast; two stated runners cost 1 when discordant, a stated tie p unless abreast; unstated pairs p; a supported 'X and Y lead' naming exactly the abreast top group counts as top-1 stated",
+  "4 (v1.3, user 2026-11-28): the reference is the team's Whisper transcripts (data/raw/krbc_whisper, one file per video, mapped by truth.py's video_id; file sha256 checked against its SHA256SUMS, its audio path must name the same video); reference lines = segments with end = min(end, seconds), start >= end skipped, kept when they overlap W_r (all words kept); TRACE / ROUGE timing = max(segment start, W_r start); same text normalisation; group 4 only for covered eval races (uncovered: n/a, listed, not 0; macro over the covered races); dTRACE floor = the next covered eval race's Whisper reference (cyclic over covered races in eval order). The YouTube captions stay the human row's lines for groups 1-3 and CIU; the human row's group 4 (captions vs Whisper, both the human commentary) is a descriptive ceiling, not ranked. Embeddings: the API is called only with --embed; --embed-fake = a deterministic hashed bag-of-words embedder (mock runs and tests only, recorded as its model name)",
+  "4: model line time = emission time e_l, lines in scope by content time b; empty lines after normalisation are dropped; human caption lines split when the start-to-start gap between words is >= 0.6 s, at '>>', or when the line would span more than 4 s; horse token = horse<saddle no.>; number words zero..twenty as digits; ROUGE-L bins of 10 s from the W_r start, bins empty on both sides skipped; floor = model lines vs the next covered eval race's Whisper reference (cyclic), times shifted by the start offset difference; v1.1 primary dtrace = TRACE - floor TRACE per race (same lines, next race's reference), raw TRACE and the floor kept; words per second on raw whitespace words of the lines in scope. Late lines (content in W_r, emitted after the reference window ends) find no reference line within 5 s and lower F1_match: intended, time-aligned similarity includes latency (lead decision)",
+  "5: claims inherit their line's confidence; sets selected on the content time b (v1.2); ACE uses min(10, n) equal-count bins (unweighted mean); AURC / AUGRC with tied confidences use the expected cumulative errors (random order inside a tie); E-AURC subtracts the discrete optimum (all errors ranked last); typed-question probabilities are not scored (no run carries them)",
+  "v1.3 naming: TOR (timely order-fact recall) = the former CIR; every cir* per-race column and group1 key has a tor* twin with the identical value (column_aliases); definitions unchanged",
+  "CIU units (v1.3): lines in scope by content time b in W_r. The mechanism is declared, not inferred: a source is confidence-gated when its step rows' 'system' or its line source 'sys:<system>:...' is in GATED_SYSTEMS (verifier_gated = B4) or it is named in --gated (contract: step meta order_abstain true|false); every other source and the human reference are prompt-driven. Prompt-driven unit: a line with no order (leads / rank / top_k / ahead_of / last) or finish (wins / finish_rank) claim of the frozen extractor, whatever the claim's verdict. Gated unit: every line of a step marked order-abstain; B4: pass / retried_pass -> not abstain; fallback -> abstain only when it emitted an inventory line (meta.verifier.fallback_source 'inventory:...', a confirmed fact or colour), not when it emitted the state order template ('state_template'); outcome silent -> silent; a colour-policy step (meta.action colour, no verifier verdict) -> abstain. Lines join steps by line.chunk = step k. Refused: a gated source without a calls file for a race with lines, a written step without its gate meta (incl. a B4 fallback without fallback_source), gate meta on a source not declared gated",
+  "CIU silence share = silent steps / steps with t_chunk_end in W_r (calls/<job>.jsonl of the run; a step is silent when it logged silent, or, for rows without that flag, when no emitted line has its chunk); n/a without a calls file (the human). Silent steps are never units",
+  "CIU_r = units with >= 1 correct confirmed-fact mention / units; a race with a sheet and no unit (silent races included) is n/a with its count; races without a sheet are n/a (listed). Confirmed-fact precision = correct / (correct + wrong) over every line in scope (cf_precision) and over units (cf_precision_units); distinct correct facts per race-minute = distinct sheet keys said correctly in scope / (W_r seconds / 60); relevance = correct participant mentions whose runner (trainer: the lowest saddle number of the trainer's runners that has the fact) has first possible rank <= 3 at the nearest checkpoint with t_c in [e - 3, e + 1], over the correct participant mentions that have such a checkpoint; interpretation share = units matching the descriptive lexicon (confirmed_facts.INTERP_RX) / units",
+  "CIU fact identity = the sheet's own 'key' (distinct facts, cf_repeat_correct = correct mentions of a fact already said correctly earlier in the race; descriptive, the selection rule 'said at most once'); a trainer's runners_here without a sheet fact (sheets keep it only for >= 2) is checked against the count of the trainer's runners in the sheet's horse facts",
+  "CIU matcher (confirmed_facts.py, review-ciu M2): a wrong / unconfirmed verdict needs a sure subject (saddle number, cap colour, names.py score >= 0.9; not a pronoun); jockey / trainer fields need the runner explicit or adjacent ('H , ridden by P', 'H is trained by P') unless the verdict is correct; spoken 'horse' / 'male' / 'entire' give no sex (age kept); race numbers need race cues (runners: go to post / in the field / field of N; runners 'N in the field / line up / take part' correct-only (may count a group, not the field); a past debut ('won on debut') is no mention; distance: over N metres / N-metre race or trip; race number: 'race N' [at Seoul], correct-only like the race name, since 'race N' may name another race); class and race number are dropped in a sentence with a form cue (last, won, from, drops); rating bands ('60 to 80', '60-80') are no mention; record qualifiers count only inside the match's clause, and today / on the card / this meeting / at a course make a record ambiguous (no mention); sheet numbers compare only as int / float or a named key",
+  "CIU sheet-template-gap rules (lead decision 2026-11-28, added after the template self-check, not from system outputs): race.meeting 'race N' [at Seoul] (the first self-check missed all 52 'This is race N at Seoul.'), correct-only, never wrong ('Next up is race 2' is no mention); layoff '(previous | last) start N days ago' ('X had its previous start N days ago.'); jockey with horse 'no previous rides on H | her | him' -> 0 previous rides ('Jockey J has no previous rides on H.')",
+  "CIU going (KRA dirt going by moisture: 건조 dry 1-5 %, 양호 good 6-9, 다습 moist 10-14, 포화 sloppy 15-19, 불량 muddy 20+): spoken going words map to sets of KRA categories (fast / firm / good to firm -> dry or good; good -> good; good to soft -> good or moist; moist / damp / humid / wet fast -> moist; wet -> moist or sloppy; sloppy / saturated -> sloppy; soft / yielding -> moist, sloppy or muddy; muddy / heavy -> muddy) and are correct when the sheet's category is in the set; the sheet's going word decides its category (KRA English 'wet' = 다습 moist), else its moisture_pct; a spoken moisture percentage must equal moisture_pct",
+  "CIU outside W_r (descriptive, not scored): fact mentions in lines with content time outside W_r per source (cfo_*); for the human the CIU path builds human caption lines over the whole caption (same pause rule) for this count only. Under --sheets the human's CIU lines are built separately, so the human's group 1-5 columns are the same as without --sheets",
+  "CIU sensitivity: ambiguity windows from one shared order stream (--ambiguity-stream, <race>.*stream.jsonl, t_available rules as 3a): a row is ambiguous when its top-3 confidence (row top3_conf, else the minimum identity conf over the first three boxes; unidentified box 0, no conf recorded 1 as prompt.order_text) is <= the threshold; contiguous ambiguous rows form one window [first row's availability, next row's availability) clipped to W_r; per window: a line with content time in it carries a correct fact / a contradicted order or finish claim has content time in it / no line has content time in it (silence); n/a without a stream"
+ ],
+ "column_aliases": {
+  "tor (v1.3 name)": "cir (v1.2 name)",
+  "tor": "cir",
+  "tor_w3": "cir_w3",
+  "tor_w5": "cir_w5",
+  "tor_w8": "cir_w8",
+  "tor_assertive": "cir_assertive",
+  "tor_v0_gated": "cir_v0_gated",
+  "tor_finish_early": "cir_finish_early"
+ },
+ "groups_v1_3": "confirmed-information group = per-source 'ciu' block (needs --sheets); TOR = group1.tor* (formerly cir*, same values), read with groups 2-3",
+ "group4_reference": {
+  "source": "whisper",
+  "dir": "data/raw/krbc_whisper",
+  "whisper_sha256": null,
+  "floor": null,
+  "files": {},
+  "races_without_reference": null
+ },
+ "ciu_inputs": {
+  "sheets": "data/interim/sheets",
+  "n_sheets": 21,
+  "races_without_sheet": [],
+  "ambiguity_stream": null,
+  "mechanism": {
+   "sys:agentic_vlm:openai/gpt-6.1-terra:masked": [
+    "prompt",
+    null
+   ]
+  },
+  "declared_gated": [],
+  "sheet_sha256": {
+   "1-20261101-01": "cbb281876a9feadea18662173570118634fcd4c9699dda47431b8b8993357694",
+   "1-20261101-02": "fdb3eaf9ceee950d635f6a30ef567dca7e232da77eda2c26dce39d776bc5e257",
+   "1-20261101-03": "c71e9e4e7e5d7fe894ddf29b988b35f73c8a6b0a8b7603e833b6ca81215d13cd",
+   "1-20261101-04": "d8a1936675aade8592cb5f0d54f970ec2cbbfa731488c221eee15fd635d133ff",
+   "1-20261101-05": "5d758d15e3441b06b1f163302d6fc6678acbbeab66e295a5c16136e2d71d4883",
+   "1-20261101-06": "066cfc2dc8a2e7893d03c8cf4965728abd857c2bbd3d6e79553886f7b68254f8",
+   "1-20261101-07": "dfe6ccfed2aa150ac32b8e7bc73dd3bcb5b7e5a8679107cf446461d98da64bcf",
+   "1-20261101-08": "fa40790576039ce712f39054f38036c687addda413a2b07839ac2e5d0c5cd61c",
+   "1-20261101-09": "6729d1a59de74fd6b8e9b8af01c8a9003d47a1d6ec5bcb07b7c6b2a5e99f4a99",
+   "1-20261101-10": "e1912014b82c9727c1f87d20791b0177b0c5b5d028463b4980827f47970381e6",
+   "1-20261101-11": "d16a02c0c3c07b6bc85bbdb8f5b011431752bea214596b95ad2cdd26c802e744",
+   "1-20261108-01": "6b511f0aff4129a9a60f8a8f7f8e197bdf738c149c9f5de9964cb0cbe6ed3275",
+   "1-20261108-02": "8b93ad9b9299db47cb9fdc419ada0847b6ab9e8b3ce04d660aba179eca8f825a",
+   "1-20261108-04": "3d8139ec670243538fc6793bcdf3eb9e442c88c200389e5cda0e89b8e36e1c41",
+   "1-20261108-05": "2a5b9408ccea82416bface20a2a25645f8e70234a41f752a8645995e3d83e77b",
+   "1-20261108-06": "82936fadffdfa18d10d29816400a9b7d9dc5abd72c204016f6aff7592faef684",
+   "1-20261108-07": "9e67c34b04918dc79e8cee9d460881b5de8ebad2363eb173443e2f75c197bf9d",
+   "1-20261108-08": "80ced56417c67bb2f6ec94b77bdc0b101917b57ebf8ab1b9e343620cafc4dfcb",
+   "1-20261108-09": "af0651ae75a4ae660b982251d26e2bbeea56b19bd2c7e97cb3bb2bfb91412bcb",
+   "1-20261108-10": "9caf773df87c1792e6c7716fa465ed95582758cfd210d13679dce80aa9bb1868",
+   "1-20261108-11": "9a8c11e147156fcfd0fd2820693b91fa76f5b6272c211394e5de38e211b729b2"
+  },
+  "ambiguity_stream_sha256": null
+ },
+ "facts": {
+  "origin": {
+   "provisional": 21,
+   "user": 0
+  },
+  "n": 270,
+  "by_type": {
+   "leader": 108,
+   "position": 84,
+   "finish_position": 63,
+   "lead_change": 15
+  }
+ },
+ "races": {
+  "requested": [
+   "1-20261101-01",
+   "1-20261101-02",
+   "1-20261101-03",
+   "1-20261101-04",
+   "1-20261101-05",
+   "1-20261101-06",
+   "1-20261101-07",
+   "1-20261101-08",
+   "1-20261101-09",
+   "1-20261101-10",
+   "1-20261101-11",
+   "1-20261108-01",
+   "1-20261108-02",
+   "1-20261108-04",
+   "1-20261108-05",
+   "1-20261108-06",
+   "1-20261108-07",
+   "1-20261108-08",
+   "1-20261108-09",
+   "1-20261108-10",
+   "1-20261108-11"
+  ],
+  "n": 21,
+  "without_lines": {},
+  "failed_runs": []
+ },
+ "passthrough_check": [],
+ "sources": {
+  "sys:agentic_vlm:openai/gpt-6.1-terra:masked": {
+   "races": [
+    "1-20261101-01",
+    "1-20261101-02",
+    "1-20261101-03",
+    "1-20261101-04",
+    "1-20261101-05",
+    "1-20261101-06",
+    "1-20261101-07",
+    "1-20261101-08",
+    "1-20261101-09",
+    "1-20261101-10",
+    "1-20261101-11",
+    "1-20261108-01",
+    "1-20261108-02",
+    "1-20261108-04",
+    "1-20261108-05",
+    "1-20261108-06",
+    "1-20261108-07",
+    "1-20261108-08",
+    "1-20261108-09",
+    "1-20261108-10",
+    "1-20261108-11"
+   ],
+   "n_races": 21,
+   "n_facts": 270,
+   "group1": {
+    "cir": {
+     "value": 0.1828,
+     "ci95": [
+      0.1432,
+      0.2231
+     ],
+     "n_races": 21
+    },
+    "cir_w3": {
+     "value": 0.1203,
+     "ci95": [
+      0.0861,
+      0.1566
+     ],
+     "n_races": 21
+    },
+    "cir_w5": {
+     "value": 0.1828,
+     "ci95": [
+      0.1432,
+      0.2231
+     ],
+     "n_races": 21
+    },
+    "cir_w8": {
+     "value": 0.3595,
+     "ci95": [
+      0.3139,
+      0.4031
+     ],
+     "n_races": 21
+    },
+    "cir_assertive": {
+     "value": 0.1828,
+     "ci95": [
+      0.1432,
+      0.2231
+     ],
+     "n_races": 21
+    },
+    "cir_v0_gated": {
+     "value": 0.1274,
+     "ci95": [
+      0.0903,
+      0.1661
+     ],
+     "n_races": 21
+    },
+    "cir_finish_early": {
+     "value": 0.1944,
+     "ci95": [
+      0.155,
+      0.2332
+     ],
+     "n_races": 21
+    },
+    "tcr": {
+     "value": 0.2277,
+     "ci95": [
+      0.2026,
+      0.254
+     ],
+     "n_races": 21
+    },
+    "utility": {
+     "value": 0.0523,
+     "ci95": [
+      0.0256,
+      0.0787
+     ],
+     "n_races": 21
+    },
+    "utility_tcr": {
+     "value": 0.0748,
+     "ci95": [
+      0.0532,
+      0.0956
+     ],
+     "n_races": 21
+    },
+    "utility_hedged_pain": {
+     "value": 0.0523,
+     "ci95": [
+      0.0256,
+      0.0787
+     ],
+     "n_races": 21
+    },
+    "tor": {
+     "value": 0.1828,
+     "ci95": [
+      0.1432,
+      0.2231
+     ],
+     "n_races": 21
+    },
+    "tor_w3": {
+     "value": 0.1203,
+     "ci95": [
+      0.0861,
+      0.1566
+     ],
+     "n_races": 21
+    },
+    "tor_w5": {
+     "value": 0.1828,
+     "ci95": [
+      0.1432,
+      0.2231
+     ],
+     "n_races": 21
+    },
+    "tor_w8": {
+     "value": 0.3595,
+     "ci95": [
+      0.3139,
+      0.4031
+     ],
+     "n_races": 21
+    },
+    "tor_assertive": {
+     "value": 0.1828,
+     "ci95": [
+      0.1432,
+      0.2231
+     ],
+     "n_races": 21
+    },
+    "tor_v0_gated": {
+     "value": 0.1274,
+     "ci95": [
+      0.0903,
+      0.1661
+     ],
+     "n_races": 21
+    },
+    "tor_finish_early": {
+     "value": 0.1944,
+     "ci95": [
+      0.155,
+      0.2332
+     ],
+     "n_races": 21
+    },
+    "p_assert": {
+     "value": 0.68,
+     "num": 34.0,
+     "den": 50.0,
+     "ci95": [
+      0.5385,
+      0.8125
+     ]
+    },
+    "p_assert_macro": {
+     "value": 0.6708,
+     "ci95": [
+      0.5042,
+      0.825
+     ],
+     "n_races": 20
+    },
+    "p_assert_b": {
+     "value": 0.79,
+     "num": 79.0,
+     "den": 100.0,
+     "ci95": [
+      0.71,
+      0.8696
+     ]
+    },
+    "races_without_lines": [],
+    "headline_passthrough": {
+     "order": {
+      "supported": 34,
+      "verifiable": 50,
+      "precision": 0.68
+     },
+     "finish": {
+      "supported": 0,
+      "verifiable": 0,
+      "precision": null
+     },
+     "premature_finish_calls": {
+      "finish_claims": 41,
+      "pre_start": 0,
+      "hedged_in_race_before_finish": 0,
+      "before_G1F": {
+       "n": 0,
+       "share": 0.0,
+       "correct": 0,
+       "wrong": 0,
+       "unresolved": 0
+      },
+      "before_finish": {
+       "n": 0,
+       "share": 0.0,
+       "correct": 0,
+       "wrong": 0,
+       "unresolved": 0
+      }
+     }
+    },
+    "by_fact_type": {
+     "finish_position": {
+      "n": 63,
+      "uttered": 13,
+      "uttered_finish_early": 16,
+      "cir_pooled": 0.2063,
+      "tor_pooled": 0.2063,
+      "ttm_median": 2.456,
+      "n_premature_mentions": 0
+     },
+     "lead_change": {
+      "n": 15,
+      "uttered": 5,
+      "uttered_finish_early": 5,
+      "cir_pooled": 0.3333,
+      "tor_pooled": 0.3333,
+      "ttm_median": 2.888,
+      "n_premature_mentions": 0
+     },
+     "leader": {
+      "n": 108,
+      "uttered": 27,
+      "uttered_finish_early": 27,
+      "cir_pooled": 0.25,
+      "tor_pooled": 0.25,
+      "ttm_median": 1.909,
+      "n_premature_mentions": 0
+     },
+     "position": {
+      "n": 84,
+      "uttered": 5,
+      "uttered_finish_early": 5,
+      "cir_pooled": 0.0595,
+      "tor_pooled": 0.0595,
+      "ttm_median": 1.806,
+      "n_premature_mentions": 0
+     }
+    },
+    "line_shares": {
+     "n_lines_in_wr": 626,
+     "confirmed": 0.0735,
+     "fallback": 0.0,
+     "colour": 0.0,
+     "neither": 0.9265,
+     "non_checkable": 0.6134,
+     "fallback_macro": {
+      "value": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "n_races": 21
+     },
+     "note": "fallback / colour = lines a system marked with that kind; lines without a kind and without a timely fact are 'neither'; non_checkable = no checkable claim"
+    },
+    "n_claims_on_fallback_or_colour": 0
+   },
+   "group2": {
+    "ttm_median": {
+     "value": 2.118,
+     "n": 50,
+     "ci95": [
+      1.296,
+      2.806
+     ]
+    },
+    "miss_rate": {
+     "value": 0.8172,
+     "ci95": [
+      0.7769,
+      0.8568
+     ],
+     "n_races": 21
+    },
+    "miss_rate_pooled": 0.8148,
+    "first_line_latency": {
+     "value": 2.4575,
+     "ci95": [
+      2.3272,
+      2.5969
+     ],
+     "n_races": 21
+    },
+    "emission_lag_lines": {
+     "p50": 4.136,
+     "p90": 5.39,
+     "max": 15.309,
+     "n": 626
+    },
+    "rtf_median": 1.052,
+    "realtime_passthrough": {
+     "1-20261101-01": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 23,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 3.968,
+       "p90": 4.863,
+       "max": 6.52,
+       "mean": 4.056
+      },
+      "lag_from_window_start_s": {
+       "p50": 6.625,
+       "p90": 8.968,
+       "max": 10.114
+      },
+      "lag_at_g1f": {
+       "chunk": 20,
+       "lag_s": 4.105,
+       "t_video": 77.055,
+       "delay_from_moment_s": 5.705,
+       "lag_from_window_start_s": 6.605
+      },
+      "lag_at_finish": {
+       "chunk": 25,
+       "lag_s": 4.014,
+       "t_video": 90.564,
+       "delay_from_moment_s": 6.014,
+       "lag_from_window_start_s": 10.114
+      },
+      "final_lag_s": 4.014,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 2.757,
+       "p90": 3.594,
+       "max": 4.156
+      },
+      "history_staleness_s": {
+       "mean": 0.455,
+       "max": 5.0,
+       "n": 22
+      },
+      "replay_wall_s": 70.114
+     },
+     "1-20261101-02": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 34,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 3.801,
+       "p90": 4.508,
+       "max": 5.085,
+       "mean": 3.762
+      },
+      "lag_from_window_start_s": {
+       "p50": 6.357,
+       "p90": 7.503,
+       "max": 9.583
+      },
+      "lag_at_g1f": {
+       "chunk": 31,
+       "lag_s": 3.083,
+       "t_video": 87.933,
+       "delay_from_moment_s": 5.083,
+       "lag_from_window_start_s": 8.083
+      },
+      "lag_at_finish": {
+       "chunk": 36,
+       "lag_s": 2.628,
+       "t_video": 100.678,
+       "delay_from_moment_s": 4.628,
+       "lag_from_window_start_s": 5.828
+      },
+      "final_lag_s": 2.628,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 2.615,
+       "p90": 3.234,
+       "max": 4.58
+      },
+      "history_staleness_s": {
+       "mean": 0.076,
+       "max": 2.5,
+       "n": 33
+      },
+      "replay_wall_s": 95.828
+     },
+     "1-20261101-03": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 31,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 3.858,
+       "p90": 4.401,
+       "max": 5.39,
+       "mean": 3.662
+      },
+      "lag_from_window_start_s": {
+       "p50": 6.378,
+       "p90": 7.138,
+       "max": 8.522
+      },
+      "lag_at_g1f": {
+       "chunk": 25,
+       "lag_s": 4.164,
+       "t_video": 76.514,
+       "delay_from_moment_s": 5.364,
+       "lag_from_window_start_s": 6.664
+      },
+      "lag_at_finish": {
+       "chunk": 31,
+       "lag_s": 4.738,
+       "t_video": 91.988,
+       "delay_from_moment_s": 6.738,
+       "lag_from_window_start_s": 7.138
+      },
+      "final_lag_s": 4.738,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 2.537,
+       "p90": 3.131,
+       "max": 4.011
+      },
+      "history_staleness_s": {
+       "mean": 0.0,
+       "max": 0.0,
+       "n": 30
+      },
+      "replay_wall_s": 84.638
+     },
+     "1-20261101-04": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 31,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 3.899,
+       "p90": 4.819,
+       "max": 5.621,
+       "mean": 3.98
+      },
+      "lag_from_window_start_s": {
+       "p50": 6.433,
+       "p90": 8.121,
+       "max": 8.9
+      },
+      "lag_at_g1f": {
+       "chunk": 27,
+       "lag_s": 3.795,
+       "t_video": 85.445,
+       "delay_from_moment_s": 4.595,
+       "lag_from_window_start_s": 8.795
+      },
+      "lag_at_finish": {
+       "chunk": 33,
+       "lag_s": 4.008,
+       "t_video": 100.458,
+       "delay_from_moment_s": 6.008,
+       "lag_from_window_start_s": 6.308
+      },
+      "final_lag_s": 4.008,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 2.595,
+       "p90": 3.279,
+       "max": 3.728
+      },
+      "history_staleness_s": {
+       "mean": 0.083,
+       "max": 2.5,
+       "n": 30
+      },
+      "replay_wall_s": 88.809
+     },
+     "1-20261101-05": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 32,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 4.112,
+       "p90": 5.244,
+       "max": 5.845,
+       "mean": 4.093
+      },
+      "lag_from_window_start_s": {
+       "p50": 6.929,
+       "p90": 8.345,
+       "max": 9.415
+      },
+      "lag_at_g1f": {
+       "chunk": 30,
+       "lag_s": 4.012,
+       "t_video": 92.862,
+       "delay_from_moment_s": 4.412,
+       "lag_from_window_start_s": 9.012
+      },
+      "lag_at_finish": {
+       "chunk": 35,
+       "lag_s": 4.415,
+       "t_video": 105.765,
+       "delay_from_moment_s": 4.515,
+       "lag_from_window_start_s": 9.415
+      },
+      "final_lag_s": 4.81,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 2.851,
+       "p90": 3.57,
+       "max": 3.98
+      },
+      "history_staleness_s": {
+       "mean": 0.0,
+       "max": 0.0,
+       "n": 31
+      },
+      "replay_wall_s": 96.71
+     },
+     "1-20261101-06": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 37,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 4.73,
+       "p90": 5.375,
+       "max": 5.671,
+       "mean": 4.497
+      },
+      "lag_from_window_start_s": {
+       "p50": 7.613,
+       "p90": 9.187,
+       "max": 9.947
+      },
+      "lag_at_g1f": {
+       "chunk": 41,
+       "lag_s": 3.936,
+       "t_video": 119.986,
+       "delay_from_moment_s": 6.836,
+       "lag_from_window_start_s": 8.936
+      },
+      "lag_at_finish": {
+       "chunk": 46,
+       "lag_s": 4.927,
+       "t_video": 132.977,
+       "delay_from_moment_s": 6.927,
+       "lag_from_window_start_s": 6.927
+      },
+      "final_lag_s": 4.927,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 3.279,
+       "p90": 4.094,
+       "max": 4.716
+      },
+      "history_staleness_s": {
+       "mean": 0.069,
+       "max": 2.5,
+       "n": 36
+      },
+      "replay_wall_s": 121.928
+     },
+     "1-20261101-07": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 49,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 4.46,
+       "p90": 5.483,
+       "max": 15.309,
+       "mean": 4.375
+      },
+      "lag_from_window_start_s": {
+       "p50": 7.206,
+       "p90": 9.546,
+       "max": 17.809
+      },
+      "lag_at_g1f": {
+       "chunk": 54,
+       "lag_s": 3.995,
+       "t_video": 144.145,
+       "delay_from_moment_s": 4.595,
+       "lag_from_window_start_s": 6.495
+      },
+      "lag_at_finish": {
+       "chunk": 60,
+       "lag_s": 5.919,
+       "t_video": 160.869,
+       "delay_from_moment_s": 7.919,
+       "lag_from_window_start_s": 8.219
+      },
+      "final_lag_s": 5.919,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 2.776,
+       "p90": 3.845,
+       "max": 14.688
+      },
+      "history_staleness_s": {
+       "mean": 0.417,
+       "max": 5.0,
+       "n": 48
+      },
+      "replay_wall_s": 158.219
+     },
+     "1-20261101-08": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 28,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 4.183,
+       "p90": 5.452,
+       "max": 8.964,
+       "mean": 4.462
+      },
+      "lag_from_window_start_s": {
+       "p50": 7.336,
+       "p90": 9.256,
+       "max": 12.656
+      },
+      "lag_at_g1f": {
+       "chunk": 30,
+       "lag_s": 3.426,
+       "t_video": 91.676,
+       "delay_from_moment_s": 4.826,
+       "lag_from_window_start_s": 5.926
+      },
+      "lag_at_finish": {
+       "chunk": 36,
+       "lag_s": 4.183,
+       "t_video": 106.233,
+       "delay_from_moment_s": 6.183,
+       "lag_from_window_start_s": 7.983
+      },
+      "final_lag_s": 4.183,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 3.219,
+       "p90": 3.998,
+       "max": 7.489
+      },
+      "history_staleness_s": {
+       "mean": 0.0,
+       "max": 0.0,
+       "n": 27
+      },
+      "replay_wall_s": 95.483
+     },
+     "1-20261101-09": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 29,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 4.519,
+       "p90": 5.548,
+       "max": 6.679,
+       "mean": 4.347
+      },
+      "lag_from_window_start_s": {
+       "p50": 7.435,
+       "p90": 9.305,
+       "max": 11.1
+      },
+      "lag_at_g1f": {
+       "chunk": 30,
+       "lag_s": 4.676,
+       "t_video": 87.026,
+       "delay_from_moment_s": 6.976,
+       "lag_from_window_start_s": 7.176
+      },
+      "lag_at_finish": {
+       "chunk": 35,
+       "lag_s": 4.221,
+       "t_video": 99.571,
+       "delay_from_moment_s": 6.221,
+       "lag_from_window_start_s": 7.221
+      },
+      "final_lag_s": 4.221,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 3.145,
+       "p90": 4.386,
+       "max": 4.756
+      },
+      "history_staleness_s": {
+       "mean": 0.0,
+       "max": 0.0,
+       "n": 28
+      },
+      "replay_wall_s": 94.721
+     },
+     "1-20261101-10": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 26,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 3.964,
+       "p90": 5.157,
+       "max": 5.981,
+       "mean": 4.198
+      },
+      "lag_from_window_start_s": {
+       "p50": 7.048,
+       "p90": 8.481,
+       "max": 9.522
+      },
+      "lag_at_g1f": {
+       "chunk": 25,
+       "lag_s": 2.983,
+       "t_video": 74.333,
+       "delay_from_moment_s": 5.483,
+       "lag_from_window_start_s": 7.983
+      },
+      "lag_at_finish": {
+       "chunk": 30,
+       "lag_s": 3.831,
+       "t_video": 87.581,
+       "delay_from_moment_s": 5.831,
+       "lag_from_window_start_s": 8.731
+      },
+      "final_lag_s": 3.831,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 2.89,
+       "p90": 3.622,
+       "max": 4.446
+      },
+      "history_staleness_s": {
+       "mean": 0.0,
+       "max": 0.0,
+       "n": 25
+      },
+      "replay_wall_s": 81.231
+     },
+     "1-20261101-11": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 28,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 4.268,
+       "p90": 5.629,
+       "max": 6.293,
+       "mean": 4.434
+      },
+      "lag_from_window_start_s": {
+       "p50": 7.576,
+       "p90": 9.268,
+       "max": 10.385
+      },
+      "lag_at_g1f": {
+       "chunk": 30,
+       "lag_s": 5.518,
+       "t_video": 89.668,
+       "delay_from_moment_s": 7.918,
+       "lag_from_window_start_s": 8.018
+      },
+      "lag_at_finish": {
+       "chunk": 35,
+       "lag_s": 5.629,
+       "t_video": 102.779,
+       "delay_from_moment_s": 7.629,
+       "lag_from_window_start_s": 8.629
+      },
+      "final_lag_s": 5.629,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 3.092,
+       "p90": 4.283,
+       "max": 4.879
+      },
+      "history_staleness_s": {
+       "mean": 0.0,
+       "max": 0.0,
+       "n": 27
+      },
+      "replay_wall_s": 96.129
+     },
+     "1-20261108-01": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 22,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 4.15,
+       "p90": 5.85,
+       "max": 6.48,
+       "mean": 4.168
+      },
+      "lag_from_window_start_s": {
+       "p50": 7.027,
+       "p90": 8.758,
+       "max": 11.48
+      },
+      "lag_at_g1f": {
+       "chunk": 20,
+       "lag_s": 4.15,
+       "t_video": 70.4,
+       "delay_from_moment_s": 6.55,
+       "lag_from_window_start_s": 6.65
+      },
+      "lag_at_finish": {
+       "chunk": 25,
+       "lag_s": 5.85,
+       "t_video": 84.8,
+       "delay_from_moment_s": 7.85,
+       "lag_from_window_start_s": 8.55
+      },
+      "final_lag_s": 5.85,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 3.024,
+       "p90": 4.16,
+       "max": 6.116
+      },
+      "history_staleness_s": {
+       "mean": 0.119,
+       "max": 2.5,
+       "n": 21
+      },
+      "replay_wall_s": 71.05
+     },
+     "1-20261108-02": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 29,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 3.949,
+       "p90": 5.155,
+       "max": 5.893,
+       "mean": 3.972
+      },
+      "lag_from_window_start_s": {
+       "p50": 6.868,
+       "p90": 8.393,
+       "max": 10.036
+      },
+      "lag_at_g1f": {
+       "chunk": 28,
+       "lag_s": 4.771,
+       "t_video": 82.821,
+       "delay_from_moment_s": 6.471,
+       "lag_from_window_start_s": 7.271
+      },
+      "lag_at_finish": {
+       "chunk": 34,
+       "lag_s": 3.213,
+       "t_video": 95.163,
+       "delay_from_moment_s": 5.213,
+       "lag_from_window_start_s": 7.113
+      },
+      "final_lag_s": 3.213,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 2.816,
+       "p90": 3.569,
+       "max": 4.165
+      },
+      "history_staleness_s": {
+       "mean": 0.179,
+       "max": 5.0,
+       "n": 28
+      },
+      "replay_wall_s": 89.613
+     },
+     "1-20261108-04": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 32,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 4.36,
+       "p90": 5.022,
+       "max": 5.243,
+       "mean": 4.214
+      },
+      "lag_from_window_start_s": {
+       "p50": 7.082,
+       "p90": 8.311,
+       "max": 9.571
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": {
+       "chunk": 37,
+       "lag_s": 4.211,
+       "t_video": 104.161,
+       "delay_from_moment_s": 6.211,
+       "lag_from_window_start_s": 8.011
+      },
+      "final_lag_s": 4.211,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 2.835,
+       "p90": 3.526,
+       "max": 4.471
+      },
+      "history_staleness_s": {
+       "mean": 0.081,
+       "max": 2.5,
+       "n": 31
+      },
+      "replay_wall_s": 98.011
+     },
+     "1-20261108-05": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 29,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 4.266,
+       "p90": 5.059,
+       "max": 5.506,
+       "mean": 4.069
+      },
+      "lag_from_window_start_s": {
+       "p50": 6.923,
+       "p90": 8.448,
+       "max": 10.238
+      },
+      "lag_at_g1f": {
+       "chunk": 28,
+       "lag_s": 3.275,
+       "t_video": 88.825,
+       "delay_from_moment_s": 5.275,
+       "lag_from_window_start_s": 8.275
+      },
+      "lag_at_finish": {
+       "chunk": 33,
+       "lag_s": 4.266,
+       "t_video": 103.216,
+       "delay_from_moment_s": 6.266,
+       "lag_from_window_start_s": 7.666
+      },
+      "final_lag_s": 4.266,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 2.916,
+       "p90": 3.57,
+       "max": 5.215
+      },
+      "history_staleness_s": {
+       "mean": 0.0,
+       "max": 0.0,
+       "n": 28
+      },
+      "replay_wall_s": 90.166
+     },
+     "1-20261108-06": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 36,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 4.456,
+       "p90": 5.819,
+       "max": 6.778,
+       "mean": 4.475
+      },
+      "lag_from_window_start_s": {
+       "p50": 7.561,
+       "p90": 9.278,
+       "max": 10.376
+      },
+      "lag_at_g1f": {
+       "chunk": 40,
+       "lag_s": 5.376,
+       "t_video": 113.726,
+       "delay_from_moment_s": 6.176,
+       "lag_from_window_start_s": 10.376
+      },
+      "lag_at_finish": {
+       "chunk": 46,
+       "lag_s": 2.286,
+       "t_video": 125.236,
+       "delay_from_moment_s": 4.286,
+       "lag_from_window_start_s": 6.886
+      },
+      "final_lag_s": 2.286,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 3.228,
+       "p90": 3.894,
+       "max": 4.746
+      },
+      "history_staleness_s": {
+       "mean": 0.071,
+       "max": 2.5,
+       "n": 35
+      },
+      "replay_wall_s": 119.386
+     },
+     "1-20261108-07": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 26,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 4.136,
+       "p90": 5.634,
+       "max": 8.26,
+       "mean": 4.314
+      },
+      "lag_from_window_start_s": {
+       "p50": 6.918,
+       "p90": 8.692,
+       "max": 11.834
+      },
+      "lag_at_g1f": {
+       "chunk": 26,
+       "lag_s": 4.597,
+       "t_video": 77.347,
+       "delay_from_moment_s": 8.697,
+       "lag_from_window_start_s": 9.597
+      },
+      "lag_at_finish": {
+       "chunk": 30,
+       "lag_s": 5.634,
+       "t_video": 89.584,
+       "delay_from_moment_s": 7.634,
+       "lag_from_window_start_s": 11.834
+      },
+      "final_lag_s": 5.634,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 2.924,
+       "p90": 3.818,
+       "max": 6.341
+      },
+      "history_staleness_s": {
+       "mean": 0.0,
+       "max": 0.0,
+       "n": 25
+      },
+      "replay_wall_s": 84.334
+     },
+     "1-20261108-08": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 36,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 4.356,
+       "p90": 5.3,
+       "max": 5.821,
+       "mean": 4.152
+      },
+      "lag_from_window_start_s": {
+       "p50": 7.509,
+       "p90": 9.132,
+       "max": 10.38
+      },
+      "lag_at_g1f": {
+       "chunk": 41,
+       "lag_s": 4.468,
+       "t_video": 114.018,
+       "delay_from_moment_s": 8.268,
+       "lag_from_window_start_s": 9.468
+      },
+      "lag_at_finish": {
+       "chunk": 45,
+       "lag_s": 3.513,
+       "t_video": 123.863,
+       "delay_from_moment_s": 5.513,
+       "lag_from_window_start_s": 9.313
+      },
+      "final_lag_s": 3.513,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 3.001,
+       "p90": 4.153,
+       "max": 6.522
+      },
+      "history_staleness_s": {
+       "mean": 0.071,
+       "max": 2.5,
+       "n": 35
+      },
+      "replay_wall_s": 119.314
+     },
+     "1-20261108-09": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 32,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 3.9,
+       "p90": 5.126,
+       "max": 6.09,
+       "mean": 3.966
+      },
+      "lag_from_window_start_s": {
+       "p50": 6.727,
+       "p90": 8.655,
+       "max": 9.378
+      },
+      "lag_at_g1f": {
+       "chunk": 30,
+       "lag_s": 3.547,
+       "t_video": 84.797,
+       "delay_from_moment_s": 4.147,
+       "lag_from_window_start_s": 6.047
+      },
+      "lag_at_finish": {
+       "chunk": 36,
+       "lag_s": 4.417,
+       "t_video": 100.567,
+       "delay_from_moment_s": 6.417,
+       "lag_from_window_start_s": 9.317
+      },
+      "final_lag_s": 4.417,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 2.859,
+       "p90": 3.369,
+       "max": 4.272
+      },
+      "history_staleness_s": {
+       "mean": 0.242,
+       "max": 5.0,
+       "n": 31
+      },
+      "replay_wall_s": 96.817
+     },
+     "1-20261108-10": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 25,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 4.247,
+       "p90": 6.128,
+       "max": 8.266,
+       "mean": 4.605
+      },
+      "lag_from_window_start_s": {
+       "p50": 7.464,
+       "p90": 9.933,
+       "max": 12.066
+      },
+      "lag_at_g1f": {
+       "chunk": 25,
+       "lag_s": 3.433,
+       "t_video": 69.683,
+       "delay_from_moment_s": 4.933,
+       "lag_from_window_start_s": 8.433
+      },
+      "lag_at_finish": {
+       "chunk": 31,
+       "lag_s": 8.266,
+       "t_video": 88.316,
+       "delay_from_moment_s": 10.266,
+       "lag_from_window_start_s": 12.066
+      },
+      "final_lag_s": 8.266,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 2.933,
+       "p90": 4.161,
+       "max": 6.679
+      },
+      "history_staleness_s": {
+       "mean": 0.104,
+       "max": 2.5,
+       "n": 24
+      },
+      "replay_wall_s": 87.066
+     },
+     "1-20261108-11": {
+      "policy": "latest",
+      "chunk_s": 2.5,
+      "n_calls": 31,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 3.967,
+       "p90": 5.303,
+       "max": 7.093,
+       "mean": 4.208
+      },
+      "lag_from_window_start_s": {
+       "p50": 7.18,
+       "p90": 8.893,
+       "max": 9.811
+      },
+      "lag_at_g1f": {
+       "chunk": 30,
+       "lag_s": 6.4,
+       "t_video": 90.35,
+       "delay_from_moment_s": 7.4,
+       "lag_from_window_start_s": 8.9
+      },
+      "lag_at_finish": {
+       "chunk": 35,
+       "lag_s": 3.619,
+       "t_video": 100.069,
+       "delay_from_moment_s": 3.819,
+       "lag_from_window_start_s": 8.619
+      },
+      "final_lag_s": 7.093,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 3.036,
+       "p90": 3.901,
+       "max": 5.274
+      },
+      "history_staleness_s": {
+       "mean": 0.0,
+       "max": 0.0,
+       "n": 30
+      },
+      "replay_wall_s": 98.893
+     }
+    },
+    "hardware": null,
+    "note": "TTM / miss rate censored at W = 5 s; the human reference latency is reported, not ranked"
+   },
+   "group3a": null,
+   "group3b": {
+    "top1": {
+     "value": 0.1776,
+     "ci95": [
+      0.1156,
+      0.2472
+     ],
+     "n_races": 21
+    },
+    "recall3": {
+     "value": 0.0865,
+     "ci95": [
+      0.0612,
+      0.113
+     ],
+     "n_races": 21
+    },
+    "fagin": {
+     "value": 0.0689,
+     "ci95": [
+      0.0505,
+      0.0888
+     ],
+     "n_races": 21
+    },
+    "coverage": {
+     "value": 0.0422,
+     "ci95": [
+      0.0313,
+      0.0535
+     ],
+     "n_races": 21
+    },
+    "top1_wrong": {
+     "value": 0.0929,
+     "ci95": [
+      0.0476,
+      0.1437
+     ],
+     "n_races": 21
+    },
+    "n_checkpoints": 129,
+    "by_checkpoint": {
+     "S1F": {
+      "top1": 0.0476,
+      "recall3": 0.0159,
+      "fagin": 0.0136,
+      "coverage": 0.0103
+     },
+     "G3F": {
+      "top1": 0.1429,
+      "recall3": 0.0476,
+      "fagin": 0.0413,
+      "coverage": 0.0319
+     },
+     "4C": {
+      "top1": 0.1905,
+      "recall3": 0.0952,
+      "fagin": 0.0584,
+      "coverage": 0.0324
+     },
+     "G1F": {
+      "top1": 0.2381,
+      "recall3": 0.1111,
+      "fagin": 0.1,
+      "coverage": 0.0585
+     },
+     "FIN": {
+      "top1": 0.2857,
+      "recall3": 0.1746,
+      "fagin": 0.1447,
+      "coverage": 0.083
+     },
+     "3C": {
+      "top1": 0.1579,
+      "recall3": 0.0702,
+      "fagin": 0.0476,
+      "coverage": 0.0334
+     },
+     "2C": {
+      "top1": 0.25,
+      "recall3": 0.1667,
+      "fagin": 0.108,
+      "coverage": 0.054
+     },
+     "1C": {
+      "top1": 0.0,
+      "recall3": 0.0,
+      "fagin": 0.1556,
+      "coverage": 0.1
+     }
+    },
+    "claim_precision_passthrough": "group1.headline_passthrough (order, finish, premature_finish_calls)"
+   },
+   "group4": null,
+   "group5": {
+    "order": {
+     "n": 63,
+     "accuracy": 0.6825,
+     "mean_confidence": 0.9392,
+     "brier": 0.2715,
+     "ece": 0.2567,
+     "ace": 0.2527,
+     "aurc": 0.2125,
+     "e_aurc": 0.1532,
+     "augrc": 0.1194,
+     "reliability": [
+      {
+       "bin": "0.0-0.1",
+       "n": 0,
+       "mean_confidence": null,
+       "accuracy": null
+      },
+      {
+       "bin": "0.1-0.2",
+       "n": 0,
+       "mean_confidence": null,
+       "accuracy": null
+      },
+      {
+       "bin": "0.2-0.3",
+       "n": 0,
+       "mean_confidence": null,
+       "accuracy": null
+      },
+      {
+       "bin": "0.3-0.4",
+       "n": 0,
+       "mean_confidence": null,
+       "accuracy": null
+      },
+      {
+       "bin": "0.4-0.5",
+       "n": 0,
+       "mean_confidence": null,
+       "accuracy": null
+      },
+      {
+       "bin": "0.5-0.6",
+       "n": 0,
+       "mean_confidence": null,
+       "accuracy": null
+      },
+      {
+       "bin": "0.6-0.7",
+       "n": 0,
+       "mean_confidence": null,
+       "accuracy": null
+      },
+      {
+       "bin": "0.7-0.8",
+       "n": 0,
+       "mean_confidence": null,
+       "accuracy": null
+      },
+      {
+       "bin": "0.8-0.9",
+       "n": 13,
+       "mean_confidence": 0.8608,
+       "accuracy": 0.4615
+      },
+      {
+       "bin": "0.9-1.0",
+       "n": 50,
+       "mean_confidence": 0.9596,
+       "accuracy": 0.74
+      }
+     ],
+     "risk_coverage": [
+      [
+       0.1429,
+       0.2222
+      ],
+      [
+       0.3016,
+       0.1053
+      ],
+      [
+       0.3333,
+       0.1429
+      ],
+      [
+       0.4127,
+       0.1538
+      ],
+      [
+       0.5556,
+       0.2
+      ],
+      [
+       0.7302,
+       0.2391
+      ],
+      [
+       0.746,
+       0.234
+      ],
+      [
+       0.7619,
+       0.25
+      ],
+      [
+       0.7937,
+       0.26
+      ],
+      [
+       0.8095,
+       0.2745
+      ],
+      [
+       0.8571,
+       0.2778
+      ],
+      [
+       0.873,
+       0.2727
+      ],
+      [
+       0.9206,
+       0.3103
+      ],
+      [
+       0.9683,
+       0.3115
+      ],
+      [
+       0.9841,
+       0.3226
+      ],
+      [
+       1.0,
+       0.3175
+      ]
+     ],
+     "brier_ci95": [
+      0.1771,
+      0.3708
+     ],
+     "ece_ci95": [
+      0.149,
+      0.3711
+     ],
+     "aurc_ci95": [
+      0.0895,
+      0.3819
+     ]
+    },
+    "all_checkable": {
+     "n": 110,
+     "accuracy": 0.8,
+     "mean_confidence": 0.9406,
+     "brier": 0.1727,
+     "ece": 0.1406,
+     "ace": 0.1466,
+     "aurc": 0.1179,
+     "e_aurc": 0.0955,
+     "augrc": 0.0704,
+     "reliability": [
+      {
+       "bin": "0.0-0.1",
+       "n": 0,
+       "mean_confidence": null,
+       "accuracy": null
+      },
+      {
+       "bin": "0.1-0.2",
+       "n": 0,
+       "mean_confidence": null,
+       "accuracy": null
+      },
+      {
+       "bin": "0.2-0.3",
+       "n": 0,
+       "mean_confidence": null,
+       "accuracy": null
+      },
+      {
+       "bin": "0.3-0.4",
+       "n": 0,
+       "mean_confidence": null,
+       "accuracy": null
+      },
+      {
+       "bin": "0.4-0.5",
+       "n": 0,
+       "mean_confidence": null,
+       "accuracy": null
+      },
+      {
+       "bin": "0.5-0.6",
+       "n": 0,
+       "mean_confidence": null,
+       "accuracy": null
+      },
+      {
+       "bin": "0.6-0.7",
+       "n": 0,
+       "mean_confidence": null,
+       "accuracy": null
+      },
+      {
+       "bin": "0.7-0.8",
+       "n": 0,
+       "mean_confidence": null,
+       "accuracy": null
+      },
+      {
+       "bin": "0.8-0.9",
+       "n": 21,
+       "mean_confidence": 0.8576,
+       "accuracy": 0.6667
+      },
+      {
+       "bin": "0.9-1.0",
+       "n": 89,
+       "mean_confidence": 0.9602,
+       "accuracy": 0.8315
+      }
+     ],
+     "risk_coverage": [
+      [
+       0.1818,
+       0.1
+      ],
+      [
+       0.3909,
+       0.0465
+      ],
+      [
+       0.4091,
+       0.0667
+      ],
+      [
+       0.4636,
+       0.0784
+      ],
+      [
+       0.5727,
+       0.1111
+      ],
+      [
+       0.6909,
+       0.1447
+      ],
+      [
+       0.7,
+       0.1429
+      ],
+      [
+       0.7636,
+       0.1548
+      ],
+      [
+       0.8091,
+       0.1685
+      ],
+      [
+       0.8182,
+       0.1778
+      ],
+      [
+       0.8455,
+       0.1828
+      ],
+      [
+       0.8545,
+       0.1809
+      ],
+      [
+       0.9182,
+       0.198
+      ],
+      [
+       0.9636,
+       0.1981
+      ],
+      [
+       0.9909,
+       0.2018
+      ],
+      [
+       1.0,
+       0.2
+      ]
+     ],
+     "brier_ci95": [
+      0.1157,
+      0.2307
+     ],
+     "ece_ci95": [
+      0.0778,
+      0.206
+     ],
+     "aurc_ci95": [
+      0.0493,
+      0.2056
+     ]
+    },
+    "n_unverifiable_excluded": 152,
+    "typed_questions": "not scored: no line carries typed-question probabilities"
+   },
+   "ciu": {
+    "mechanism": "prompt",
+    "gate_mapping": null,
+    "ciu": {
+     "value": 0.0202,
+     "ci95": [
+      0.0095,
+      0.0319
+     ],
+     "n_races": 21
+    },
+    "ciu_pooled": {
+     "value": 0.0193,
+     "num": 8.0,
+     "den": 414.0,
+     "ci95": [
+      0.0094,
+      0.0304
+     ]
+    },
+    "n_units": 414,
+    "n_units_with_correct": 8,
+    "races_na": {},
+    "cf_precision": {
+     "value": 1.0,
+     "num": 8.0,
+     "den": 8.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "cf_precision_macro": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n_races": 8
+    },
+    "cf_precision_units": {
+     "value": 1.0,
+     "num": 8.0,
+     "den": 8.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "counts": {
+     "correct": 8,
+     "wrong": 0,
+     "unconfirmed": 0
+    },
+    "repeat_correct_mentions": 0,
+    "outside_wr": {
+     "n_lines": 0,
+     "correct": 0,
+     "wrong": 0,
+     "unconfirmed": 0,
+     "note": "descriptive, not scored: mentions in lines with content time outside W_r (the human: caption lines over the whole caption)"
+    },
+    "distinct_correct_per_min": {
+     "value": 0.2518,
+     "ci95": [
+      0.1211,
+      0.3944
+     ],
+     "n_races": 21
+    },
+    "relevance": {
+     "value": null,
+     "num": 0,
+     "den": 0,
+     "ci95": [
+      null,
+      null
+     ]
+    },
+    "unconfirmed_per_race": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_races": 21
+    },
+    "interpretation_share": {
+     "value": 0.0,
+     "num": 0.0,
+     "den": 414.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "silence_share": {
+     "value": 0.0291,
+     "ci95": [
+      0.0149,
+      0.0458
+     ],
+     "n_races": 21
+    },
+    "silence_share_pooled": {
+     "value": 0.031,
+     "num": 20.0,
+     "den": 646.0,
+     "ci95": [
+      0.0154,
+      0.0497
+     ]
+    },
+    "by_field": {
+     "meeting": {
+      "correct": 8,
+      "wrong": 0,
+      "unconfirmed": 0
+     }
+    },
+    "note": "CIU compares behaviour at each system's own operating point: read it with TOR, P_assert and the silence share (amendment v1.3)",
+    "ambiguity": "n/a: no shared order stream given"
+   },
+   "dropped_races_not_in_eval": [],
+   "races_without_lines": []
+  }
+ }
+}

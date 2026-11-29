@@ -1,0 +1,14 @@
+identifier smoke 20261130-0305-team-v12-gpu-smoke (masked); power-off at 2026-11-29T20:42:13+00:00, last race must end by 2026-11-29T20:32:13+00:00
+=== mask_check start 2026-11-29T18:05:47+00:00 (limit 900s)
+=== mask_check rc 0 after 74 s
+mask check 1-20261101-01 masked: exit 0 in 36.2 s 21 events, clock start 23.0 finish 84.8
+mask check 1-20261101-01 ticker: exit 0 in 36.1 s 21 events, clock start 23.0 finish 84.8
+mask check 1-20261101-01: identical ({'masked': 21, 'ticker': 21} events, 0 field differences, lines identical True) -> /home/ubuntu/ident/20261130-0305-team-v12-gpu-smoke/mask_check/mask_check.json
+=== 1-20261101-01 start 2026-11-29T18:07:01+00:00 (limit 660s)
+=== 1-20261101-01 rc 0 after 97 s
+[1/1] 1-20261101-01: exit 0 in 94.7 s, attempt 1 21 events, clock start 23.0 finish 84.8
+1/1 races done; failed: none -> /home/ubuntu/ident/20261130-0305-team-v12-gpu-smoke/out
+flags over 1 DONE races: no_clock 0; no_finish 0; 0_events 0
+races: 1, done 1, failed 0, skipped (done earlier) 0
+PLAN DONE 2026-11-29T18:08:38+00:00
+smoke: no post-run power-off (the max-hours guard stays)

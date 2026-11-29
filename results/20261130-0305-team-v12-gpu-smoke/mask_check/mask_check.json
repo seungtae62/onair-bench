@@ -1,0 +1,163 @@
+{
+ "race_key": "1-20261101-01",
+ "identical": true,
+ "compared_fields": [
+  "kind",
+  "video_time",
+  "said_order",
+  "statements",
+  "leader",
+  "group5",
+  "winner",
+  "line"
+ ],
+ "lines_identical": true,
+ "events": {
+  "masked": 21,
+  "ticker": 21
+ },
+ "n_diffs": 0,
+ "diffs": [],
+ "runs": {
+  "masked": {
+   "exit_code": 0,
+   "seconds": 36.2,
+   "attempts": 1,
+   "flags": "",
+   "note": "21 events, clock start 23.0 finish 84.8",
+   "dir": "mask_check/masked"
+  },
+  "ticker": {
+   "exit_code": 0,
+   "seconds": 36.1,
+   "attempts": 1,
+   "flags": "",
+   "note": "21 events, clock start 23.0 finish 84.8",
+   "dir": "mask_check/ticker"
+  }
+ },
+ "mask": {
+  "masked": {
+   "condition": "masked",
+   "band_xyxy": [
+    540,
+    962,
+    1740,
+    1052
+   ],
+   "band_source": "commentary/video.py TICKER_BAND",
+   "fill": 0,
+   "patched": [
+    "VideoCapture.read",
+    "VideoCapture.retrieve"
+   ],
+   "frames_decoded": 5344,
+   "frames_masked": 5344
+  },
+  "ticker": {
+   "condition": "ticker",
+   "band_xyxy": [
+    540,
+    962,
+    1740,
+    1052
+   ],
+   "band_source": "commentary/video.py TICKER_BAND",
+   "fill": null,
+   "patched": [
+    "VideoCapture.read",
+    "VideoCapture.retrieve"
+   ],
+   "frames_decoded": 5344,
+   "frames_masked": 0
+  }
+ },
+ "condition": "masked+ticker",
+ "no_wait": true,
+ "live_run_flags": [
+  "--no-video"
+ ],
+ "ticker_band_xyxy": [
+  540,
+  962,
+  1740,
+  1052
+ ],
+ "runtime": "/home/ubuntu/rt",
+ "runtime_sha256": {
+  "SHA256SUMS": "16aac8cc55d92a1ebec91260565b78d377fbb845a2710664e5d1149093b81b17",
+  "cnn/models/caps2_a.pt": "114822f583b0db22dd229e25cd3e9616b50a07f7685024d5add51bde8d678e1e",
+  "code/codex_copy/cap_classifier.json": "86d9f3d352d9508a05851a1447af24b241d71965a326f3190e43f765460975e1",
+  "code/codex_copy/v4_color.py": "c4f677cfd611a711255eff7dd3eaaf464e707357068525f3e43f95ebbd4edbb3",
+  "code/fn2_times.py": "efe3a1186efba33afba0d00b20cf8aa11ab91bee37409cb020340a6dd1d5c647",
+  "code/s3_classify.py": "99f47d1393c230733609386b1ab96d5c5a406eccac708ef30bb4376c7d084fae",
+  "environment.txt": "c250137ef97985c23ee1c55e5644da5adf0c21a37c1c31581bc24ae8991449cf",
+  "example/racecard.json": "d6c843bc269b7082a3198368370eba8383e139b0991e14dd7d52033732d09b6e",
+  "finish2/models/fs_leader_all.joblib": "20e3114311359d12c533352ca2f3dd0ef2e2e2126f138f9f39cdd9783081b8fb",
+  "identifier/identify.py": "5a59930badc94a307478d3a1607e2a12f6e6253689353dbaa00ac035afe1ed3c",
+  "identifier/identify2.py": "383d8405b618d5a9a7ef5f71a6d5bea13710c547eea4f7dc6c2878e5cf5aa416",
+  "identifier/identify_l1.py": "aad15c0ad5f62d746c244483060d082d4948a270c841742f8f068fbabc5e0b20",
+  "identifier/live_run.py": "5d213f2c10f1c14d1f4fbe8cd0106f9d404873f64ea405d179a7be06f13c4042",
+  "identifier/model.json": "240d207e7acc002bdb7da89816185bbbbb62b46c564a9074fdfbb9bc1bc44761",
+  "model_cache/hub/checkpoints/fasterrcnn_resnet50_fpn_v2_coco-dd69338a.pth": "dd69338a24b8d7381807e247652bdc356325bcbaf1cd3e092e00e0a1a58706bf",
+  "night/l1_fast.joblib": "65f767c5b6b368c333bb66bf50f9395532f3de17a924561dbdaa655e8691caad",
+  "night/leader_fast.joblib": "dc455963ed8b2828058c2dbcff5744f4de390f94e119c909d3355cf1ef55f0e3",
+  "v12/models/gap_all.joblib": "7e3403b903c1713c03a738bb074e25c9948042f2dc941253b15b6e1c9415ce09",
+  "v12/models/top5_all.joblib": "e669cb32755bd1ce5bb99075668be321371bbbe413ddc8454f7a16b1e421f287"
+ },
+ "launcher_sha256": {
+  "team_model/identifier/masked_live_run.py": "94e0c14b94898eece3fb6b4f5360edfa90afc3c76bacb7d1773c5a182c5c3f58",
+  "commentary/video.py": "e24c6eccc27fbf8c9b49ec69bce65a5a1f020899d513cf39fe8f3de092386d92"
+ },
+ "python": "/home/ubuntu/venv-identifier/bin/python",
+ "python_env_sha256": "26bcd777b785f303a12e0009e62553a4825b76ceafab035db24ad97ef0b0ef01",
+ "races": [
+  "1-20261101-01"
+ ],
+ "cards_sha256": {
+  "1-20261101-01": "73323e9cef22f5e12b9c8740846cfccfe8c12d5432b2218fee9b7f84802c4893"
+ },
+ "videos_sha256": {
+  "8gj1svKdNMI.mp4": "c81e80214189d5395ddacbc3a8abadc1f2c02cb85ae1c2f917a76f96d6d2bf6d"
+ },
+ "invocations": [
+  {
+   "utc": "2026-11-29T18:05:49Z",
+   "argv": [
+    "/home/ubuntu/onair-bench/team_model/identifier/run_races.py",
+    "--runtime",
+    "/home/ubuntu/rt",
+    "--videos",
+    "/home/ubuntu/videos",
+    "--cards",
+    "/home/ubuntu/cards",
+    "--races-file",
+    "/home/ubuntu/ident/20261130-0305-team-v12-gpu-smoke/races/mask_check.tsv",
+    "--out",
+    "/home/ubuntu/ident/20261130-0305-team-v12-gpu-smoke/mask_check",
+    "--condition",
+    "masked",
+    "--mask-check",
+    "1-20261101-01",
+    "--timeout-s",
+    "420"
+   ],
+   "args": {
+    "runtime": "/home/ubuntu/rt",
+    "videos": "/home/ubuntu/videos",
+    "cards": "/home/ubuntu/cards",
+    "races_file": "/home/ubuntu/ident/20261130-0305-team-v12-gpu-smoke/races/mask_check.tsv",
+    "out": "/home/ubuntu/ident/20261130-0305-team-v12-gpu-smoke/mask_check",
+    "condition": "masked",
+    "no_wait": false,
+    "limit": null,
+    "python": "/home/ubuntu/venv-identifier/bin/python",
+    "timeout_s": 420.0,
+    "mask_check": "1-20261101-01"
+   },
+   "repo_git_commit": "0fe2e8679fc0f5818b898164797283baa563bc9c (ONAIR_GIT_COMMIT; not a git checkout)",
+   "races_file_sha256": "fc0609c125e7569514ccf96db8c56d45106905bf9503a6a64da9507d079fc4fe",
+   "run_races_sha256": "ae19221778ea345474d57d29922519d9e691186999e6b706ceb2f25d6f9763fc"
+  }
+ ]
+}
