@@ -22,7 +22,7 @@ All times 2026-11-29 KST, from `20261129-1837-gpu-b2-ops/command.txt`, the run l
 | Step | Instance | Time | Result |
 |---|---|---|---|
 | Setup + smoke (race 1-20261101-01, ticker, sim) | g6.xlarge (L4 24 GB) | launched 18:44, terminated about 19:01 (0.28 h) | RTF 1.087: first turn 9.52 s with warm-up, the other turns 62.22 s for 63 s of media (0.988); latency p50 / p90 0.98 / 1.37 s |
-| Move to the L40S | - | 19:00 | the rule set before the run (`gpu_baselines/README.md` cost table: RTF > 1 on the L4 -> rerun on g6e.xlarge) |
+| Move to the L40S | - | 19:00 | applied at the setup smoke, ahead of the plan's 3-race RTF check (rule in the `gpu_baselines/README.md` cost table: RTF > 1 on the L4 -> rerun on g6e.xlarge) |
 | Setup + smoke (same race) | g6e.xlarge (L40S 48 GB) | launched 19:10:48, setup 19:11-19:16 | RTF 0.474; latency p50 / p90 0.36 / 0.47 s |
 | Plan: 52 races, masked, `PLAN_ENV="ONAIR_CONDITIONS=masked CLOCK=sim"` | g6e.xlarge | 19:17:00-19:56:08 (39.1 min) | 52 / 52 complete; pooled RTF 0.467 (per race 0.344-0.673); compute 2,265 s for 4,849 s of media; 4,745 turns, 2,171 lines, 26 silent turns |
 | Fetch + teardown | g6e.xlarge | 19:56:14, terminated about 19:57 (0.77 h since launch) | `core.py verify` PASS (`logs/verify-livecc.log`) |
@@ -55,7 +55,7 @@ They are applied in this repository in the same commit series:
 
 ## Limitations
 
-- KV cache beyond the trained length: upstream `live_cc` keeps every turn in the KV cache and never trims it. 36 of 52 races passed the model's 32,768 positions, and transformers warned once (`logs/livecc.log`). 712 of the 4,745 turns (15%) were generated past that point, with a maximum context of 60,495 tokens (`tokens.context_after` in `livecc/calls/`). Output past the trained length may degrade. We kept upstream unchanged (no trimming or sliding window), so this is part of the baseline as released.
+- KV cache beyond the trained length: upstream `live_cc` keeps every turn in the KV cache and never trims it. 36 of 52 races passed the model's 32,768-token limit (max_position_embeddings), and transformers warned once (`logs/livecc.log`). 712 of the 4,745 turns (15%) were generated past that point, with a maximum context of 60,495 tokens (`tokens.context_after` in `livecc/calls/`). Output past the trained length may degrade. We kept upstream unchanged (no trimming or sliding window), so this is part of the baseline as released.
 - `CLOCK=sim` measures compute on the L40S. A wall-clock live run on the same GPU should give the same schedule up to timing noise, because the per-race RTF stayed below 1 (max 0.673). This was not checked with a wall-clock run.
 - One run with greedy decoding (seed 0): no seed variance. The smokes ran on the ticker condition and are not part of the scored set.
 - Group 4 (similarity to the broadcast) is not scored, and there is no human reference row (as in the terra set).
@@ -67,12 +67,12 @@ They are applied in this repository in the same commit series:
   - `config.yaml`, `command.txt`, `env.txt`, `cloud_instance.txt`, `runs_row.md`, `PLAN_DONE`.
   - `livecc/`: the scored variant dir. It holds one line file per race, `calls/` (one row per turn, with the frames read, causality and timing), `prompts/`, `config.json`, `metrics.json` and `manifest.json`.
   - `setup_smoke/`: the L40S smoke.
-  - `logs/`: plan, runner, verify and `nvidia_smi.csv` (peak 23.5 GB, median utilisation 98%).
+  - `logs/`: plan, runner, verify and `nvidia_smi.csv` (peak 23,549 MiB, median utilisation 98%).
 - `20261129-1837-gpu-b2-ops/`: `command.txt` (every cloud command, with the two fixes and the L4 -> L40S decision), `test_cloud_dry_run.log` and `l4_setup_smoke/` (the L4 smoke run dir).
 - `20261129-2004-score-livecc/`: the `metrics_v1.py` outputs.
 - Not committed:
-  - The per-run code snapshot under `code/`. Only `code/SHA256SUMS` is kept, and the snapshot holds the original workspace's copies. Runner code is byte-identical to this commit: `core.py`, `run_livecc.py`, `fakes.py`, `realtime.py`, `video.py`, both requirements files and `expected_weights.json`. The cloud scripts, `remote_setup.sh`, `preencode.py` and `racecard.py` differ by the export edits listed in `EXPORT_NOTES.md`.
-  - The preflight output and the other ops logs. They hold the account id, public IPs, key paths and resource ids.
+  - The per-run code snapshot under `code/`. Only `code/SHA256SUMS` is kept, and the snapshot holds the original workspace's copies. Byte-identical to this commit: `core.py`, `run_livecc.py`, `run_proactvl.py`, `fakes.py`, `realtime.py`, `video.py`, `cloud/manifest.py`, both requirements files and `expected_weights.json`. The cloud shell scripts (`cloud/*.sh`), `remote_setup.sh`, `preencode.py` and `racecard.py` differ by the export edits listed in `EXPORT_NOTES.md`.
+  - The preflight output, the other ops logs and the ops dir's `config.yaml`, `env.txt` and `metrics.json` (`metrics.json` holds the quota request and case ids and an older cost figure). They hold the account id, public IPs, key paths and other resource ids. The instance and AMI ids and the private hostname left in the committed records are harmless.
   - `gpu_baselines/cloud/state*/`, which is ignored.
   - `runs_row.md` names the legacy `score_run.py` (printed by the original workspace's `remote_plan.sh`). Score with `metrics_v1.py` as above.
 - To re-verify: `commentary/.venv/bin/python -I -B gpu_baselines/core.py verify results/20261129-1916-gpu-livecc/livecc` (PASS on the committed copy). It reads the clip records from the recorded clip path when they exist, and otherwise rebuilds the turn schedule from the race tables.
