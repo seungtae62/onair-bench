@@ -356,8 +356,8 @@ def estimate(a):
     bad = [k for k in keys if k not in ev]
     if bad:
         die(f"not eval races: {bad}")
-    if a.lanes > 1:  # this lane's share
-        keys = lanes_spec(keys, ev, a.lanes)["split"][a.lane - 1]
+    if a.lanes > 1:  # this lane's share (the smoke race pinned to lane 1, as in build)
+        keys = lanes_spec(keys, ev, a.lanes, os.environ.get("ONAIR_IDENT_SMOKE_RACE") or SMOKE_RACE)["split"][a.lane - 1]
     keys = [k for k in keys if k not in set(a.skip.replace(",", " ").split())]
     print(len(keys) if a.count else int(sum(ev[k]["duration_s"] + a.overhead for k in keys) + 0.999))
 

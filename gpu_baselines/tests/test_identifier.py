@@ -150,7 +150,7 @@ def test_gate_skips_symlinks(tmp_path):
     (run / "r3").symlink_to(tmp_path / "elsewhere", target_is_directory=True)
     write_live(tmp_path / "elsewhere", delays=(9.0,))
     rc, out = run_gate(run)
-    assert rc == 0 and "pooled over 1 files" in out and out.count("skipped symlink:") == 2, out
+    assert rc == 0 and "pooled over 1 files" in out and out.count("skipped (symlink or not a regular file):") == 2, out
 
 
 def test_gate_api():
@@ -271,7 +271,8 @@ def sandbox(tmp_path):
     home = tmp_path / "home"
     home.mkdir()
     env = {"PATH": f"{fb}:/usr/bin:/bin", "HOME": str(home), "ONAIR_STATE_DIR": str(tmp_path / "state"), "LANG": "C.UTF-8",
-           "ONAIR_RESULTS_DIR": str(tmp_path / "results"), "ONAIR_PROTECTED_IDS": " ".join(USER_IDS)}
+           "ONAIR_RESULTS_DIR": str(tmp_path / "results"), "ONAIR_PROTECTED_IDS": " ".join(USER_IDS),
+           "ONAIR_CREATED_BY": "onair-bench", "ONAIR_PROJECT_TAG": "onair-bench"}
     return env, sentinel, tmp_path
 
 
@@ -351,9 +352,15 @@ def test_run_identifier_setup_smoke_plan_status(sandbox):
     order = [first(out, x) for x in ("describe-security-groups --group-ids sg-0def --query 'SecurityGroups[0].Tags",
                                      "identifier_setup.sh 180 L4",
                                      "revoke-security-group-egress --group-id sg-0def --ip-permissions 'IpProtocol=-1,IpRanges=[{CidrIp=0.0.0.0/0}]'",
-                                     "SecurityGroups[0].IpPermissionsEgress", "curl -fsS -m 8 -o /dev/null https://pypi.org/simple/",
-                                     "# instance.env: EGRESS=off")]
+                                     "SecurityGroups[0].IpPermissionsEgress",
+                                     "modify-instance-metadata-options --instance-id i-0abc --http-endpoint disabled",
+                                     "MetadataOptions.[State,HttpEndpoint]", "for u in http://1.1.1.1/ https://pypi.org/simple/",
+                                     "# instance.env: EGRESS=off", "# instance.env: IMDS=off",
+                                     "modify-vpc-attribute --vpc-id vpc-0aaa --enable-dns-hostnames '{\"Value\":false}'",
+                                     "modify-vpc-attribute --vpc-id vpc-0aaa --enable-dns-support '{\"Value\":false}'",
+                                     "# network.env: NET_DNS=off", "getent hosts pypi.org")]
     assert order == sorted(order) and not calls(out, "authorize-security-group-egress")
+    assert "IMDS reachable" in out and "curl -s -m 3 -X PUT http://169.254.169.254/latest/api/token" in out
     sd.joinpath("instance.env").write_text(INST + "EGRESS=off\n")  # recorded: a rerun opens egress for the setup first
     r, out = run("run.sh", env, "--dry-run", "setup")
     assert r.returncode == 0 and first(out, "authorize-security-group-egress --group-id sg-0def") < \
@@ -365,7 +372,7 @@ def test_run_identifier_setup_smoke_plan_status(sandbox):
     rec = first(out, "# instance.env: SMOKE_ID=")
     start = first(out, "identifier_plan.sh smoke")
     assert dl < rec < start and "-team-v12-gpu-smoke 1-20261101-01 >" in out.splitlines()[start]
-    assert calls(out, "tail -n +1 --pid=") and "smoke 1-20261101-01 needs ~13 min" in out
+    assert calls(out, "tail -n +1 --pid=") and "smoke 1-20261101-01 needs ~18 min" in out
     r, out = run("run.sh", env, "--dry-run", "smoke", "1-20261101-0x")
     assert r.returncode != 0 and "bad race key" in out
     r, out = run("run.sh", dict(env, ONAIR_IDENT_DEST=str(tmp / "dest"), PLAN_ENV="POST_PLAN_SHUTDOWN_MIN=20"),
@@ -402,12 +409,12 @@ def test_fetch_identifier_dry_run(sandbox):
                 f"RUN_ID=20261130-1000-team-v12-gpu-ops\nRUN_DEST={tmp / 'dest'}\n")
     r, out = run("fetch.sh", env, "--dry-run")
     assert r.returncode == 0, out
-    rs = calls(out, "rsync -a --no-links")
+    rs = calls(out, "rsync -rt --no-links --no-specials --no-devices --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --max-size=500M")
     assert len(rs) == 2 and rs[0].endswith(f"ubuntu@203.0.113.20:/home/ubuntu/ident/20261130-1000-team-v12-gpu-ops/ {tmp / 'dest'}/")
     assert rs[1].endswith(f"ubuntu@203.0.113.20:/home/ubuntu/out/ {tmp / 'dest'}/out/")
     assert "--expect 52 --require-finish" in out
     r, out = run("fetch.sh", env, "--dry-run", "20261130-0930-team-v12-gpu-smoke")
-    rs = calls(out, "rsync -a --no-links")
+    rs = calls(out, "rsync -rt --no-links")
     assert r.returncode == 0 and len(rs) == 1 and rs[0].endswith(f"{tmp / 'results/20261130-0930-team-v12-gpu-smoke'}/")
     assert "identifier_gate.py " in out and " --expect 1 --require-finish --max-skip 0.30 --json " in out
     assert not sentinel.exists() and not (tmp / "dest").exists() and not (tmp / "results").exists()
@@ -432,6 +439,20 @@ def test_teardown_identifier_refuses_unfetched_runs(sandbox):
 
 
 # --- identifier_plan.sh, run locally ----------------------------------------------------------------------------------
+
+SMART_SUDO = r"""#!/bin/sh
+# fake sudo: logs every call; runs `-n -u USER -- CMD` as this user (the inputs count as read-only: `test` fails);
+# pkill finds nothing, chown and shutdown succeed
+echo "sudo $*" >> "LOG"
+[ "$1" = -n ] && shift
+case "$1" in
+  -u) shift 2; [ "$1" = -- ] && shift
+      case "$1" in test) exit ${FAKE_IDENT_CAN_WRITE:-1} ;; esac
+      exec "$@" ;;
+  pkill) exit 1 ;;
+  *) exit 0 ;;
+esac
+"""
 
 FAKE_RUNNER = """import argparse, csv, json, os, sys
 from pathlib import Path
@@ -478,7 +499,7 @@ def plan_env(tmp_path, minutes_left=360, **extra):
     (h / "ident" / "env.txt").write_text("torch==2.12.1+cu132\n")
     fb = tmp_path / "fakebin"
     fb.mkdir(exist_ok=True)
-    (fb / "sudo").write_text(f'#!/bin/sh\necho "sudo $*" >> "{tmp_path / "sudo.log"}"\n')
+    (fb / "sudo").write_text(SMART_SUDO.replace("LOG", str(tmp_path / "sudo.log")))
     (fb / "nvidia-smi").write_text("#!/bin/sh\ncase \"$*\" in *query-compute-apps*) exit 0 ;; *) echo timestamp ;; esac\n")
     for f in fb.iterdir():
         f.chmod(0o755)
@@ -497,6 +518,11 @@ def plan_env(tmp_path, minutes_left=360, **extra):
 def plan(env, *args):
     return subprocess.run(["bash", str(CLOUD / "identifier_plan.sh"), *args], env=env, capture_output=True, text=True,
                           timeout=120)
+
+
+def shutdowns(tmp_path):
+    f = tmp_path / "sudo.log"
+    return [ln for ln in f.read_text().splitlines() if " shutdown " in ln] if f.exists() else []
 
 
 def runner_calls(tmp_path):
@@ -523,7 +549,13 @@ def test_plan_smoke(tmp_path):
     assert json.loads((run_dir / "config.json").read_text())["races"] == [RACES[0]]
     assert (run_dir / "code.sha256").exists() and (run_dir / "runtime.SHA256SUMS").exists()
     assert "torch==2.12.1+cu132" in (run_dir / "env.txt").read_text()
-    assert not (tmp_path / "sudo.log").exists()  # smoke: no post-run power-off
+    assert not shutdowns(tmp_path)  # smoke: no post-run power-off
+    sudo = (tmp_path / "sudo.log").read_text()
+    assert f"sudo -n -u ident -- env HOME=/home/ident ONAIR_GIT_COMMIT= /usr/bin/python3 -I -B {tmp_path / 'fake_run_races.py'}" in sudo
+    for d in ("home/rt", "home/videos", "home/cards", "home/smoke.tsv"):
+        assert f"sudo -n -u ident -- test -w {tmp_path / d}" in sudo, d  # the inputs checked read-only for ident
+    assert f"sudo -n chown ident:ident {run_dir / 'out'}" in sudo and f"sudo -n chown ident:ident {run_dir / 'mask_check'}" in sudo
+    assert sudo.count("sudo -n pkill -KILL -u ident") >= 3  # before the calls and after each
     rc, out = run_gate(run_dir / "out", "--expect", 1, "--require-finish")
     assert rc == 0, out
 
@@ -538,7 +570,7 @@ def test_plan_full_resume_and_power_off(tmp_path):
     assert (run_dir / "failed.txt").read_text().strip() == f"{RACES[1]} rc 1"
     assert "races: 3, done 2, failed 1" in log
     assert [x[x.index("--out") + 1] for x in runner_calls(tmp_path)] == [str(tmp_path / "home/out")] * 3
-    assert (tmp_path / "sudo.log").read_text() == "sudo -n shutdown -h +30 onair: identifier run ended, powering off\n"
+    assert shutdowns(tmp_path) == ["sudo -n shutdown -h +30 onair: identifier run ended, powering off"]
     tsv = [ln.split("\t") for ln in (run_dir / "calls.tsv").read_text().splitlines()]
     assert [(t[0], t[1]) for t in tsv] == [(RACES[0], "0"), (RACES[1], "1"), (RACES[2], "0")]
 
@@ -563,7 +595,7 @@ def test_plan_stops_before_the_deadline(tmp_path):
     log = (run_dir / "logs/plan.log").read_text()
     assert r.returncode == 4 and (run_dir / "PLAN_FAILED").exists() and not (run_dir / "PLAN_DONE").exists()
     assert f"stopped before the deadline: {RACES[0]} needs" in log and "comes first (stop; volume kept)" in log
-    assert not runner_calls(tmp_path) and not (tmp_path / "sudo.log").exists()
+    assert not runner_calls(tmp_path) and not shutdowns(tmp_path)
 
 
 def test_plan_stops_after_three_failures_in_a_row(tmp_path):
@@ -835,6 +867,18 @@ def test_lane_plan_waits_for_the_smoke_gate(sandbox):
     write_live(smoke / "out" / "1-20261101-01")
     rc, gout = run_gate(smoke / "out", "--expect", 1, "--require-finish", "--max-skip", "0.30", "--json", smoke / "gate.json")
     assert rc == 0, gout  # the smoke command as printed by fetch.sh / run.sh smoke
+    r, out = run("run.sh", env2, "plan")  # a passing gate.json alone is not enough: the smoke must have ended
+    assert r.returncode != 0 and "start after the smoke gate passes" in out
+    (smoke / "PLAN_DONE").touch()
+    (smoke / "mask_check").mkdir()
+    (smoke / "mask_check" / "mask_check.json").write_text(json.dumps({"identical": False}))
+    r, out = run("run.sh", env2, "plan")  # the masked and ticker runs differed (live.json and DONE exist anyway)
+    assert r.returncode != 0 and "start after the smoke gate passes" in out
+    (smoke / "mask_check" / "mask_check.json").write_text(json.dumps({"identical": True}))
+    (smoke / "PLAN_FAILED").touch()
+    r, out = run("run.sh", env2, "plan")
+    assert r.returncode != 0 and "start after the smoke gate passes" in out
+    (smoke / "PLAN_FAILED").unlink()
     r, out = run("run.sh", env2, "plan")  # gate passed: goes on to the next check (no synced races file here)
     assert r.returncode != 0 and "run gpu_baselines/cloud/sync.sh first" in out and not calls(out, "")
     r, out = run("run.sh", dict(env2), "--skip-gate", "plan")
@@ -849,7 +893,7 @@ def test_lane_fetch_merges_in_dry_run(sandbox):
     (sd / "ident-group.env").write_text(f"IDENT_GROUP=20261130-1100-team-v12-gpu-ops\nIDENT_GROUP_DEST={grp}\n")
     r, out = run("fetch.sh", dict(env, LANES="2", LANE="1"), "--dry-run")
     assert r.returncode == 0, out
-    rs = calls(out, "rsync -a --no-links")
+    rs = calls(out, "rsync -rt --no-links")
     assert len(rs) == 2 and rs[1].endswith(f"ubuntu@203.0.113.21:/home/ubuntu/out/ {grp}/20261130-1100-team-v12-gpu-ops-l1/out/")
     m = calls(out, "identifier_manifest.py merge")
     assert len(m) == 1 and f"merge {grp}/out --lanes-json {sd}/lane1/ident/lanes.json {sd}/lane2/ident/lanes.json" in m[0]
@@ -948,13 +992,203 @@ def test_egress_is_revoked_by_setup_only(sandbox):
     """Dry runs: only setup touches the SG egress (a revoke per lane); sync, smoke, fetch, plan, status and start go
     over the inbound SSH session and never authorize egress again."""
     env, sentinel, tmp = sandbox
-    write_lanes(tmp, extra="EGRESS=off\nSMOKE_ID=20261130-1000-team-v12-gpu-smoke\nRUN_ID=20261130-1100-team-v12-gpu-ops-l<k>\n")
     env = dict(env, DRY_RUN="1")
-    for step, revokes in (("setup", 2), ("sync", 0), ("smoke", 0), ("plan", 0), ("status", 0), ("start", 0), ("fetch", 0),
-                          ("ingress", 0)):
+    write_lanes(tmp)  # first setup: nothing recorded yet
+    r = subprocess.run(["bash", str(CLOUD / "lanes.sh"), "setup"], env=env, capture_output=True, text=True, timeout=120)
+    out = r.stdout + r.stderr
+    assert r.returncode == 0, out[-1500:]
+    assert len(calls(out, "revoke-security-group-egress")) == 2 and not calls(out, "authorize-security-group-egress")
+    assert len(calls(out, "--http-endpoint disabled")) == 2 and len(calls(out, "--enable-dns-support '{\"Value\":false}'")) == 1
+    write_lanes(tmp, extra="EGRESS=off\nIMDS=off\nSMOKE_ID=20261130-1000-team-v12-gpu-smoke\nRUN_ID=20261130-1100-team-v12-gpu-ops-l<k>\n")
+    for step in ("sync", "smoke", "plan", "status", "start", "fetch", "ingress"):
         r = subprocess.run(["bash", str(CLOUD / "lanes.sh"), step], env=env, capture_output=True, text=True, timeout=120)
         out = r.stdout + r.stderr
         assert r.returncode == 0, (step, out[-1500:])
-        assert len(calls(out, "revoke-security-group-egress")) == revokes, step
-        assert len(calls(out, "authorize-security-group-egress")) == (2 if step == "setup" else 0), step
+        assert not calls(out, "security-group-egress") and not calls(out, "modify-vpc-attribute"), step
+        assert not calls(out, "modify-instance-metadata-options"), step
+    assert not sentinel.exists()
+
+
+
+def test_plan_refuses_when_ident_can_write_an_input(tmp_path):
+    env = plan_env(tmp_path, FAKE_IDENT_CAN_WRITE="0")
+    r = plan(env, "smoke", "20261130-0930-team-v12-gpu-smoke", RACES[0])
+    assert r.returncode == 1 and "ident can write" in r.stdout + r.stderr and not runner_calls(tmp_path)
+
+
+def test_setup_refused_after_untrusted_code_ran(sandbox):
+    env, sentinel, tmp = sandbox
+    sd = write_state(tmp, inst=INST + "EGRESS=off\nIMDS=off\nSMOKE_ID=20261130-1000-team-v12-gpu-smoke\n")
+    r, out = run("run.sh", env, "setup")  # real run: refused before any call
+    assert r.returncode != 0 and "untrusted code has run" in out and "--reopen-egress-after-untrusted" in out
+    assert not calls(out, "")
+    (sd / "network.env").write_text(NET + "NET_DNS=off\n")
+    r, out = run("run.sh", env, "--dry-run", "--reopen-egress-after-untrusted", "setup")
+    assert r.returncode == 0, out
+    order = [first(out, x) for x in ("--enable-dns-support '{\"Value\":true}'", "--enable-dns-hostnames '{\"Value\":true}'",
+                                     "authorize-security-group-egress --group-id sg-0def", "identifier_setup.sh",
+                                     "revoke-security-group-egress", "--enable-dns-hostnames '{\"Value\":false}'",
+                                     "--enable-dns-support '{\"Value\":false}'")]
+    assert order == sorted(order)
+    assert not sentinel.exists()
+
+
+def test_vpc_dns_off_only_after_every_lane(sandbox):
+    env, sentinel, tmp = sandbox
+    write_lanes(tmp)
+    r, out = run("run.sh", dict(env, LANES="2", LANE="1"), "--dry-run", "setup")
+    assert r.returncode == 0 and not calls(out, "modify-vpc-attribute") and "VPC DNS stays on" in out
+    assert calls(out, "modify-instance-metadata-options --instance-id i-0abc1 --http-endpoint disabled")
+    r, out = run("run.sh", dict(env, LANES="2", LANE="2"), "--dry-run", "setup")
+    assert r.returncode == 0 and len(calls(out, "modify-vpc-attribute --vpc-id vpc-0aaa")) == 2
+    r, out = run("run.sh", dict(env, LANES="2", LANE="2"), "--dry-run", "dns-off")
+    assert r.returncode == 0 and calls(out, "--enable-dns-support '{\"Value\":false}'")
+    r, out = run("run.sh", dict(env, LANES="2", LANE="2"), "dns-off")  # real run: lane 1 not set up -> refused
+    assert r.returncode != 0 and ("not set up" in out or "not every lane" in out) and not calls(out, "")
+    assert not sentinel.exists()
+
+
+def test_real_runs_need_explicit_tags_and_matching_state(sandbox):
+    env, sentinel, tmp = sandbox
+    write_state(tmp)
+    for missing in ("ONAIR_CREATED_BY", "ONAIR_PROJECT_TAG"):
+        bare = {k: v for k, v in env.items() if k != missing}
+        for script, args in (("network.sh", []), ("launch.sh", ["--model", "identifier"]), ("run.sh", ["status"]),
+                             ("teardown.sh", []), ("backstop.sh", ["--once"])):
+            r, out = run(script, bare, *args)
+            assert r.returncode != 0 and "set ONAIR_CREATED_BY and ONAIR_PROJECT_TAG explicitly" in out, (missing, script, out)
+            assert not calls(out, "")
+    r, out = run("network.sh", {k: v for k, v in env.items() if k != "ONAIR_CREATED_BY"}, "--dry-run")
+    assert r.returncode == 0 and "{Key=CreatedBy,Value=onair-bench}" in out  # a dry run keeps the default
+    (tmp / "state" / "network.env").write_text(NET + "STATE_PROJECT=82-prj-yonsei\nSTATE_CREATED_BY=onair-bench\n")
+    r, out = run("teardown.sh", env, "--dry-run")
+    assert r.returncode != 0 and "was created with Project=82-prj-yonsei, but ONAIR_PROJECT_TAG gives onair-bench" in out
+    (tmp / "state" / "network.env").write_text(NET + "STATE_PROJECT=onair-bench\nSTATE_CREATED_BY=someone\n")
+    r, out = run("run.sh", env, "--dry-run", "setup")
+    assert r.returncode != 0 and "was created with CreatedBy=someone" in out
+    r, out = run("network.sh", dict(env, ONAIR_STATE_DIR=str(tmp / "s2")), "--dry-run")
+    assert "# network.env: STATE_PROJECT=onair-bench" in out and "# network.env: STATE_CREATED_BY=onair-bench" in out
+    r, out = run("launch.sh", dict(env, ONAIR_STATE_DIR=str(tmp / "s2")), "--dry-run", "--model", "identifier")
+    assert "# instance.env: STATE_PROJECT=onair-bench" in out and "# instance.env: STATE_CREATED_BY=onair-bench" in out
+    assert not sentinel.exists()
+
+
+def fake_aws(tmp_path, script):
+    fb = tmp_path / "fakebin"
+    (fb / "aws").write_text("#!/bin/sh\necho \"aws $*\" >> \"" + str(tmp_path / "aws.log") + "\"\n" + script)
+    (fb / "aws").chmod(0o755)
+
+
+def test_launch_quota_counts_running_g_vcpus_and_lanes(sandbox):
+    env, sentinel, tmp = sandbox
+    fake_aws(tmp, 'case "$*" in\n *sts\\ get-caller-identity*) echo 000000000000 ;;\n *get-service-quota*) echo 8.0 ;;\n'
+                  ' *describe-instance-types*) echo 4 ;;\n *CpuOptions.CoreCount*) printf "g6.xlarge\\t2\\t2\\nt3.micro\\t1\\t2\\n" ;;\n'
+                  ' *) echo "unexpected $*" >&2; exit 97 ;;\nesac\n')
+    sd = tmp / "state"
+    sd.mkdir()
+    (sd / "network.env").write_text(NET)
+    env = dict(env, ONAIR_AWS_ACCOUNT_ID="000000000000", LANES="2", LANE="1")
+    r, out = run("launch.sh", env, "--model", "identifier")  # 8 free needed for 2 lanes, 8 - 4 in use = 4
+    assert r.returncode != 0 and "vCPU quota 8.0, 4 in use: 8 needed (2 x g6.xlarge, 4 vCPU)" in out, out
+    assert "create-key-pair" not in (tmp / "aws.log").read_text()
+    (sd / "lane1").mkdir()
+    (sd / "lane1" / "instance.env").write_text(INST.replace("i-0abc", "i-0abc1"))
+    r, out = run("launch.sh", dict(env, LANE="2"), "--model", "identifier")  # lane 1 runs: 4 needed, 4 free
+    assert "G/VT vCPU: quota 8.0, in use 4, this launch and the lanes still to launch need 4" in out, out
+    assert r.returncode != 0 and "create-key-pair" not in (tmp / "aws.log").read_text()  # stops at the next (fake) call
+
+
+def backstop_states(tmp, launch_ago_h, extra=""):
+    import time as _t
+    sd = tmp / "state"
+    for k in (1, 2):
+        (sd / f"lane{k}").mkdir(parents=True, exist_ok=True)
+        (sd / f"lane{k}" / "instance.env").write_text(
+            f"INSTANCE_ID=i-0abc{k}\nLAUNCH_EPOCH={int(_t.time() - launch_ago_h[k - 1] * 3600)}\nMAX_HOURS=3\n" + extra)
+    return sd
+
+
+def test_backstop_dry_run_once(sandbox):
+    env, sentinel, tmp = sandbox
+    import time as _t
+    sd = backstop_states(tmp, (3.5, 1.0))
+    r, out = run("backstop.sh", dict(env, LANES="2"), "--dry-run", "--once")
+    assert r.returncode == 0, out
+    assert calls(out, "stop-instances --instance-ids i-0abc1") and not calls(out, "i-0abc2")
+    assert "lane 2: i-0abc2 deadline" in out and "in 120 min" in out
+    assert first(out, "describe-instances --instance-ids i-0abc1") < first(out, "stop-instances --instance-ids i-0abc1")
+    (sd / "lane1" / "instance.env").write_text(  # run.sh start recorded a later deadline: no stop
+        f"INSTANCE_ID=i-0abc1\nLAUNCH_EPOCH={int(_t.time() - 3.5 * 3600)}\nMAX_HOURS=3\nGUARD_EPOCH={int(_t.time() + 1800)}\n")
+    r, out = run("backstop.sh", dict(env, LANES="2"), "--dry-run", "--once")
+    assert r.returncode == 0 and not calls(out, "stop-instances") and "in 30 min" in out
+    r, out = run("backstop.sh", dict(env, LANES="2"), "--dry-run", "--once", "--grace-min", "x")
+    assert r.returncode != 0 and "bad --grace-min" in out
+    assert not sentinel.exists() and not (sd / "backstop.log").exists()
+
+
+@pytest.mark.parametrize("describe,stops,msg", [("running\\tonair-bench\\t1", True, "stopping it"),
+                                                ("pending\\tonair-bench\\t1", True, "stopping it"),
+                                                ("running\\tonair-bench\\t2", False, "not touching it"),
+                                                ("running\\tother\\t1", False, "not touching it"),
+                                                ("stopped\\tonair-bench\\t1", False, "nothing to do"),
+                                                ("GONE", False, "is gone")])
+def test_backstop_stops_only_tagged_running_instances(sandbox, describe, stops, msg):
+    env, sentinel, tmp = sandbox
+    gone = 'echo "An error occurred (InvalidInstanceID.NotFound)" >&2; exit 255' if describe == "GONE" else f'printf "{describe}\\n"'
+    fake_aws(tmp, 'case "$*" in\n *sts\\ get-caller-identity*) echo 000000000000 ;;\n'
+                  f' *describe-instances*) {gone} ;;\n *stop-instances*) echo stopping ;;\n *) exit 97 ;;\nesac\n')
+    sd = backstop_states(tmp, (3.5, 1.0))
+    (sd / "lane2" / "instance.env").unlink()
+    env = dict(env, LANES="2", ONAIR_AWS_ACCOUNT_ID="000000000000")
+    r, out = run("backstop.sh", env, "--once")
+    assert r.returncode == 0 and msg in out, out
+    log = (tmp / "aws.log").read_text()
+    assert ("stop-instances --instance-ids i-0abc1" in log) == stops
+    assert msg in (sd / "backstop.log").read_text() and "lane 2: no state file" in out
+
+
+def test_backstop_exits_when_every_lane_is_torn_down(sandbox):
+    env, sentinel, tmp = sandbox
+    (tmp / "state").mkdir()
+    r = subprocess.run(["bash", str(CLOUD / "backstop.sh"), "--dry-run"], env=dict(env, LANES="2"), capture_output=True,
+                       text=True, timeout=30)
+    assert r.returncode == 0 and "no lane has a state file: exiting" in r.stdout + r.stderr
+
+
+def test_gate_skips_fifos(tmp_path):
+    import os
+    write_live(tmp_path / "run" / "r1")
+    (tmp_path / "run" / "r2").mkdir()
+    os.mkfifo(tmp_path / "run" / "r2" / "live.json")  # opening it would block
+    rc, out = run_gate(tmp_path / "run")
+    assert rc == 0 and "pooled over 1 files" in out and "skipped (symlink or not a regular file)" in out
+
+
+def test_safe_text_strips_control_characters():
+    r = subprocess.run(["bash", "-c", f'. "{CLOUD / "common.sh"}"; safe_text'], capture_output=True, timeout=30,
+                       input="ok 서울\x1b]0;title\x07 \x1b[31mred\x1b[0m \u009b31m\x7f\ttab\n".encode())
+    assert r.returncode == 0
+    out = r.stdout.decode()
+    assert "\x1b" not in out and "\x07" not in out and "\u009b" not in out and "\x7f" not in out
+    assert out.startswith("ok 서울?]0;title?") and "\ttab" in out
+
+
+def test_estimate_honours_the_smoke_race():
+    env = {**os.environ, "ONAIR_IDENT_SMOKE_RACE": "1-20261115-11"}
+    spec = man.lanes_spec(sorted(man.release()), man.release(), 2, "1-20261115-11")
+    r = subprocess.run([sys.executable, "-I", str(CLOUD / "identifier_manifest.py"), "estimate", "--all-eval", "--lanes", "2",
+                        "--lane", "1", "--count"], capture_output=True, text=True, check=True, env=env)
+    assert int(r.stdout) == len(spec["split"][0]) and "1-20261115-11" in spec["split"][0]
+    r = subprocess.run([sys.executable, "-I", str(CLOUD / "identifier_manifest.py"), "estimate", "--all-eval", "--lanes", "2",
+                        "--lane", "1"], capture_output=True, text=True, check=True, env=env)
+    assert int(r.stdout) == spec["seconds"][0] or abs(int(r.stdout) - spec["seconds"][0]) <= 1
+
+
+def test_lanes_dry_run_without_state_files_is_the_identifier_flow(sandbox):
+    env, sentinel, tmp = sandbox
+    for step, needle in (("setup", "identifier_setup.sh"), ("sync", "lane 2/2: races 26 of 52"), ("plan", "identifier_plan.sh full")):
+        r = subprocess.run(["bash", str(CLOUD / "lanes.sh"), "--dry-run", step], env=env, capture_output=True, text=True,
+                           timeout=120)
+        out = r.stdout + r.stderr
+        assert r.returncode == 0 and needle in out and "remote_setup.sh" not in out and "livecc" not in out, (step, out[-1500:])
     assert not sentinel.exists()

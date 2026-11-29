@@ -17,8 +17,11 @@
 #   setup          identifier_setup.sh: Python 3.12 venv with the team's exact pins, no-credentials check, GPU checks
 #                  (torch.cuda, device name L4 / L40S by instance type, nvidia-smi), ~/ident/env.txt; then the SG's
 #                  egress rule is revoked (SSH in stays; SGs are stateful), checked empty, and the instance is checked
-#                  to reach no internet host (EGRESS=off recorded); a rerun re-authorizes egress first, then revokes
-#                  it again. smoke and plan refuse while egress is open.
+#                  to reach no internet host (EGRESS=off recorded); the instance metadata endpoint is disabled
+#                  (IMDS=off); once every lane is set up, the project VPC's DNS is turned off (hostnames, then DNS
+#                  support; NET_DNS=off in network.env). smoke and plan refuse while egress is open. After a smoke or
+#                  run (untrusted code has run) setup refuses unless --reopen-egress-after-untrusted: it then turns
+#                  DNS and egress back on for the downloads and off again at the end.
 #   smoke [RACE]   identifier_plan.sh smoke: run_races.py --mask-check RACE, then RACE in real time (default
 #                  1-20261101-01); follows the log until it ends; SMOKE_ID YYYYMMDD-HHMM-team-v12-gpu-smoke
 #   plan [RUN_ID]  identifier_plan.sh full, detached: every race of the synced races file in real time, out ~/out;
@@ -33,16 +36,21 @@
 #   finish required, skipped <= 30%, p50 <= 0.5 s, max <= 2 s, 1 file; --skip-gate overrides); the lanes share one
 #   run group (state/ident-group.env: id from the first plan or its RUN_ID argument, results dir ONAIR_IDENT_DEST or
 #   results/<group>); lane K's run is <group>-lK, fetched into <group dir>/<group>-lK
-# Usage: [LANES=N LANE=K] gpu_baselines/cloud/run.sh [--dry-run] [--force] [--skip-gate] hf-login | setup [--fallback]
-#   | smoke [RACE] | plan [RUN_ID] | status | start [MIN]
+# Remote text shown on the terminal (setup, smoke, plan, status, start) goes through safe_text (control characters
+# removed): the instance has run untrusted code.
+# Usage: [LANES=N LANE=K] gpu_baselines/cloud/run.sh [--dry-run] [--force] [--skip-gate] [--reopen-egress-after-untrusted]
+#   hf-login | setup [--fallback] | dns-off | smoke [RACE] | plan [RUN_ID] | status | start [MIN]
+#   dns-off        identifier: turn the project VPC's DNS off once every lane is set up (setup does it on the last lane;
+#                  this is for lanes whose setups ended at the same moment)
 set -Eeuo pipefail
 . "$(dirname "$0")/common.sh"
-ARGS=() FORCE=0 SKIP_GATE=0
+ARGS=() FORCE=0 SKIP_GATE=0 REOPEN=0
 while [ $# -gt 0 ]; do
   case $1 in
     --dry-run) DRY_RUN=1 ;;
     --force) FORCE=1 ;;
     --skip-gate) SKIP_GATE=1 ;;
+    --reopen-egress-after-untrusted) REOPEN=1 ;;
     *) ARGS+=("$1") ;;
   esac
   shift
@@ -64,17 +72,40 @@ deadline_check() {  # deadline_check NEED_S WHAT: the instance's scheduled power
   [ "$1" -le "$left" ] || [ "$FORCE" = 1 ] || die "$2 needs ~$(( $1 / 60 )) min, only ~$(( left / 60 )) min left before the" \
     "power-off margin: relaunch with a larger --max-hours, or pass --force (the run stops cleanly before a race that does not fit)"
 }
-smoke_gate_ok() {  # lanes: lane 1's smoke is fetched and identifier_gate.py wrote a passing gate.json next to it
+smoke_gate_ok() {  # lanes: lane 1's smoke ended (PLAN_DONE, no PLAN_FAILED), is fetched, its mask check was identical
+  # and identifier_gate.py wrote a passing gate.json next to it with the smoke thresholds or stricter
   local f=$BASE_STATE_DIR/lane1/instance.env sd
   [ -f "$f" ] || return 1
   sd=$(load_file "$f"; printf '%s' "${SMOKE_DEST:-}")
-  [ -n "$sd" ] && [ -f "$sd/gate.json" ] && python3 -I -c '
+  [ -n "$sd" ] && [ -f "$sd/PLAN_DONE" ] && [ ! -e "$sd/PLAN_FAILED" ] && [ -f "$sd/gate.json" ] &&
+    [ -f "$sd/mask_check/mask_check.json" ] && python3 -I -c '
 import json, sys
-g = json.load(open(sys.argv[1]))
+g, m = (json.load(open(f)) for f in sys.argv[1:3])
 t = g.get("thresholds", {})
 ok = (g.get("pass") is True and t.get("require_finish") is True and t.get("expect") == 1 and t.get("skip_max", 1) <= 0.3
-      and t.get("p50_max", 9) <= 0.5 and t.get("max_max", 9) <= 2.0)
-sys.exit(0 if ok else 1)' "$sd/gate.json"
+      and t.get("p50_max", 9) <= 0.5 and t.get("max_max", 9) <= 2.0 and m.get("identical") is True)
+sys.exit(0 if ok else 1)' "$sd/gate.json" "$sd/mask_check/mask_check.json"
+}
+vpc_dns() {  # vpc_dns on|off: DNS support (and hostnames) of the project VPC; off once every lane is set up
+  local v=true
+  [ "$1" = on ] || v=false
+  owned vpc "${NET_VPC_ID:-}" || die "project VPC ${NET_VPC_ID:-?} is gone"
+  if [ "$1" = off ]; then aws_ ec2 modify-vpc-attribute --vpc-id "$NET_VPC_ID" --enable-dns-hostnames "{\"Value\":$v}"; fi
+  aws_ ec2 modify-vpc-attribute --vpc-id "$NET_VPC_ID" --enable-dns-support "{\"Value\":$v}"
+  if [ "$1" = on ]; then aws_ ec2 modify-vpc-attribute --vpc-id "$NET_VPC_ID" --enable-dns-hostnames "{\"Value\":$v}"; fi
+  RECORD_TO=$NET_STATE
+  record NET_DNS "$1"
+  unset RECORD_TO
+}
+lanes_set_up() {  # every lane (this one included) has egress and IMDS off; dry run: this is the last lane
+  local k f
+  [ "$DRY_RUN" = 0 ] || { [ -z "$LANE" ] || [ "$LANE" = "$LANES" ]; return; }
+  [ -n "$LANE" ] || return 0
+  for k in $(seq 1 "$LANES"); do
+    [ "$k" != "$LANE" ] || continue
+    f=$BASE_STATE_DIR/lane$k/instance.env
+    [ -f "$f" ] && [ "$(load_file "$f"; printf '%s %s' "${EGRESS:-on}" "${IMDS:-on}")" = "off off" ] || return 1
+  done
 }
 egress() {  # egress authorize|revoke: the SG's allow-all IPv4 egress rule (a missing or duplicate rule counts as done)
   local out
@@ -107,16 +138,38 @@ case ${ARGS[0]} in
     ;;
   setup)
     if [ "$MODEL" = identifier ]; then
+      if [ -n "${SMOKE_ID:-}${RUN_ID:-}" ] && [ "$REOPEN" = 0 ]; then
+        die "untrusted code has run on this instance (${SMOKE_ID:-}${RUN_ID:+ $RUN_ID}): setup would give it DNS and" \
+          "internet again; pass --reopen-egress-after-untrusted to do that anyway"
+      fi
       case $INSTANCE_TYPE in g6e.*) gpu=L40S ;; g6.*) gpu=L4 ;; *) gpu="" ;; esac
+      if [ -f "$NET_STATE" ]; then load_file "$NET_STATE"; else [ "$DRY_RUN" = 1 ] || die "no $NET_STATE"; net_placeholders; fi
       check_account
       owned sg "${SG_ID:-}" || die "security group ${SG_ID:-?} is gone"
-      if [ "${EGRESS:-on}" = off ]; then egress authorize; record EGRESS on; fi  # setup downloads from PyPI, apt, uv
-      remote "bash $G/cloud/identifier_setup.sh $SHUTDOWN_MIN $gpu"
+      if [ "${NET_DNS:-on}" = off ]; then vpc_dns on; fi  # setup downloads from PyPI, apt, uv
+      if [ "${EGRESS:-on}" = off ]; then egress authorize; record EGRESS on; fi
+      remote_shown "bash $G/cloud/identifier_setup.sh $SHUTDOWN_MIN $gpu"
       egress revoke
       left=$(awsq "[]" ec2 describe-security-groups --group-ids "$SG_ID" --query 'SecurityGroups[0].IpPermissionsEgress' --output json)
       [ "$(tr -d '[:space:]' <<< "$left")" = "[]" ] || die "$SG_ID still has egress rules: $left"
-      remote "if curl -fsS -m 8 -o /dev/null https://pypi.org/simple/ 2> /dev/null; then echo 'egress still open' >&2; exit 1; else echo 'no internet from the instance (egress revoked; SSH in stays)'; fi"
+      aws_ ec2 modify-instance-metadata-options --instance-id "$INSTANCE_ID" --http-endpoint disabled \
+        --query 'InstanceMetadataOptions.HttpEndpoint' --output text
+      for i in $(seq 1 30); do  # the change is applied asynchronously
+        st=$(awsq "applied disabled" ec2 describe-instances --instance-ids "$INSTANCE_ID" \
+          --query 'Reservations[0].Instances[0].MetadataOptions.[State,HttpEndpoint]' --output text | tr '\t' ' ')
+        [ "$st" != "applied disabled" ] || break
+        [ "$i" != 30 ] || die "instance metadata options of $INSTANCE_ID: $st (not applied disabled)"
+        sleep 2
+      done
+      remote_shown "fails=0; if curl -s -m 3 -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 60' > /dev/null; then echo 'IMDS reachable' >&2; fails=1; fi; for u in http://1.1.1.1/ https://pypi.org/simple/; do if curl -s -m 6 -o /dev/null \$u; then echo \"reachable: \$u\" >&2; fails=1; fi; done; [ \$fails = 0 ] && echo 'offline: no instance metadata, no internet by address or by name (SSH in stays)'"
       record EGRESS off
+      record IMDS off
+      if [ "${NET_DNS:-on}" = on ] && lanes_set_up; then
+        vpc_dns off
+        remote_shown "if getent hosts pypi.org > /dev/null; then echo 'DNS still resolves' >&2; exit 1; else echo 'no DNS in the VPC (sudo resolves the host name from /etc/hosts)'; fi; sudo -n true"
+      else
+        note "VPC DNS stays on until every lane is set up (the last lane's setup turns it off)"
+      fi
       note "next: gpu_baselines/cloud/run.sh smoke [RACE]"
       exit 0
     fi
@@ -125,6 +178,16 @@ case ${ARGS[0]} in
     remote "bash $G/env/remote_setup.sh $MODEL $SHUTDOWN_MIN $fb"
     note "next: gpu_baselines/cloud/run.sh plan"
     ;;
+  dns-off)
+    [ "$MODEL" = identifier ] || die "dns-off is for the identifier model"
+    if [ -f "$NET_STATE" ]; then load_file "$NET_STATE"; else [ "$DRY_RUN" = 1 ] || die "no $NET_STATE"; net_placeholders; fi
+    [ "${EGRESS:-on} ${IMDS:-on}" = "off off" ] || [ "$DRY_RUN" = 1 ] || die "this lane is not set up (egress / IMDS still on)"
+    lanes_set_up || die "not every lane is set up yet"
+    if [ "${NET_DNS:-on}" = off ]; then note "VPC DNS already off"; exit 0; fi
+    check_account
+    vpc_dns off
+    remote_shown "if getent hosts pypi.org > /dev/null; then echo 'DNS still resolves' >&2; exit 1; else echo 'no DNS in the VPC'; fi"
+    ;;
   smoke)
     [ "$MODEL" = identifier ] || die "smoke is for the identifier model (the baselines' smoke test runs in setup)"
     [ "${LANE:-1}" = 1 ] || die "only lane 1 runs the smoke (LANE=1); lane $LANE starts its full run after the smoke gate"
@@ -132,14 +195,14 @@ case ${ARGS[0]} in
     egress_off
     race=${ARGS[1]:-1-20261101-01}
     [[ $race =~ ^[0-9]-[0-9]{8}-[0-9]{2}$ ]] || die "bad race key '$race'"
-    need=$(( $(python3 -I "${IM[@]}" estimate --race "$race") + 600 ))  # + the mask check's limit
+    need=$(( $(python3 -I "${IM[@]}" estimate --race "$race") + 900 ))  # + the mask check's limit (identifier_plan.sh)
     deadline_check "$need" "smoke $race"
     SMOKE_ID=$(date +%Y%m%d-%H%M)-team-v12-gpu-smoke
     record SMOKE_ID
     record SMOKE_DEST "$RESULTS_DIR/$SMOKE_ID"
     detach smoke "$SMOKE_ID" "$race"
     d=$REMOTE_HOME/ident/$SMOKE_ID
-    remote "sleep 3; pid=\$(cat $d/pid 2> /dev/null || echo 0); if kill -0 \$pid 2> /dev/null; then timeout $((need + 900)) tail -n +1 --pid=\$pid -f $d/logs/plan.log; else tail -n 30 $d/logs/nohup.log $d/logs/plan.log 2> /dev/null; fi; ls $d | tr '\n' ' '; echo; [ -e $d/PLAN_DONE ]"
+    remote_shown "sleep 3; pid=\$(cat $d/pid 2> /dev/null || echo 0); if kill -0 \$pid 2> /dev/null; then timeout $((need + 900)) tail -n +1 --pid=\$pid -f $d/logs/plan.log; else tail -n 30 $d/logs/nohup.log $d/logs/plan.log 2> /dev/null; fi; ls $d | tr '\n' ' '; echo; [ -e $d/PLAN_DONE ]"
     note "smoke $SMOKE_ID done; next: gpu_baselines/cloud/fetch.sh $SMOKE_ID && python3 -I gpu_baselines/cloud/identifier_gate.py $SMOKE_DEST/out --expect 1 --require-finish --max-skip 0.30 --json $SMOKE_DEST/gate.json"
     ;;
   plan)
@@ -174,7 +237,8 @@ case ${ARGS[0]} in
       races=$IDENT_DIR/races.tsv
       [ -f "$races" ] || [ "$DRY_RUN" = 1 ] || die "no $races: run gpu_baselines/cloud/sync.sh first"
       done_keys=$(capture "" ssh "${SSH_OPTS[@]}" "$REMOTE_USER@$PUBLIC_IP" \
-        "cd $REMOTE_HOME/out 2> /dev/null && ls -d -- */DONE 2> /dev/null | cut -d/ -f1 || true" | tr '\n' ' ')
+        "cd $REMOTE_HOME/out 2> /dev/null && ls -d -- */DONE 2> /dev/null | cut -d/ -f1 || true" |
+        { grep -E '^[0-9]-[0-9]{8}-[0-9]{2}$' || true; } | tr '\n' ' ')  # race keys only
       if [ -f "$races" ]; then src=(--races-file "$races"); n=$(( $(wc -l < "$races") - 1 ))
       else src=(--all-eval --lanes "$LANES" --lane "${LANE:-1}") n=$(python3 -I "${IM[@]}" estimate --all-eval --lanes "$LANES" --lane "${LANE:-1}" --count)
         note "# no $races: estimate for the 52 eval races${LANE:+ (lane $LANE share)}"; fi
@@ -192,7 +256,7 @@ case ${ARGS[0]} in
       record RUN_DEST "$dest"
       detach full "$RUN_ID"
       d=$REMOTE_HOME/ident/$RUN_ID
-      remote "sleep 5; kill -0 \$(cat $d/pid 2> /dev/null || echo 0) 2> /dev/null && echo 'identifier run running' || { tail -n 20 $d/logs/nohup.log $d/logs/plan.log 2> /dev/null; exit 1; }"
+      remote_shown "sleep 5; kill -0 \$(cat $d/pid 2> /dev/null || echo 0) 2> /dev/null && echo 'identifier run running' || { tail -n 20 $d/logs/nohup.log $d/logs/plan.log 2> /dev/null; exit 1; }"
       note "started $RUN_ID ($n races, ~$(( need / 60 )) min); watch: gpu_baselines/cloud/run.sh status; fetch (safe mid-run): gpu_baselines/cloud/fetch.sh"
       note "the instance powers itself off 30 min after the run ends (PLAN_ENV POST_PLAN_SHUTDOWN_MIN): fetch before then"
       exit 0
@@ -213,7 +277,7 @@ case ${ARGS[0]} in
       id=${RUN_ID:-${SMOKE_ID:-}}
       [ -n "$id" ] || die "no plan started (no smoke or full run)"
       d=$REMOTE_HOME/ident/$id
-      remote "tail -n 15 $d/logs/plan.log; echo \"done \$(cat $d/done.txt 2> /dev/null | wc -l), failed \$(cat $d/failed.txt 2> /dev/null | wc -l)\"; ls $d | tr '\n' ' '; echo; nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader; tr '\n' ' ' < /run/systemd/shutdown/scheduled; echo"
+      remote_shown "tail -n 15 $d/logs/plan.log; echo \"done \$(cat $d/done.txt 2> /dev/null | wc -l), failed \$(cat $d/failed.txt 2> /dev/null | wc -l)\"; ls $d | tr '\n' ' '; echo; nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader; tr '\n' ' ' < /run/systemd/shutdown/scheduled; echo"
       note "$(cost_so_far)"
       exit 0
     fi
@@ -228,7 +292,8 @@ case ${ARGS[0]} in
     owned instance "${INSTANCE_ID:-}" || die "instance ${INSTANCE_ID:-?} is gone (terminated): nothing to start"
     st=$(awsq stopped ec2 describe-instances --instance-ids "$INSTANCE_ID" --query 'Reservations[0].Instances[0].State.Name' --output text)
     case $st in
-      stopped) aws_ ec2 start-instances --instance-ids "$INSTANCE_ID" --query 'StartingInstances[0].CurrentState.Name' --output text
+      stopped) record GUARD_EPOCH "$(( $(date +%s) + mins * 60 ))"  # backstop.sh: the new deadline, before the start
+        aws_ ec2 start-instances --instance-ids "$INSTANCE_ID" --query 'StartingInstances[0].CurrentState.Name' --output text
         aws_ ec2 wait instance-running --instance-ids "$INSTANCE_ID" ;;
       running) note "instance already running" ;;
       *) die "instance $INSTANCE_ID is $st; wait until it is stopped or running" ;;
@@ -243,7 +308,7 @@ case ${ARGS[0]} in
         sleep 5
       done
     fi
-    remote "$(rearm_cmd "$mins")"  # an already-running instance keeps an earlier scheduled power-off
+    remote_shown "$(rearm_cmd "$mins")"  # an already-running instance keeps an earlier scheduled power-off
     note "running at $PUBLIC_IP, powers off (stops) in at most $mins min; next: gpu_baselines/cloud/fetch.sh && gpu_baselines/cloud/teardown.sh"
     note "$(cost_so_far)"
     ;;

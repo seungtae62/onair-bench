@@ -46,7 +46,8 @@ KNOWN_HOSTS=$STATE_DIR/known_hosts
 KEY_PATH=${ONAIR_KEY_PATH:-$STATE_DIR/onair-gpu.pem}  # inside the repository (git-ignored state dir)
 RESULTS_DIR=${ONAIR_RESULTS_DIR:-$LOCAL_ROOT/results}
 AWS_BIN=${AWS_BIN:-$(command -v aws || echo "$HOME/.local/bin/aws")}
-TAGS="{Key=CreatedBy,Value=${ONAIR_CREATED_BY:-onair-bench}},{Key=Project,Value=$PROJECT}${LANE:+,{Key=Lane,Value=$LANE\}}"
+CREATED_BY=${ONAIR_CREATED_BY:-onair-bench}  # dry-run default; real runs need it set (banner)
+TAGS="{Key=CreatedBy,Value=$CREATED_BY},{Key=Project,Value=$PROJECT}${LANE:+,{Key=Lane,Value=$LANE\}}"
 LANE_FILTER=()
 [ -z "$LANE" ] || LANE_FILTER=("Name=tag:Lane,Values=$LANE")
 DRY_RUN=${DRY_RUN:-0}  # DRY_RUN=1 in the environment = --dry-run
@@ -130,6 +131,8 @@ banner() {
   if [ "$DRY_RUN" = 1 ]; then note "DRY RUN: commands are printed, none is executed (no AWS, ssh or rsync calls)"; fi
   [ "$DRY_RUN" = 1 ] || [ -n "${ONAIR_PROTECTED_IDS:-}" ] || die "set ONAIR_PROTECTED_IDS to the ids of your own" \
     "network resources that no call may name (space separated), or to 'none'; nothing done"
+  [ "$DRY_RUN" = 1 ] || { [ -n "${ONAIR_CREATED_BY:-}" ] && [ -n "${ONAIR_PROJECT_TAG:-}" ]; } || die "set ONAIR_CREATED_BY" \
+    "and ONAIR_PROJECT_TAG explicitly (the CreatedBy / Project tags; teardown deletes only what carries them); nothing done"
 }
 
 load_file() {  # load_file FILE: source a state file after checking it (KEY=VALUE lines only, no protected id)
@@ -142,6 +145,11 @@ load_file() {  # load_file FILE: source a state file after checking it (KEY=VALU
   done < "$1"
   # shellcheck disable=SC1090
   . "$1"
+  # the tags a state file was created with (network.sh / launch.sh record them) must be the ones in use now
+  [ -z "${STATE_PROJECT:-}" ] || [ "$STATE_PROJECT" = "$PROJECT" ] ||
+    die "$1 was created with Project=$STATE_PROJECT, but ONAIR_PROJECT_TAG gives $PROJECT: refusing"
+  [ -z "${STATE_CREATED_BY:-}" ] || [ "$STATE_CREATED_BY" = "$CREATED_BY" ] ||
+    die "$1 was created with CreatedBy=$STATE_CREATED_BY, but ONAIR_CREATED_BY gives $CREATED_BY: refusing"
 }
 
 load_state() {
@@ -151,6 +159,7 @@ load_state() {
     note "# no $STATE: placeholder ids"
     STAMP=DRYRUN INSTANCE_ID=i-DRYRUN SG_ID=sg-DRYRUN KEY_NAME=onair-gpu-DRYRUN KEY_PAIR_ID=key-DRYRUN
     CLIENT_TOKEN=onair-gpu-DRYRUN SUBNET_ID=subnet-DRYRUN PUBLIC_IP=203.0.113.10 LAUNCH_EPOCH=$(date +%s) MY_IP=198.51.100.7
+    [ "$LANES" = 1 ] || MODEL=identifier  # lanes exist for the identifier only
     MODEL=${MODEL:-livecc} SHUTDOWN_MIN=300
     model_defaults "$MODEL"
   else
@@ -210,6 +219,10 @@ ssh_setup() {
             -o UserKnownHostsFile="$KNOWN_HOSTS" -o ConnectTimeout=10 -o ServerAliveInterval=30 -o ServerAliveCountMax=6)
 }
 remote() { run ssh "${SSH_OPTS[@]}" "$REMOTE_USER@$PUBLIC_IP" "$@"; }
+safe_text() {  # remote text for the terminal: C0 / C1 control characters (escape sequences) become "?", UTF-8 stays
+  LC_ALL=C sed -e 's/[\x00-\x08\x0b-\x1f\x7f]/?/g' -e 's/\xc2[\x80-\x9f]/?/g'
+}
+remote_shown() { remote "$@" | safe_text; }  # output written by an instance that ran untrusted code
 rsh() { printf 'ssh %s' "${SSH_OPTS[*]}"; }  # rsync -e value (no spaces in these paths)
 
 check_account() {
