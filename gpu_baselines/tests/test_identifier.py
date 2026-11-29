@@ -184,9 +184,10 @@ def fake_inputs(tmp_path, monkeypatch):
     return rt, cards, vids, races
 
 
-def build_args(out, rt, vids, cards, races):
+def build_args(out, rt, vids, cards, races, lanes=1, lane=1, check_lanes=()):
     import argparse
-    return argparse.Namespace(out_dir=str(out), runtime=str(rt), videos=str(vids), cards=str(cards), races_file=str(races))
+    return argparse.Namespace(out_dir=str(out), runtime=str(rt), videos=str(vids), cards=str(cards), races_file=str(races),
+                              lanes=lanes, lane=lane, smoke_race=RACES[0], check_lanes=list(check_lanes))
 
 
 def test_build_writes_lists_and_sums(tmp_path, monkeypatch):
@@ -203,6 +204,7 @@ def test_build_writes_lists_and_sums(tmp_path, monkeypatch):
         ["SHA256SUMS", "code.py", "models/a.joblib"]
     assert (out / "videos.txt").read_text().split() == ["v0.mp4", "v1.mp4"]
     assert (out / "races.txt").read_text().split() == RACES[:2]
+    assert json.loads((out / "lanes.json").read_text())["split"] == [RACES[:2]]
     r = subprocess.run(["sha256sum", "--quiet", "-c", str(out / "videos.sha256")], cwd=vids)
     assert r.returncode == 0
     r = subprocess.run(["sha256sum", "--quiet", "-c", str(out / "code.sha256")], cwd=ROOT)
@@ -561,3 +563,255 @@ def test_run_identifier_new_full_run_only_after_fetch(sandbox):
     r, out = run("run.sh", env, "plan")
     assert r.returncode != 0 and "run gpu_baselines/cloud/sync.sh first" in out and not calls(out, "")
     assert not sentinel.exists()
+
+
+# --- lanes ------------------------------------------------------------------------------------------------------------
+
+def test_split_is_disjoint_balanced_and_pins_the_smoke_race():
+    ev = man.release()
+    spec = man.lanes_spec(sorted(ev), ev, 2)
+    a, b = spec["split"]
+    assert set(a).isdisjoint(b) and sorted(a + b) == sorted(ev) and len(a) == len(b) == 26
+    assert man.SMOKE_RACE in a
+    cost = [sum(ev[k]["duration_s"] + 60 for k in lane) for lane in (a, b)]
+    assert [round(c) for c in cost] == spec["seconds"] and abs(cost[0] - cost[1]) <= max(ev[k]["duration_s"] + 60 for k in ev)
+    assert abs(cost[0] - cost[1]) < 120  # 41 s apart on the 52 eval races
+    assert man.lanes_spec(sorted(ev), ev, 2) == spec  # deterministic: every lane's build gets the same split
+    three = man.lanes_spec(sorted(ev), ev, 3)["split"]
+    assert sorted(sum(three, [])) == sorted(ev) and man.lanes_spec(sorted(ev), ev, 1)["split"] == [sorted(ev)]
+    r = subprocess.run([sys.executable, "-I", str(CLOUD / "identifier_manifest.py"), "split", "--lanes", "2"],
+                       capture_output=True, text=True, check=True)
+    assert r.stdout.startswith("lane 1: 26 races, ~85 min") and "\nlane 2: 26 races" in r.stdout
+
+
+def test_build_per_lane(tmp_path, monkeypatch):
+    rt, cards, vids, races = fake_inputs(tmp_path, monkeypatch)
+    l1, l2 = tmp_path / "lane1", tmp_path / "lane2"
+    man.build(build_args(l1, rt, vids, cards, races, lanes=2, lane=1))
+    man.build(build_args(l2, rt, vids, cards, races, lanes=2, lane=2, check_lanes=[l1 / "lanes.json"]))
+    r1, r2 = (l1 / "races.txt").read_text().split(), (l2 / "races.txt").read_text().split()
+    assert r1 == [RACES[0]] and r2 == [RACES[1]]  # smoke race pinned to lane 1
+    assert (l1 / "videos.txt").read_text().split() == ["v0.mp4"] and (l2 / "videos.txt").read_text().split() == ["v1.mp4"]
+    assert (l1 / "lanes.json").read_text() == (l2 / "lanes.json").read_text()
+    races.write_text(RACES[1] + "\n")  # another races file: another split
+    with pytest.raises(SystemExit, match="records another lane split"):
+        man.build(build_args(tmp_path / "x", rt, vids, cards, races, lanes=2, lane=2, check_lanes=[l1 / "lanes.json"]))
+
+
+def lane_outs(tmp_path, split, extra=None):
+    outs = []
+    for i, lane in enumerate(split, 1):
+        d = tmp_path / f"lane{i}" / "out"
+        for k in lane:
+            write_live(d / k)
+        outs.append(d)
+    spec = {"lanes": len(split), "all": sorted(sum(split, [])), "split": split}
+    lj = []
+    for i in range(len(split)):
+        f = tmp_path / f"lanes{i + 1}.json"
+        f.write_text(json.dumps(spec))
+        lj.append(f)
+    return outs, lj
+
+
+def merge(dest, lj, outs):
+    return subprocess.run([sys.executable, "-I", str(CLOUD / "identifier_manifest.py"), "merge", str(dest), "--lanes-json",
+                           *map(str, lj), "--lane-out", *map(str, outs)], capture_output=True, text=True)
+
+
+def test_merge_lanes(tmp_path):
+    outs, lj = lane_outs(tmp_path, [[RACES[0], RACES[2]], [RACES[1]]])
+    (outs[0] / "summary.txt").write_text("same")
+    (outs[1] / "summary.txt").write_text("same")  # identical file at the same path: fine
+    dest = tmp_path / "group" / "out"
+    r = merge(dest, lj, outs)
+    assert r.returncode == 0, r.stderr
+    assert "merged 3 races from 2 lanes" in r.stdout
+    assert sorted(p.parent.name for p in dest.rglob("live.json")) == sorted(RACES)
+    rec = json.loads((tmp_path / "group" / "merge.json").read_text())
+    assert rec["races"][RACES[1]].startswith("lane 2:") and rec["lanes"] == 2
+    assert run_gate(dest, "--expect", 3, "--require-finish")[0] == 0
+    r = merge(dest, lj, outs)  # again: the earlier merge is kept aside, not mixed in
+    assert r.returncode == 0 and len(list((tmp_path / "group").glob("out.prev-*"))) == 1
+    assert len(list(dest.rglob("live.json"))) == 3
+
+
+@pytest.mark.parametrize("case,msg", [("missing", f"missing (1): {RACES[2]}"), ("dup", f"duplicated: {RACES[0]}"),
+                                      ("extra", "not in the races file: 1-20261101-04"),
+                                      ("unknown", "race unknown: lane 2: odd/live.json"),
+                                      ("conflict", "different files at the same path: notes.txt (lanes 1 and 2)")])
+def test_merge_refuses(tmp_path, case, msg):
+    outs, lj = lane_outs(tmp_path, [[RACES[0], RACES[2]], [RACES[1]]])
+    if case == "missing":
+        (outs[0] / RACES[2] / "live.json").unlink()
+    elif case == "dup":
+        write_live(outs[1] / RACES[0])
+    elif case == "extra":
+        write_live(outs[1] / "1-20261101-04")
+    elif case == "unknown":
+        write_live(outs[1] / "odd")
+    else:
+        (outs[0] / "notes.txt").write_text("a")
+        (outs[1] / "notes.txt").write_text("b")
+    dest = tmp_path / "group" / "out"
+    r = merge(dest, lj, outs)
+    assert r.returncode == 1 and "MERGE FAILED" in r.stderr and msg in r.stderr, r.stderr
+    assert not dest.exists() and not (tmp_path / "group" / "merge.json").exists()
+
+
+def test_merge_finds_the_race_by_video_and_checks_the_split(tmp_path):
+    ev = man.release()
+    outs, lj = lane_outs(tmp_path, [[RACES[0]], [RACES[1]]])
+    d = outs[1] / RACES[1]
+    data = json.loads((d / "live.json").read_text())
+    data["video"] = f"/home/ubuntu/videos/{ev[RACES[1]]['video_id']}.mp4"
+    (d / "live.json").unlink()
+    d.rmdir()
+    (outs[1] / "r").mkdir()
+    (outs[1] / "r" / "live.json").write_text(json.dumps(data))  # no race key in the path: found by its video
+    r = merge(tmp_path / "g" / "out", lj, outs)
+    assert r.returncode == 0, r.stderr
+    lj[1].write_text(json.dumps({"lanes": 2, "all": RACES[:2], "split": [[RACES[1]], [RACES[0]]]}))
+    r = merge(tmp_path / "g2" / "out", lj, outs)
+    assert r.returncode != 0 and "lanes.json differ" in r.stderr
+
+
+LANE_INST = INST.replace("STAMP=20261130-090000\n", "STAMP=20261130-090000\n")
+
+
+def write_lanes(tmp, lanes=(1, 2), extra=""):
+    sd = tmp / "state"
+    sd.mkdir(exist_ok=True)
+    (sd / "network.env").write_text(NET)
+    for k in lanes:
+        (sd / f"lane{k}").mkdir(exist_ok=True)
+        (sd / f"lane{k}" / "instance.env").write_text(
+            INST.replace("i-0abc", f"i-0abc{k}").replace("sg-0def", f"sg-0def{k}").replace("key-0123", f"key-0123{k}")
+            .replace("PUBLIC_IP=203.0.113.20", f"PUBLIC_IP=203.0.113.2{k}") + (extra.replace("<k>", str(k)) if extra else ""))
+    return sd
+
+
+def test_lane_launch_tags_names_and_guard(sandbox):
+    env, sentinel, tmp = sandbox
+    r, out = run("launch.sh", dict(env, LANES="2"), "--dry-run", "--model", "identifier")
+    assert r.returncode != 0 and "LANES=2: set LANE=1..2" in out and not calls(out, "")
+    r, out = run("launch.sh", dict(env, LANES="2", LANE="2"), "--dry-run", "--model", "identifier")
+    assert r.returncode == 0, out
+    ri = calls(out, "ec2 run-instances")[0]
+    for s in ("{Key=Lane,Value=2}", "{Key=Name,Value=onair-gpu-baselines-identifier-lane2}", "ResourceType=network-interface,Tags=["
+              "{Key=CreatedBy,Value=onair-bench},{Key=Project,Value=onair-bench},{Key=Lane,Value=2}]"):
+        assert s in ri, s
+    assert "--client-token onair-gpu-l2-" in ri
+    assert calls(out, "create-key-pair --key-name onair-gpu-l2-") and calls(out, "--group-name onair-gpu-ssh-l2-")
+    assert "{Key=Lane,Value=2}" in calls(out, "create-security-group")[0] and "{Key=Lane,Value=2}" in calls(out, "create-key-pair")[0]
+    live = calls(out, "describe-instances --filters Name=tag:Project,Values=onair-bench Name=tag:Lane,Values=2")
+    assert len(live) == 1 and "# instance.env: MODEL=identifier" in out
+    r, out = run("launch.sh", dict(env, LANES="2", LANE="3"), "--dry-run", "--model", "identifier")
+    assert r.returncode != 0 and "LANE=3 > LANES=2" in out
+    assert not sentinel.exists() and not (tmp / "state").exists()
+
+
+def test_lane_sync_smoke_plan(sandbox):
+    env, sentinel, tmp = sandbox
+    sd = write_lanes(tmp)
+    env2 = dict(env, LANES="2", LANE="2")
+    r, out = run("sync.sh", env2, "--dry-run")
+    assert r.returncode == 0 and "lane 2/2: races 26 of 52" in out and calls(out, f"--files-from={sd}/lane2/ident/videos.txt"), out
+    assert calls(out, "ubuntu@203.0.113.22:/home/ubuntu/rt/")
+    r, out = run("run.sh", env2, "--dry-run", "smoke")
+    assert r.returncode != 0 and "only lane 1 runs the smoke" in out and not calls(out, "")
+    r, out = run("run.sh", dict(env, LANES="2", LANE="1"), "--dry-run", "smoke")
+    assert r.returncode == 0 and calls(out, "ubuntu@203.0.113.21") and calls(out, "identifier_plan.sh smoke"), out
+    r, out = run("run.sh", dict(env2, ONAIR_IDENT_DEST=str(tmp / "grp")), "--dry-run", "plan", "20261130-1100-team-v12-gpu-ops")
+    assert r.returncode == 0, out
+    assert "# ident-group.env: IDENT_GROUP=20261130-1100-team-v12-gpu-ops" in out
+    assert f"# ident-group.env: IDENT_GROUP_DEST={tmp / 'grp'}" in out
+    assert f"# instance.env: RUN_DEST={tmp / 'grp'}/20261130-1100-team-v12-gpu-ops-l2" in out
+    assert calls(out, "identifier_plan.sh full 20261130-1100-team-v12-gpu-ops-l2") and "the full run (26 races, 0 done earlier)" in out
+    assert "a real run needs lane 1's smoke gate.json" in out
+    assert not (sd / "ident-group.env").exists() and not sentinel.exists()
+
+
+def test_lane_plan_waits_for_the_smoke_gate(sandbox):
+    """Not a dry run, stopped before any call: lane plans need lane 1's passing smoke gate.json."""
+    env, sentinel, tmp = sandbox
+    smoke = tmp / "results" / "20261130-1000-team-v12-gpu-smoke"
+    sd = write_lanes(tmp, extra=f"SMOKE_ID=20261130-1000-team-v12-gpu-smoke\nSMOKE_DEST={smoke}\n")
+    env2 = dict(env, LANES="2", LANE="2")
+    r, out = run("run.sh", env2, "plan")
+    assert r.returncode != 0 and "start after the smoke gate passes" in out and not calls(out, "")
+    smoke.mkdir(parents=True)
+    (smoke / "gate.json").write_text(json.dumps({"pass": False}))
+    r, out = run("run.sh", env2, "plan")
+    assert r.returncode != 0 and "start after the smoke gate passes" in out
+    (smoke / "gate.json").write_text(json.dumps({"pass": True}))
+    r, out = run("run.sh", env2, "plan")  # gate passed: goes on to the next check (no synced races file here)
+    assert r.returncode != 0 and "run gpu_baselines/cloud/sync.sh first" in out and not calls(out, "")
+    r, out = run("run.sh", dict(env2), "--skip-gate", "plan")
+    assert "--skip-gate" in out and "run gpu_baselines/cloud/sync.sh first" in out
+    assert not (sd / "ident-group.env").exists() and not sentinel.exists()
+
+
+def test_lane_fetch_merges_in_dry_run(sandbox):
+    env, sentinel, tmp = sandbox
+    grp = tmp / "grp"
+    sd = write_lanes(tmp, extra=f"RUN_ID=20261130-1100-team-v12-gpu-ops-l<k>\nRUN_DEST={grp}/20261130-1100-team-v12-gpu-ops-l<k>\n")
+    (sd / "ident-group.env").write_text(f"IDENT_GROUP=20261130-1100-team-v12-gpu-ops\nIDENT_GROUP_DEST={grp}\n")
+    r, out = run("fetch.sh", dict(env, LANES="2", LANE="1"), "--dry-run")
+    assert r.returncode == 0, out
+    rs = calls(out, "rsync -a --no-links")
+    assert len(rs) == 2 and rs[1].endswith(f"ubuntu@203.0.113.21:/home/ubuntu/out/ {grp}/20261130-1100-team-v12-gpu-ops-l1/out/")
+    m = calls(out, "identifier_manifest.py merge")
+    assert len(m) == 1 and f"merge {grp}/out --lanes-json {sd}/lane1/ident/lanes.json {sd}/lane2/ident/lanes.json" in m[0]
+    assert f"--lane-out {grp}/20261130-1100-team-v12-gpu-ops-l1/out {grp}/20261130-1100-team-v12-gpu-ops-l2/out" in m[0]
+    assert f"identifier_gate.py {grp}/out --expect 52" in out
+    assert not grp.exists() and not sentinel.exists()
+
+
+def test_lane_fetch_waits_then_fails_on_a_missing_race(sandbox, tmp_path):
+    """Real merge step (no AWS: a lane state whose fetch is skipped is not possible, so the merge is run as fetch.sh
+    runs it): lane 2 not fetched -> wait; both fetched, a race missing -> exit 1."""
+    outs, lj = lane_outs(tmp_path, [[RACES[0]], [RACES[1], RACES[2]]])
+    (outs[1] / RACES[2] / "live.json").unlink()
+    r = merge(tmp_path / "grp" / "out", lj, outs)
+    assert r.returncode == 1 and f"missing (1): {RACES[2]}" in r.stderr
+
+
+def test_lane_teardown_keeps_the_network(sandbox):
+    env, sentinel, tmp = sandbox
+    sd = write_lanes(tmp)
+    r, out = run("teardown.sh", dict(env, LANES="2", LANE="1"), "--dry-run")
+    assert r.returncode == 0, out
+    assert calls(out, "terminate-instances --instance-ids i-0abc1") and calls(out, "delete-security-group --group-id sg-0def1")
+    assert calls(out, "delete-key-pair --key-pair-id key-01231") and not calls(out, "delete-vpc") and not calls(out, "delete-subnet")
+    assert calls(out, "describe-instances --instance-ids i-0abc1 --query 'Reservations[0].Instances[0].[Tags[?Key=='\\''Project'\\''].Value|[0],Tags[?Key=='\\''Lane'\\''].Value|[0]]'")
+    chk = calls(out, "ec2 describe-instances --filters Name=tag:Project,Values=onair-bench Name=tag:Lane,Values=1")
+    assert len(chk) == 1 and not calls(out, "describe-vpcs --filters") and "the shared network stays" in out
+    r, out = run("teardown.sh", dict(env, LANES="2"))  # network step, real run: refuses while lane states remain
+    assert r.returncode != 0 and "lane states remain" in out and not calls(out, "")
+    r, out = run("teardown.sh", dict(env, LANES="2"), "--dry-run")
+    assert r.returncode == 0 and "a real run refuses here" in out, out
+    assert calls(out, "delete-vpc --vpc-id vpc-0aaa") and not calls(out, "terminate-instances")
+    assert calls(out, "describe-vpcs --filters Name=tag:Project,Values=onair-bench") and not calls(out, "Name=tag:Lane")
+    assert not sentinel.exists()
+
+
+def test_lanes_driver_dry_run_shows_both_lanes(sandbox):
+    env, sentinel, tmp = sandbox
+    sd = write_lanes(tmp)
+    env = dict(env, DRY_RUN="1")
+    for step, needle, n in (("launch", "ec2 run-instances", 2), ("sync", "rsync -a --partial", 8), ("setup", "identifier_setup.sh", 2),
+                            ("plan", "identifier_plan.sh full", 2), ("status", "tail -n 15", 0), ("teardown", "terminate-instances", 2)):
+        r = subprocess.run(["bash", str(CLOUD / "lanes.sh"), step], env=env, capture_output=True, text=True, timeout=120)
+        out = r.stdout + r.stderr
+        assert "### lane 1/2" in out and "### lane 2/2" in out, (step, out)
+        assert len(calls(out, needle)) == n, (step, out)
+    r = subprocess.run(["bash", str(CLOUD / "lanes.sh"), "teardown"], env=env, capture_output=True, text=True, timeout=120)
+    out = r.stdout + r.stderr
+    assert r.returncode == 0 and "### network (shared)" in out and calls(out, "delete-vpc --vpc-id vpc-0aaa")
+    r = subprocess.run(["bash", str(CLOUD / "lanes.sh"), "smoke"], env=env, capture_output=True, text=True, timeout=120)
+    out = r.stdout + r.stderr
+    assert r.returncode == 0 and "### lane 1/2 (smoke)" in out and "### lane 2/2" not in out
+    r = subprocess.run(["bash", str(CLOUD / "lanes.sh"), "launch"], env=dict(env, LANES="1"), capture_output=True, text=True)
+    assert r.returncode != 0 and "needs LANES=2..9" in r.stderr
+    assert not sentinel.exists() and (sd / "lane1" / "instance.env").exists()

@@ -12,6 +12,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 banner
+need_lane
 load_state
 check_account
 owned sg "${SG_ID:-}" || die "security group ${SG_ID:-?} is gone"

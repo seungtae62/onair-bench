@@ -25,21 +25,27 @@
 #   smoke and plan first read the instance's scheduled power-off and refuse when the estimated time (race durations
 #   from the release manifest + 60 s per race, + 10 min margin) does not fit, unless --force (identifier_plan.sh then
 #   stops cleanly before the first race that does not fit)
-# Usage: gpu_baselines/cloud/run.sh [--dry-run] [--force] hf-login | setup [--fallback] | smoke [RACE] | plan [RUN_ID]
-#   | status | start [MIN]
+#   Lanes (LANES=N LANE=K): smoke on lane 1 only; plan on every lane only after lane 1's smoke gate passed
+#   (identifier_gate.py --json <smoke dest>/gate.json with "pass": true; --skip-gate overrides); the lanes share one
+#   run group (state/ident-group.env: id from the first plan or its RUN_ID argument, results dir ONAIR_IDENT_DEST or
+#   results/<group>); lane K's run is <group>-lK, fetched into <group dir>/<group>-lK
+# Usage: [LANES=N LANE=K] gpu_baselines/cloud/run.sh [--dry-run] [--force] [--skip-gate] hf-login | setup [--fallback]
+#   | smoke [RACE] | plan [RUN_ID] | status | start [MIN]
 set -Eeuo pipefail
 . "$(dirname "$0")/common.sh"
-ARGS=() FORCE=0
+ARGS=() FORCE=0 SKIP_GATE=0
 while [ $# -gt 0 ]; do
   case $1 in
     --dry-run) DRY_RUN=1 ;;
     --force) FORCE=1 ;;
+    --skip-gate) SKIP_GATE=1 ;;
     *) ARGS+=("$1") ;;
   esac
   shift
 done
 [ ${#ARGS[@]} -ge 1 ] || die "usage: gpu_baselines/cloud/run.sh [--dry-run] hf-login | setup [--fallback] | plan [RUN_ID] | status | start [MIN]"
 banner
+need_lane
 load_state
 ssh_setup
 G=$REMOTE_ROOT/gpu_baselines
@@ -53,6 +59,13 @@ deadline_check() {  # deadline_check NEED_S WHAT: the instance's scheduled power
   note "power-off at $(date -d "@$(( usec / 1000000 ))" -Is): ~$(( left / 60 )) min usable; $2 needs ~$(( $1 / 60 )) min"
   [ "$1" -le "$left" ] || [ "$FORCE" = 1 ] || die "$2 needs ~$(( $1 / 60 )) min, only ~$(( left / 60 )) min left before the" \
     "power-off margin: relaunch with a larger --max-hours, or pass --force (the run stops cleanly before a race that does not fit)"
+}
+smoke_gate_ok() {  # lanes: lane 1's smoke is fetched and identifier_gate.py wrote a passing gate.json next to it
+  local f=$BASE_STATE_DIR/lane1/instance.env sd
+  [ -f "$f" ] || return 1
+  sd=$(load_file "$f"; printf '%s' "${SMOKE_DEST:-}")
+  [ -n "$sd" ] && [ -f "$sd/gate.json" ] &&
+    python3 -I -c 'import json, sys; sys.exit(0 if json.load(open(sys.argv[1])).get("pass") is True else 1)' "$sd/gate.json"
 }
 plan_env_ok() { [[ ${PLAN_ENV:-} =~ ^([A-Z_]+=[A-Za-z0-9.,_-]*( |$))*$ ]] || die "bad PLAN_ENV '${PLAN_ENV:-}'"; }
 detach() {  # detach MODE ID [RACE]: start identifier_plan.sh on the instance, detached (survives SSH drops)
@@ -84,6 +97,7 @@ case ${ARGS[0]} in
     ;;
   smoke)
     [ "$MODEL" = identifier ] || die "smoke is for the identifier model (the baselines' smoke test runs in setup)"
+    [ "${LANE:-1}" = 1 ] || die "only lane 1 runs the smoke (LANE=1); lane $LANE starts its full run after the smoke gate"
     plan_env_ok
     race=${ARGS[1]:-1-20261101-01}
     [[ $race =~ ^[0-9]-[0-9]{8}-[0-9]{2}$ ]] || die "bad race key '$race'"
@@ -102,20 +116,48 @@ case ${ARGS[0]} in
       prev=${RUN_DEST:-$RESULTS_DIR/${RUN_ID:-}}  # a new full run (resume: done races are skipped) once the last one is fetched
       [ -z "${RUN_ID:-}" ] || [ "$DRY_RUN" = 1 ] || [ -e "$prev/PLAN_DONE" ] || [ -e "$prev/PLAN_FAILED" ] ||
         die "run $RUN_ID has not ended or is not fetched (no PLAN_DONE / PLAN_FAILED in $prev): status / fetch.sh first"
-      RUN_ID=${ARGS[1]:-$(date +%Y%m%d-%H%M)-team-v12-gpu-ops}
-      [[ $RUN_ID =~ ^[0-9]{8}-[0-9]{4}-[a-z0-9-]+$ ]] || die "bad RUN_ID $RUN_ID"
       plan_env_ok
+      prev_id=${RUN_ID:-}
+      if [ -n "$LANE" ]; then  # the lanes share one run group and results dir
+        if [ "$DRY_RUN" = 1 ]; then note "# dry run: a real run needs lane 1's smoke gate.json with \"pass\": true (or --skip-gate)"
+        elif [ "$SKIP_GATE" = 1 ]; then note "WARNING: --skip-gate: starting lane $LANE without a passing smoke gate"
+        else smoke_gate_ok || die "LANES=$LANES: the full runs start after the smoke gate passes (LANE=1 run.sh smoke, fetch.sh, identifier_gate.py ... --json <smoke dest>/gate.json), or pass --skip-gate"; fi
+        new_group=0
+        if [ -f "$GROUP_STATE" ]; then
+          load_file "$GROUP_STATE"
+          [ -z "${ARGS[1]:-}" ] || [ "${ARGS[1]}" = "$IDENT_GROUP" ] || die "the run group is $IDENT_GROUP ($GROUP_STATE), not ${ARGS[1]}"
+        else  # recorded below, right before the start
+          new_group=1 IDENT_GROUP=${ARGS[1]:-$(date +%Y%m%d-%H%M)-team-v12-gpu-ops}
+          [[ $IDENT_GROUP =~ ^[0-9]{8}-[0-9]{4}-[a-z0-9-]+$ ]] || die "bad RUN_ID $IDENT_GROUP"
+          IDENT_GROUP_DEST=${ONAIR_IDENT_DEST:-$RESULTS_DIR/$IDENT_GROUP}
+        fi
+        RUN_ID=$IDENT_GROUP-l$LANE
+        [ -z "$prev_id" ] || RUN_ID=$RUN_ID-r$(date +%H%M)  # this lane's resume
+        dest=$IDENT_GROUP_DEST/$RUN_ID
+      else
+        RUN_ID=${ARGS[1]:-$(date +%Y%m%d-%H%M)-team-v12-gpu-ops}
+        dest=${ONAIR_IDENT_DEST:-$RESULTS_DIR/$RUN_ID}
+      fi
+      [[ $RUN_ID =~ ^[0-9]{8}-[0-9]{4}-[a-z0-9-]+$ ]] || die "bad RUN_ID $RUN_ID"
       races=$IDENT_DIR/races.txt
       [ -f "$races" ] || [ "$DRY_RUN" = 1 ] || die "no $races: run gpu_baselines/cloud/sync.sh first"
       cond=$(sed -n 's/.*IDENT_CONDITION=\([a-z]*\).*/\1/p' <<< "${PLAN_ENV:-}")
       done_keys=$(capture "" ssh "${SSH_OPTS[@]}" "$REMOTE_USER@$PUBLIC_IP" "ls $REMOTE_HOME/ident/done-${cond:-masked} 2> /dev/null || true" | tr '\n' ' ')
       if [ -f "$races" ]; then src=(--races-file "$races"); n=$(grep -cv '^#' "$races")
-      else src=(--all-eval) n=52; note "# no $races: estimate for the 52 eval races"; fi
+      else src=(--all-eval --lanes "$LANES" --lane "${LANE:-1}") n=$(python3 -I "${IM[@]}" estimate --all-eval --lanes "$LANES" --lane "${LANE:-1}" --count)
+        note "# no $races: estimate for the 52 eval races${LANE:+ (lane $LANE share)}"; fi
       need=$(python3 -I "${IM[@]}" estimate "${src[@]}" --skip "$done_keys")
       n_done=$(wc -w <<< "$done_keys")
       deadline_check "$need" "the full run ($n races, $n_done done earlier)"
+      if [ -n "$LANE" ] && [ "$new_group" = 1 ]; then
+        # shellcheck disable=SC2034  # read by record() in common.sh
+        RECORD_TO=$GROUP_STATE
+        record IDENT_GROUP
+        record IDENT_GROUP_DEST
+        unset RECORD_TO
+      fi
       record RUN_ID  # before the start: teardown then refuses until this run's results are fetched
-      record RUN_DEST "${ONAIR_IDENT_DEST:-$RESULTS_DIR/$RUN_ID}"
+      record RUN_DEST "$dest"
       detach full "$RUN_ID"
       d=$REMOTE_HOME/ident/$RUN_ID
       remote "sleep 5; kill -0 \$(cat $d/pid 2> /dev/null || echo 0) 2> /dev/null && echo 'identifier run running' || { tail -n 20 $d/logs/nohup.log $d/logs/plan.log 2> /dev/null; exit 1; }"

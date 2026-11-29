@@ -9,7 +9,9 @@
 # whatever the plan is doing; --max-hours above 24 is refused. Power-off STOPS the instance (no compute or IPv4
 # charge; the 200 GB volume keeps billing ~$0.025/h) so paid results survive until fetch; teardown.sh terminates it.
 # Tags CreatedBy=$ONAIR_CREATED_BY, Project=$ONAIR_PROJECT_TAG (+ Name, Baseline=<model>) on the instance, volume, ENI, key and SG.
-# Usage: gpu_baselines/cloud/launch.sh [--dry-run] --model livecc|proactvl|identifier [--max-hours H] [--instance-type TYPE]
+# Lanes (identifier; LANES=N, LANE=K): one instance per lane, state in state/laneK, key / SG / client token / Name
+# carry the lane, every resource gets Lane=K, and the "already running" guard looks at that lane only.
+# Usage: [LANES=N LANE=K] gpu_baselines/cloud/launch.sh [--dry-run] --model livecc|proactvl|identifier [--max-hours H] [--instance-type TYPE]
 set -Eeuo pipefail
 . "$(dirname "$0")/common.sh"
 ARG_MODEL="" ARG_HOURS="" ARG_TYPE=""
@@ -24,6 +26,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 [ -n "$ARG_MODEL" ] || die "--model livecc|proactvl|identifier is required"
+need_lane
 INSTANCE_TYPE=$ARG_TYPE MAX_HOURS=$ARG_HOURS
 model_defaults "$ARG_MODEL"
 [[ $MAX_HOURS =~ ^[0-9]+(\.[0-9]+)?$ ]] || die "bad --max-hours $MAX_HOURS"
@@ -48,9 +51,9 @@ SUBNET_ID=$NET_SUBNET_ID
 check_account
 quota=$(awsq 8.0 service-quotas get-service-quota --service-code ec2 --quota-code L-DB2E81BA --query Quota.Value --output text)
 awk -v q="$quota" 'BEGIN { exit !(q >= 4) }' || die "on-demand G/VT vCPU quota is $quota (< 4)"
-live=$(awsq "" ec2 describe-instances --filters "Name=tag:Project,Values=$PROJECT" \
+live=$(awsq "" ec2 describe-instances --filters "Name=tag:Project,Values=$PROJECT" "${LANE_FILTER[@]}" \
   "Name=instance-state-name,Values=pending,running,stopping,stopped" --query 'Reservations[].Instances[].InstanceId' --output text)
-[ -z "$live" ] || die "instances tagged Project=$PROJECT already exist: $live"
+[ -z "$live" ] || die "instances tagged Project=$PROJECT${LANE:+ Lane=$LANE} already exist: $live"
 root_dev=$(awsq /dev/sda1 ec2 describe-images --image-ids "$AMI_ID" --query 'Images[0].RootDeviceName' --output text)
 [ "$root_dev" != None ] || die "AMI $AMI_ID not found in $REGION"
 sub=$(awsq "$NET_VPC_ID $NET_AZ" ec2 describe-subnets --subnet-ids "$SUBNET_ID" --query 'Subnets[0].[VpcId,AvailabilityZone]' --output text)
@@ -73,10 +76,11 @@ record STAMP; record REGION; record PROFILE; record MODEL; record INSTANCE_TYPE;
 record CLIP_PROFILE; record AMI_ID; record MY_IP
 record SUBNET_ID
 record SUBNET_VPC_ID "$vpc"
-GTAGS="$TAGS,{Key=Name,Value=$NAME_TAG-$MODEL},{Key=Baseline,Value=$MODEL}"
+GTAGS="$TAGS,{Key=Name,Value=$NAME_TAG-$MODEL${LANE:+-lane$LANE}},{Key=Baseline,Value=$MODEL}"
+LT=${LANE:+l$LANE-}  # lane in the key, SG and client-token names
 
 # key pair: private key only in $KEY_PATH (600), never printed
-KEY_NAME=onair-gpu-$STAMP
+KEY_NAME=onair-gpu-$LT$STAMP
 record KEY_NAME  # before the call: teardown finds the key pair by name if KEY_PAIR_ID never got recorded
 key_cmd=("$AWS_BIN" --profile "$PROFILE" --region "$REGION" ec2 create-key-pair --key-name "$KEY_NAME" --key-type ed25519
          --key-format pem --tag-specifications "ResourceType=key-pair,Tags=[$GTAGS]" --query KeyMaterial --output text)
@@ -91,7 +95,7 @@ KEY_PAIR_ID=$(awsq key-DRYRUN ec2 describe-key-pairs --key-names "$KEY_NAME" --q
 record KEY_PAIR_ID
 
 # security group: SSH from this machine only (default egress: all, needed for PyPI / GitHub / Hugging Face downloads)
-SG_ID=$(awsq sg-DRYRUN ec2 create-security-group --group-name "onair-gpu-ssh-$STAMP" \
+SG_ID=$(awsq sg-DRYRUN ec2 create-security-group --group-name "onair-gpu-ssh-$LT$STAMP" \
   --description "SSH from one IP for the onair GPU baselines" --vpc-id "$vpc" \
   --tag-specifications "ResourceType=security-group,Tags=[$GTAGS]" --query GroupId --output text)
 record SG_ID
@@ -103,7 +107,7 @@ user_data=$STATE_DIR/user_data.sh
 ud=$(printf '#!/bin/bash\n# hard max-hours guard: power off (instance-initiated shutdown behaviour = stop) after %s min\nshutdown -h +%s "onair max-hours guard"\n' \
   "$SHUTDOWN_MIN" "$SHUTDOWN_MIN")
 if [ "$DRY_RUN" = 1 ]; then note "# user data ($user_data):"; note "$ud"; else printf '%s\n' "$ud" > "$user_data"; fi
-CLIENT_TOKEN=onair-gpu-$STAMP  # recorded before the call: teardown finds the instance by it if INSTANCE_ID never got recorded
+CLIENT_TOKEN=onair-gpu-$LT$STAMP  # recorded before the call: teardown finds the instance by it if INSTANCE_ID never got recorded
 record CLIENT_TOKEN
 bdm="[{\"DeviceName\":\"$root_dev\",\"Ebs\":{\"VolumeSize\":$VOLUME_GB,\"VolumeType\":\"gp3\",\"DeleteOnTermination\":true}}]"
 INSTANCE_ID=$(awsq i-DRYRUN ec2 run-instances --image-id "$AMI_ID" --instance-type "$INSTANCE_TYPE" --key-name "$KEY_NAME" \

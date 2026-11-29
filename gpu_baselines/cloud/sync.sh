@@ -6,6 +6,8 @@
 # -> $ONAIR_REMOTE_ROOT, the team runtime ONAIR_IDENT_RUNTIME -> ~/rt (+ its release SHA256SUMS checked there), the 52
 # eval mp4s from ONAIR_IDENT_VIDEOS -> ~/videos (sha256 = the release manifest), the cards dir ONAIR_IDENT_CARDS ->
 # ~/cards, the races file ONAIR_IDENT_RACES -> ~/races.txt; ~/rt and ~/cards are made equal to the local dirs (--delete).
+# Lanes (LANES=N LANE=K): only lane K's races and their videos (lane 1 also the smoke race's video); refuses when
+# another lane was synced with a different split.
 # Usage: gpu_baselines/cloud/sync.sh [--dry-run]
 set -Eeuo pipefail
 . "$(dirname "$0")/common.sh"
@@ -17,11 +19,16 @@ while [ $# -gt 0 ]; do
   shift
 done
 banner
+need_lane
 load_state
 ssh_setup
 if [ "$MODEL" = identifier ]; then
   IM=("$LOCAL_ROOT/gpu_baselines/cloud/identifier_manifest.py")
-  if [ "$DRY_RUN" = 1 ]; then python3 -I "${IM[@]}" summary --allow-missing >&2; else python3 -I "${IM[@]}" build "$IDENT_DIR"; fi
+  LA=(--lanes "$LANES" --lane "${LANE:-1}")
+  others=()
+  for f in "$BASE_STATE_DIR"/lane*/ident/lanes.json; do [ ! -f "$f" ] || [ "$f" = "$IDENT_DIR/lanes.json" ] || others+=("$f"); done
+  if [ "$DRY_RUN" = 1 ]; then python3 -I "${IM[@]}" summary --allow-missing "${LA[@]}" >&2
+  else python3 -I "${IM[@]}" build "$IDENT_DIR" "${LA[@]}" --check-lanes "${others[@]}"; fi
   H=$REMOTE_HOME D=$REMOTE_USER@$PUBLIC_IP
   RT=${ONAIR_IDENT_RUNTIME:-ONAIR_IDENT_RUNTIME} VIDEOS=${ONAIR_IDENT_VIDEOS:-ONAIR_IDENT_VIDEOS} CARDS=${ONAIR_IDENT_CARDS:-ONAIR_IDENT_CARDS}
   # shellcheck disable=SC2054  # the comma is inside rsync's --info value

@@ -223,6 +223,46 @@ $0.99 (3 h: $2.97; 4 h: $3.96) plus EBS and IPv4. With the default 3 h the full 
 smoke: launch with `--max-hours 4`, or start it with `--force` and, after the power-off, resume with
 `run.sh start 90`, `fetch.sh` and another `run.sh plan` (its estimate counts only the races not done yet).
 
+### Two lanes (`LANES=2`)
+
+Two g6.xlarge in parallel, each with half of the races. Every script takes `LANES=N` (default 1 = the layout above)
+and `LANE=K`; `cloud/lanes.sh STEP` runs a step for every lane in turn (with `DRY_RUN=1` it prints both lanes' calls).
+- Per lane: its own state dir (`state/laneK`), key pair, security group, instance and max-hours guard; a `Lane=K` tag
+  on the instance, volume, ENI, SG and key (names carry `lK`); the "already running" guard, `owned()` and the
+  teardown check look at that lane only. The network (`network.sh`) is shared.
+- Split (`identifier_manifest.py split`): disjoint lanes balanced by duration + 60 s per race (longest first, each to
+  the lane with the least so far), the smoke race pinned to lane 1. For the 52 eval races: 26 / 26 races,
+  ~85 min each (5,072 / 5,113 s). Each lane gets only its races and their videos (~2.4 GB); a lane's sync refuses
+  when another lane was synced with a different split (`lanes.json`).
+- Lane 1 alone runs the smoke. `run.sh plan` on any lane refuses until lane 1's smoke gate passed (`gate.json` with
+  `"pass": true` in the smoke's results dir; `--skip-gate` overrides).
+- The full runs share one run group (`state/ident-group.env`: the first plan's id, `ONAIR_IDENT_DEST` or
+  `results/<group>`): lane K runs `<group>-lK` and is fetched into `<group dir>/<group>-lK`. The fetch that completes
+  the set merges the lanes' `out/` into `<group dir>/out` (`identifier_manifest.py merge`): exit 1 and no merged dir
+  when a race is missing (a failed race, a lane stopped at its deadline), duplicated or unknown, or two lanes hold
+  different files at the same path.
+- Teardown: `LANE=K teardown.sh` deletes that lane's instance, SG and key; `teardown.sh` without `LANE` then deletes
+  the network (refused while a lane state remains) and checks that nothing tagged with the Project remains.
+
+```
+export LANES=2   # plus the variables above
+gpu_baselines/cloud/lanes.sh network
+gpu_baselines/cloud/lanes.sh launch                       # both lanes, 3 h guard each (or LANE=1 launch.sh now, LANE=2 after the gate)
+gpu_baselines/cloud/lanes.sh sync
+gpu_baselines/cloud/lanes.sh setup
+gpu_baselines/cloud/lanes.sh smoke 1-20261101-01          # lane 1
+LANE=1 gpu_baselines/cloud/fetch.sh <SMOKE_ID>
+python3 -I gpu_baselines/cloud/identifier_gate.py results/<SMOKE_ID>/out --expect 1 --require-finish --json results/<SMOKE_ID>/gate.json
+gpu_baselines/cloud/lanes.sh plan                         # both lanes; needs that passing gate.json
+gpu_baselines/cloud/lanes.sh status
+gpu_baselines/cloud/lanes.sh fetch                        # lane dirs, then the merge into results/<group>/out
+python3 -I gpu_baselines/cloud/identifier_gate.py results/<group>/out --expect 52 --require-finish --json results/<group>/gate.json
+gpu_baselines/cloud/lanes.sh teardown                     # both lanes, then the network
+```
+Time and cost with two lanes (estimates as above): per lane ~1.4 h of full run (85 min) plus ~0.3 h before it, so
+~1.8 h of wall time and ~3.5 instance-hours (~$3.5 at $0.990/h, plus EBS and IPv4), inside the default 3 h guard of
+each lane. Launching lane 2 only after the smoke gate adds ~15 min of wall time and saves ~$0.25 if the smoke fails.
+
 ## Cost and time estimate (estimates; on-demand list prices of 2026-11-23, ap-northeast-2, not re-checked)
 
 Assumptions: media 4,849 s per condition (52 races, whole seconds), so one variant (2 conditions) = 2.69 h of wall-clock

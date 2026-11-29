@@ -4,6 +4,9 @@
 # Model identifier: copy ~/ident/ID/ (records and logs) into the recorded destination (full run: ONAIR_IDENT_DEST at
 # plan start, default results/RUN_ID; smoke: results/SMOKE_ID), and for the full run ~/out into <dest>/out/; symlinks
 # are not copied; no runs.md row. ID default: the full run if started, else the smoke.
+# Lanes (LANES=N LANE=K): lane K's full run goes to <group dir>/<group>-lK; once every lane's full run has ended and
+# is fetched, the lanes' out/ are merged into <group dir>/out (identifier_manifest.py merge): exit 1 and no merged
+# dir when a race is missing or duplicated.
 # Usage: gpu_baselines/cloud/fetch.sh [--dry-run] [RUN_ID]
 set -Eeuo pipefail
 . "$(dirname "$0")/common.sh"
@@ -16,6 +19,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 banner
+need_lane
 load_state
 ssh_setup
 if [ "$MODEL" = identifier ]; then
@@ -37,6 +41,28 @@ if [ "$MODEL" = identifier ]; then
   out=$dest/out
   note "fetched into $dest; gate: python3 -I gpu_baselines/cloud/identifier_gate.py $out --expect $n --require-finish --json $dest/gate.json"
   note "$(cost_so_far)"
+  if [ -n "$LANE" ] && [ "$id" = "${RUN_ID:-}" ]; then  # merge the lanes once all have ended and are fetched
+    if [ -f "$GROUP_STATE" ]; then load_file "$GROUP_STATE"; else
+      [ "$DRY_RUN" = 1 ] || die "no $GROUP_STATE (written by run.sh plan)"
+      IDENT_GROUP=GROUP-DRYRUN IDENT_GROUP_DEST=$RESULTS_DIR/GROUP-DRYRUN
+    fi
+    ljs=() outs=() ready=1
+    for k in $(seq 1 "$LANES"); do
+      f=$BASE_STATE_DIR/lane$k/instance.env
+      rd=$(if [ -f "$f" ]; then load_file "$f"; printf '%s' "${RUN_DEST:-}"; fi)
+      [ -n "$rd" ] || [ "$DRY_RUN" = 0 ] || rd=$IDENT_GROUP_DEST/$IDENT_GROUP-l$k
+      if [ -z "$rd" ] || { [ ! -e "$rd/PLAN_DONE" ] && [ ! -e "$rd/PLAN_FAILED" ] && [ "$DRY_RUN" = 0 ]; }; then
+        note "lane $k: full run not ended or not fetched yet (${rd:-no run}): the merge waits for LANE=$k fetch.sh"
+        ready=0
+      fi
+      ljs+=("$BASE_STATE_DIR/lane$k/ident/lanes.json") outs+=("$rd/out")
+    done
+    [ "$ready" = 1 ] || exit 0
+    run python3 -I "$LOCAL_ROOT/gpu_baselines/cloud/identifier_manifest.py" merge "$IDENT_GROUP_DEST/out" --lanes-json "${ljs[@]}" \
+      --lane-out "${outs[@]}" || die "lane merge FAILED: a race is missing or duplicated (listed above); the lane dirs are kept"
+    n_all=$(python3 -I -c 'import json, sys; print(len(json.load(open(sys.argv[1]))["all"]))' "$IDENT_DIR/lanes.json" 2> /dev/null || echo 52)
+    note "gate (all lanes): python3 -I gpu_baselines/cloud/identifier_gate.py $IDENT_GROUP_DEST/out --expect $n_all --require-finish --json $IDENT_GROUP_DEST/gate.json"
+  fi
   exit 0
 fi
 RUN_ID=${ARG:-${RUN_ID:-}}

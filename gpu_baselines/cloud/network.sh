@@ -5,8 +5,11 @@
 # first), own route table 0.0.0.0/0 -> that gateway. All tagged CreatedBy, Project (common.sh); every id
 # recorded in gpu_baselines/cloud/state/network.env (teardown.sh deletes those). Refuses to start next to existing
 # resources with the same Project tag.
+# One network for all identifier lanes (LANE is ignored here).
 # Usage: gpu_baselines/cloud/network.sh [--dry-run]
 set -Eeuo pipefail
+# shellcheck disable=SC2034  # read when common.sh is sourced
+LANE=""
 . "$(dirname "$0")/common.sh"
 while [ $# -gt 0 ]; do
   case $1 in

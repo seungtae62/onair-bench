@@ -9,7 +9,10 @@
 # Refuses while a started plan's results are not fetched (results/RUN_ID/PLAN_DONE or PLAN_FAILED missing here),
 # unless --discard-results. Then verifies that nothing tagged Project=$PROJECT remains (instances, volumes, SGs,
 # key pairs, ENIs, subnets, route tables, IGWs, VPCs) and archives the state files and the key (mv, no rm).
-# Usage: gpu_baselines/cloud/teardown.sh [--dry-run] [--discard-results]
+# Lanes (LANES=N): LANE=K deletes that lane's instance, SG and key only (each tagged Lane=K) and checks that nothing
+# tagged Lane=K remains; the shared network stays. Without LANE, the network step: refuses while a lane state
+# (state/laneK/instance.env) remains, deletes the network and checks that nothing tagged Project remains at all.
+# Usage: [LANES=N [LANE=K]] gpu_baselines/cloud/teardown.sh [--dry-run] [--discard-results]
 set -Eeuo pipefail
 . "$(dirname "$0")/common.sh"
 DISCARD=0
@@ -22,16 +25,24 @@ while [ $# -gt 0 ]; do
   shift
 done
 banner
+NET_ONLY=0
+[ "$LANES" = 1 ] || [ -n "$LANE" ] || NET_ONLY=1  # lanes: the network step
 have_inst=0 have_net=0
-if [ -f "$STATE" ]; then load_file "$STATE"; have_inst=1; fi
-if [ -f "$NET_STATE" ]; then load_file "$NET_STATE"; have_net=1; fi
+if [ "$NET_ONLY" = 0 ] && [ -f "$STATE" ]; then load_file "$STATE"; have_inst=1; fi
+if [ -z "$LANE" ] && [ -f "$NET_STATE" ]; then load_file "$NET_STATE"; have_net=1; fi  # a lane keeps the shared network
+if [ "$NET_ONLY" = 1 ]; then
+  lanes_left=$(cd "$BASE_STATE_DIR" 2> /dev/null && ls -d lane*/instance.env 2> /dev/null | tr '\n' ' ' || true)
+  if [ -n "$lanes_left" ]; then
+    [ "$DRY_RUN" = 1 ] || die "lane states remain in $BASE_STATE_DIR ($lanes_left): LANE=K teardown.sh for each lane first"
+    note "# a real run refuses here while lane states remain: $lanes_left"
+  fi
+fi
 if [ "$have_inst$have_net" = 00 ]; then
   [ "$DRY_RUN" = 1 ] || die "nothing recorded in $STATE_DIR"
   note "# no state files: placeholder ids"
-  load_state
-  net_placeholders
+  if [ "$NET_ONLY" = 0 ]; then load_state; have_inst=1; fi
+  if [ -z "$LANE" ]; then net_placeholders; have_net=1; fi
   RUN_ID="" SMOKE_ID=""
-  have_inst=1 have_net=1
 fi
 for pair in "${RUN_ID:-}|${RUN_DEST:-}" "${SMOKE_ID:-}|${SMOKE_DEST:-}"; do  # identifier: full run and smoke
   id=${pair%%|*} dest=${pair#*|}
@@ -88,7 +99,7 @@ check_none() {  # check_none WHAT CMD...: the query must print nothing
   out=$(awsq "" "$@")
   if [ -n "$out" ] && [ "$out" != None ]; then note "REMAINING $what: $out"; left=1; else note "none left: $what"; fi
 }
-tag=("Name=tag:Project,Values=$PROJECT")
+tag=("Name=tag:Project,Values=$PROJECT" "${LANE_FILTER[@]}")  # a lane checks its own resources only
 for i in $(seq 1 12); do  # root volume deletion lags termination
   [ "$DRY_RUN" = 1 ] && break
   [ -z "$("$AWS_BIN" --profile "$PROFILE" --region "$REGION" ec2 describe-volumes --filters "${tag[@]}" --query 'Volumes[].VolumeId' --output text)" ] && break
@@ -100,13 +111,19 @@ check_none volumes ec2 describe-volumes --filters "${tag[@]}" --query 'Volumes[]
 check_none security-groups ec2 describe-security-groups --filters "${tag[@]}" --query 'SecurityGroups[].GroupId' --output text
 check_none key-pairs ec2 describe-key-pairs --filters "${tag[@]}" --query 'KeyPairs[].KeyPairId' --output text
 check_none network-interfaces ec2 describe-network-interfaces --filters "${tag[@]}" --query 'NetworkInterfaces[].NetworkInterfaceId' --output text
-check_none subnets ec2 describe-subnets --filters "${tag[@]}" --query 'Subnets[].SubnetId' --output text
-check_none route-tables ec2 describe-route-tables --filters "${tag[@]}" --query 'RouteTables[].RouteTableId' --output text
-check_none internet-gateways ec2 describe-internet-gateways --filters "${tag[@]}" --query 'InternetGateways[].InternetGatewayId' --output text
-check_none vpcs ec2 describe-vpcs --filters "${tag[@]}" --query 'Vpcs[].VpcId' --output text
-[ "$left" = 0 ] || die "resources tagged Project=$PROJECT remain (listed above); state files kept in $STATE_DIR"
+if [ -z "$LANE" ]; then
+  check_none subnets ec2 describe-subnets --filters "${tag[@]}" --query 'Subnets[].SubnetId' --output text
+  check_none route-tables ec2 describe-route-tables --filters "${tag[@]}" --query 'RouteTables[].RouteTableId' --output text
+  check_none internet-gateways ec2 describe-internet-gateways --filters "${tag[@]}" --query 'InternetGateways[].InternetGatewayId' --output text
+  check_none vpcs ec2 describe-vpcs --filters "${tag[@]}" --query 'Vpcs[].VpcId' --output text
+fi
+[ "$left" = 0 ] || die "resources tagged Project=$PROJECT${LANE:+ Lane=$LANE} remain (listed above); state files kept in $STATE_DIR"
 
-if [ -f "$STATE" ] || [ "$DRY_RUN" = 1 ]; then run mv "$STATE" "$STATE_DIR/instance-${STAMP:-x}.torn-down.env"; fi
-if [ -f "$NET_STATE" ] || [ "$DRY_RUN" = 1 ]; then run mv "$NET_STATE" "$STATE_DIR/network-${NET_STAMP:-x}.torn-down.env"; fi
-if [ -e "$KEY_PATH" ] || [ "$DRY_RUN" = 1 ]; then run mv "$KEY_PATH" "$KEY_PATH.deleted-${STAMP:-x}"; fi
-note "teardown OK: nothing tagged Project=$PROJECT remains"
+if [ "$NET_ONLY" = 0 ] && { [ -f "$STATE" ] || [ "$DRY_RUN" = 1 ]; }; then run mv "$STATE" "$STATE_DIR/instance-${STAMP:-x}.torn-down.env"; fi
+if [ -z "$LANE" ] && { [ -f "$NET_STATE" ] || [ "$DRY_RUN" = 1 ]; }; then run mv "$NET_STATE" "$BASE_STATE_DIR/network-${NET_STAMP:-x}.torn-down.env"; fi
+if [ "$NET_ONLY" = 0 ] && { [ -e "$KEY_PATH" ] || [ "$DRY_RUN" = 1 ]; }; then run mv "$KEY_PATH" "$KEY_PATH.deleted-${STAMP:-x}"; fi
+if [ -n "$LANE" ]; then
+  note "teardown OK: nothing tagged Project=$PROJECT Lane=$LANE remains; the shared network stays (after all lanes: LANES=$LANES teardown.sh without LANE)"
+else
+  note "teardown OK: nothing tagged Project=$PROJECT remains"
+fi
