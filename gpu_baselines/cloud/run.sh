@@ -86,6 +86,8 @@ ok = (g.get("pass") is True and t.get("require_finish") is True and t.get("expec
       and t.get("p50_max", 9) <= 0.5 and t.get("max_max", 9) <= 2.0 and m.get("identical") is True)
 sys.exit(0 if ok else 1)' "$sd/gate.json" "$sd/mask_check/mask_check.json"
 }
+# DNS-off check: flush the instance's resolver cache and allow ~1 min for the VPC change to apply
+dns_gone='for i in $(seq 1 12); do sudo -n resolvectl flush-caches 2> /dev/null || true; getent hosts pypi.org > /dev/null || exit 0; sleep 5; done; exit 1'
 vpc_dns() {  # vpc_dns on|off: DNS support (and hostnames) of the project VPC; off once every lane is set up
   local v=true
   [ "$1" = on ] || v=false
@@ -104,7 +106,7 @@ lanes_set_up() {  # every lane (this one included) has egress and IMDS off; dry 
   for k in $(seq 1 "$LANES"); do
     [ "$k" != "$LANE" ] || continue
     f=$BASE_STATE_DIR/lane$k/instance.env
-    [ -f "$f" ] && [ "$(load_file "$f"; printf '%s %s' "${EGRESS:-on}" "${IMDS:-on}")" = "off off" ] || return 1
+    [ -f "$f" ] && [ "$(unset EGRESS IMDS; load_file "$f"; printf '%s %s' "${EGRESS:-on}" "${IMDS:-on}")" = "off off" ] || return 1
   done
 }
 egress() {  # egress authorize|revoke: the SG's allow-all IPv4 egress rule (a missing or duplicate rule counts as done)
@@ -166,7 +168,7 @@ case ${ARGS[0]} in
       record IMDS off
       if [ "${NET_DNS:-on}" = on ] && lanes_set_up; then
         vpc_dns off
-        remote_shown "if getent hosts pypi.org > /dev/null; then echo 'DNS still resolves' >&2; exit 1; else echo 'no DNS in the VPC (sudo resolves the host name from /etc/hosts)'; fi; sudo -n true"
+        remote_shown "if ( $dns_gone ); then echo 'no DNS in the VPC (sudo resolves the host name from /etc/hosts)'; else echo 'DNS still resolves' >&2; exit 1; fi; sudo -n true"
       else
         note "VPC DNS stays on until every lane is set up (the last lane's setup turns it off)"
       fi
@@ -186,7 +188,7 @@ case ${ARGS[0]} in
     if [ "${NET_DNS:-on}" = off ]; then note "VPC DNS already off"; exit 0; fi
     check_account
     vpc_dns off
-    remote_shown "if getent hosts pypi.org > /dev/null; then echo 'DNS still resolves' >&2; exit 1; else echo 'no DNS in the VPC'; fi"
+    remote_shown "if ( $dns_gone ); then echo 'no DNS in the VPC'; else echo 'DNS still resolves' >&2; exit 1; fi"
     ;;
   smoke)
     [ "$MODEL" = identifier ] || die "smoke is for the identifier model (the baselines' smoke test runs in setup)"
