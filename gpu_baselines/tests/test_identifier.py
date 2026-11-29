@@ -22,7 +22,8 @@ sys.path.insert(0, str(CLOUD))
 import identifier_gate as gate_mod  # noqa: E402
 import identifier_manifest as man  # noqa: E402
 
-TEAM = Path("/home/seungtae/work/82-prj-yonsei/data/external/team_identifier_v12_20261129/ON-AIR_v11-v12_연구결과")
+# the team release (not in the repository; tests that read its sample results skip without it)
+TEAM = Path(os.environ.get("ONAIR_TEAM_RELEASE", "/nonexistent/team-release"))
 SAMPLES = [TEAM / "results/live4", TEAM / "results/v12/test"]
 GATE = [sys.executable, "-I", str(CLOUD / "identifier_gate.py")]
 FAKES = ("aws", "ssh", "rsync", "curl", "scp", "sudo")
