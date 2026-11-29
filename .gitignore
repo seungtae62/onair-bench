@@ -8,7 +8,9 @@ __pycache__/
 # secrets and credentials
 .env
 *.pem
-gpu_baselines/cloud/state/
+*.pem.deleted-*
+# cloud state dirs (state/, or ONAIR_STATE_DIR such as state-b2/) hold the caller's IP and keys
+gpu_baselines/cloud/state*/
 
 # media: race videos are fetched (scripts/restore_videos.sh), never committed
 *.mp4

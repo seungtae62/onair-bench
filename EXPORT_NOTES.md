@@ -20,7 +20,7 @@ file lists what was left out, what was changed in copied files, and where intern
 | human claim files `data/processed/claims/` (`human_asr_v3.3`, `v2`, `v1a`; all other versions were already left out) | they hold caption excerpts (user decision). Scoring commands have no `--human-claims`, so there is no human row; the legacy scorer needs them. They rebuild byte for byte from the shipped captions (`docs/data.md` section 5) |
 | `data/external/nltk_data` (WordNet, 36 MB) | downloaded by `scripts/fetch_nltk_data.sh` (pinned sha256 in `docs/reproducibility.md`) |
 | `commentary/analysis/filler_analyze.py` and its test | analysis script, not imported (`realtime_analyze.py` is kept: the harness tests import it) |
-| `.venv`, caches, `gpu_baselines/clips/`, `gpu_baselines/cloud/state/` | generated or local state |
+| `.venv`, caches, `gpu_baselines/clips/`, `gpu_baselines/cloud/state*/` (also `ONAIR_STATE_DIR` copies such as `state-b2/`), archived keys `*.pem.deleted-*` | generated or local state; state dirs hold the caller's public IP and instance keys |
 
 ## Kept although not run directly
 

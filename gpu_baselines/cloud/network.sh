@@ -22,7 +22,7 @@ old=$(awsq "" ec2 describe-vpcs --filters "Name=tag:Project,Values=$PROJECT" --q
 [ -z "$old" ] || die "VPCs tagged Project=$PROJECT already exist: $old"
 for t in g6.xlarge g6e.xlarge; do
   azs=$(awsq "$NET_AZ" ec2 describe-instance-type-offerings --location-type availability-zone \
-    --filters "Name=instance-type,Values=$t" --query 'InstanceTypeOfferings[].Location' --output text)
+    --filters "Name=instance-type,Values=$t" --query 'InstanceTypeOfferings[].Location' --output text | tr '\t' ' ')
   [[ " $azs " == *" $NET_AZ "* ]] || die "$t is not offered in $NET_AZ (offered in: $azs); set ONAIR_AZ"
 done
 
