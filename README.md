@@ -117,6 +117,21 @@ docstring; `--dry-run` prints every command). Before reading a stream, check tha
 B3 and B4 differ only in the gate (B4 verifies each line against the newest reading, retries, and falls back to an
 inventory line). Method details and logged deviations: `docs/baselines.md`.
 
+### Through the Vercel AI Gateway
+
+The gateway takes the harness's OpenRouter request body unchanged. `scripts/vercel_gateway_shim.py` serves it on
+localhost: it answers the harness preflight, books the gateway's billed cost as `usage.cost`, and reads
+`AI_GATEWAY_API_KEY` (environment or `~/.env`). `run.py`, `realtime_matrix.py` and `order_stream.py run` accept the
+redirect only with `--allow-custom-base`.
+
+```
+uv run python -I -B scripts/vercel_gateway_shim.py --port 18787 [--cafile CA.pem]   # repository root, keep running
+export OPENROUTER_API_BASE=http://127.0.0.1:18787/v1 OPENROUTER_API_KEY=vercel-shim
+uv run python -I realtime_matrix.py MATRIX_DIR --races ... --variants FILE.json --budget-total B --allow-custom-base
+uv run python -I order_stream.py run STREAM_DIR --race R ... --paid --budget-usd B --price-in P --price-out P \
+  --allow-custom-base
+```
+
 ### Shared order stream (B3, B4)
 
 `commentary/order_stream.py` reads the running order from the newest three masked stills (plus the race card) with

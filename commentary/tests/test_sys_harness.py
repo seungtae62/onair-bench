@@ -421,7 +421,8 @@ def test_matrix_and_analysis_labels_for_sys_variants(tmp_path):
     (item,) = rm.plan([RACE], rm.load_variants(p))
     assert item["variant"] == "gpt-6.1-terra.sys-video2text-masked.fps2.opt-variant-realtime.dynamic-1.0"
     assert item["condition"] == "masked"
-    args = rm.argparse.Namespace(backend="openrouter", mock=True, mock_latency_s=1.0, mock_jitter_s=0.0)
+    args = rm.argparse.Namespace(backend="openrouter", mock=True, mock_latency_s=1.0, mock_jitter_s=0.0,
+                                 allow_custom_base=False)
     cmd = rm.command({**item, "provider_only": "openai", "price_in": 2.5, "price_out": 10}, tmp_path / "r", 0.5, args)
     a = run.check_run_argv(cmd[3:])
     assert a.sys_opt == ["variant=realtime"] and a.realtime == "dynamic" and a.schema_name == "race_call"

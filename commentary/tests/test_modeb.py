@@ -788,7 +788,8 @@ def test_schema_name_flag_changes_only_the_schema_name(tmp_path, monkeypatch):
         == "default.vlm-ticker.overlap-2.5"
     item = {"race": RACE, "job": "vlm:ticker", "policy": "overlap", "chunk_s": 2.5, "schema_name": "running_order"}
     import argparse
-    c = rm.command(item, tmp_path / "m" / "x", 1.0, argparse.Namespace(backend="openrouter", mock=False))
+    args = argparse.Namespace(backend="openrouter", mock=False, allow_custom_base=False)
+    c = rm.command(item, tmp_path / "m" / "x", 1.0, args)
     assert c[c.index("--schema-name") + 1] == "running_order"
 
 
