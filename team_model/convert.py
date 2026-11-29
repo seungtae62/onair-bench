@@ -19,8 +19,8 @@ source must be scored with metrics_v1.py --gated team:<name>; without --gated or
 declares the mechanism, it never infers it). Equal emission times within a race are moved apart by 1 ms, in input
 order, as commentary/run.py does (the scorer joins claims to lines by time); the count is in the manifest.
 Optional `state` (state-order accuracy, metrics_v1 group 3a): the running order when the line is emitted, saddle numbers
-front to back, null for a place the model cannot name ([] = no order); kept on spoken lines only, so a silent row may
-not carry one. metrics_v1 reads a race's states from its lines once any line has one.
+front to back, null for a place the model cannot name; a line without one keeps the last state. Kept on spoken lines
+only, so a silent row may not carry one. metrics_v1 reads a race's states from its lines once any line has one.
 """
 
 from __future__ import annotations
