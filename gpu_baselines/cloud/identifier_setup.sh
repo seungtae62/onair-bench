@@ -43,8 +43,18 @@ fi
 # 2 no AWS credentials
 cred_vars='^AWS_(ACCESS_KEY_ID|SECRET_ACCESS_KEY|SESSION_TOKEN|SECURITY_TOKEN|PROFILE|SHARED_CREDENTIALS_FILE|CONFIG_FILE|WEB_IDENTITY_TOKEN_FILE|CONTAINER_[A-Z_]*)='
 if env | grep -qE "$cred_vars"; then die "AWS credential variables in the environment: $(env | grep -oE "$cred_vars" | tr '\n' ' ')"; fi
-[ ! -e "$HOME/.aws" ] || die "$HOME/.aws exists"
-if sudo -n test -e /root/.aws; then die "/root/.aws exists"; fi
+# A credential or config file in ~/.aws or /root/.aws fails the setup. The DLAMI ships /root/.aws/cli/cache/session.db
+# (the CLI's telemetry session cache, no credentials), so only that one file is tolerated, and it is removed.
+aws_dir_ok() {  # $1 = dir, $2 = "sudo -n" or ""
+  local d="$1" s="$2" bad
+  $s test -e "$d" || return 0
+  bad=$($s find "$d" -mindepth 1 ! -type d ! -path "$d/cli/cache/session.db" -print 2> /dev/null | head -5)
+  [ -z "$bad" ] || die "$d holds files other than cli/cache/session.db: $bad"
+  $s rm -rf "$d"
+  echo "removed $d (CLI cache only, no credentials)"
+}
+aws_dir_ok "$HOME/.aws" ""
+aws_dir_ok /root/.aws "sudo -n"
 tok=$(curl -fsS --max-time 3 -X PUT http://169.254.169.254/latest/api/token -H "X-aws-ec2-metadata-token-ttl-seconds: 60" 2> /dev/null || true)
 if [ -n "$tok" ]; then
   code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 3 -H "X-aws-ec2-metadata-token: $tok" \
