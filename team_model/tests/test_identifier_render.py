@@ -434,9 +434,24 @@ class TestAdapter(unittest.TestCase):
                      card={**CARD, "runners": [{**r, "name": r["name"].upper()} for r in CARD["runners"]]})
         self.refused("is not --condition ticker", "--condition", "ticker")
 
+    def test_clock_offset_on_the_release_video_is_a_warning(self):
+        # The model's own start detection can be off on the release video (seen on 3 of 52 eval races): the rows
+        # are still on the release video's clock, so the race is scored and the offset is reported.
+        with tempfile.TemporaryDirectory() as d:
+            rc, log, out = self.adapt(d, clock={"start": T0 - 12.0, "finish": 94.9})
+            self.assertEqual(rc, 0, log)
+            self.assertIn("WARNING", log)
+            self.assertIn("the model's start detection, on the release video", log)
+            man = json.loads(out.with_suffix(".manifest.json").read_text(encoding="utf-8"))
+            race = man["races"][0]
+            self.assertEqual((race["video_check"], race["clock_start_minus_release_s"]), ("match", -12.0))
+            self.assertTrue(man["benchmark_run"])
+            self.assertEqual(len(man["warnings"]), 1)
+
     def test_other_refusals(self):
         self.refused("another race's video", video="videos/R01_8gj1svKdNMI.mp4")
-        self.refused("not the release video's clock", clock={"start": T0 + 3.0, "finish": 94.9})
+        self.refused("not the release video's clock", video="videos/R04_unknown.mp4",
+                     clock={"start": T0 + 3.0, "finish": 94.9})
         bad = copy.deepcopy(V12)
         bad[3]["line"] = "앞에서부터 4번과 2번 나란히, 7번."
         self.refused("is not rebuilt from its fields", events=bad)

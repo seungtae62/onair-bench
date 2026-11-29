@@ -17,7 +17,8 @@ Refused before anything is written (exit 1, every problem listed):
   every decoded frame masked; the sibling DONE (run_races.py) missing or not exit 0;
 - a Korean line not rebuilt from its fields (render_en.read_korean), a card that is not the one the run was given;
 - the video file not the race's video (data/processed/video_index.csv), or the live clock start more than CLOCK_TOL_S
-  from the release's start_offset_s (video_time must be on the release video's clock);
+  from the release's start_offset_s when the video path does not carry the race's YouTube id (video_time must be on
+  the release video's clock; with the id present the offset is the model's own start detection and only a warning);
 - malformed input.
 --not-benchmark NOTE (validation on other runs only) turns the run checks and the card-runner check into warnings and
 stamps the manifest (benchmark_run false). Races with no events or no finish event are converted (no rows = a silent
@@ -128,8 +129,14 @@ def race_checks(rk, live, card, vids, offsets):
     if off is not None and isinstance(start, (int, float)):
         info["clock_start_minus_release_s"] = round(start - off, 3)
         if abs(start - off) > CLOCK_TOL_S:
-            bad.append(f"live clock start {start} is {start - off:+.2f} s from the release start_offset_s {off}: "
-                       "not the release video's clock")
+            msg = f"live clock start {start} is {start - off:+.2f} s from the release start_offset_s {off}"
+            if info.get("video_check") == "match":
+                # The video is the release video (its YouTube id; run_races.py also checked its sha256 against the
+                # release manifest), so video_time is on the release clock and the offset is the model's own clock
+                # (start) detection: scored as is, reported as a warning.
+                info["clock_start_warning"] = f"{msg}: the model's start detection, on the release video"
+            else:
+                bad.append(f"{msg}: not the release video's clock")
     else:
         info["clock_start_minus_release_s"] = None
     return bad, info
@@ -177,6 +184,8 @@ def one_race(rk, live_p, card_p, a, ctx, render_tag):
     if bad:
         return [], None, bad, warn
     field = ctx["fields"].get(rk) or R.card_field(card)
+    if info.get("clock_start_warning"):
+        warn.append(info["clock_start_warning"])
     rendered = R.render_live(live, card, field=field, same_runners=not loose)
     steps = rendered["steps"]
     if not steps:
