@@ -360,7 +360,7 @@ def test_run_identifier_setup_smoke_plan_status(sandbox):
                                      "modify-vpc-attribute --vpc-id vpc-0aaa --enable-dns-support '{\"Value\":false}'",
                                      "# network.env: NET_DNS=off", "getent hosts pypi.org")]
     assert order == sorted(order) and not calls(out, "authorize-security-group-egress")
-    assert "IMDS reachable" in out and "curl -s -m 3 -X PUT http://169.254.169.254/latest/api/token" in out
+    assert "IMDS reachable" in out and "curl -fs -m 3 -X PUT http://169.254.169.254/latest/api/token" in out
     sd.joinpath("instance.env").write_text(INST + "EGRESS=off\n")  # recorded: a rerun opens egress for the setup first
     r, out = run("run.sh", env, "--dry-run", "setup")
     assert r.returncode == 0 and first(out, "authorize-security-group-egress --group-id sg-0def") < \
