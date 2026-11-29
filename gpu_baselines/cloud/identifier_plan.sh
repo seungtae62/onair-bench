@@ -1,17 +1,20 @@
 #!/usr/bin/env bash
 # On the instance (started detached by gpu_baselines/cloud/run.sh smoke | plan, model identifier): the team identifier
 # (team_model/identifier/run_races.py) in real time, one race per call and one call at a time (the model waits while
-# any other GPU process exists), masked condition. Writes ~/ident/RUN_ID/: pid, command.txt, env.txt, config.json,
-# code.sha256 + runtime.SHA256SUMS (both re-checked here), races/ (one races file per call), races.tsv (race, rc,
-# start, end, seconds), logs/ (plan.log, one log per call, nvidia_smi.csv), PLAN_DONE or PLAN_FAILED.
-#   smoke RUN_ID RACE   run_races.py --mask-check RACE (out ~/ident/RUN_ID/mask_check), then RACE in real time
-#                       (out ~/ident/RUN_ID/out); no post-run power-off (the full run follows)
-#   full RUN_ID         every race of ~/races.txt in real time, out ~/out; a race an earlier full run finished
-#                       (~/ident/done-<condition>/<race>) is skipped; power-off POST_PLAN_SHUTDOWN_MIN after the end
+# any other GPU process exists), masked condition. Each call gets a one-row races.tsv (run_races.py's --races-file
+# format, rows from ~/races.tsv or ~/smoke.tsv); run_races.py writes OUT/<race>/ with live.json and DONE, and its
+# own OUT/status.tsv, env.txt, run_manifest.json. Writes ~/ident/RUN_ID/: pid, command.txt, env.txt, config.json,
+# code.sha256 + runtime.SHA256SUMS (both re-checked here), races/ (the one-row files), calls.tsv (call, rc, start,
+# end, seconds), logs/ (plan.log, one log per call, nvidia_smi.csv), PLAN_DONE or PLAN_FAILED.
+#   smoke RUN_ID RACE   run_races.py --mask-check RACE (masked vs ticker, both --no-wait; out ~/ident/RUN_ID/mask_check,
+#                       exit 0 only when identical), then RACE in real time (out ~/ident/RUN_ID/out); a mask check
+#                       that differs fails the smoke after the race has run; no post-run power-off
+#   full RUN_ID         every race of ~/races.tsv in real time, out ~/out; a race with ~/out/<race>/DONE (an earlier
+#                       run) is skipped; power-off POST_PLAN_SHUTDOWN_MIN after the end
 # Stops with PLAN_FAILED: a race that would end within PLAN_MARGIN_MIN of the scheduled power-off (exit 4; nothing
-# is killed mid-race), 3 failed races in a row, a failed smoke step, the GPU busy before a race, a sha256 mismatch.
-# A single failed full-run race (exit != 0, or over its limit of 2 x (duration + 60 s) + 300 s) goes to failed.txt
-# and the run goes on.
+# is killed mid-race), run_races.py refusing its inputs (exit 2), 3 failed races in a row, a failed smoke step, the
+# GPU busy before a race, a sha256 mismatch. A single failed full-run race (exit 1, or over its limit of
+# 2 x (duration + 60 s) + 300 s) goes to failed.txt and the run goes on.
 # Usage: identifier_plan.sh smoke RUN_ID RACE | full RUN_ID
 #   env: POST_PLAN_SHUTDOWN_MIN (default 30, "off"), IDENT_CONDITION (default masked)
 #   tests only: IDENT_HOME, IDENT_PY, IDENT_RUNNER, IDENT_CODE_SUMS, SHUTDOWN_FILE
@@ -33,6 +36,7 @@ POST_PLAN_SHUTDOWN_MIN=${POST_PLAN_SHUTDOWN_MIN:-30}
 SHUTDOWN_FILE=${SHUTDOWN_FILE:-/run/systemd/shutdown/scheduled}
 RUNNER=${IDENT_RUNNER:-$ROOT/team_model/identifier/run_races.py}
 CODE_SUMS=${IDENT_CODE_SUMS:-$ROOT/.ident-code.sha256}
+if [ -f "$ROOT/.ident-git-commit" ]; then ONAIR_GIT_COMMIT=$(cat "$ROOT/.ident-git-commit"); export ONAIR_GIT_COMMIT; fi  # run_races.py
 PLAN_MARGIN_MIN=10
 MAX_FAILS_IN_A_ROW=3
 case $COND in masked | ticker) ;; *) echo "bad IDENT_CONDITION '$COND' (masked | ticker)" >&2; exit 2 ;; esac
@@ -88,18 +92,23 @@ cp "$CODE_SUMS" "$RUN/code.sha256"
 cp "$H/rt/SHA256SUMS" "$RUN/runtime.SHA256SUMS"
 [ -f "$RUNNER" ] || fail 1 "no runner $RUNNER"
 for d in rt videos cards; do [ -d "$H/$d" ] || fail 1 "no $H/$d"; done
-if [ "$MODE" = smoke ]; then RACES=("$SMOKE_RACE"); OUT=$RUN/out; else
-  mapfile -t RACES < <(grep -v '^#' "$H/races.txt" | sed '/^[[:space:]]*$/d')
-  OUT=$H/out
+TSV_HEADER=$'race_key\tmp4\tmp4_sha256'
+if [ "$MODE" = smoke ]; then RACES=("$SMOKE_RACE") OUT=$RUN/out ROWS=$H/smoke.tsv; else
+  ROWS=$H/races.tsv OUT=$H/out
+  mapfile -t RACES < <(tail -n +2 "$ROWS" 2> /dev/null | cut -f1 | sed '/^[[:space:]]*$/d')
 fi
-[ ${#RACES[@]} -ge 1 ] || fail 1 "no races"
+[ "$(head -n 1 "$ROWS" 2> /dev/null)" = "$TSV_HEADER" ] || fail 1 "$ROWS is not a races.tsv (run gpu_baselines/cloud/sync.sh)"
+[ ${#RACES[@]} -ge 1 ] || fail 1 "no races in $ROWS"
 for r in "${RACES[@]}"; do [[ $r =~ ^[0-9]-[0-9]{8}-[0-9]{2}$ ]] || fail 1 "bad race key '$r'"; done
-DONE_DIR=$H/ident/done-$COND
-mkdir -p "$DONE_DIR" "$OUT"
+mkdir -p "$OUT"
+one_row() {  # one_row RACE NAME: races/NAME.tsv = the header + RACE's row of $ROWS
+  { printf '%s\n' "$TSV_HEADER"; awk -F '\t' -v k="$1" 'NR > 1 && $1 == k' "$ROWS"; } > "$RUN/races/$2.tsv"
+  [ "$(wc -l < "$RUN/races/$2.tsv")" = 2 ] || fail 1 "$1 is not in $ROWS"
+}
 { cat "$H/ident/env.txt" 2> /dev/null || echo "no $H/ident/env.txt (identifier_setup.sh)"
   echo "--- run $RUN_ID: $(date -Is); max-hours guard: $(tr '\n' ' ' < "$SHUTDOWN_FILE")"; } > "$RUN/env.txt"
 cat > "$RUN/config.json" << EOF
-{"run_id": "$RUN_ID", "mode": "$MODE", "condition": "$COND", "runner": "$RUNNER", "runtime": "$H/rt",
+{"run_id": "$RUN_ID", "mode": "$MODE", "condition": "$COND", "runner": "$RUNNER", "races_file": "$ROWS", "runtime": "$H/rt",
  "videos": "$H/videos", "cards": "$H/cards", "out": "$OUT", "races": $(printf '%s\n' "${RACES[@]}" | sed 's/.*/"&"/' | paste -sd, | sed 's/^/[/; s/$/]/'),
  "one_race_per_call": true, "deadline": "$(date -d "@$DEADLINE" -Is)", "plan_margin_min": $PLAN_MARGIN_MIN,
  "max_fails_in_a_row": $MAX_FAILS_IN_A_ROW, "time_limit_per_race": "2 x (duration + 60 s) + 300 s"}
@@ -119,10 +128,10 @@ gpu_free() {  # no compute process on the GPU (the team model would wait for it)
   done
   return 1
 }
-call() {  # call NAME LIMIT_S OUT [EXTRA...]: one run_races.py call on races/NAME.txt; sets RC
+call() {  # call NAME LIMIT_S OUT [EXTRA...]: one run_races.py call on races/NAME.tsv; sets RC
   local name=$1 limit=$2 out=$3 t0 t1
   shift 3
-  local cmd=("$PY" "$RUNNER" --runtime "$H/rt" --videos "$H/videos" --cards "$H/cards" --races-file "$RUN/races/$name.txt"
+  local cmd=("$PY" -I -B "$RUNNER" --runtime "$H/rt" --videos "$H/videos" --cards "$H/cards" --races-file "$RUN/races/$name.tsv"
              --out "$out" --condition "$COND" "$@")
   printf 'cd %s && timeout --kill-after=30 %s %s> %s 2>&1\n' "$ROOT" "$limit" "$(printf '%q ' "${cmd[@]}")" "$RUN/logs/$name.log" >> "$RUN/command.txt"
   gpu_free || fail 1 "GPU busy before $name: $(nvidia-smi --query-compute-apps=pid,process_name --format=csv,noheader 2>&1 | tr '\n' ' ')"
@@ -131,7 +140,8 @@ call() {  # call NAME LIMIT_S OUT [EXTRA...]: one run_races.py call on races/NAM
   RC=0
   (cd "$ROOT" && timeout --kill-after=30 "$limit" "${cmd[@]}") > "$RUN/logs/$name.log" 2>&1 < /dev/null || RC=$?
   t1=$(date +%s)
-  printf '%s\t%s\t%s\t%s\t%s\n' "$name" "$RC" "$(date -d "@$t0" -Is)" "$(date -d "@$t1" -Is)" "$((t1 - t0))" >> "$RUN/races.tsv"
+  printf '%s\t%s\t%s\t%s\t%s\n' "$name" "$RC" "$(date -d "@$t0" -Is)" "$(date -d "@$t1" -Is)" "$((t1 - t0))" >> "$RUN/calls.tsv"
+  [ "$RC" != 2 ] || fail 1 "run_races.py refused its inputs (exit 2, nothing run): logs/$name.log: $(tail -n 4 "$RUN/logs/$name.log" | tr '\n' ' ')"
   echo "=== $name rc $RC after $((t1 - t0)) s"
   tail -n 3 "$RUN/logs/$name.log"
 }
@@ -143,26 +153,26 @@ fits() {  # fits NEED_S: the call ends before the deadline
 
 if [ "$MODE" = smoke ]; then
   r=$SMOKE_RACE need=$(need_s "$SMOKE_RACE")
-  printf '%s\n' "$r" > "$RUN/races/mask_check.txt"
-  fits 600 "mask check"
-  call mask_check 600 "$RUN/mask_check" --mask-check "$r"
-  [ "$RC" = 0 ] || fail 1 "mask check exited $RC (logs/mask_check.log)"
-  printf '%s\n' "$r" > "$RUN/races/$r.txt"
+  one_row "$r" mask_check
+  fits 900 "mask check"
+  call mask_check 900 "$RUN/mask_check" --mask-check "$r"
+  mask_rc=$RC
+  one_row "$r" "$r"
   fits "$need" "$r"
   call "$r" $(( 2 * need + 300 )) "$OUT"
   [ "$RC" = 0 ] || fail 1 "smoke race $r exited $RC (logs/$r.log)"
   echo "$r" >> "$RUN/done.txt"
+  [ "$mask_rc" = 0 ] || fail 1 "mask check $r: exit $mask_rc, masked and ticker runs differ (mask_check/mask_check.json); the real-time race ran (out/)"
 else
   fails_in_a_row=0
   for r in "${RACES[@]}"; do
-    if [ -e "$DONE_DIR/$r" ]; then echo "=== $r skipped: done by an earlier run ($(cat "$DONE_DIR/$r"))"; echo "$r" >> "$RUN/skipped.txt"; continue; fi
+    if [ -e "$OUT/$r/DONE" ]; then echo "=== $r skipped: $OUT/$r/DONE (an earlier run)"; echo "$r" >> "$RUN/skipped.txt"; continue; fi
     need=$(need_s "$r")
     fits "$need" "$r"
-    printf '%s\n' "$r" > "$RUN/races/$r.txt"
+    one_row "$r" "$r"
     call "$r" $(( 2 * need + 300 )) "$OUT"
     if [ "$RC" = 0 ]; then
       echo "$r" >> "$RUN/done.txt"
-      echo "$RUN_ID" > "$DONE_DIR/$r"
       fails_in_a_row=0
     else
       echo "$r rc $RC" >> "$RUN/failed.txt"

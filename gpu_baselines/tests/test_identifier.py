@@ -178,8 +178,8 @@ def fake_inputs(tmp_path, monkeypatch):
         ev[r] = {"race_key": r, "mp4": f"data/raw/video/mp4/v{i}.mp4", "mp4_sha256": hashlib.sha256(b).hexdigest(),
                  "mp4_bytes": len(b), "duration_s": 100.0}
     monkeypatch.setattr(man, "release", lambda: ev)
-    races = tmp_path / "races.txt"
-    races.write_text("\n".join(RACES[:2]) + "\n")
+    races = tmp_path / "races.tsv"  # make_cards.py format
+    races.write_text("\n".join([man.TSV_HEADER] + [man.tsv_row(k, ev) for k in RACES[:2]]) + "\n")
     monkeypatch.setenv("ONAIR_IDENT_CODE", "commentary/video.py")
     return rt, cards, vids, races
 
@@ -203,7 +203,8 @@ def test_build_writes_lists_and_sums(tmp_path, monkeypatch):
     assert sorted(ln.split("  ")[1] for ln in (out / "runtime.sha256").read_text().splitlines()) == \
         ["SHA256SUMS", "code.py", "models/a.joblib"]
     assert (out / "videos.txt").read_text().split() == ["v0.mp4", "v1.mp4"]
-    assert (out / "races.txt").read_text().split() == RACES[:2]
+    assert (out / "races.tsv").read_text().splitlines() == [man.TSV_HEADER] + [man.tsv_row(k, man.release()) for k in RACES[:2]]
+    assert (out / "smoke.tsv").read_text().splitlines()[1].startswith(RACES[0] + "\tv0.mp4\t")
     assert json.loads((out / "lanes.json").read_text())["split"] == [RACES[:2]]
     r = subprocess.run(["sha256sum", "--quiet", "-c", str(out / "videos.sha256")], cwd=vids)
     assert r.returncode == 0
@@ -217,7 +218,7 @@ def test_build_writes_lists_and_sums(tmp_path, monkeypatch):
 def test_build_refuses(tmp_path, monkeypatch, breakage, msg):
     rt, cards, vids, races = fake_inputs(tmp_path, monkeypatch)
     if breakage == "symlink":
-        (rt / "link").symlink_to(tmp_path / "races.txt")
+        (rt / "link").symlink_to(tmp_path / "races.tsv")
     elif breakage == "sums":
         (rt / "models" / "a.joblib").write_bytes(b"changed")
     elif breakage == "video":
@@ -317,7 +318,8 @@ def test_sync_identifier_dry_run(sandbox):
     assert "--delete" in rs[1] and f"'{rt}/'" in rs[1] and rs[1].endswith("ubuntu@203.0.113.20:/home/ubuntu/rt/")
     assert "--delete" in rs[2] and rs[2].endswith(":/home/ubuntu/cards/")
     assert "--files-from=" + str(sd / "ident/videos.txt") in rs[3] and rs[3].endswith(":/home/ubuntu/videos/")
-    assert calls(out, "races.txt ubuntu@203.0.113.20:/home/ubuntu/races.txt")
+    assert calls(out, "races.tsv ubuntu@203.0.113.20:/home/ubuntu/races.tsv") and calls(out, "smoke.tsv ubuntu@203.0.113.20:/home/ubuntu/smoke.tsv")
+    assert calls(out, "git-commit ubuntu@203.0.113.20:/home/ubuntu/onair-bench/.ident-git-commit")
     chk = calls(out, "sha256sum --quiet -c .ident-code.sha256")
     assert len(chk) == 1 and "sha256sum --quiet -c SHA256SUMS" in chk[0] and "videos.sha256" in chk[0]
     assert not sentinel.exists() and not (sd / "ident").exists() and not any((tmp / "home").rglob("*"))
@@ -340,7 +342,7 @@ def test_run_identifier_setup_smoke_plan_status(sandbox):
     r, out = run("run.sh", dict(env, ONAIR_IDENT_DEST=str(tmp / "dest"), PLAN_ENV="POST_PLAN_SHUTDOWN_MIN=20"),
                  "--dry-run", "plan", "20261130-1000-team-v12-gpu-ops")
     assert r.returncode == 0, out
-    assert first(out, "ls /home/ubuntu/ident/done-masked") < first(out, "s/^USEC=//p") < \
+    assert first(out, "cd /home/ubuntu/out 2> /dev/null && ls -d -- */DONE") < first(out, "s/^USEC=//p") < \
         first(out, "# instance.env: RUN_ID=20261130-1000-team-v12-gpu-ops") < first(out, "identifier_plan.sh full")
     assert f"# instance.env: RUN_DEST={tmp / 'dest'}" in out
     st = calls(out, "identifier_plan.sh full 20261130-1000-team-v12-gpu-ops")
@@ -402,21 +404,35 @@ def test_teardown_identifier_refuses_unfetched_runs(sandbox):
 
 # --- identifier_plan.sh, run locally ----------------------------------------------------------------------------------
 
-FAKE_RUNNER = """import argparse, json, os, sys
+FAKE_RUNNER = """import argparse, csv, json, os, sys
 from pathlib import Path
-ap = argparse.ArgumentParser()
+ap = argparse.ArgumentParser()  # run_races.py's interface (team_model/identifier/run_races.py)
 for k in ("--runtime", "--videos", "--cards", "--races-file", "--out", "--condition", "--mask-check"):
     ap.add_argument(k)
 a = ap.parse_args()
 with open(os.environ["FAKE_LOG"], "a") as f:
     f.write(json.dumps(sys.argv[1:]) + "\\n")
+with open(a.races_file, newline="") as f:
+    r = csv.DictReader(f, delimiter="\\t")
+    rows = list(r)
+if r.fieldnames != ["race_key", "mp4", "mp4_sha256"] or len(rows) != 1:
+    sys.exit(2)
+if os.environ.get("FAKE_REFUSE"):
+    print("refused, nothing run", file=sys.stderr)
+    sys.exit(2)
+k, out = rows[0]["race_key"], Path(a.out)
+out.mkdir(parents=True, exist_ok=True)
+(out / "status.tsv").write_text("race_key\\texit_code\\n" + k + "\\n")
+if a.mask_check:
+    (out / "mask_check.json").write_text(json.dumps({"identical": not os.environ.get("FAKE_MASK_DIFF")}))
+    sys.exit(1 if os.environ.get("FAKE_MASK_DIFF") else 0)
 fail = os.environ.get("FAKE_FAIL", "").split(",")
-for r in Path(a.races_file).read_text().split():
-    if "all" in fail or r in fail:
-        sys.exit(5)
-    d = Path(a.out) / r
-    d.mkdir(parents=True, exist_ok=True)
-    (d / ("mask_check.png" if a.mask_check else "live.json")).write_text(json.dumps(LIVE))
+d = out / k
+d.mkdir(exist_ok=True)
+(d / "live.json").write_text(json.dumps(LIVE))
+if "all" in fail or k in fail:
+    sys.exit(1)
+(d / "DONE").write_text("{}")
 """
 
 
@@ -427,7 +443,9 @@ def plan_env(tmp_path, minutes_left=360, **extra):
         (h / d).mkdir(parents=True, exist_ok=True)
     (h / "rt" / "w.pt").write_bytes(b"weights")
     (h / "rt" / "SHA256SUMS").write_text(f"{hashlib.sha256(b'weights').hexdigest()}  w.pt\n")
-    (h / "races.txt").write_text("\n".join(RACES) + "\n")
+    ev = man.release()
+    (h / "races.tsv").write_text("\n".join([man.TSV_HEADER] + [man.tsv_row(k, ev) for k in RACES]) + "\n")
+    (h / "smoke.tsv").write_text(f"{man.TSV_HEADER}\n{man.tsv_row(RACES[0], ev)}\n")
     (h / "ident" / "env.txt").write_text("torch==2.12.1+cu132\n")
     fb = tmp_path / "fakebin"
     fb.mkdir(exist_ok=True)
@@ -466,11 +484,13 @@ def test_plan_smoke(tmp_path):
     c = runner_calls(tmp_path)
     assert len(c) == 2
     assert c[0][-2:] == ["--mask-check", RACES[0]] and c[0][c[0].index("--out") + 1] == str(run_dir / "mask_check")
+    assert (run_dir / "races" / "mask_check.tsv").read_text().splitlines()[1].startswith(RACES[0] + "\t")
     assert c[1][c[1].index("--out") + 1] == str(run_dir / "out") and "--mask-check" not in c[1]
     for x in c:
         assert x[x.index("--condition") + 1] == "masked" and x[x.index("--runtime") + 1] == str(tmp_path / "home/rt")
-    assert (run_dir / "out" / RACES[0] / "live.json").exists()
-    assert len((run_dir / "command.txt").read_text().splitlines()) == 2 and "timeout --kill-after=30" in (run_dir / "command.txt").read_text()
+    assert (run_dir / "out" / RACES[0] / "live.json").exists() and (run_dir / "out" / RACES[0] / "DONE").exists()
+    cmd = (run_dir / "command.txt").read_text()
+    assert len(cmd.splitlines()) == 2 and "timeout --kill-after=30" in cmd and "/usr/bin/python3 -I -B " in cmd
     assert json.loads((run_dir / "config.json").read_text())["races"] == [RACES[0]]
     assert (run_dir / "code.sha256").exists() and (run_dir / "runtime.SHA256SUMS").exists()
     assert "torch==2.12.1+cu132" in (run_dir / "env.txt").read_text()
@@ -486,12 +506,12 @@ def test_plan_full_resume_and_power_off(tmp_path):
     log = (run_dir / "logs/plan.log").read_text()
     assert r.returncode == 0, log[-2000:]
     assert (run_dir / "done.txt").read_text().split() == [RACES[0], RACES[2]]
-    assert (run_dir / "failed.txt").read_text().strip() == f"{RACES[1]} rc 5"
+    assert (run_dir / "failed.txt").read_text().strip() == f"{RACES[1]} rc 1"
     assert "races: 3, done 2, failed 1" in log
     assert [x[x.index("--out") + 1] for x in runner_calls(tmp_path)] == [str(tmp_path / "home/out")] * 3
     assert (tmp_path / "sudo.log").read_text() == "sudo -n shutdown -h +30 onair: identifier run ended, powering off\n"
-    tsv = [ln.split("\t") for ln in (run_dir / "races.tsv").read_text().splitlines()]
-    assert [(t[0], t[1]) for t in tsv] == [(RACES[0], "0"), (RACES[1], "5"), (RACES[2], "0")]
+    tsv = [ln.split("\t") for ln in (run_dir / "calls.tsv").read_text().splitlines()]
+    assert [(t[0], t[1]) for t in tsv] == [(RACES[0], "0"), (RACES[1], "1"), (RACES[2], "0")]
 
     env = plan_env(tmp_path, POST_PLAN_SHUTDOWN_MIN="off")  # second run: only the failed race is run again
     r = plan(env, "full", "20261130-1200-team-v12-gpu-ops")
@@ -502,6 +522,7 @@ def test_plan_full_resume_and_power_off(tmp_path):
     assert len(runner_calls(tmp_path)) == 4
     rc, out = run_gate(tmp_path / "home/out", "--expect", 3, "--require-finish")
     assert rc == 0, out
+    assert sorted(p.parent.name for p in (tmp_path / "home/out").glob("*/DONE")) == sorted(RACES)
     r = plan(env, "full", "20261130-1200-team-v12-gpu-ops")
     assert r.returncode == 2 and "already ran" in r.stderr
 
@@ -518,7 +539,8 @@ def test_plan_stops_before_the_deadline(tmp_path):
 
 def test_plan_stops_after_three_failures_in_a_row(tmp_path):
     env = plan_env(tmp_path, FAKE_FAIL="all")
-    (tmp_path / "home/races.txt").write_text("\n".join(RACES + ["1-20261101-04", "1-20261101-05"]) + "\n")
+    ev = man.release()
+    (tmp_path / "home/races.tsv").write_text("\n".join([man.TSV_HEADER] + [man.tsv_row(k, ev) for k in RACES + ["1-20261101-04", "1-20261101-05"]]) + "\n")
     r = plan(env, "full", "20261130-1000-team-v12-gpu-ops")
     run_dir = tmp_path / "home/ident/20261130-1000-team-v12-gpu-ops"
     assert r.returncode == 1 and (run_dir / "PLAN_FAILED").exists()
@@ -537,6 +559,25 @@ def test_plan_refuses_unverified_inputs(tmp_path, breakage, msg):
         Path(env["SHUTDOWN_FILE"]).write_text("")
     r = plan(env, "smoke", "20261130-0930-team-v12-gpu-smoke", RACES[0])
     assert r.returncode == 1 and msg in r.stdout + r.stderr and not runner_calls(tmp_path)
+
+
+def test_plan_smoke_mask_check_differs_and_refusal(tmp_path):
+    env = plan_env(tmp_path, FAKE_MASK_DIFF="1")
+    r = plan(env, "smoke", "20261130-0930-team-v12-gpu-smoke", RACES[0])
+    run_dir = tmp_path / "home/ident/20261130-0930-team-v12-gpu-smoke"
+    log = (run_dir / "logs/plan.log").read_text()
+    assert r.returncode == 1 and (run_dir / "PLAN_FAILED").exists() and "masked and ticker runs differ" in log
+    assert len(runner_calls(tmp_path)) == 2 and (run_dir / "out" / RACES[0] / "DONE").exists()  # the race still ran
+    env = plan_env(tmp_path / "b", FAKE_REFUSE="1")
+    r = plan(env, "full", "20261130-1000-team-v12-gpu-ops")
+    run_dir = tmp_path / "b/home/ident/20261130-1000-team-v12-gpu-ops"
+    log = (run_dir / "logs/plan.log").read_text()
+    assert r.returncode == 1 and "refused its inputs (exit 2" in log and len(runner_calls(tmp_path / "b")) == 1
+    (tmp_path / "c").mkdir()
+    env = plan_env(tmp_path / "c")
+    (tmp_path / "c/home/races.tsv").write_text("\n".join(RACES) + "\n")  # not a races.tsv
+    r = plan(env, "full", "20261130-1000-team-v12-gpu-ops")
+    assert r.returncode == 1 and "is not a races.tsv" in r.stdout + r.stderr and not runner_calls(tmp_path / "c")
 
 
 def test_plan_refuses_bad_arguments(tmp_path):
@@ -589,7 +630,9 @@ def test_build_per_lane(tmp_path, monkeypatch):
     l1, l2 = tmp_path / "lane1", tmp_path / "lane2"
     man.build(build_args(l1, rt, vids, cards, races, lanes=2, lane=1))
     man.build(build_args(l2, rt, vids, cards, races, lanes=2, lane=2, check_lanes=[l1 / "lanes.json"]))
-    r1, r2 = (l1 / "races.txt").read_text().split(), (l2 / "races.txt").read_text().split()
+    r1, r2 = [(d / "races.tsv").read_text().splitlines()[1:] for d in (l1, l2)]
+    r1, r2 = [x.split("\t")[0] for x in r1], [x.split("\t")[0] for x in r2]
+    assert not (l2 / "smoke.tsv").exists()
     assert r1 == [RACES[0]] and r2 == [RACES[1]]  # smoke race pinned to lane 1
     assert (l1 / "videos.txt").read_text().split() == ["v0.mp4"] and (l2 / "videos.txt").read_text().split() == ["v1.mp4"]
     assert (l1 / "lanes.json").read_text() == (l2 / "lanes.json").read_text()
@@ -604,6 +647,8 @@ def lane_outs(tmp_path, split, extra=None):
         d = tmp_path / f"lane{i}" / "out"
         for k in lane:
             write_live(d / k)
+            (d / k / "DONE").write_text("{}")
+        (d / "status.tsv").write_text(f"lane {i}\n")  # run_races.py's own records differ per lane
         outs.append(d)
     spec = {"lanes": len(split), "all": sorted(sum(split, [])), "split": split}
     lj = []
@@ -621,12 +666,12 @@ def merge(dest, lj, outs):
 
 def test_merge_lanes(tmp_path):
     outs, lj = lane_outs(tmp_path, [[RACES[0], RACES[2]], [RACES[1]]])
-    (outs[0] / "summary.txt").write_text("same")
-    (outs[1] / "summary.txt").write_text("same")  # identical file at the same path: fine
     dest = tmp_path / "group" / "out"
     r = merge(dest, lj, outs)
     assert r.returncode == 0, r.stderr
     assert "merged 3 races from 2 lanes" in r.stdout
+    assert (dest / "_lane1" / "status.tsv").read_text() == "lane 1\n" and (dest / "_lane2" / "status.tsv").read_text() == "lane 2\n"
+    assert all((dest / k / "DONE").exists() for k in RACES)
     assert sorted(p.parent.name for p in dest.rglob("live.json")) == sorted(RACES)
     rec = json.loads((tmp_path / "group" / "merge.json").read_text())
     assert rec["races"][RACES[1]].startswith("lane 2:") and rec["lanes"] == 2
@@ -639,20 +684,26 @@ def test_merge_lanes(tmp_path):
 @pytest.mark.parametrize("case,msg", [("missing", f"missing (1): {RACES[2]}"), ("dup", f"duplicated: {RACES[0]}"),
                                       ("extra", "not in the races file: 1-20261101-04"),
                                       ("unknown", "race unknown: lane 2: odd/live.json"),
-                                      ("conflict", "different files at the same path: notes.txt (lanes 1 and 2)")])
+                                      ("notdone", f"not DONE (failed or incomplete): {RACES[2]} (lane 1"),
+                                      ("conflict", f"different files at the same path: {RACES[0]}/run.log (lanes 1 and 2)")])
 def test_merge_refuses(tmp_path, case, msg):
     outs, lj = lane_outs(tmp_path, [[RACES[0], RACES[2]], [RACES[1]]])
     if case == "missing":
         (outs[0] / RACES[2] / "live.json").unlink()
     elif case == "dup":
         write_live(outs[1] / RACES[0])
+        (outs[1] / RACES[0] / "DONE").write_text("{}")
     elif case == "extra":
         write_live(outs[1] / "1-20261101-04")
+        (outs[1] / "1-20261101-04" / "DONE").write_text("{}")
     elif case == "unknown":
         write_live(outs[1] / "odd")
+    elif case == "notdone":
+        (outs[0] / RACES[2] / "DONE").unlink()  # run_races.py: the race failed
     else:
-        (outs[0] / "notes.txt").write_text("a")
-        (outs[1] / "notes.txt").write_text("b")
+        (outs[0] / RACES[0] / "run.log").write_text("a")
+        (outs[1] / RACES[0]).mkdir()
+        (outs[1] / RACES[0] / "run.log").write_text("b")  # a failed attempt on the other lane
     dest = tmp_path / "group" / "out"
     r = merge(dest, lj, outs)
     assert r.returncode == 1 and "MERGE FAILED" in r.stderr and msg in r.stderr, r.stderr
@@ -665,10 +716,11 @@ def test_merge_finds_the_race_by_video_and_checks_the_split(tmp_path):
     d = outs[1] / RACES[1]
     data = json.loads((d / "live.json").read_text())
     data["video"] = f"/home/ubuntu/videos/{ev[RACES[1]]['video_id']}.mp4"
-    (d / "live.json").unlink()
-    d.rmdir()
+    import shutil
+    shutil.rmtree(d)
     (outs[1] / "r").mkdir()
     (outs[1] / "r" / "live.json").write_text(json.dumps(data))  # no race key in the path: found by its video
+    (outs[1] / "r" / "DONE").write_text("{}")
     r = merge(tmp_path / "g" / "out", lj, outs)
     assert r.returncode == 0, r.stderr
     lj[1].write_text(json.dumps({"lanes": 2, "all": RACES[:2], "split": [[RACES[1]], [RACES[0]]]}))

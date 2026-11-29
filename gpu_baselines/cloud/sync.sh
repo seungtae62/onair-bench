@@ -5,7 +5,9 @@
 # Model identifier instead (gpu_baselines/cloud/identifier_manifest.py, built and checked here first): the code subset
 # -> $ONAIR_REMOTE_ROOT, the team runtime ONAIR_IDENT_RUNTIME -> ~/rt (+ its release SHA256SUMS checked there), the 52
 # eval mp4s from ONAIR_IDENT_VIDEOS -> ~/videos (sha256 = the release manifest), the cards dir ONAIR_IDENT_CARDS ->
-# ~/cards, the races file ONAIR_IDENT_RACES -> ~/races.txt; ~/rt and ~/cards are made equal to the local dirs (--delete).
+# ~/cards, the races file (ONAIR_IDENT_RACES, default <cards>/races.tsv) -> ~/races.tsv (+ ~/smoke.tsv on lane 1),
+# this checkout's commit -> $ONAIR_REMOTE_ROOT/.ident-git-commit (run_races.py records it); ~/rt and ~/cards are made
+# equal to the local dirs (--delete).
 # Lanes (LANES=N LANE=K): only lane K's races and their videos (lane 1 also the smoke race's video); refuses when
 # another lane was synced with a different split.
 # Usage: gpu_baselines/cloud/sync.sh [--dry-run]
@@ -29,6 +31,10 @@ if [ "$MODEL" = identifier ]; then
   for f in "$BASE_STATE_DIR"/lane*/ident/lanes.json; do [ ! -f "$f" ] || [ "$f" = "$IDENT_DIR/lanes.json" ] || others+=("$f"); done
   if [ "$DRY_RUN" = 1 ]; then python3 -I "${IM[@]}" summary --allow-missing "${LA[@]}" >&2
   else python3 -I "${IM[@]}" build "$IDENT_DIR" "${LA[@]}" --check-lanes "${others[@]}"; fi
+  commit="$(git -C "$LOCAL_ROOT" rev-parse HEAD 2> /dev/null || echo unknown)"
+  [ -z "$(git -C "$LOCAL_ROOT" status --short -- team_model/identifier commentary/video.py gpu_baselines/cloud 2> /dev/null)" ] ||
+    commit="$commit (uncommitted changes in team_model/identifier, commentary/video.py or gpu_baselines/cloud)"
+  if [ "$DRY_RUN" = 1 ]; then note "# $IDENT_DIR/git-commit: $commit"; else printf '%s\n' "$commit" > "$IDENT_DIR/git-commit"; fi
   H=$REMOTE_HOME D=$REMOTE_USER@$PUBLIC_IP
   RT=${ONAIR_IDENT_RUNTIME:-ONAIR_IDENT_RUNTIME} VIDEOS=${ONAIR_IDENT_VIDEOS:-ONAIR_IDENT_VIDEOS} CARDS=${ONAIR_IDENT_CARDS:-ONAIR_IDENT_CARDS}
   # shellcheck disable=SC2054  # the comma is inside rsync's --info value
@@ -38,10 +44,12 @@ if [ "$MODEL" = identifier ]; then
   run "${RS[@]}" --delete "${RT%/}/" "$D:$H/rt/"
   run "${RS[@]}" --delete "${CARDS%/}/" "$D:$H/cards/"
   run "${RS[@]}" --files-from="$IDENT_DIR/videos.txt" "${VIDEOS%/}/" "$D:$H/videos/"
-  run rsync -a -e "$(rsh)" "$IDENT_DIR/races.txt" "$D:$H/races.txt"
+  run rsync -a -e "$(rsh)" "$IDENT_DIR/races.tsv" "$D:$H/races.tsv"
+  [ "${LANE:-1}" != 1 ] || run rsync -a -e "$(rsh)" "$IDENT_DIR/smoke.tsv" "$D:$H/smoke.tsv"
   run rsync -a -e "$(rsh)" "$IDENT_DIR/code.sha256" "$D:$REMOTE_ROOT/.ident-code.sha256"
+  run rsync -a -e "$(rsh)" "$IDENT_DIR/git-commit" "$D:$REMOTE_ROOT/.ident-git-commit"
   run rsync -a -e "$(rsh)" "$IDENT_DIR/runtime.sha256" "$IDENT_DIR/cards.sha256" "$IDENT_DIR/videos.sha256" "$D:$H/ident/"
-  remote "set -e; cd $REMOTE_ROOT && sha256sum --quiet -c .ident-code.sha256; cd $H/rt && sha256sum --quiet -c $H/ident/runtime.sha256 && sha256sum --quiet -c SHA256SUMS; cd $H/cards && sha256sum --quiet -c $H/ident/cards.sha256; cd $H/videos && sha256sum --quiet -c $H/ident/videos.sha256; echo \"sha256 OK: code \$(wc -l < $REMOTE_ROOT/.ident-code.sha256), runtime \$(wc -l < $H/ident/runtime.sha256) (+ release SHA256SUMS), cards \$(wc -l < $H/ident/cards.sha256), videos \$(wc -l < $H/ident/videos.sha256), races \$(wc -l < $H/races.txt)\""
+  remote "set -e; cd $REMOTE_ROOT && sha256sum --quiet -c .ident-code.sha256; cd $H/rt && sha256sum --quiet -c $H/ident/runtime.sha256 && sha256sum --quiet -c SHA256SUMS; cd $H/cards && sha256sum --quiet -c $H/ident/cards.sha256; cd $H/videos && sha256sum --quiet -c $H/ident/videos.sha256; echo \"sha256 OK: code \$(wc -l < $REMOTE_ROOT/.ident-code.sha256), runtime \$(wc -l < $H/ident/runtime.sha256) (+ release SHA256SUMS), cards \$(wc -l < $H/ident/cards.sha256), videos \$(wc -l < $H/ident/videos.sha256), races \$(( \$(wc -l < $H/races.tsv) - 1 ))\""
   note "next: gpu_baselines/cloud/run.sh setup"
   exit 0
 fi

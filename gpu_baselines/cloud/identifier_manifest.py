@@ -9,19 +9,22 @@ Groups (remote place):
   videos   the mp4s of the races (all lanes: the 52 eval races) by file name -> ~/videos, checked against the release
            manifest's mp4_sha256
   cards    the cards dir built locally beforehand -> ~/cards
-  races    the races file (eval race keys, one per line) -> ~/races.txt
+  races    the races file -> ~/races.tsv: make_cards.py's races.tsv (header race_key, mp4, mp4_sha256; default
+           <cards>/races.tsv) or eval race keys one per line; checked against the release manifest and written as
+           races.tsv (run_races.py's --races-file); lane 1 also gets smoke.tsv (the smoke race's row)
 Lanes (LANES=N, LANE=K; N parallel instances): the races file is split into N disjoint lanes balanced by video
 duration + 60 s per race (longest first, each to the lane with the least so far; the smoke race is pinned to lane
 1); lane K gets only its races and their videos (lane 1 also the smoke race's video); lanes.json records the split,
 and a build refuses when another lane's lanes.json (--check-lanes) shows a different split.
 
 Usage: python3 -I gpu_baselines/cloud/identifier_manifest.py build OUT_DIR [--check-lanes FILE...]
-           (writes code.txt, videos.txt and <group>.sha256, races.txt, lanes.json)
+           (writes code.txt, videos.txt and <group>.sha256, races.tsv, smoke.tsv (lane 1), lanes.json)
        python3 -I gpu_baselines/cloud/identifier_manifest.py summary [--allow-missing]   (writes nothing)
        python3 -I gpu_baselines/cloud/identifier_manifest.py split [--races-file F]   (prints the lanes; default all eval)
        python3 -I gpu_baselines/cloud/identifier_manifest.py merge OUT_DIR --lanes-json F... --lane-out DIR...
-           (lanes' out/ -> OUT_DIR; exit 1 and nothing written when a race is missing, duplicated or unknown, or two
-           lanes hold different files at the same path; OUT_DIR is built aside and an older one kept as OUT_DIR.prev-*)
+           (lanes' out/ -> OUT_DIR: race dirs by path, each lane's top-level files under _laneK/; a race counts with
+           live.json + DONE (run_races.py); exit 1 and nothing written when a race is missing, not DONE, duplicated or
+           unknown, or two lanes hold different files at one path; built aside, an older OUT_DIR kept as .prev-*)
        python3 -I gpu_baselines/cloud/identifier_manifest.py estimate (--races-file F | --race KEY | --all-eval) [--overhead S]
            [--skip KEYS] [--lanes N --lane K] [--count]
            (seconds: race durations + overhead per race; default overhead ONAIR_IDENT_OVERHEAD_S or 60)
@@ -107,9 +110,26 @@ def code_files(allow_missing=False):
     return list(dict.fromkeys(out))
 
 
+TSV_HEADER = "race_key\tmp4\tmp4_sha256"
+
+
+def tsv_row(k, eval_races):  # one races.tsv row (run_races.py / make_cards.py format) from the release manifest
+    r = eval_races[k]
+    return f"{k}\t{Path(r['mp4']).name}\t{r['mp4_sha256']}"
+
+
 def read_races(path, eval_races):
+    """Race keys of a races.tsv (make_cards.py; its mp4 and sha256 must equal the release manifest) or a key list."""
     p = Path(path)
-    keys = [ln.strip() for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.startswith("#")]
+    lines = [ln for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.startswith("#")]
+    if lines and lines[0] == TSV_HEADER:
+        rows = [ln.split("\t") for ln in lines[1:]]
+        keys = [r[0] for r in rows]
+        bad_rows = [r[0] for r in rows if len(r) != 3 or r[0] not in eval_races or "\t".join(r) != tsv_row(r[0], eval_races)]
+        if bad_rows:
+            die(f"{p}: rows differ from the release manifest (mp4 / sha256) or are not eval races: {bad_rows[:5]}")
+    else:
+        keys = [ln.strip() for ln in lines]
     bad = [k for k in keys if not RACE_KEY.match(k) or k not in eval_races]
     if bad:
         die(f"{p}: not eval race keys: {bad[:5]}")
@@ -158,6 +178,8 @@ def inputs(a):
                    ("races_file", "ONAIR_IDENT_RACES")):
         if not getattr(a, k):
             setattr(a, k, os.environ.get(env, ""))
+    if not a.races_file and a.cards:
+        a.races_file = str(Path(a.cards) / "races.tsv")  # make_cards.py writes it next to the cards
     return a
 
 
@@ -187,7 +209,9 @@ def build(a):
     w("cards.sha256", [f"{sha256(Path(a.cards) / f)}  {f}" for f in cards])
     w("videos.txt", [v[0] for v in vids])
     w("videos.sha256", [f"{v[1]}  {v[0]}" for v in vids])
-    w("races.txt", races)
+    w("races.tsv", [TSV_HEADER] + [tsv_row(k, ev) for k in races])
+    if a.lane == 1:
+        w("smoke.tsv", [TSV_HEADER, tsv_row(a.smoke_race, ev)])
     (out / "lanes.json").write_text(json.dumps(spec, indent=1) + "\n", encoding="utf-8")
     size = lambda d, fs: sum((Path(d) / f).stat().st_size for f in fs)  # noqa: E731
     print(f"code {len(code)} files {size(ROOT, code) / 1e6:.1f} MB; runtime {len(rt)} files {size(a.runtime, rt) / 1e6:.0f} MB "
@@ -245,7 +269,7 @@ def merge(a):
     if len(a.lane_out) != n:
         die(f"{len(a.lane_out)} lane out dirs for {n} lanes")
     vid2race = {r["video_id"]: k for k, r in release().items()}
-    found, files, unknown, conflicts = {}, {}, [], []
+    found, files, unknown, conflicts, incomplete = {}, {}, [], [], []
     for i, d in enumerate(map(Path, a.lane_out), 1):
         if not d.is_dir() or d.is_symlink():
             die(f"lane {i} out dir missing: {d}")
@@ -256,15 +280,19 @@ def merge(a):
                 if p.is_symlink() or not p.is_file():
                     continue
                 rel, h = p.relative_to(d), sha256(p)
+                if not RACE_IN_PATH.search(str(rel.parent)) and name != "live.json":
+                    rel = Path(f"_lane{i}") / rel  # the lane's own records (run_races.py status.tsv, env.txt, ...)
                 if rel in files and files[rel][1] != h:
                     conflicts.append(f"{rel} (lanes {files[rel][0]} and {i})")
                 files.setdefault(rel, (i, h, p))
                 if name == "live.json":
-                    k = race_of(rel, p, vid2race)
-                    if k:
-                        found.setdefault(k, []).append(f"lane {i}: {rel}")
-                    else:
+                    k = race_of(p.relative_to(d), p, vid2race)
+                    if not k:
                         unknown.append(f"lane {i}: {rel}")
+                    elif not (p.parent / "DONE").is_file():
+                        incomplete.append(f"{k} (lane {i}: {rel.parent} has no DONE)")
+                    else:
+                        found.setdefault(k, []).append(f"lane {i}: {rel}")
     missing = [k for k in want if k not in found]
     dup = {k: v for k, v in sorted(found.items()) if len(v) > 1}
     extra = sorted(k for k in found if k not in want)
@@ -272,6 +300,7 @@ def merge(a):
     bad += [f"duplicated: {k}: {'; '.join(v)}" for k, v in dup.items()]
     bad += [f"not in the races file: {' '.join(extra)}"] if extra else []
     bad += [f"race unknown: {u}" for u in unknown] + [f"different files at the same path: {c}" for c in conflicts]
+    bad += [f"not DONE (failed or incomplete): {x}" for x in incomplete]
     if bad:
         print("MERGE FAILED\n" + "\n".join(bad), file=sys.stderr)
         raise SystemExit(1)

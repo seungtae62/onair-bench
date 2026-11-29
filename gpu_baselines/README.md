@@ -172,8 +172,9 @@ races, masked, in real time, through `team_model/identifier/run_races.py`, on on
   (after `fetch.sh` of the first) skips the races done earlier.
 - Environment: Python 3.12 (the system `/usr/bin/python3.12` of the Ubuntu 24.04 DLAMI) with the team's exact pins:
   torch 2.12.1+cu132 and torchvision 0.27.1+cu132 from the PyTorch cu132 index, the rest from
-  `cloud/identifier.requirements.txt` (plus `imageio-ffmpeg` for `commentary/video.py`), versions checked after the
-  install; ffmpeg from apt (the team code calls `ffprobe`). Setup checks `torch.cuda.is_available()`, the device name
+  `cloud/identifier.requirements.txt`, versions checked after the install (`team_model/identifier/*.py` need nothing
+  else: `masked_live_run.py` reads `TICKER_BAND` from `commentary/video.py` with `ast`); ffmpeg from apt (the team
+  code calls `ffprobe`). Setup checks `torch.cuda.is_available()`, the device name
   (L4 on g6, L40S on g6e), a CUDA matmul and a torchvision CUDA nms, and writes `~/ident/env.txt` (with `pip freeze`).
 
 Inputs (environment, read by `sync.sh` through `identifier_manifest.py build`, which checks them here first):
@@ -182,15 +183,19 @@ Inputs (environment, read by `sync.sh` through `identifier_manifest.py build`, w
 |---|---|---|
 | `ONAIR_IDENT_RUNTIME` | the team release's `runtime/` | no symlinks; its `SHA256SUMS` here and on the instance; every file by sha256 after the copy |
 | `ONAIR_IDENT_VIDEOS` | dir with the source mp4s (`data/raw/video/mp4`) | the 52 eval mp4s against `mp4_sha256` of `data/release/onair-v1/manifest.json`, here and on the instance |
-| `ONAIR_IDENT_CARDS` | the cards dir built locally beforehand (`team_model/identifier/make_cards.py`) | every file by sha256 |
-| `ONAIR_IDENT_RACES` | races file, one eval race key per line | eval split only, no duplicates |
+| `ONAIR_IDENT_CARDS` | the cards dir built locally beforehand (`team_model/identifier/make_cards.py --out DIR`) | every file by sha256 |
+| `ONAIR_IDENT_RACES` | races file: `make_cards.py`'s `races.tsv` (default `<cards>/races.tsv`) or eval race keys one per line | eval split only, no duplicates, rows equal to the release manifest; written as `races.tsv` for `run_races.py` |
 | `ONAIR_IDENT_CODE` | repo files the runner needs (globs; default `team_model/identifier/*.py commentary/video.py`) | every file by sha256, re-checked at each run start |
 | `ONAIR_IDENT_DEST` | where `fetch.sh` puts the full run (default `results/<RUN_ID>`) | |
 
-On the instance: `~/rt`, `~/videos`, `~/cards`, `~/races.txt`, `~/out` (full run), `~/ident/<ID>/` (records: `command.txt`,
-`env.txt`, `config.json`, `races.tsv`, `done.txt`, `failed.txt`, `logs/`, `PLAN_DONE` or `PLAN_FAILED`; the smoke's
-`out/` and `mask_check/`). Each call: `cd $ONAIR_REMOTE_ROOT && python team_model/identifier/run_races.py --runtime ~/rt
---videos ~/videos --cards ~/cards --races-file <one race> --out ~/out --condition masked`.
+On the instance: `~/rt`, `~/videos`, `~/cards`, `~/races.tsv` (+ `~/smoke.tsv`), `~/out` (full run: `run_races.py` writes
+`<race>/` with `live.json`, `mask.json`, `run.log`, `DONE`, and its own `status.tsv`, `env.txt`, `run_manifest.json`),
+`~/ident/<ID>/` (records: `command.txt`, `env.txt`, `config.json`, `calls.tsv`, `done.txt`, `failed.txt`, `logs/`,
+`PLAN_DONE` or `PLAN_FAILED`; the smoke's `out/` and `mask_check/`). Each call: `cd $ONAIR_REMOTE_ROOT && python -I -B
+team_model/identifier/run_races.py --runtime ~/rt --videos ~/videos --cards ~/cards --races-file <one-row races.tsv>
+--out ~/out --condition masked`; races with `~/out/<race>/DONE` are skipped, `run_races.py` exit 2 (inputs refused)
+stops the run. The smoke's `--mask-check RACE` compares a masked and a ticker run of RACE (both without waiting) and
+fails the smoke when they differ, after the real-time race has run.
 
 ```
 # run from a checkout that has team_model/identifier/*.py; account, tags and protected ids as in "After approval"
@@ -217,7 +222,7 @@ event in each. It prints one row per race and exits 1 on a fail. On the team's o
 16.9%, but single races reach 21.4 / 25.4% skipped, so one smoke race can fail the skip limit on fast hardware too.
 
 Time and cost (estimates): media 1.96 h for the 52 eval races (release manifest); the estimate adds 60 s per race
-(start, model load, clock read; measure it in the smoke's `races.tsv`): ~2.8 h for the full run, plus ~0.3 h before it
+(start, model load, clock read; measure it in the smoke's `calls.tsv`): ~2.8 h for the full run, plus ~0.3 h before it
 (boot, sync of ~5 GB at ~15 MB/s, setup, smoke). One g6.xlarge at $0.990/h: ~$3.1 in total, capped at max-hours x
 $0.99 (3 h: $2.97; 4 h: $3.96) plus EBS and IPv4. With the default 3 h the full run does not fit after setup and
 smoke: launch with `--max-hours 4`, or start it with `--force` and, after the power-off, resume with

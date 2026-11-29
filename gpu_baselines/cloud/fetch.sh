@@ -37,7 +37,7 @@ if [ "$MODEL" = identifier ]; then
   elif [ -e "$dest/PLAN_FAILED" ]; then note "$id FAILED: $(grep -m1 'PLAN FAILED' "$dest/logs/plan.log" || true)"
   else note "$id still running: $(tail -n 1 "$dest/logs/plan.log" 2> /dev/null || true)"; fi
   n=1
-  [ "$id" != "${RUN_ID:-}" ] || n=$(grep -c . "$IDENT_DIR/races.txt" 2> /dev/null || echo 52)
+  [ "$id" != "${RUN_ID:-}" ] || n=$(( $(wc -l 2> /dev/null < "$IDENT_DIR/races.tsv" || echo 53) - 1 ))
   out=$dest/out
   note "fetched into $dest; gate: python3 -I gpu_baselines/cloud/identifier_gate.py $out --expect $n --require-finish --json $dest/gate.json"
   note "$(cost_so_far)"

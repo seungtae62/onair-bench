@@ -139,11 +139,11 @@ case ${ARGS[0]} in
         dest=${ONAIR_IDENT_DEST:-$RESULTS_DIR/$RUN_ID}
       fi
       [[ $RUN_ID =~ ^[0-9]{8}-[0-9]{4}-[a-z0-9-]+$ ]] || die "bad RUN_ID $RUN_ID"
-      races=$IDENT_DIR/races.txt
+      races=$IDENT_DIR/races.tsv
       [ -f "$races" ] || [ "$DRY_RUN" = 1 ] || die "no $races: run gpu_baselines/cloud/sync.sh first"
-      cond=$(sed -n 's/.*IDENT_CONDITION=\([a-z]*\).*/\1/p' <<< "${PLAN_ENV:-}")
-      done_keys=$(capture "" ssh "${SSH_OPTS[@]}" "$REMOTE_USER@$PUBLIC_IP" "ls $REMOTE_HOME/ident/done-${cond:-masked} 2> /dev/null || true" | tr '\n' ' ')
-      if [ -f "$races" ]; then src=(--races-file "$races"); n=$(grep -cv '^#' "$races")
+      done_keys=$(capture "" ssh "${SSH_OPTS[@]}" "$REMOTE_USER@$PUBLIC_IP" \
+        "cd $REMOTE_HOME/out 2> /dev/null && ls -d -- */DONE 2> /dev/null | cut -d/ -f1 || true" | tr '\n' ' ')
+      if [ -f "$races" ]; then src=(--races-file "$races"); n=$(( $(wc -l < "$races") - 1 ))
       else src=(--all-eval --lanes "$LANES" --lane "${LANE:-1}") n=$(python3 -I "${IM[@]}" estimate --all-eval --lanes "$LANES" --lane "${LANE:-1}" --count)
         note "# no $races: estimate for the 52 eval races${LANE:+ (lane $LANE share)}"; fi
       need=$(python3 -I "${IM[@]}" estimate "${src[@]}" --skip "$done_keys")
