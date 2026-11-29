@@ -1,0 +1,69 @@
+livecc_utils.video_process_patch: FORCE_QWENVL_VIDEO_READER='decord+', FPS_MAX_FRAMES=480, VIDEO_MIN_PIXELS=78400, VIDEO_TOTAL_PIXELS=19267584
+You are attempting to use Flash Attention 2.0 without specifying a torch dtype. This might lead to unexpected behaviour
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.58it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.99it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  2.18it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  3.03it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.52it/s]
+/opt/dlami/nvme/gpu-baselines/venv-livecc/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:628: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.1` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/opt/dlami/nvme/gpu-baselines/venv-livecc/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:633: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.001` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/opt/dlami/nvme/gpu-baselines/venv-livecc/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:650: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `1` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+1-20261101-01.sys-livecc.masked: 64 turns, 28 lines, rtf 0.3499, lag p50 0.353 s
+This is a friendly reminder - the current text generation call will exceed the model's predefined maximum length (32768). Depending on the model, you may observe exceptions, performance degradation, or nothing at all.
+1-20261101-02.sys-livecc.masked: 91 turns, 42 lines, rtf 0.4746, lag p50 0.47 s
+1-20261101-03.sys-livecc.masked: 77 turns, 42 lines, rtf 0.4224, lag p50 0.42 s
+1-20261101-04.sys-livecc.masked: 82 turns, 35 lines, rtf 0.4004, lag p50 0.404 s
+1-20261101-05.sys-livecc.masked: 89 turns, 42 lines, rtf 0.403, lag p50 0.417 s
+1-20261101-06.sys-livecc.masked: 115 turns, 57 lines, rtf 0.5996, lag p50 0.543 s
+1-20261101-07.sys-livecc.masked: 150 turns, 72 lines, rtf 0.5994, lag p50 0.591 s
+1-20261101-08.sys-livecc.masked: 89 turns, 38 lines, rtf 0.4096, lag p50 0.404 s
+1-20261101-09.sys-livecc.masked: 88 turns, 48 lines, rtf 0.4107, lag p50 0.41 s
+1-20261101-10.sys-livecc.masked: 75 turns, 34 lines, rtf 0.4856, lag p50 0.49 s
+1-20261101-11.sys-livecc.masked: 88 turns, 42 lines, rtf 0.4261, lag p50 0.433 s
+1-20261107-01.sys-livecc.masked: 63 turns, 35 lines, rtf 0.3931, lag p50 0.409 s
+1-20261107-02.sys-livecc.masked: 92 turns, 43 lines, rtf 0.4424, lag p50 0.406 s
+1-20261107-03.sys-livecc.masked: 116 turns, 51 lines, rtf 0.5153, lag p50 0.512 s
+1-20261107-04.sys-livecc.masked: 94 turns, 45 lines, rtf 0.4412, lag p50 0.437 s
+1-20261107-05.sys-livecc.masked: 92 turns, 49 lines, rtf 0.5431, lag p50 0.475 s
+1-20261107-06.sys-livecc.masked: 78 turns, 31 lines, rtf 0.3888, lag p50 0.384 s
+/opt/dlami/nvme/gpu-baselines/venv-livecc/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:628: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.1` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/opt/dlami/nvme/gpu-baselines/venv-livecc/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:633: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.001` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/opt/dlami/nvme/gpu-baselines/venv-livecc/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:650: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `1` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+1-20261107-07.sys-livecc.masked: 104 turns, 39 lines, rtf 0.6729, lag p50 0.701 s
+1-20261107-08.sys-livecc.masked: 113 turns, 53 lines, rtf 0.4406, lag p50 0.431 s
+1-20261107-09.sys-livecc.masked: 121 turns, 57 lines, rtf 0.5287, lag p50 0.509 s
+1-20261107-10.sys-livecc.masked: 89 turns, 39 lines, rtf 0.4347, lag p50 0.411 s
+1-20261108-01.sys-livecc.masked: 63 turns, 24 lines, rtf 0.4025, lag p50 0.416 s
+1-20261108-02.sys-livecc.masked: 84 turns, 35 lines, rtf 0.3775, lag p50 0.376 s
+1-20261108-04.sys-livecc.masked: 91 turns, 36 lines, rtf 0.3878, lag p50 0.392 s
+1-20261108-05.sys-livecc.masked: 83 turns, 47 lines, rtf 0.4452, lag p50 0.455 s
+1-20261108-06.sys-livecc.masked: 115 turns, 52 lines, rtf 0.6307, lag p50 0.613 s
+1-20261108-07.sys-livecc.masked: 76 turns, 36 lines, rtf 0.4098, lag p50 0.428 s
+1-20261108-08.sys-livecc.masked: 113 turns, 48 lines, rtf 0.5465, lag p50 0.512 s
+1-20261108-09.sys-livecc.masked: 90 turns, 47 lines, rtf 0.4663, lag p50 0.457 s
+1-20261108-10.sys-livecc.masked: 76 turns, 34 lines, rtf 0.3985, lag p50 0.395 s
+1-20261108-11.sys-livecc.masked: 89 turns, 40 lines, rtf 0.45, lag p50 0.435 s
+1-20261114-01.sys-livecc.masked: 77 turns, 38 lines, rtf 0.4227, lag p50 0.436 s
+1-20261114-02.sys-livecc.masked: 84 turns, 41 lines, rtf 0.4117, lag p50 0.411 s
+1-20261114-03.sys-livecc.masked: 83 turns, 44 lines, rtf 0.4305, lag p50 0.435 s
+1-20261114-04.sys-livecc.masked: 76 turns, 38 lines, rtf 0.3917, lag p50 0.4 s
+1-20261114-05.sys-livecc.masked: 90 turns, 40 lines, rtf 0.5025, lag p50 0.491 s
+1-20261114-06.sys-livecc.masked: 118 turns, 48 lines, rtf 0.4997, lag p50 0.47 s
+1-20261114-07.sys-livecc.masked: 118 turns, 51 lines, rtf 0.4758, lag p50 0.458 s
+1-20261114-08.sys-livecc.masked: 131 turns, 59 lines, rtf 0.6275, lag p50 0.543 s
+1-20261114-09.sys-livecc.masked: 89 turns, 47 lines, rtf 0.4141, lag p50 0.417 s
+1-20261114-10.sys-livecc.masked: 76 turns, 32 lines, rtf 0.4219, lag p50 0.417 s
+1-20261115-01.sys-livecc.masked: 63 turns, 30 lines, rtf 0.3444, lag p50 0.348 s
+1-20261115-02.sys-livecc.masked: 75 turns, 32 lines, rtf 0.3792, lag p50 0.377 s
+1-20261115-03.sys-livecc.masked: 77 turns, 35 lines, rtf 0.3919, lag p50 0.398 s
+1-20261115-04.sys-livecc.masked: 84 turns, 34 lines, rtf 0.4628, lag p50 0.471 s
+1-20261115-05.sys-livecc.masked: 83 turns, 33 lines, rtf 0.4983, lag p50 0.511 s
+1-20261115-06.sys-livecc.masked: 90 turns, 40 lines, rtf 0.4981, lag p50 0.489 s
+1-20261115-07.sys-livecc.masked: 112 turns, 55 lines, rtf 0.4943, lag p50 0.447 s
+1-20261115-08.sys-livecc.masked: 73 turns, 32 lines, rtf 0.3731, lag p50 0.365 s
+1-20261115-09.sys-livecc.masked: 119 turns, 47 lines, rtf 0.5431, lag p50 0.514 s
+1-20261115-10.sys-livecc.masked: 101 turns, 41 lines, rtf 0.4559, lag p50 0.468 s
+1-20261115-11.sys-livecc.masked: 76 turns, 33 lines, rtf 0.3484, lag p50 0.335 s

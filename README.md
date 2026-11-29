@@ -186,7 +186,7 @@ scored by `metrics_v1.py` exactly like the baselines, including the gate meta co
 |---|---|
 | Shared order stream, openai/gpt-6-luna, 52 races | ~$1.4-2.1 |
 | B1 + B3 + B4 + B5 on luna, masked, 52 races | ~$5-6 (about one tenth of the gpt-6.1-terra estimates: B1 ~$12.5, B3 ~$4, B4 <= $11, B5 ~$18-28); the order stream above is extra, not included here |
-| B2 LiveCC, g6.xlarge (L4) | ~$4 (cap ~$5.1); ~$9 more if the L4 is too slow and the run moves to an L40S |
+| B2 LiveCC, g6.xlarge (L4) | ~$4 (cap ~$5.1); ~$9 more if the L4 is too slow and the run moves to an L40S (measured 2026-11-29: L4 smoke RTF 1.087, so the run moved to g6e.xlarge (L40S); masked, `CLOCK=sim`, ~1.05 instance-hours, ~$2.1 at list prices, `results/20261129-gpu-livecc-runs.md`) |
 | B6 Proact-VL, g6e.xlarge (L40S), optional | ~$16-32 depending on seeds and the sensitivity run |
 | Group-4 embeddings (all-mpnet-base-v2) | well under $0.05 |
 

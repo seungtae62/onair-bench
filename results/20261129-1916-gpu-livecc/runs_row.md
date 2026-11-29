@@ -1,0 +1,1 @@
+| 20261129-1916-gpu-livecc | GPU baseline livecc on 52 eval races x masked (sim clock, queue; torch 2.6.0+cu124 cuda 12.4 NVIDIA L40S) | livecc: 52 race-runs, RTF 0.4672, lag p50 median 0.435 s, 2171 lines; setup_smoke: 1 race-runs, RTF 0.4739, lag p50 median 0.399 s, 35 lines; score with src/scoring/score_run.py per variant dir | done |

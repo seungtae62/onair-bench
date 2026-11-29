@@ -1,0 +1,193 @@
+{
+ "status": "done",
+ "created": "2026-11-29T09:58:11+0000",
+ "out_dir": "/opt/dlami/nvme/gpu-baselines/smoke",
+ "model": {
+  "system": "sys-livecc",
+  "label": "livecc-7b-instruct",
+  "model_id": "chenjoya/LiveCC-7B-Instruct",
+  "upstream": {
+   "repo": "https://github.com/showlab/livecc",
+   "commit": "fdaa91e08861f72ece8166cb6571ed2f7fbac671",
+   "entry": "demo/infer.py LiveCCDemoInfer.live_cc",
+   "license": "Apache-2.0"
+  },
+  "settings": {
+   "max_pixels": 301056,
+   "repetition_penalty": 1.15,
+   "max_new_tokens": 16,
+   "do_sample": false,
+   "streaming_eos_base_threshold": 0.0,
+   "streaming_eos_threshold_step": 0,
+   "fps": 2,
+   "initial_fps_frames": 6,
+   "streaming_fps_frames": 2,
+   "seed": 0
+  },
+  "profile": "livecc",
+  "con_template": "You are an expert video commentator providing real-time, insightful, and engaging commentary on visual content.\nThis is a video titled \"Horse racing at Seoul Racecourse, Korea: Race N, YYYY-MM-DD\".\nHere is previous commentary of the video:\n\n<race card>\n\nPlease continue to comment the video.",
+  "weights": {
+   "repo_id": "chenjoya/LiveCC-7B-Instruct",
+   "revision": "dbe7415c5d2024c3e2d7f898ecbc58fd9fc8da2f",
+   "license": "apache-2.0",
+   "gated": false,
+   "local_dir": "/opt/dlami/nvme/gpu-baselines/models/LiveCC-7B-Instruct",
+   "files": {
+    "added_tokens.json": {
+     "size": 392,
+     "blob_id": "caa81304af029feb531f1fe80a096dc539ea0153",
+     "match": true
+    },
+    "chat_template.json": {
+     "size": 1049,
+     "blob_id": "13303be6f396b038cf397b34a8096819d403836b",
+     "match": true
+    },
+    "config.json": {
+     "size": 1312,
+     "blob_id": "cea5f47a99c9b16eebbec8290804fac6fd276c8e",
+     "match": true
+    },
+    "generation_config.json": {
+     "size": 290,
+     "blob_id": "3b39ab190018503a03b0be11884ba99f5cf88269",
+     "match": true
+    },
+    "merges.txt": {
+     "size": 1671853,
+     "blob_id": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+     "match": true
+    },
+    "model-00001-of-00004.safetensors": {
+     "size": 4966659944,
+     "sha256": "473190d5d668e2fb162d22b392f4ab0f4625fb21722eb17c955e778518b64553",
+     "match": true
+    },
+    "model-00002-of-00004.safetensors": {
+     "size": 4991495816,
+     "sha256": "9e606725205c3f8e60572acc8a7546c41119c91c356cd5577a22713d4a54c66c",
+     "match": true
+    },
+    "model-00003-of-00004.safetensors": {
+     "size": 4932751040,
+     "sha256": "60507e554181c809f1c6d1582d1e5467edefefee3abed47648c65238080fe19f",
+     "match": true
+    },
+    "model-00004-of-00004.safetensors": {
+     "size": 1691924384,
+     "sha256": "388b7eec65625e98337765d45d30a724e71bbec8e168292c09c9499e962f1f63",
+     "match": true
+    },
+    "model.safetensors.index.json": {
+     "size": 56470,
+     "blob_id": "6dc22ff0024773d1e2ff26b71c286c1b51d513d4",
+     "match": true
+    },
+    "preprocessor_config.json": {
+     "size": 572,
+     "blob_id": "6775a5f42a55a6562cc312e44d38ffa6e6bca1f9",
+     "match": true
+    },
+    "special_tokens_map.json": {
+     "size": 613,
+     "blob_id": "ac23c0aaa2434523c494330aeb79c58395378103",
+     "match": true
+    },
+    "tokenizer.json": {
+     "size": 11420371,
+     "sha256": "091aa7594dc2fcfbfa06b9e3c22a5f0562ac14f30375c13af7309407a0e67b8a",
+     "match": true
+    },
+    "tokenizer_config.json": {
+     "size": 4328,
+     "blob_id": "6e9567e1f3f13b5f2a84ba9edbf6b654cbd40038",
+     "match": true
+    },
+    "vocab.json": {
+     "size": 2776833,
+     "blob_id": "4783fe10ac3adce15ac8f358ef5462739852c569",
+     "match": true
+    }
+   },
+   "all_match": true,
+   "problems": []
+  },
+  "upstream_checkout": {
+   "path": "/opt/dlami/nvme/gpu-baselines/src/livecc",
+   "commit": "fdaa91e08861f72ece8166cb6571ed2f7fbac671",
+   "dirty": false
+  },
+  "attn_implementation": "flash_attention_2",
+  "dtype": "torch.bfloat16",
+  "visual_tokens_per_turn": 364
+ },
+ "code_sha256": {
+  "commentary/racecard.py": "e96d93353d2f12609594367a350b7957873c2f7a341b548d13e56d51537719ad",
+  "commentary/realtime.py": "e41644840f647aef16d1b35774641e5f5e3cf1074fbc27047fa7f21bf45117b5",
+  "commentary/video.py": "e24c6eccc27fbf8c9b49ec69bce65a5a1f020899d513cf39fe8f3de092386d92",
+  "gpu_baselines/cloud/common.sh": "79b7a83a87c2da5b0488dbba898f3306b2dc635b16965d305639b7f22b415732",
+  "gpu_baselines/cloud/fetch.sh": "ab8e4a4c7fc571e47f15d7911ca0be36067ea0d8e28f032dca599527e09fa7a8",
+  "gpu_baselines/cloud/ingress.sh": "9393cb85a4c3eb0d15b74b5458a42beacc66b173f19bb85b56b52b5b86511671",
+  "gpu_baselines/cloud/launch.sh": "81af6e3622682c1e5c1dea4477d30af7247c70515209a342187a81811426f43c",
+  "gpu_baselines/cloud/manifest.py": "78070e8b3796d0397bd7b0b448406eaaf31a8779239d40d33537b7136baa7136",
+  "gpu_baselines/cloud/network.sh": "66056174363e00b2455aa9a2667ed2894d7a01b293f262e4da90777474397465",
+  "gpu_baselines/cloud/remote_plan.sh": "684266e9a210af6cddd1bb2357101fbbace9926983a6711e0d411ca0be25268e",
+  "gpu_baselines/cloud/run.sh": "040589716a4ea0e4b3f28e9e0f71b08dd1d92c93419913afbf193227b4a446b7",
+  "gpu_baselines/cloud/sync.sh": "5c1e9677c29bcfcaf8e8041303b0557b6621385b3b08c4aa73fad3f4e4c147be",
+  "gpu_baselines/cloud/teardown.sh": "c588951b5e96baf226e5f3cf0156561cec8d0b0dc138d72646d1f3fd93219026",
+  "gpu_baselines/core.py": "9b07cc65827aa2db204fc2a2bcd1baa530c9e2df34a1ff04807b64fe30a3fa3b",
+  "gpu_baselines/env/expected_weights.json": "a01b4d7e5e3a5c00fb6b185b1394590fdd94bfc800d19ff81519b3f6aba8f411",
+  "gpu_baselines/env/livecc.requirements.txt": "88a0ab794714e83ee1c6fba33d9b402168a2b5497375917a6a53ac8df503a29e",
+  "gpu_baselines/env/proactvl.requirements.txt": "4fbaadaa60b50293418e1f84f34e21e08dc472aa6cb243c86c17d8de77f3cf7f",
+  "gpu_baselines/env/remote_setup.sh": "a09619b9f1f701b8c98dd6e1da00f63c073625ff2fd183b092d9344f6cb1f73c",
+  "gpu_baselines/fakes.py": "a4b0af3c51798f5076e8fdc60075f43cfff98a14d9091d6aa86611206efa8585",
+  "gpu_baselines/livecc/run_livecc.py": "535f493bd069e11dd31dd1e1a03a4000500deaffbb33955a28b6306462a1da54",
+  "gpu_baselines/preencode.py": "df3e8c212984cf8bd8139964bd21c5d2bd0c2a41f5cbf0a1b9d98616751c3e4b",
+  "gpu_baselines/proactvl/run_proactvl.py": "79372e84fe892097b7c13634c1c9420627cd9669cecbdff69cffde6a53629975",
+  "gpu_baselines/tests/test_adapters.py": "104b2c5782f560d5e1bc7635610e2e8185b099e96fc94732035058f402cf927b",
+  "gpu_baselines/tests/test_cloud_dry_run.py": "c9ab1f0252177b5a3fc3ac6e8f6e9d1cd2cecdbcf00716715c58a5e96c565ba2",
+  "gpu_baselines/tests/test_core.py": "58f8258d46747bd80ad3e393a9b2e4a01c72ac4425795d5d31deea2fd65f4339",
+  "gpu_baselines/tests/test_preencode.py": "c68b1fd8984a0d8e095e05d12ef2869e6bd9a09ca967057ad6a471aa35e722d1"
+ },
+ "data_sha256": {
+  "video_index.csv": "362ac000399f457d4dd24aa6c9be5b514391d30721f88e5857849fb1f6a722e2",
+  "video_alignment.csv": "6048e8d09a64e53fc3e9d87e568f28a4b650cd2f6ed94bd9ff9ad0a129d1574f",
+  "records/races.csv": "5f6bbf88cc159c8ad5aed16abdc46e891015afa6a6c58d59009947e8fba01f38",
+  "records/runners.csv": "e1fd70621317e3472b8ee98442cd9e64a02e3bf3b8453050434cc69477357e9d",
+  "cap_colors.csv": "f1ba249125d95bb1573dc2874a6fd38fa03b9e550f5e3f3ff147ddbad0413547",
+  "checkpoint_timeline.csv": "562c66b7af5f53e90ea25fc561ee0b7bf1674e1c9ef8b7dc62821bd830ff8c85"
+ },
+ "config_sha256": "5a01657bd0c215a15d7a7e7090096dda91349f2c8b2a87011e83e45517ad7f08",
+ "finished": "2026-11-29T09:59:23+0000",
+ "env": {
+  "python": "3.11.17",
+  "platform": "Linux-7.0.0-1017-aws-x86_64-with-glibc2.39",
+  "host": "ip-10-251-1-38",
+  "numpy": "1.24.4",
+  "torch": "2.6.0+cu124",
+  "transformers": "4.50.0",
+  "flash_attn": "2.7.4.post1",
+  "liger_kernel": "?",
+  "qwen_vl_utils": "?",
+  "decord": "0.6.0",
+  "accelerate": "1.6.0",
+  "imageio_ffmpeg": "0.8.1",
+  "cuda": "12.4",
+  "cudnn": 90100,
+  "gpu": "NVIDIA L4",
+  "nvidia_smi": "NVIDIA L4, 23034 MiB, 595.112.07"
+ },
+ "rtf": {
+  "pooled": 1.087,
+  "per_job": {
+   "1-20261101-01.sys-livecc.ticker": 1.087
+  }
+ },
+ "outputs": {
+  "1-20261101-01.sys-livecc.ticker.jsonl": "73a08cf8facceccdbdce6c9a2b2a945d3ec415ce04dcd015afb3d4abea433121",
+  "calls/1-20261101-01.sys-livecc.ticker.jsonl": "73a8fa336afdcd512b61c62d6ba73d57159b032b8bc0ac9924301af76014f015",
+  "config.json": "5a01657bd0c215a15d7a7e7090096dda91349f2c8b2a87011e83e45517ad7f08",
+  "metrics.json": "b579c15d774fc5a807b05971cbac5fa84107d4fee3fae9c37c23ff00f47ea35a",
+  "prompts/1-20261101-01.sys-livecc.ticker.con.txt": "b47a71bc2439a05550a45c312329eb0ef0d52e4d6a7fa6a60e70700757dcb092"
+ }
+}
