@@ -1,0 +1,563 @@
+"""Team identifier (v12) cloud mode: identifier_gate.py on the team's sample live.json files and synthetic ones,
+identifier_manifest.py, --dry-run of every cloud script in identifier mode (fake aws / ssh / rsync / curl / scp / sudo
+record any call and fail), and identifier_plan.sh run locally with a fake runner, fake nvidia-smi and fake sudo.
+Nothing here imports or runs the team code.
+
+Run: commentary/.venv/bin/python -m pytest gpu_baselines/tests/test_identifier.py -q
+"""
+
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[2]
+CLOUD = ROOT / "gpu_baselines" / "cloud"
+sys.path.insert(0, str(CLOUD))
+import identifier_gate as gate_mod  # noqa: E402
+import identifier_manifest as man  # noqa: E402
+
+TEAM = Path("/home/seungtae/work/82-prj-yonsei/data/external/team_identifier_v12_20261129/ON-AIR_v11-v12_연구결과")
+SAMPLES = [TEAM / "results/live4", TEAM / "results/v12/test"]
+GATE = [sys.executable, "-I", str(CLOUD / "identifier_gate.py")]
+FAKES = ("aws", "ssh", "rsync", "curl", "scp", "sudo")
+USER_IDS = ("vpc-0protected000001", "sg-0protected0000001")
+NET = ("NET_STAMP=20261130-085500\nNET_REGION=ap-northeast-2\nNET_AZ=ap-northeast-2a\nNET_VPC_ID=vpc-0aaa\nNET_IGW_ID=igw-0bbb\n"
+       "NET_SUBNET_ID=subnet-0ccc\nNET_RTB_ID=rtb-0ddd\nNET_RTB_ASSOC_ID=rtbassoc-0eee\n")
+INST = ("STAMP=20261130-090000\nMODEL=identifier\nINSTANCE_TYPE=g6.xlarge\nMAX_HOURS=3\nSHUTDOWN_MIN=180\n"
+        "CLIP_PROFILE=none\nMY_IP=198.51.100.7\nSUBNET_ID=subnet-0ccc\nSUBNET_VPC_ID=vpc-0aaa\n"
+        "KEY_NAME=onair-gpu-20261130-090000\nKEY_PAIR_ID=key-0123\nSG_ID=sg-0def\nCLIENT_TOKEN=onair-gpu-20261130-090000\n"
+        "INSTANCE_ID=i-0abc\nLAUNCH_EPOCH=1764460800\nPUBLIC_IP=203.0.113.20\n")
+RACES = ["1-20261101-01", "1-20261101-02", "1-20261101-03"]
+
+
+def live(delays=(0.25, 0.3, 0.4), run=60, skipped=10, finish=True, waited=True):
+    ev = [{"kind": "start", "delay": 0.001}] + [{"kind": "point", "delay": d} for d in delays]
+    if finish:
+        ev.append({"kind": "finish", "delay": 0.05})
+    return {"waited_for_the_wall_clock": waited, "clock": {"start": 10.0, "finish": 90.0 if finish else None},
+            "delay_seconds": {"median": 0.3, "max": max(delays, default=0)}, "furthest_behind_seconds": 0.5,
+            "dense_pictures": {"run": run, "skipped_when_behind": skipped}, "events": ev}
+
+
+def write_live(d, **kw):
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "live.json").write_text(json.dumps(live(**kw)))
+    return d
+
+
+def run_gate(*args):
+    r = subprocess.run(GATE + [str(a) for a in args], capture_output=True, text=True, timeout=60)
+    return r.returncode, r.stdout + r.stderr
+
+
+# --- identifier_gate.py ---------------------------------------------------------------------------------------------
+
+@pytest.mark.parametrize("sample,n", [(0, 44), (1, 22)])
+def test_gate_passes_the_team_samples(sample, n, tmp_path):
+    if not SAMPLES[sample].is_dir():
+        pytest.skip(f"team sample results missing: {SAMPLES[sample]}")
+    rc, out = run_gate(SAMPLES[sample], "--expect", n, "--require-finish", "--json", tmp_path / "g.json")
+    assert rc == 0, out
+    res = json.loads((tmp_path / "g.json").read_text())
+    p = res["pooled"]
+    assert res["pass"] and p["files"] == n and p["finish_found"] == n
+    assert 0.2 < p["p50"] < 0.3 and p["max"] < 1.0 and 0.10 < p["skip_share"] < 0.20
+    for r in res["races"]:  # p50 / max of point events = the file's own delay_seconds
+        d = json.loads(Path(r["file"]).read_text())["delay_seconds"]
+        assert (r["p50"], r["max"]) == (d["median"], d["max"]), r["race"]
+
+
+def test_gate_one_reference_race_over_the_skip_limit():
+    """The 3090 reference itself has races above 20% skipped (v12/test 20261025/R04: 25.4%): a 1-race gate fails there."""
+    f = SAMPLES[1] / "20261025/R04/live.json"
+    if not f.is_file():
+        pytest.skip("team sample missing")
+    rc, out = run_gate(f)
+    assert rc == 1 and "dense pictures skipped 0.254 > 0.2" in out
+
+
+def test_gate_thresholds_and_reasons(tmp_path):
+    ok = write_live(tmp_path / "ok" / "r1")
+    assert run_gate(ok)[0] == 0
+    for name, kw, reason in (("slow", {"delays": (0.6, 0.7, 0.8)}, "point delay p50 0.7 s > 0.5 s"),
+                             ("spike", {"delays": (0.2, 0.3, 2.5)}, "point delay max 2.5 s > 2.0 s"),
+                             ("skips", {"run": 70, "skipped": 30}, "dense pictures skipped 0.3 > 0.2"),
+                             ("nowait", {"waited": False}, "did not wait for the wall clock"),
+                             ("nopoints", {"delays": ()}, "no point lines")):
+        d = write_live(tmp_path / name / "r1", **kw)
+        rc, out = run_gate(d)
+        assert rc == 1 and reason in out and out.rstrip().endswith("FAIL"), (name, out)
+    edge = write_live(tmp_path / "edge" / "r1", delays=(0.5, 0.5, 2.0), run=80, skipped=20)  # limits are inclusive
+    assert run_gate(edge)[0] == 0
+
+
+def test_gate_pools_files_and_counts(tmp_path):
+    write_live(tmp_path / "run" / "a", run=70, skipped=30)  # 30% alone
+    write_live(tmp_path / "run" / "b", run=90, skipped=10)  # pooled 40 / 200 = 20%
+    rc, out = run_gate(tmp_path / "run")
+    assert rc == 0 and "dense pictures skipped 20.0%" in out and "worst race 30.0%" in out, out
+    rc, out = run_gate(tmp_path / "run", "--expect", 3)
+    assert rc == 1 and "2 live.json files, expected 3" in out
+
+
+def test_gate_finish_and_bad_input(tmp_path):
+    d = write_live(tmp_path / "nofin" / "r1", finish=False)
+    rc, out = run_gate(d)
+    assert rc == 0 and "note: r1: no finish found" in out
+    rc, out = run_gate(d, "--require-finish")
+    assert rc == 1 and "FAIL: r1: no finish found" in out
+    bad = tmp_path / "bad" / "r1"
+    bad.mkdir(parents=True)
+    (bad / "live.json").write_text("{not json")
+    write_live(tmp_path / "bad" / "r2")
+    rc, out = run_gate(tmp_path / "bad")
+    assert rc == 1 and "r1: unreadable (JSONDecodeError" in out
+    rc, out = run_gate(tmp_path / "empty-does-not-exist")
+    assert rc == 2 and "no live.json" in out
+
+
+def test_gate_skips_symlinks(tmp_path):
+    secret = tmp_path / "secret.json"
+    secret.write_text(json.dumps(live(delays=(9.0,))))
+    run = tmp_path / "run"
+    write_live(run / "r1")
+    (run / "r2").mkdir()
+    (run / "r2" / "live.json").symlink_to(secret)
+    (run / "r3").symlink_to(tmp_path / "elsewhere", target_is_directory=True)
+    write_live(tmp_path / "elsewhere", delays=(9.0,))
+    rc, out = run_gate(run)
+    assert rc == 0 and "pooled over 1 files" in out and out.count("skipped symlink:") == 2, out
+
+
+def test_gate_api():
+    races = [gate_mod.race("x", Path("/nonexistent/live.json"))]
+    res = gate_mod.gate(races)
+    assert not res["pass"] and "unreadable" in res["fails"][0]
+
+
+# --- identifier_manifest.py -----------------------------------------------------------------------------------------
+
+def test_estimate_uses_release_durations():
+    ev = man.release()
+    assert len(ev) == 52 and "1-20261108-03" not in ev
+    r = subprocess.run([sys.executable, "-I", str(CLOUD / "identifier_manifest.py"), "estimate", "--race", RACES[0]],
+                       capture_output=True, text=True, check=True)
+    assert int(r.stdout) == int(ev[RACES[0]]["duration_s"] + 60 + 0.999)
+    r = subprocess.run([sys.executable, "-I", str(CLOUD / "identifier_manifest.py"), "estimate", "--all-eval"],
+                       capture_output=True, text=True, check=True, env={**os.environ, "ONAIR_IDENT_OVERHEAD_S": "0"})
+    assert abs(int(r.stdout) - sum(x["duration_s"] for x in ev.values())) <= 1
+    r = subprocess.run([sys.executable, "-I", str(CLOUD / "identifier_manifest.py"), "estimate", "--all-eval", "--skip",
+                        ",".join(sorted(ev)[1:])], capture_output=True, text=True, check=True)
+    assert int(r.stdout) == int(ev[sorted(ev)[0]]["duration_s"] + 60 + 0.999)  # resume: only the races not done
+
+
+def fake_inputs(tmp_path, monkeypatch):
+    """A runtime with its SHA256SUMS, cards, 2 fake videos registered as the only eval races, a races file."""
+    import hashlib
+    rt = tmp_path / "rt"
+    (rt / "models").mkdir(parents=True)
+    (rt / "models" / "a.joblib").write_bytes(b"pickle bytes, never loaded")
+    (rt / "code.py").write_text("raise SystemExit('never run')\n")
+    (rt / "SHA256SUMS").write_text(f"{hashlib.sha256(b'pickle bytes, never loaded').hexdigest()}  models/a.joblib\n")
+    cards = tmp_path / "cards"
+    cards.mkdir()
+    for r in RACES[:2]:
+        (cards / f"{r}.json").write_text("{}")
+    vids = tmp_path / "videos"
+    vids.mkdir()
+    ev = {}
+    for i, r in enumerate(RACES[:2]):
+        b = f"video {i}".encode()
+        (vids / f"v{i}.mp4").write_bytes(b)
+        ev[r] = {"race_key": r, "mp4": f"data/raw/video/mp4/v{i}.mp4", "mp4_sha256": hashlib.sha256(b).hexdigest(),
+                 "mp4_bytes": len(b), "duration_s": 100.0}
+    monkeypatch.setattr(man, "release", lambda: ev)
+    races = tmp_path / "races.txt"
+    races.write_text("\n".join(RACES[:2]) + "\n")
+    monkeypatch.setenv("ONAIR_IDENT_CODE", "commentary/video.py")
+    return rt, cards, vids, races
+
+
+def build_args(out, rt, vids, cards, races):
+    import argparse
+    return argparse.Namespace(out_dir=str(out), runtime=str(rt), videos=str(vids), cards=str(cards), races_file=str(races))
+
+
+def test_build_writes_lists_and_sums(tmp_path, monkeypatch):
+    rt, cards, vids, races = fake_inputs(tmp_path, monkeypatch)
+    out = tmp_path / "state" / "ident"
+    man.build(build_args(out, rt, vids, cards, races))
+    code = (out / "code.txt").read_text().split()
+    for need in ("gpu_baselines/cloud/identifier_setup.sh", "gpu_baselines/cloud/identifier_plan.sh",
+                 "gpu_baselines/cloud/identifier_manifest.py", "gpu_baselines/cloud/identifier.requirements.txt",
+                 "data/release/onair-v1/manifest.json", "commentary/video.py"):
+        assert need in code, need
+    assert not any(c.startswith(("team_model", "data/raw", "data/external")) for c in code)
+    assert sorted(ln.split("  ")[1] for ln in (out / "runtime.sha256").read_text().splitlines()) == \
+        ["SHA256SUMS", "code.py", "models/a.joblib"]
+    assert (out / "videos.txt").read_text().split() == ["v0.mp4", "v1.mp4"]
+    assert (out / "races.txt").read_text().split() == RACES[:2]
+    r = subprocess.run(["sha256sum", "--quiet", "-c", str(out / "videos.sha256")], cwd=vids)
+    assert r.returncode == 0
+    r = subprocess.run(["sha256sum", "--quiet", "-c", str(out / "code.sha256")], cwd=ROOT)
+    assert r.returncode == 0
+
+
+@pytest.mark.parametrize("breakage,msg", [("symlink", "symlink"), ("sums", "sha256 differs from"),
+                                          ("video", "sha256 differs from the release manifest"),
+                                          ("race", "not eval race keys"), ("code", "code pattern matches no file")])
+def test_build_refuses(tmp_path, monkeypatch, breakage, msg):
+    rt, cards, vids, races = fake_inputs(tmp_path, monkeypatch)
+    if breakage == "symlink":
+        (rt / "link").symlink_to(tmp_path / "races.txt")
+    elif breakage == "sums":
+        (rt / "models" / "a.joblib").write_bytes(b"changed")
+    elif breakage == "video":
+        (vids / "v0.mp4").write_bytes(b"video X")  # same size, other bytes
+    elif breakage == "race":
+        races.write_text("1-20261108-03\n")  # excluded from the eval split
+    else:
+        monkeypatch.setenv("ONAIR_IDENT_CODE", "team_model/identifier/no_such_*.py")
+    with pytest.raises(SystemExit, match=msg):
+        man.build(build_args(tmp_path / "out", rt, vids, cards, races))
+    assert not (tmp_path / "out").exists()
+
+
+def test_summary_dry_run_needs_nothing():
+    r = subprocess.run(["python3", "-I", str(CLOUD / "identifier_manifest.py"), "summary", "--allow-missing"],
+                       capture_output=True, text=True, env={"PATH": "/usr/bin:/bin"})
+    assert r.returncode == 0, r.stderr
+    assert "videos " in r.stdout and "/52 eval mp4" in r.stdout and "runtime not given" in r.stdout
+
+
+# --- cloud scripts, --dry-run, model identifier ---------------------------------------------------------------------
+
+@pytest.fixture
+def sandbox(tmp_path):
+    fb = tmp_path / "fakebin"
+    fb.mkdir()
+    sentinel = tmp_path / "called.txt"
+    for n in FAKES:
+        f = fb / n
+        f.write_text(f'#!/bin/sh\necho "{n} $*" >> "{sentinel}"\nexit 97\n')
+        f.chmod(0o755)
+    home = tmp_path / "home"
+    home.mkdir()
+    env = {"PATH": f"{fb}:/usr/bin:/bin", "HOME": str(home), "ONAIR_STATE_DIR": str(tmp_path / "state"), "LANG": "C.UTF-8",
+           "ONAIR_RESULTS_DIR": str(tmp_path / "results"), "ONAIR_PROTECTED_IDS": " ".join(USER_IDS)}
+    return env, sentinel, tmp_path
+
+
+def run(script, env, *args):
+    r = subprocess.run(["bash", str(CLOUD / script), *args], env=env, capture_output=True, text=True, timeout=120)
+    out = r.stdout + r.stderr
+    for ln in out.splitlines():
+        if ln.startswith("+ "):
+            assert not any(u in ln for u in USER_IDS), ln
+    return r, out
+
+
+def calls(out, needle):
+    return [ln for ln in out.splitlines() if ln.startswith("+ ") and needle in ln]
+
+
+def first(out, needle):
+    return next(i for i, ln in enumerate(out.splitlines()) if (ln.startswith("+ ") or ln.startswith("# ")) and needle in ln)
+
+
+def write_state(tmp, inst=INST, net=NET):
+    sd = tmp / "state"
+    sd.mkdir(exist_ok=True)
+    (sd / "network.env").write_text(net)
+    (sd / "instance.env").write_text(inst)
+    return sd
+
+
+def test_launch_identifier_dry_run(sandbox):
+    env, sentinel, tmp = sandbox
+    r, out = run("launch.sh", env, "--dry-run", "--model", "identifier")
+    assert r.returncode == 0, out
+    ri = calls(out, "ec2 run-instances")
+    assert len(ri) == 1 and "--instance-type g6.xlarge" in ri[0] and "iam-instance-profile" not in ri[0]
+    for s in ('"DeleteOnTermination":true', "HttpTokens=required", "{Key=Baseline,Value=identifier}",
+              "ResourceType=volume,Tags=[", "AssociatePublicIpAddress=true,DeleteOnTermination=true"):
+        assert s in ri[0], s
+    assert 'shutdown -h +180 "onair max-hours guard"' in out and "# instance.env: MODEL=identifier" in out
+    prof = calls(out, "IamInstanceProfile.Arn")
+    assert len(prof) == 1 and first(out, "ec2 run-instances") < first(out, "IamInstanceProfile.Arn")
+    assert "no instance profile on i-DRYRUN" in out and "run.sh smoke" in out
+    ing = calls(out, "authorize-security-group-ingress")
+    assert len(ing) == 1 and "FromPort=22,ToPort=22,IpRanges=[{CidrIp=198.51.100.7/32" in ing[0]
+    r, out = run("launch.sh", env, "--dry-run", "--model", "identifier", "--instance-type", "g6e.xlarge", "--max-hours", "4")
+    assert r.returncode == 0 and 'shutdown -h +240 "onair max-hours guard"' in out and calls(out, "--instance-type g6e.xlarge")
+    assert not sentinel.exists() and not (tmp / "state").exists()
+
+
+def test_sync_identifier_dry_run(sandbox):
+    env, sentinel, tmp = sandbox
+    sd = write_state(tmp)
+    rt = tmp / "rt dir"
+    rt.mkdir()
+    (rt / "SHA256SUMS").write_text("")
+    env = dict(env, ONAIR_IDENT_RUNTIME=str(rt), ONAIR_IDENT_CARDS=str(tmp / "cards"), ONAIR_IDENT_VIDEOS=str(tmp / "v"))
+    r, out = run("sync.sh", env, "--dry-run")
+    assert r.returncode == 0, out
+    assert "videos 0/52 eval mp4" in out and "runtime 1 files" in out and "pre-encoded clips" not in out
+    rs = calls(out, "rsync -a --partial")
+    assert len(rs) == 4
+    assert "--files-from=" + str(sd / "ident/code.txt") in rs[0] and rs[0].endswith("ubuntu@203.0.113.20:/home/ubuntu/onair-bench/")
+    assert "--delete" in rs[1] and f"'{rt}/'" in rs[1] and rs[1].endswith("ubuntu@203.0.113.20:/home/ubuntu/rt/")
+    assert "--delete" in rs[2] and rs[2].endswith(":/home/ubuntu/cards/")
+    assert "--files-from=" + str(sd / "ident/videos.txt") in rs[3] and rs[3].endswith(":/home/ubuntu/videos/")
+    assert calls(out, "races.txt ubuntu@203.0.113.20:/home/ubuntu/races.txt")
+    chk = calls(out, "sha256sum --quiet -c .ident-code.sha256")
+    assert len(chk) == 1 and "sha256sum --quiet -c SHA256SUMS" in chk[0] and "videos.sha256" in chk[0]
+    assert not sentinel.exists() and not (sd / "ident").exists() and not any((tmp / "home").rglob("*"))
+
+
+def test_run_identifier_setup_smoke_plan_status(sandbox):
+    env, sentinel, tmp = sandbox
+    sd = write_state(tmp)
+    r, out = run("run.sh", env, "--dry-run", "setup")
+    assert r.returncode == 0 and calls(out, "bash /home/ubuntu/onair-bench/gpu_baselines/cloud/identifier_setup.sh 180 L4"), out
+    r, out = run("run.sh", env, "--dry-run", "smoke")
+    assert r.returncode == 0, out
+    dl = first(out, "s/^USEC=//p")
+    rec = first(out, "# instance.env: SMOKE_ID=")
+    start = first(out, "identifier_plan.sh smoke")
+    assert dl < rec < start and "-team-v12-gpu-smoke 1-20261101-01 >" in out.splitlines()[start]
+    assert calls(out, "tail -n +1 --pid=") and "smoke 1-20261101-01 needs ~13 min" in out
+    r, out = run("run.sh", env, "--dry-run", "smoke", "1-20261101-0x")
+    assert r.returncode != 0 and "bad race key" in out
+    r, out = run("run.sh", dict(env, ONAIR_IDENT_DEST=str(tmp / "dest"), PLAN_ENV="POST_PLAN_SHUTDOWN_MIN=20"),
+                 "--dry-run", "plan", "20261130-1000-team-v12-gpu-ops")
+    assert r.returncode == 0, out
+    assert first(out, "ls /home/ubuntu/ident/done-masked") < first(out, "s/^USEC=//p") < \
+        first(out, "# instance.env: RUN_ID=20261130-1000-team-v12-gpu-ops") < first(out, "identifier_plan.sh full")
+    assert f"# instance.env: RUN_DEST={tmp / 'dest'}" in out
+    st = calls(out, "identifier_plan.sh full 20261130-1000-team-v12-gpu-ops")
+    assert len(st) == 1 and "env POST_PLAN_SHUTDOWN_MIN=20 nohup setsid" in st[0] and "the full run (52 races, 0 done earlier)" in out
+    r, out = run("run.sh", dict(env, PLAN_ENV="X=1; rm -rf /"), "--dry-run", "plan")
+    assert r.returncode != 0 and "bad PLAN_ENV" in out and "RUN_ID=" not in out and not calls(out, "ssh")
+    r, out = run("run.sh", env, "--dry-run", "status")
+    assert r.returncode != 0 and "no plan started" in out
+    r, out = run("run.sh", env, "--dry-run", "hf-login")
+    assert r.returncode != 0 and "only needed for proactvl" in out
+    assert (sd / "instance.env").read_text() == INST and not sentinel.exists()
+
+
+def test_run_identifier_deadline_check(sandbox):
+    env, sentinel, tmp = sandbox
+    write_state(tmp, inst=INST.replace("SHUTDOWN_MIN=180", "SHUTDOWN_MIN=60"))  # placeholder power-off in 60 min
+    r, out = run("run.sh", env, "--dry-run", "plan")
+    assert r.returncode != 0 and re.search(r"only ~(49|50) min left", out) and "pass --force" in out
+    assert not calls(out, "identifier_plan.sh full")
+    r, out = run("run.sh", env, "--dry-run", "--force", "plan")
+    assert r.returncode == 0 and calls(out, "identifier_plan.sh full"), out
+    assert not sentinel.exists()
+
+
+def test_fetch_identifier_dry_run(sandbox):
+    env, sentinel, tmp = sandbox
+    write_state(tmp, inst=INST + f"SMOKE_ID=20261130-0930-team-v12-gpu-smoke\nSMOKE_DEST={tmp / 'results/20261130-0930-team-v12-gpu-smoke'}\n"
+                f"RUN_ID=20261130-1000-team-v12-gpu-ops\nRUN_DEST={tmp / 'dest'}\n")
+    r, out = run("fetch.sh", env, "--dry-run")
+    assert r.returncode == 0, out
+    rs = calls(out, "rsync -a --no-links")
+    assert len(rs) == 2 and rs[0].endswith(f"ubuntu@203.0.113.20:/home/ubuntu/ident/20261130-1000-team-v12-gpu-ops/ {tmp / 'dest'}/")
+    assert rs[1].endswith(f"ubuntu@203.0.113.20:/home/ubuntu/out/ {tmp / 'dest'}/out/")
+    assert "--expect 52 --require-finish" in out
+    r, out = run("fetch.sh", env, "--dry-run", "20261130-0930-team-v12-gpu-smoke")
+    rs = calls(out, "rsync -a --no-links")
+    assert r.returncode == 0 and len(rs) == 1 and rs[0].endswith(f"{tmp / 'results/20261130-0930-team-v12-gpu-smoke'}/")
+    assert "--expect 1 --require-finish" in out
+    assert not sentinel.exists() and not (tmp / "dest").exists() and not (tmp / "results").exists()
+
+
+def test_teardown_identifier_refuses_unfetched_runs(sandbox):
+    env, sentinel, tmp = sandbox
+    smoke, full = tmp / "results/20261130-0930-team-v12-gpu-smoke", tmp / "dest"
+    write_state(tmp, inst=INST + f"SMOKE_ID=20261130-0930-team-v12-gpu-smoke\nSMOKE_DEST={smoke}\n"
+                f"RUN_ID=20261130-1000-team-v12-gpu-ops\nRUN_DEST={full}\n")
+    full.mkdir(parents=True)
+    (full / "PLAN_DONE").touch()
+    r, out = run("teardown.sh", env, "--dry-run")
+    assert r.returncode != 0 and "plan 20261130-0930-team-v12-gpu-smoke: no PLAN_DONE / PLAN_FAILED" in out
+    smoke.mkdir(parents=True)
+    (smoke / "PLAN_FAILED").touch()
+    r, out = run("teardown.sh", env, "--dry-run")
+    assert r.returncode == 0 and calls(out, "terminate-instances --instance-ids i-0abc"), out
+    assert calls(out, "delete-security-group --group-id sg-0def") and calls(out, "delete-key-pair --key-pair-id key-0123")
+    assert calls(out, "ec2 describe-instances --filters Name=tag:Project,Values=onair-bench") and "teardown OK" in out
+    assert not sentinel.exists()
+
+
+# --- identifier_plan.sh, run locally ----------------------------------------------------------------------------------
+
+FAKE_RUNNER = """import argparse, json, os, sys
+from pathlib import Path
+ap = argparse.ArgumentParser()
+for k in ("--runtime", "--videos", "--cards", "--races-file", "--out", "--condition", "--mask-check"):
+    ap.add_argument(k)
+a = ap.parse_args()
+with open(os.environ["FAKE_LOG"], "a") as f:
+    f.write(json.dumps(sys.argv[1:]) + "\\n")
+fail = os.environ.get("FAKE_FAIL", "").split(",")
+for r in Path(a.races_file).read_text().split():
+    if "all" in fail or r in fail:
+        sys.exit(5)
+    d = Path(a.out) / r
+    d.mkdir(parents=True, exist_ok=True)
+    (d / ("mask_check.png" if a.mask_check else "live.json")).write_text(json.dumps(LIVE))
+"""
+
+
+def plan_env(tmp_path, minutes_left=360, **extra):
+    import hashlib
+    h = tmp_path / "home"
+    for d in ("rt", "videos", "cards", "ident"):
+        (h / d).mkdir(parents=True, exist_ok=True)
+    (h / "rt" / "w.pt").write_bytes(b"weights")
+    (h / "rt" / "SHA256SUMS").write_text(f"{hashlib.sha256(b'weights').hexdigest()}  w.pt\n")
+    (h / "races.txt").write_text("\n".join(RACES) + "\n")
+    (h / "ident" / "env.txt").write_text("torch==2.12.1+cu132\n")
+    fb = tmp_path / "fakebin"
+    fb.mkdir(exist_ok=True)
+    (fb / "sudo").write_text(f'#!/bin/sh\necho "sudo $*" >> "{tmp_path / "sudo.log"}"\n')
+    (fb / "nvidia-smi").write_text("#!/bin/sh\ncase \"$*\" in *query-compute-apps*) exit 0 ;; *) echo timestamp ;; esac\n")
+    for f in fb.iterdir():
+        f.chmod(0o755)
+    runner = tmp_path / "fake_run_races.py"
+    runner.write_text(FAKE_RUNNER.replace("LIVE", repr(live())))
+    sums = tmp_path / "code.sha256"
+    rel = "gpu_baselines/cloud/identifier_plan.sh"
+    sums.write_text(f"{hashlib.sha256((ROOT / rel).read_bytes()).hexdigest()}  {rel}\n")
+    shut = tmp_path / "scheduled"
+    shut.write_text(f"USEC={int((time.time() + minutes_left * 60) * 1e6)}\nMODE=poweroff\n")
+    return {"PATH": f"{fb}:/usr/bin:/bin", "HOME": str(h), "LANG": "C.UTF-8", "IDENT_HOME": str(h),
+            "IDENT_PY": "/usr/bin/python3", "IDENT_RUNNER": str(runner), "IDENT_CODE_SUMS": str(sums),
+            "SHUTDOWN_FILE": str(shut), "FAKE_LOG": str(tmp_path / "runner.log"), **extra}
+
+
+def plan(env, *args):
+    return subprocess.run(["bash", str(CLOUD / "identifier_plan.sh"), *args], env=env, capture_output=True, text=True,
+                          timeout=120)
+
+
+def runner_calls(tmp_path):
+    f = tmp_path / "runner.log"
+    return [json.loads(ln) for ln in f.read_text().splitlines()] if f.exists() else []
+
+
+def test_plan_smoke(tmp_path):
+    env = plan_env(tmp_path)
+    r = plan(env, "smoke", "20261130-0930-team-v12-gpu-smoke", RACES[0])
+    run_dir = tmp_path / "home/ident/20261130-0930-team-v12-gpu-smoke"
+    assert r.returncode == 0, (r.stdout + r.stderr)[-2000:]
+    assert (run_dir / "PLAN_DONE").exists() and not (run_dir / "PLAN_FAILED").exists()
+    c = runner_calls(tmp_path)
+    assert len(c) == 2
+    assert c[0][-2:] == ["--mask-check", RACES[0]] and c[0][c[0].index("--out") + 1] == str(run_dir / "mask_check")
+    assert c[1][c[1].index("--out") + 1] == str(run_dir / "out") and "--mask-check" not in c[1]
+    for x in c:
+        assert x[x.index("--condition") + 1] == "masked" and x[x.index("--runtime") + 1] == str(tmp_path / "home/rt")
+    assert (run_dir / "out" / RACES[0] / "live.json").exists()
+    assert len((run_dir / "command.txt").read_text().splitlines()) == 2 and "timeout --kill-after=30" in (run_dir / "command.txt").read_text()
+    assert json.loads((run_dir / "config.json").read_text())["races"] == [RACES[0]]
+    assert (run_dir / "code.sha256").exists() and (run_dir / "runtime.SHA256SUMS").exists()
+    assert "torch==2.12.1+cu132" in (run_dir / "env.txt").read_text()
+    assert not (tmp_path / "sudo.log").exists()  # smoke: no post-run power-off
+    rc, out = run_gate(run_dir / "out", "--expect", 1, "--require-finish")
+    assert rc == 0, out
+
+
+def test_plan_full_resume_and_power_off(tmp_path):
+    env = plan_env(tmp_path, FAKE_FAIL=RACES[1])
+    r = plan(env, "full", "20261130-1000-team-v12-gpu-ops")
+    run_dir = tmp_path / "home/ident/20261130-1000-team-v12-gpu-ops"
+    log = (run_dir / "logs/plan.log").read_text()
+    assert r.returncode == 0, log[-2000:]
+    assert (run_dir / "done.txt").read_text().split() == [RACES[0], RACES[2]]
+    assert (run_dir / "failed.txt").read_text().strip() == f"{RACES[1]} rc 5"
+    assert "races: 3, done 2, failed 1" in log
+    assert [x[x.index("--out") + 1] for x in runner_calls(tmp_path)] == [str(tmp_path / "home/out")] * 3
+    assert (tmp_path / "sudo.log").read_text() == "sudo -n shutdown -h +30 onair: identifier run ended, powering off\n"
+    tsv = [ln.split("\t") for ln in (run_dir / "races.tsv").read_text().splitlines()]
+    assert [(t[0], t[1]) for t in tsv] == [(RACES[0], "0"), (RACES[1], "5"), (RACES[2], "0")]
+
+    env = plan_env(tmp_path, POST_PLAN_SHUTDOWN_MIN="off")  # second run: only the failed race is run again
+    r = plan(env, "full", "20261130-1200-team-v12-gpu-ops")
+    run2 = tmp_path / "home/ident/20261130-1200-team-v12-gpu-ops"
+    assert r.returncode == 0, (r.stdout + r.stderr)[-2000:]
+    assert (run2 / "skipped.txt").read_text().split() == [RACES[0], RACES[2]]
+    assert (run2 / "done.txt").read_text().split() == [RACES[1]]
+    assert len(runner_calls(tmp_path)) == 4
+    rc, out = run_gate(tmp_path / "home/out", "--expect", 3, "--require-finish")
+    assert rc == 0, out
+    r = plan(env, "full", "20261130-1200-team-v12-gpu-ops")
+    assert r.returncode == 2 and "already ran" in r.stderr
+
+
+def test_plan_stops_before_the_deadline(tmp_path):
+    env = plan_env(tmp_path, minutes_left=12)  # deadline = power-off - 10 min: the first race (~3 min) does not fit
+    r = plan(env, "full", "20261130-1000-team-v12-gpu-ops")
+    run_dir = tmp_path / "home/ident/20261130-1000-team-v12-gpu-ops"
+    log = (run_dir / "logs/plan.log").read_text()
+    assert r.returncode == 4 and (run_dir / "PLAN_FAILED").exists() and not (run_dir / "PLAN_DONE").exists()
+    assert f"stopped before the deadline: {RACES[0]} needs" in log and "comes first (stop; volume kept)" in log
+    assert not runner_calls(tmp_path) and not (tmp_path / "sudo.log").exists()
+
+
+def test_plan_stops_after_three_failures_in_a_row(tmp_path):
+    env = plan_env(tmp_path, FAKE_FAIL="all")
+    (tmp_path / "home/races.txt").write_text("\n".join(RACES + ["1-20261101-04", "1-20261101-05"]) + "\n")
+    r = plan(env, "full", "20261130-1000-team-v12-gpu-ops")
+    run_dir = tmp_path / "home/ident/20261130-1000-team-v12-gpu-ops"
+    assert r.returncode == 1 and (run_dir / "PLAN_FAILED").exists()
+    assert len(runner_calls(tmp_path)) == 3 and "3 races failed in a row" in (run_dir / "logs/plan.log").read_text()
+
+
+@pytest.mark.parametrize("breakage,msg", [("code", "code differs from the synced sha256 list"),
+                                          ("rt", "runtime fails its SHA256SUMS"), ("guard", "no scheduled shutdown")])
+def test_plan_refuses_unverified_inputs(tmp_path, breakage, msg):
+    env = plan_env(tmp_path)
+    if breakage == "code":
+        Path(env["IDENT_CODE_SUMS"]).write_text("0" * 64 + "  gpu_baselines/cloud/identifier_plan.sh\n")
+    elif breakage == "rt":
+        (tmp_path / "home/rt/w.pt").write_bytes(b"other")
+    else:
+        Path(env["SHUTDOWN_FILE"]).write_text("")
+    r = plan(env, "smoke", "20261130-0930-team-v12-gpu-smoke", RACES[0])
+    assert r.returncode == 1 and msg in r.stdout + r.stderr and not runner_calls(tmp_path)
+
+
+def test_plan_refuses_bad_arguments(tmp_path):
+    for args in (["smoke", "20261130-0930-x"], ["smoke", "20261130-0930-x", "race"], ["full"], ["full", "x"],
+                 ["full", "20261130-0930-x", RACES[0]], ["other", "20261130-0930-x"]):
+        r = subprocess.run(["bash", str(CLOUD / "identifier_plan.sh"), *args], capture_output=True, text=True, timeout=30,
+                           env={"PATH": "/usr/bin:/bin", "HOME": str(tmp_path)})
+        assert r.returncode == 2 and "usage: identifier_plan.sh" in r.stderr, args
+    r = subprocess.run(["bash", str(CLOUD / "identifier_setup.sh"), "x"], capture_output=True, text=True, timeout=30)
+    assert r.returncode == 2 and "usage: identifier_setup.sh" in r.stderr
+    assert not (tmp_path / "ident").exists()
+
+
+def test_run_identifier_new_full_run_only_after_fetch(sandbox):
+    """Not a dry run, stopped before any call: a second full run (resume) needs the last one fetched (PLAN_DONE or
+    PLAN_FAILED in its destination)."""
+    env, sentinel, tmp = sandbox
+    dest = tmp / "dest"
+    write_state(tmp, inst=INST + f"RUN_ID=20261130-1000-team-v12-gpu-ops\nRUN_DEST={dest}\n")
+    r, out = run("run.sh", env, "plan")
+    assert r.returncode != 0 and "has not ended or is not fetched" in out and not calls(out, "")
+    dest.mkdir()
+    (dest / "PLAN_FAILED").touch()
+    r, out = run("run.sh", env, "plan")
+    assert r.returncode != 0 and "run gpu_baselines/cloud/sync.sh first" in out and not calls(out, "")
+    assert not sentinel.exists()

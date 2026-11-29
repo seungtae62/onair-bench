@@ -123,7 +123,7 @@ def test_launch_dry_run(sandbox, model, itype, hours, minutes):
 
 def test_launch_guards(sandbox):
     env, sentinel, tmp = sandbox
-    for args, msg in ((["--dry-run"], "--model livecc|proactvl is required"),
+    for args, msg in ((["--dry-run"], "--model livecc|proactvl|identifier is required"),
                       (["--dry-run", "--model", "gpt"], "unknown model 'gpt'"),
                       (["--dry-run", "--model", "livecc", "--max-hours", "30"], "--max-hours must be in (0, 24]"),
                       (["--dry-run", "--model", "livecc", "--max-hours", "x"], "bad --max-hours x"),

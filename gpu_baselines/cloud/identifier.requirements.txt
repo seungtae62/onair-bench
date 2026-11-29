@@ -1,0 +1,11 @@
+# Team identifier v12 stack, exact pins of the team release's runtime/environment.txt (Python 3.12.3, Ubuntu 24.04
+# system python). torch==2.12.1+cu132 and torchvision==0.27.1+cu132 come first from
+# https://download.pytorch.org/whl/cu132 (identifier_setup.sh); these come from PyPI.
+joblib==1.5.3
+numpy==2.5.2
+opencv-python-headless==5.0.0.93
+pillow==12.3.0
+scikit-learn==1.9.0
+scipy==1.18.0
+# harness, not the team stack: commentary/video.py (TICKER_BAND) imports imageio_ffmpeg at module level (uv.lock version)
+imageio-ffmpeg==0.8.1

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Launch one on-demand GPU instance for one GPU baseline : --model livecc (default
-# g6.xlarge, max 5 h) or --model proactvl (default g6e.xlarge, max 14 h), in the public subnet that network.sh recorded.
+# g6.xlarge, max 5 h) or --model proactvl (default g6e.xlarge, max 14 h), or for the team identifier v12: --model
+# identifier (default g6.xlarge, max 3 h; checked to have no instance profile), in the public subnet that network.sh recorded.
 # Creates, in order, and records each id in gpu_baselines/cloud/state/instance.env (teardown.sh deletes exactly those):
 # key pair -> state/onair-gpu.pem (600), security group with SSH from this machine's public IP only, the instance
 # (client token recorded first; 200 GB gp3 root, DeleteOnTermination, IMDSv2, instance-initiated shutdown = stop).
@@ -8,7 +9,7 @@
 # whatever the plan is doing; --max-hours above 24 is refused. Power-off STOPS the instance (no compute or IPv4
 # charge; the 200 GB volume keeps billing ~$0.025/h) so paid results survive until fetch; teardown.sh terminates it.
 # Tags CreatedBy=$ONAIR_CREATED_BY, Project=$ONAIR_PROJECT_TAG (+ Name, Baseline=<model>) on the instance, volume, ENI, key and SG.
-# Usage: gpu_baselines/cloud/launch.sh [--dry-run] --model livecc|proactvl [--max-hours H] [--instance-type TYPE]
+# Usage: gpu_baselines/cloud/launch.sh [--dry-run] --model livecc|proactvl|identifier [--max-hours H] [--instance-type TYPE]
 set -Eeuo pipefail
 . "$(dirname "$0")/common.sh"
 ARG_MODEL="" ARG_HOURS="" ARG_TYPE=""
@@ -22,7 +23,7 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
-[ -n "$ARG_MODEL" ] || die "--model livecc|proactvl is required"
+[ -n "$ARG_MODEL" ] || die "--model livecc|proactvl|identifier is required"
 INSTANCE_TYPE=$ARG_TYPE MAX_HOURS=$ARG_HOURS
 model_defaults "$ARG_MODEL"
 [[ $MAX_HOURS =~ ^[0-9]+(\.[0-9]+)?$ ]] || die "bad --max-hours $MAX_HOURS"
@@ -118,6 +119,12 @@ aws_ ec2 wait instance-running --instance-ids "$INSTANCE_ID"
 PUBLIC_IP=$(awsq 203.0.113.10 ec2 describe-instances --instance-ids "$INSTANCE_ID" \
   --query 'Reservations[0].Instances[0].PublicIpAddress' --output text)
 record PUBLIC_IP
+if [ "$MODEL" = identifier ]; then  # the team pickles run code on load: the instance must not be able to reach AWS
+  prof=$(awsq None ec2 describe-instances --instance-ids "$INSTANCE_ID" \
+    --query 'Reservations[0].Instances[0].IamInstanceProfile.Arn' --output text)
+  [ "$prof" = None ] || die "instance $INSTANCE_ID has an instance profile ($prof): run gpu_baselines/cloud/teardown.sh"
+  note "no instance profile on $INSTANCE_ID"
+fi
 vols=$(awsq "vol-DRYRUN $VOLUME_GB gp3 $PROJECT" ec2 describe-volumes --filters "Name=attachment.instance-id,Values=$INSTANCE_ID" \
   --query "Volumes[].[VolumeId,Size,VolumeType,Tags[?Key=='Project'].Value|[0]]" --output text)
 note "volumes: $vols"
@@ -138,4 +145,8 @@ else
 fi
 remote "cat /run/systemd/shutdown/scheduled 2> /dev/null || echo 'max-hours guard not armed yet (cloud-init still running?)'"
 note "OK $MODEL on $INSTANCE_TYPE $INSTANCE_ID at $PUBLIC_IP; \$$PRICE_PER_H/h; stops itself $SHUTDOWN_MIN min after boot (volume kept until teardown)"
-note "next: gpu_baselines/cloud/sync.sh && gpu_baselines/cloud/run.sh setup && gpu_baselines/cloud/run.sh plan"
+if [ "$MODEL" = identifier ]; then
+  note "next: gpu_baselines/cloud/sync.sh && gpu_baselines/cloud/run.sh setup && gpu_baselines/cloud/run.sh smoke"
+else
+  note "next: gpu_baselines/cloud/sync.sh && gpu_baselines/cloud/run.sh setup && gpu_baselines/cloud/run.sh plan"
+fi

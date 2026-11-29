@@ -1,8 +1,10 @@
 # Shared settings and helpers for gpu_baselines/cloud/*.sh (sourced). One on-demand GPU instance at a time, for one model:
 #   livecc    B2 LiveCC-7B-Instruct  g6.xlarge  (L4 24 GB, 4 vCPU, 16 GiB)   default max 5 h
 #   proactvl  B6 Proact-VL           g6e.xlarge (L40S 48 GB, 4 vCPU, 32 GiB) default max 14 h
-# Every AWS / ssh / rsync call goes through run, capture or try_aws: with --dry-run they are printed ("+ ...") and not
-# executed. network.sh records its ids in $NET_STATE, launch.sh in $STATE; teardown.sh deletes exactly those.
+#   identifier  team identifier v12  g6.xlarge  (L4 24 GB)                    default max 3 h (identifier_*.sh; untrusted
+#             team code and pickles run on the instance: no instance role, no AWS credentials, SSH from one IP)
+# Every AWS / ssh / rsync call goes through run, capture or try_aws: with --dry-run (or DRY_RUN=1) they are printed
+# ("+ ...") and not executed. network.sh records its ids in $NET_STATE, launch.sh in $STATE; teardown.sh deletes exactly those.
 # Hard guards: resources listed in ONAIR_PROTECTED_IDS are never named; the instance powers itself off MAX_HOURS
 # after boot (user data shutdown -h) and POST_PLAN_SHUTDOWN_MIN after its plan ends; instance-initiated shutdown = STOP,
 # so the EBS volume and the results on it survive (only the volume bills, ~$0.025/h for 200 GB) until teardown.sh
@@ -13,6 +15,7 @@ ACCOUNT_ID=${ONAIR_AWS_ACCOUNT_ID:-}  # required for real runs: the AWS account 
 LOCAL_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)  # repository root on this machine
 REMOTE_ROOT=${ONAIR_REMOTE_ROOT:-/home/ubuntu/onair-bench}  # repository root on the instance
 REMOTE_USER=ubuntu
+REMOTE_HOME=/home/$REMOTE_USER  # identifier: ~/rt, ~/videos, ~/cards, ~/races.txt, ~/out, ~/ident on the instance
 REGION=${ONAIR_REGION:-ap-northeast-2}
 PROFILE=${AWS_PROFILE:-default}
 AMI_ID=${ONAIR_AMI:-ami-0cb31aeb768e84e2f}  # DLAMI OSS Nvidia Driver GPU PyTorch 2.11 (Ubuntu 24.04) 20261114, ap-northeast-2
@@ -30,22 +33,25 @@ PLAN_MARGIN_MIN=20
 STATE_DIR=${ONAIR_STATE_DIR:-$LOCAL_ROOT/gpu_baselines/cloud/state}
 STATE=$STATE_DIR/instance.env
 NET_STATE=$STATE_DIR/network.env
+IDENT_DIR=$STATE_DIR/ident  # identifier: sync lists and sha256 files (identifier_manifest.py build)
 KNOWN_HOSTS=$STATE_DIR/known_hosts
 KEY_PATH=${ONAIR_KEY_PATH:-$STATE_DIR/onair-gpu.pem}  # inside the repository (git-ignored state dir)
 RESULTS_DIR=${ONAIR_RESULTS_DIR:-$LOCAL_ROOT/results}
 AWS_BIN=${AWS_BIN:-$(command -v aws || echo "$HOME/.local/bin/aws")}
 TAGS="{Key=CreatedBy,Value=${ONAIR_CREATED_BY:-onair-bench}},{Key=Project,Value=$PROJECT}"
-DRY_RUN=0
+DRY_RUN=${DRY_RUN:-0}  # DRY_RUN=1 in the environment = --dry-run
 
 die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 note() { printf '%s\n' "$*" >&2; }
+[[ $DRY_RUN =~ ^[01]$ ]] || die "DRY_RUN must be 0 or 1, got '$DRY_RUN'"
 
 model_defaults() {  # model_defaults MODEL: sets MODEL, INSTANCE_TYPE, MAX_HOURS, CLIP_PROFILE (overridable later)
   case $1 in
     livecc) MODEL=livecc; INSTANCE_TYPE=${INSTANCE_TYPE:-g6.xlarge}; MAX_HOURS=${MAX_HOURS:-5}; CLIP_PROFILE=livecc ;;
     proactvl) MODEL=proactvl; INSTANCE_TYPE=${INSTANCE_TYPE:-g6e.xlarge}; MAX_HOURS=${MAX_HOURS:-14}
       CLIP_PROFILE=${CLIP_PROFILE:-proactvl-qwen3vl} ;;
-    *) die "unknown model '$1' (livecc | proactvl)" ;;
+    identifier) MODEL=identifier; INSTANCE_TYPE=${INSTANCE_TYPE:-g6.xlarge}; MAX_HOURS=${MAX_HOURS:-3}; CLIP_PROFILE=none ;;
+    *) die "unknown model '$1' (livecc | proactvl | identifier)" ;;
   esac
 }
 

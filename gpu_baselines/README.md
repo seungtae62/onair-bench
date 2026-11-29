@@ -14,7 +14,7 @@ reads them like a `commentary/run.py` realtime run. Nothing here launches by its
 | `proactvl/run_proactvl.py` | B6 adapter around `MultiAssistantStreamInference.infer_one_chunk` (AnthropomorphicIntelligence @ ff6a7d8) |
 | `fakes.py` | CPU fakes of both upstream objects (`--fake`, tests); the LiveCC fake ports the upstream frame-selection code |
 | `env/` | pinned requirements per model, `expected_weights.json` (Hub revisions + sha256), `remote_setup.sh` |
-| `cloud/` | copies of `cloud/*.sh` adapted per model (network, launch, sync, run, fetch, teardown, remote_plan) |
+| `cloud/` | copies of `cloud/*.sh` adapted per model (network, launch, sync, run, fetch, teardown, remote_plan); `identifier_*` = the team identifier v12 mode (section below) |
 | `tests/` | CPU tests (no torch), incl. dry runs of every cloud script and local runs of `remote_plan.sh` |
 | `clips/` | pre-encoded clips (generated; `clips/<profile>/<race>.<cond>.{mp4,frames.json}`) |
 
@@ -151,6 +151,77 @@ gpu_baselines/cloud/fetch.sh && gpu_baselines/cloud/teardown.sh
 `teardown.sh` terminates stopped instances too and its final check lists any instance in pending / running /
 shutting-down / stopping / stopped and any volume tagged with the Project tag. The network (VPC, subnet, gateway) and
 the key pair have no hourly cost.
+
+## Team identifier v12 (`--model identifier`)
+
+The team's identifier (their release `runtime/`: detector and classifier weights, joblib pickles, code) on the 52 eval
+races, masked, in real time, through `team_model/identifier/run_races.py`, on one g6.xlarge (L4). The same flow as B2
+(network, launch, sync, run, fetch, teardown) with these differences:
+- Untrusted: the pickles execute code on load, so the team code runs only on the instance, never here
+  (`identifier_manifest.py` and `identifier_gate.py` hash files and read JSON only). `launch.sh` attaches no instance
+  profile and checks that none is attached; `identifier_setup.sh` stops if AWS credential variables, `~/.aws`,
+  `/root/.aws` or an IMDS instance role exist. SSH from this machine's IP only, root volume DeleteOnTermination, IMDSv2.
+- Guards: `shutdown -h +<max-hours * 60>` at boot (default 3 h = `+180`); `run.sh smoke` / `plan` read the instance's
+  scheduled power-off and refuse when the estimate (race durations from the release manifest + 60 s per race
+  (`ONAIR_IDENT_OVERHEAD_S`), + 10 min margin) does not fit (`--force` starts anyway); on the instance
+  `identifier_plan.sh` starts a race only if it ends 10 min before the power-off, and stops (`PLAN_FAILED`, exit 4)
+  otherwise. 30 min after a full run ends the instance powers off (stop, as B2).
+- One race per `run_races.py` call, one call at a time (the team model waits while any other GPU process exists):
+  per-race logs and time limits (2 x (duration + 60 s) + 300 s), a deadline check between races, and a resume. A
+  failed race is listed in `failed.txt` and the run goes on; 3 failures in a row stop it. A second `run.sh plan`
+  (after `fetch.sh` of the first) skips the races done earlier.
+- Environment: Python 3.12 (the system `/usr/bin/python3.12` of the Ubuntu 24.04 DLAMI) with the team's exact pins:
+  torch 2.12.1+cu132 and torchvision 0.27.1+cu132 from the PyTorch cu132 index, the rest from
+  `cloud/identifier.requirements.txt` (plus `imageio-ffmpeg` for `commentary/video.py`), versions checked after the
+  install; ffmpeg from apt (the team code calls `ffprobe`). Setup checks `torch.cuda.is_available()`, the device name
+  (L4 on g6, L40S on g6e), a CUDA matmul and a torchvision CUDA nms, and writes `~/ident/env.txt` (with `pip freeze`).
+
+Inputs (environment, read by `sync.sh` through `identifier_manifest.py build`, which checks them here first):
+
+| Variable | What | Check |
+|---|---|---|
+| `ONAIR_IDENT_RUNTIME` | the team release's `runtime/` | no symlinks; its `SHA256SUMS` here and on the instance; every file by sha256 after the copy |
+| `ONAIR_IDENT_VIDEOS` | dir with the source mp4s (`data/raw/video/mp4`) | the 52 eval mp4s against `mp4_sha256` of `data/release/onair-v1/manifest.json`, here and on the instance |
+| `ONAIR_IDENT_CARDS` | the cards dir built locally beforehand (`team_model/identifier/make_cards.py`) | every file by sha256 |
+| `ONAIR_IDENT_RACES` | races file, one eval race key per line | eval split only, no duplicates |
+| `ONAIR_IDENT_CODE` | repo files the runner needs (globs; default `team_model/identifier/*.py commentary/video.py`) | every file by sha256, re-checked at each run start |
+| `ONAIR_IDENT_DEST` | where `fetch.sh` puts the full run (default `results/<RUN_ID>`) | |
+
+On the instance: `~/rt`, `~/videos`, `~/cards`, `~/races.txt`, `~/out` (full run), `~/ident/<ID>/` (records: `command.txt`,
+`env.txt`, `config.json`, `races.tsv`, `done.txt`, `failed.txt`, `logs/`, `PLAN_DONE` or `PLAN_FAILED`; the smoke's
+`out/` and `mask_check/`). Each call: `cd $ONAIR_REMOTE_ROOT && python team_model/identifier/run_races.py --runtime ~/rt
+--videos ~/videos --cards ~/cards --races-file <one race> --out ~/out --condition masked`.
+
+```
+# run from a checkout that has team_model/identifier/*.py; account, tags and protected ids as in "After approval"
+export ONAIR_PROJECT_TAG=<project> ONAIR_CREATED_BY=<creator> ONAIR_IDENT_RUNTIME=<runtime dir> \
+  ONAIR_IDENT_VIDEOS=<mp4 dir> ONAIR_IDENT_CARDS=<cards dir> ONAIR_IDENT_RACES=<races file>
+gpu_baselines/cloud/network.sh
+gpu_baselines/cloud/launch.sh --model identifier          # g6.xlarge, power-off after 3 h (--max-hours)
+gpu_baselines/cloud/sync.sh                               # ~5 GB, checks every sha256 on the instance
+gpu_baselines/cloud/run.sh setup
+gpu_baselines/cloud/run.sh smoke 1-20261101-01            # --mask-check, then the race in real time (follows the log)
+gpu_baselines/cloud/fetch.sh <SMOKE_ID>
+python3 -I gpu_baselines/cloud/identifier_gate.py results/<SMOKE_ID>/out --expect 1 --require-finish
+gpu_baselines/cloud/run.sh plan                           # 52 races, detached; status any time
+gpu_baselines/cloud/fetch.sh                              # safe mid-run
+python3 -I gpu_baselines/cloud/identifier_gate.py results/<RUN_ID>/out --expect 52 --require-finish --json results/<RUN_ID>/gate.json
+gpu_baselines/cloud/teardown.sh
+```
+
+`identifier_gate.py` (local, on fetched output) pools the live.json files: point delay p50 (upper median, as the team's
+`delay_seconds`) <= 0.5 s, max <= 2.0 s, dense pictures skipped (`skipped_when_behind / (run + skipped_when_behind)`)
+<= 20%, every file on the wall clock (`waited_for_the_wall_clock`); `--expect N` files; `--require-finish` a finish
+event in each. It prints one row per race and exits 1 on a fail. On the team's own RTX 3090 runs (release
+`results/live4`, `results/v12/test`) the pooled values are p50 0.255 / 0.259 s, max 0.806 / 0.782 s, skipped 14.5 /
+16.9%, but single races reach 21.4 / 25.4% skipped, so one smoke race can fail the skip limit on fast hardware too.
+
+Time and cost (estimates): media 1.96 h for the 52 eval races (release manifest); the estimate adds 60 s per race
+(start, model load, clock read; measure it in the smoke's `races.tsv`): ~2.8 h for the full run, plus ~0.3 h before it
+(boot, sync of ~5 GB at ~15 MB/s, setup, smoke). One g6.xlarge at $0.990/h: ~$3.1 in total, capped at max-hours x
+$0.99 (3 h: $2.97; 4 h: $3.96) plus EBS and IPv4. With the default 3 h the full run does not fit after setup and
+smoke: launch with `--max-hours 4`, or start it with `--force` and, after the power-off, resume with
+`run.sh start 90`, `fetch.sh` and another `run.sh plan` (its estimate counts only the races not done yet).
 
 ## Cost and time estimate (estimates; on-demand list prices of 2026-11-23, ap-northeast-2, not re-checked)
 

@@ -30,16 +30,20 @@ if [ "$have_inst$have_net" = 00 ]; then
   note "# no state files: placeholder ids"
   load_state
   net_placeholders
-  RUN_ID=""
+  RUN_ID="" SMOKE_ID=""
   have_inst=1 have_net=1
 fi
-if [ -n "${RUN_ID:-}" ] && [ ! -e "$RESULTS_DIR/$RUN_ID/PLAN_DONE" ] && [ ! -e "$RESULTS_DIR/$RUN_ID/PLAN_FAILED" ]; then
+for pair in "${RUN_ID:-}|${RUN_DEST:-}" "${SMOKE_ID:-}|${SMOKE_DEST:-}"; do  # identifier: full run and smoke
+  id=${pair%%|*} dest=${pair#*|}
+  [ -n "$id" ] || continue
+  dest=${dest:-$RESULTS_DIR/$id}
+  [ ! -e "$dest/PLAN_DONE" ] && [ ! -e "$dest/PLAN_FAILED" ] || continue
   if [ "$DISCARD" = 1 ]; then
-    note "WARNING: results of $RUN_ID were not fetched; deleting anyway (--discard-results)"
+    note "WARNING: results of $id were not fetched; deleting anyway (--discard-results)"
   else
-    die "plan $RUN_ID: no PLAN_DONE / PLAN_FAILED in $RESULTS_DIR/$RUN_ID (run gpu_baselines/cloud/fetch.sh, or pass --discard-results)"
+    die "plan $id: no PLAN_DONE / PLAN_FAILED in $dest (run gpu_baselines/cloud/fetch.sh $id, or pass --discard-results)"
   fi
-fi
+done
 check_account
 
 if [ "$have_inst" = 1 ]; then
