@@ -5,31 +5,38 @@ usage (on the GPU instance, from the repository root; stdlib only):
       --out results/<YYYYMMDD-HHMM>-team-v12 [--condition masked] [--no-wait] [--limit N] [--python PY] \
       [--timeout-s 1800] [--mask-check RACE]
 
-Races run strictly one after another: live_run.py's wait_gpu() blocks while any other process uses the GPU.
-Before any race, RT/SHA256SUMS must verify, every card must be a pre-race card in the teammate format (keys
-date, place, race, distance, runners; saddle order) and every video must match its races.tsv sha256; otherwise exit 2
-and nothing runs.
+Races run strictly one after another: live_run.py's wait_gpu() blocks while any other process uses the GPU, and
+OUT/.run_races.lock (flock) refuses a second run_races.py on the same OUT (exit 2).
+Before any race, RT/SHA256SUMS must verify, every card must be a pre-race card in the teammate format (keys date,
+place, race, distance, runners; saddle order; date and race as in its race key) and every video must match its
+races.tsv sha256; otherwise exit 2 and nothing runs.
 Per race, OUT/<race_key>/: live.json and live.srt (live_run.py), mask.json (masked_live_run.py), run.log (stdout and
 stderr), command.txt, and DONE only when the run exited 0, live.json parses and every decoded frame went through the
-patched capture (and, masked, was masked). Races already DONE are skipped.
-OUT/status.tsv (race_key, exit_code, seconds, note) is rewritten after every race; OUT/env.txt gets one section per
-invocation; OUT/run_manifest.json holds the args and the sha256 of every card, video, runtime and launcher file. A
-resume with another condition, wait mode, runtime, launcher or a changed card or video is refused. Exit 1 if any race
-failed.
+patched capture (and, masked, was masked). DONE races are skipped. A race with no clock, no finish or no events stays
+DONE (rerunning it would be cherry-picking) and is flagged. A failed race is rerun on resume; the files of its earlier
+attempt n are kept as run.<n>.log, command.<n>.txt, live.<n>.json, live.<n>.srt, mask.<n>.json.
+OUT/status.tsv (race_key, exit_code, seconds, attempts, flags, note) is rewritten after every race; OUT/env.txt gets
+one section per accepted invocation; OUT/run_manifest.json holds the args and the sha256 of every card, video,
+runtime and launcher file plus the interpreter and a hash of its package list. A resume (also one race per call into
+one OUT) with another condition, wait mode, runtime, launcher, interpreter, package set or a changed card or video is
+refused (exit 2). Exit 1 if any race of the invocation failed.
 
 --mask-check RACE: runs RACE masked and with the ticker (both --no-wait) into OUT/mask_check/{masked,ticker}/ and
-compares kind, video_time, said_order, statements and leader per event. Identical output is expected: the band lies
-inside the identifier's own bottom mask (y >= 930, identify.py MASKS["sep06"]) and away from the race clock it reads
-(identify_l1.py TIMER, x 70-360). Writes OUT/mask_check.json; exit 0 only when identical.
+compares kind, video_time, said_order, statements, leader, group5, winner and the line of every event. Identical
+output is expected: the band lies inside the identifier's own bottom mask (y >= 930, identify.py MASKS["sep06"]) and
+away from the race clock it reads (identify_l1.py TIMER, x 70-360). Writes OUT/mask_check.json; exit 0 only when
+identical.
 """
 
 import argparse
 import csv
 import datetime
+import fcntl
 import hashlib
 import json
 import os
 import platform
+import re
 import shlex
 import subprocess
 import sys
@@ -44,10 +51,13 @@ from masked_live_run import CONDITIONS, VIDEO_PY, ticker_band  # noqa: E402
 
 CARD_KEYS, RUNNER_KEYS = ("date", "place", "race", "distance", "runners"), ("number", "name")
 TSV_COLS = ["race_key", "mp4", "mp4_sha256"]
-STATUS_COLS = ("race_key", "exit_code", "seconds", "note")
-COMPARE = ("kind", "video_time", "said_order", "statements", "leader")
+STATUS_COLS = ("race_key", "exit_code", "seconds", "attempts", "flags", "note")
+FLAGS = ("no_clock", "no_finish", "0_events")
+COMPARE = ("kind", "video_time", "said_order", "statements", "leader", "group5", "winner")
+EVIDENCE = ("run.log", "command.txt", "live.json", "live.srt", "mask.json")
 LIVE_FLAGS = ["--no-video"]
-FIXED = ("condition", "no_wait", "live_run_flags", "ticker_band_xyxy", "runtime_sha256", "launcher_sha256")
+FIXED = ("condition", "no_wait", "live_run_flags", "ticker_band_xyxy", "runtime_sha256", "launcher_sha256", "python",
+         "python_env_sha256")
 
 
 def utc() -> str:
@@ -74,13 +84,16 @@ def read_races(path: Path) -> list[dict]:
     return rows
 
 
-def card_problem(path: Path) -> str | None:
+def card_problem(path: Path, race_key: str) -> str | None:
     try:
         c = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
         return f"unreadable ({e})"
     if not isinstance(c, dict) or tuple(c) != CARD_KEYS:
         return f"keys {list(c) if isinstance(c, dict) else type(c).__name__} != {list(CARD_KEYS)}"
+    m = re.fullmatch(r"\d+-(\d{4})(\d{2})(\d{2})-(\d+)", race_key)
+    if not m or c["date"] != f"{m[1]}-{m[2]}-{m[3]}" or c["race"] != int(m[4]):
+        return f"date {c['date']!r} / race {c['race']!r} do not match the race key {race_key}"
     rs = c["runners"]
     if not isinstance(rs, list) or not rs or any(not isinstance(x, dict) or tuple(x) != RUNNER_KEYS for x in rs):
         return f"runners must be a non-empty list of {list(RUNNER_KEYS)}"
@@ -128,7 +141,8 @@ def git_commit() -> str:
     return f"{env} (ONAIR_GIT_COMMIT; not a git checkout)" if env else "unknown (not a git checkout; set ONAIR_GIT_COMMIT)"
 
 
-def env_section(py: str, rt: Path, argv: list[str], commit: str) -> str:
+def env_info(py: str) -> dict[str, str]:
+    """The --python interpreter's version, torch / CUDA, package list and the GPUs (nvidia-smi)."""
     _, ver = run_text([py, "-I", "-c", "import sys; print(sys.version)"])
     _, torch = run_text([py, "-I", "-c", "import torch; c = torch.cuda.is_available(); "
                          "print(torch.__version__, 'cuda', torch.version.cuda, 'available', c, "
@@ -141,12 +155,16 @@ def env_section(py: str, rt: Path, argv: list[str], commit: str) -> str:
     _, gpu = run_text(["nvidia-smi", "--query-gpu=name,driver_version,memory.total,memory.used,utilization.gpu",
                        "--format=csv"])
     _, apps = run_text(["nvidia-smi", "--query-compute-apps=pid,process_name,used_memory", "--format=csv"])
+    return {"version": ver, "torch": torch, "freeze": freeze, "gpu": gpu, "apps": apps}
+
+
+def env_section(info: dict, py: str, rt: Path, argv: list[str], commit: str) -> str:
     sums = rt / "SHA256SUMS"
     return "\n".join([
         f"=== run_races.py {utc()} ===", f"argv: {shlex.join(argv)}", f"platform: {platform.platform()}",
-        f"python (--python {py}): {ver}", f"torch: {torch}", f"repo git commit: {commit}",
+        f"python (--python {py}): {info['version']}", f"torch: {info['torch']}", f"repo git commit: {commit}",
         f"RT/SHA256SUMS sha256: {sha256(sums) if sums.is_file() else 'missing'}",
-        "--- nvidia-smi ---", gpu, apps, "--- pip freeze ---", freeze, "", ""])
+        "--- nvidia-smi ---", info["gpu"], info["apps"], "--- pip freeze ---", info["freeze"], "", ""])
 
 
 def live_cmd(py, rt, video, card, out_dir, condition, no_wait) -> list[str]:
@@ -155,33 +173,48 @@ def live_cmd(py, rt, video, card, out_dir, condition, no_wait) -> list[str]:
             *(["--no-wait"] if no_wait else [])]
 
 
-def check_outputs(out_dir: Path, condition: str) -> tuple[str | None, str]:
-    """(problem or None, summary): live.json parses and every decoded frame went through the patched capture."""
+def check_outputs(out_dir: Path, condition: str) -> tuple[str | None, str, str]:
+    """(problem or None, flags, summary): live.json parses and every decoded frame went through the patched capture."""
     try:
         live = json.loads((out_dir / "live.json").read_text(encoding="utf-8"))
         mask = json.loads((out_dir / "mask.json").read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
-        return f"live.json or mask.json missing or unreadable ({e.__class__.__name__})", ""
+        return f"live.json or mask.json missing or unreadable ({e.__class__.__name__})", "", ""
     if not isinstance(live.get("events"), list):
-        return "live.json has no events list", ""
+        return "live.json has no events list", "", ""
     n, read = mask.get("frames_decoded", 0), live.get("frames_read", 0)
     if mask.get("condition") != condition:
-        return f"mask.json condition {mask.get('condition')} != {condition}", ""
+        return f"mask.json condition {mask.get('condition')} != {condition}", "", ""
     if n == 0 or n < read:
-        return f"{n} frames went through the patched capture but live_run read {read}", ""
+        return f"{n} frames went through the patched capture but live_run read {read}", "", ""
     if condition == "masked" and mask.get("frames_masked") != n:
-        return f"{mask.get('frames_masked')} of {n} decoded frames masked", ""
+        return f"{mask.get('frames_masked')} of {n} decoded frames masked", "", ""
     clock = live.get("clock") or {}
-    return None, f"{len(live['events'])} events, clock start {clock.get('start')} finish {clock.get('finish')}"
+    flags = [f for f, bad in zip(FLAGS, (clock.get("start") is None, clock.get("finish") is None, not live["events"]))
+             if bad]
+    return None, ",".join(flags), f"{len(live['events'])} events, clock start {clock.get('start')} finish {clock.get('finish')}"
 
 
-def run_one(cmd: list[str], out_dir: Path, condition: str, timeout_s: float, commit: str) -> tuple[int, float, str]:
+def rotate(out_dir: Path) -> int:
+    """Keep an earlier attempt's files as <stem>.<n><suffix>; returns the number of the attempt about to run."""
+    kept = [int(m[1]) for p in out_dir.glob("run.*.log") if (m := re.fullmatch(r"run\.(\d+)\.log", p.name))]
+    n = max(kept, default=0)
+    if (out_dir / "run.log").exists():
+        n += 1
+        for name in EVIDENCE:
+            p = out_dir / name
+            if p.exists():
+                p.rename(out_dir / f"{p.stem}.{n}{p.suffix}")
+    return n + 1
+
+
+def run_one(cmd: list[str], out_dir: Path, condition: str, timeout_s: float, commit: str) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
-    for name in ("DONE", "live.json", "live.srt", "mask.json"):
-        (out_dir / name).unlink(missing_ok=True)
+    (out_dir / "DONE").unlink(missing_ok=True)
+    attempt = rotate(out_dir)
     (out_dir / "command.txt").write_text(f"{shlex.join(cmd)}\ncwd: {ROOT}\nrepo git commit: {commit}\n"
-                                         f"started_utc: {utc()}\n", encoding="utf-8")
-    log_path = out_dir / "run.log"
+                                         f"attempt: {attempt}\nstarted_utc: {utc()}\n", encoding="utf-8")
+    log_path, flags = out_dir / "run.log", ""
     log_path.write_bytes(b"")
     t0 = time.monotonic()
     with open(log_path, "ab") as log:
@@ -193,15 +226,15 @@ def run_one(cmd: list[str], out_dir: Path, condition: str, timeout_s: float, com
             rc, note = 124, f"timeout after {timeout_s:g} s"
         secs = round(time.monotonic() - t0, 1)
         if rc == 0:
-            problem, note = check_outputs(out_dir, condition)
+            problem, flags, note = check_outputs(out_dir, condition)
             if problem:
                 rc, note = 3, problem
         if rc:
             log.write(f"\n[run_races] {note}\n".encode())
+    row = {"exit_code": rc, "seconds": secs, "attempts": attempt, "flags": flags, "note": note}
     if rc == 0:
-        (out_dir / "DONE").write_text(json.dumps({"exit_code": 0, "seconds": secs, "finished_utc": utc()}) + "\n",
-                                      encoding="utf-8")
-    return rc, secs, note
+        (out_dir / "DONE").write_text(json.dumps({**row, "finished_utc": utc()}) + "\n", encoding="utf-8")
+    return row
 
 
 def read_status(path: Path) -> dict[str, dict]:
@@ -213,10 +246,20 @@ def read_status(path: Path) -> dict[str, dict]:
 
 def write_status(path: Path, rows: dict[str, dict], order: list[str]) -> None:
     keys = [k for k in order if k in rows] + [k for k in rows if k not in order]
-    lines = ["\t".join(STATUS_COLS)] + ["\t".join(" ".join(str(rows[k][c]).split()) for c in STATUS_COLS) for k in keys]
+    lines = ["\t".join(STATUS_COLS)] + ["\t".join(" ".join(str(rows[k].get(c, "")).split()) for c in STATUS_COLS)
+                                        for k in keys]
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text("\n".join(lines) + "\n", encoding="utf-8")
     tmp.replace(path)
+
+
+def flag_summary(rows: dict[str, dict]) -> str:
+    done = [k for k, r in rows.items() if str(r.get("exit_code")) == "0"]
+    parts = []
+    for f in FLAGS:
+        ks = [k for k in done if f in str(rows[k].get("flags", "")).split(",")]
+        parts.append(f"{f} {len(ks)}" + (f" ({', '.join(ks)})" if ks else ""))
+    return f"flags over {len(done)} DONE races: " + "; ".join(parts)
 
 
 def merge_manifest(old: dict, new: dict) -> tuple[dict | None, list[str]]:
@@ -244,23 +287,35 @@ def mask_check(a, race, py, rt, videos, cards, out, commit, record) -> int:
     k, runs, live, masks = race["race_key"], {}, {}, {}
     for cond in ("masked", "ticker"):
         d = out / "mask_check" / cond
-        rc, secs, note = run_one(live_cmd(py, rt, videos / race["mp4"], cards / f"{k}.json", d, cond, True), d, cond,
-                                 a.timeout_s, commit)
-        runs[cond] = {"exit_code": rc, "seconds": secs, "note": note, "dir": f"mask_check/{cond}"}
-        print(f"mask check {k} {cond}: exit {rc} in {secs} s {note}".rstrip(), flush=True)
-        if rc == 0:
+        row = run_one(live_cmd(py, rt, videos / race["mp4"], cards / f"{k}.json", d, cond, True), d, cond,
+                      a.timeout_s, commit)
+        runs[cond] = {**row, "dir": f"mask_check/{cond}"}
+        print(f"mask check {k} {cond}: exit {row['exit_code']} in {row['seconds']} s {row['note']}".rstrip(), flush=True)
+        if row["exit_code"] == 0:
             live[cond] = json.loads((d / "live.json").read_text(encoding="utf-8"))
             masks[cond] = json.loads((d / "mask.json").read_text(encoding="utf-8"))
     ok = len(live) == 2
     diffs = event_diffs(live["masked"]["events"], live["ticker"]["events"]) if ok else []
     lines_same = ok and [e.get("line") for e in live["masked"]["events"]] == [e.get("line") for e in live["ticker"]["events"]]
-    res = {"race_key": k, "identical": ok and not diffs, "compared_fields": list(COMPARE), "lines_identical": lines_same,
-           "events": {c: len(v["events"]) for c, v in live.items()}, "n_diffs": len(diffs), "diffs": diffs[:50],
-           "runs": runs, "mask": masks, **record}
+    res = {"race_key": k, "identical": ok and not diffs and lines_same, "compared_fields": [*COMPARE, "line"],
+           "lines_identical": lines_same, "events": {c: len(v["events"]) for c, v in live.items()},
+           "n_diffs": len(diffs), "diffs": diffs[:50], "runs": runs, "mask": masks, **record}
     (out / "mask_check.json").write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"mask check {k}: {'identical' if res['identical'] else 'NOT identical'} "
-          f"({res['events']} events, {len(diffs)} differences) -> {out / 'mask_check.json'}", flush=True)
+    print(f"mask check {k}: {'identical' if res['identical'] else 'NOT identical'} ({res['events']} events, "
+          f"{len(diffs)} field differences, lines identical {lines_same}) -> {out / 'mask_check.json'}", flush=True)
     return 0 if res["identical"] else 1
+
+
+def lock(out: Path):
+    """An exclusive flock on OUT/.run_races.lock, or None when another run_races.py holds it."""
+    out.mkdir(parents=True, exist_ok=True)
+    fh = open(out / ".run_races.lock", "a")
+    try:
+        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        fh.close()
+        return None
+    return fh
 
 
 def main(argv=None) -> int:
@@ -278,7 +333,19 @@ def main(argv=None) -> int:
     ap.add_argument("--timeout-s", type=float, default=1800.0, help="per race-run limit (exit code 124)")
     ap.add_argument("--mask-check", metavar="RACE", help="run RACE masked and with the ticker (--no-wait) and compare")
     a = ap.parse_args(argv)
-    rt, videos, cards, out = (Path(p).resolve() for p in (a.runtime, a.videos, a.cards, a.out))
+    out = Path(a.out).resolve()
+    fh = lock(out)
+    if fh is None:
+        print(f"refused: another run_races.py holds {out / '.run_races.lock'}", file=sys.stderr)
+        return 2
+    try:
+        return run(a, [sys.argv[0], *argv], out)
+    finally:
+        fh.close()
+
+
+def run(a, argv: list[str], out: Path) -> int:
+    rt, videos, cards = (Path(p).resolve() for p in (a.runtime, a.videos, a.cards))
     py = a.python
     if not (rt / "identifier" / "live_run.py").is_file():
         raise SystemExit(f"no {rt / 'identifier' / 'live_run.py'}")
@@ -294,7 +361,7 @@ def main(argv=None) -> int:
     problems, cards_sha, videos_sha = sums_problems(rt, runtime), {}, {}
     for r in races:
         k, card, video = r["race_key"], cards / f"{r['race_key']}.json", videos / r["mp4"]
-        p = card_problem(card)
+        p = card_problem(card, k)
         if p:
             problems.append(f"{k}: card {card}: {p}")
         else:
@@ -309,28 +376,26 @@ def main(argv=None) -> int:
         print("refused, nothing run:\n  " + "\n  ".join(problems), file=sys.stderr)
         return 2
 
-    out.mkdir(parents=True, exist_ok=True)
-    commit = git_commit()
-    with open(out / "env.txt", "a", encoding="utf-8") as f:
-        f.write(env_section(py, rt, [sys.argv[0], *argv], commit))
+    commit, info = git_commit(), env_info(py)
     record = {
         "condition": "masked+ticker" if a.mask_check else a.condition, "no_wait": bool(a.no_wait or a.mask_check),
         "live_run_flags": LIVE_FLAGS, "ticker_band_xyxy": list(ticker_band()), "runtime": str(rt),
         "runtime_sha256": runtime,
         "launcher_sha256": {p.relative_to(ROOT).as_posix(): sha256(p) for p in (LAUNCHER, VIDEO_PY)},
+        "python": py, "python_env_sha256": hashlib.sha256(f"{info['version']}\n{info['freeze']}".encode()).hexdigest(),
         "races": [r["race_key"] for r in races], "cards_sha256": cards_sha, "videos_sha256": videos_sha,
-        "invocations": [{"utc": utc(), "argv": [sys.argv[0], *argv], "args": vars(a), "python": py,
-                         "repo_git_commit": commit, "races_file_sha256": sha256(Path(a.races_file)),
-                         "run_races_sha256": sha256(Path(__file__))}]}
-    if a.mask_check:
-        return mask_check(a, races[0], py, rt, videos, cards, out, commit, record)
-
+        "invocations": [{"utc": utc(), "argv": argv, "args": vars(a), "repo_git_commit": commit,
+                         "races_file_sha256": sha256(Path(a.races_file)), "run_races_sha256": sha256(Path(__file__))}]}
     mpath = out / "run_manifest.json"
-    if mpath.is_file():
+    if not a.mask_check and mpath.is_file():
         record, problems = merge_manifest(json.loads(mpath.read_text(encoding="utf-8")), record)
         if problems:
             print(f"refused to resume {out}:\n  " + "\n  ".join(problems), file=sys.stderr)
             return 2
+    with open(out / "env.txt", "a", encoding="utf-8") as f:
+        f.write(env_section(info, py, rt, argv, commit))
+    if a.mask_check:
+        return mask_check(a, races[0], py, rt, videos, cards, out, commit, record)
     mpath.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
 
     spath, order = out / "status.tsv", [r["race_key"] for r in races]
@@ -339,20 +404,21 @@ def main(argv=None) -> int:
         k, d = r["race_key"], out / r["race_key"]
         if (d / "DONE").is_file():
             if k not in status:
-                done = json.loads((d / "DONE").read_text(encoding="utf-8"))
-                status[k] = {"race_key": k, "exit_code": 0, "seconds": done.get("seconds", ""), "note": "done earlier"}
+                status[k] = {"race_key": k, **json.loads((d / "DONE").read_text(encoding="utf-8"))}
             print(f"[{i}/{len(races)}] {k}: DONE, skipped", flush=True)
             continue
         print(f"[{i}/{len(races)}] {k}: running ({a.condition}{', no-wait' if a.no_wait else ''})", flush=True)
-        cmd = live_cmd(py, rt, videos / r["mp4"], cards / f"{k}.json", d, a.condition, a.no_wait)
-        rc, secs, note = run_one(cmd, d, a.condition, a.timeout_s, commit)
-        status[k] = {"race_key": k, "exit_code": rc, "seconds": secs, "note": note}
+        row = run_one(live_cmd(py, rt, videos / r["mp4"], cards / f"{k}.json", d, a.condition, a.no_wait), d,
+                      a.condition, a.timeout_s, commit)
+        status[k] = {"race_key": k, **row}
         write_status(spath, status, order)
-        if rc:
+        if row["exit_code"]:
             failed.append(k)
-        print(f"[{i}/{len(races)}] {k}: exit {rc} in {secs} s {note}".rstrip(), flush=True)
+        print(f"[{i}/{len(races)}] {k}: exit {row['exit_code']} in {row['seconds']} s, attempt {row['attempts']}"
+              f"{', flags ' + row['flags'] if row['flags'] else ''} {row['note']}".rstrip(), flush=True)
     write_status(spath, status, order)
     print(f"{len(races) - len(failed)}/{len(races)} races done; failed: {', '.join(failed) or 'none'} -> {out}", flush=True)
+    print(flag_summary(status), flush=True)
     return 1 if failed else 0
 
 
