@@ -1,0 +1,66 @@
+{
+ "job": "1-20261108-08.sys-writer_ungated.masked",
+ "chunk": 28,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 74.55,
+ "t_chunk_end": 77.05,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 8, 2026-11-08, post time 15:40.\n1700 m on dirt, left-handed track. Class 4. 8 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | MYEONG DREAM | filly/mare, 3 | *52.5 kg | white | 22.4\n2 | NARO MA STAR | colt/horse, 3 | 53.5 kg | yellow | 9.0\n3 | BEOLGYO ALADDIN | gelding, 3 | 54.5 kg | red | 2.3\n4 | POWER JILJU | gelding, 4 | 56 kg | black | 3.5\n5 | NAVID | gelding, 4 | 57.5 kg | blue | 7.5\n6 | EUNBIT YUHOK | filly/mare, 3 | 52 kg | green | 8.3\n7 | HAEK DIA | filly/mare, 4 | *52.5 kg | brown | 40.1\n8 | TAEKWON V | gelding, 3 | 52 kg | pink | 10.9\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:20.0] Number 6, Eunbit Yuhok, is ridden by Lee Hyeok.\n[0:24.5] Number 1 Myeong Dream leads, number 4 Power Jilju second.\n[0:25.0] Eunbit Yuhok is trained by Shim Seung Tae.\n[0:27.5] The going is good, with 8 percent moisture.\n[0:31.8] Number 8 Taekwon V takes over from number 6 Eunbit Yuhok.\n[0:40.0] Eunbit Yuhok is a 3-year-old filly.\n[0:44.3] Number 6 Eunbit Yuhok leads number 8 Taekwon V.\n[0:45.0] Eunbit Yuhok carries 52 kilograms.\n[0:47.5] This is race 8 at Seoul.\n[0:51.8] Number 2 Naro Ma Star moves ahead of number 7 Haek Dia.\n[1:03.3] Number 7 Haek Dia back ahead of number 2 Naro Ma Star.\n[1:07.5] Eunbit Yuhok is rated 39.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 1:07.5 to 1:10.0\n[0:58.0] #6 leads, then #8, #1, #4, #3, #5, #7, #2\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

@@ -1,0 +1,192 @@
+{
+  "status": "done",
+  "total_cost_usd": 0.011941,
+  "calls_cost_usd": 0.011941,
+  "maybe_billed_cost_usd": 0,
+  "preflight_cost_usd": 0.0,
+  "this_attempt_cost_usd": 0.011941,
+  "in_flight": null,
+  "jobs": [
+    {
+      "job": "1-20261108-07.sys-writer_ungated.masked",
+      "source": "sys:writer_ungated:openai/gpt-6.1-terra:masked",
+      "input": "text+stream:t_available",
+      "system": "writer_ungated",
+      "params": {
+        "policy": "prior",
+        "seed": 20261123,
+        "colour_p": 0.591,
+        "request_max_tokens": 1024
+      },
+      "complete": true,
+      "n_chunks": 31,
+      "n_calls": 31,
+      "n_steps": 31,
+      "n_exchanges": 10,
+      "n_rounds": 10,
+      "n_tool_rounds": 0,
+      "n_lines": 20,
+      "lines_by_kind": {
+        "claim": 5,
+        "fallback": 0,
+        "colour": 15,
+        "wait": 0
+      },
+      "flagged_calls": 0,
+      "json_fail": 0,
+      "tokens": {
+        "prompt_token_count": 8992,
+        "candidates_token_count": 226,
+        "thoughts_token_count": 112
+      },
+      "cost_usd": 0.011941,
+      "latency_s": {
+        "p50": 0.001,
+        "p90": 1.836,
+        "max": 3.494
+      },
+      "window": [
+        5.25,
+        83.95
+      ],
+      "realtime": {
+        "policy": "queue",
+        "chunk_s": 2.5,
+        "n_chunks": 31,
+        "n_calls": 31,
+        "n_flagged": 0,
+        "n_silent": 11,
+        "n_skipped": 0,
+        "lag_s": {
+          "p50": 0.006,
+          "p90": 1.838,
+          "max": 3.5,
+          "mean": 0.542
+        },
+        "lag_from_window_start_s": {
+          "p50": 2.506,
+          "p90": 4.338,
+          "max": 6.0
+        },
+        "lag_slope_s_per_s": 0.0027,
+        "lag_at_g1f": null,
+        "lag_at_finish": {
+          "chunk": 30,
+          "lag_s": 0.003,
+          "t_video": 83.953,
+          "delay_from_moment_s": 2.003,
+          "lag_from_window_start_s": 3.703
+        },
+        "lag_series": [
+          [
+            0.0,
+            0.004
+          ],
+          [
+            2.5,
+            0.005
+          ],
+          [
+            7.5,
+            0.005
+          ],
+          [
+            10.0,
+            1.838
+          ],
+          [
+            12.5,
+            0.005
+          ],
+          [
+            15.0,
+            0.006
+          ],
+          [
+            17.5,
+            1.819
+          ],
+          [
+            20.0,
+            0.003
+          ],
+          [
+            22.5,
+            0.005
+          ],
+          [
+            25.0,
+            1.992
+          ],
+          [
+            27.5,
+            0.006
+          ],
+          [
+            30.0,
+            0.006
+          ],
+          [
+            32.5,
+            0.006
+          ],
+          [
+            35.0,
+            0.006
+          ],
+          [
+            37.5,
+            1.62
+          ],
+          [
+            45.0,
+            0.004
+          ],
+          [
+            55.0,
+            3.5
+          ],
+          [
+            65.0,
+            0.005
+          ],
+          [
+            72.5,
+            0.006
+          ],
+          [
+            76.2,
+            0.003
+          ]
+        ],
+        "final_lag_s": 0.003,
+        "final_lag_below_chunk": true,
+        "backlog_wait_s": 0.005,
+        "backlog_bounded": true,
+        "coverage": 1.0,
+        "frames_sent": 0,
+        "frames_available": 0,
+        "latency_s": {
+          "p50": 0.001,
+          "p90": 1.836,
+          "max": 3.494
+        },
+        "queue_wait_s": {
+          "p50": 0.004,
+          "max": 1.0
+        },
+        "history_staleness_s": {
+          "mean": 1.583,
+          "max": 7.5,
+          "n": 30
+        },
+        "max_in_flight": 1,
+        "retried_calls": [],
+        "flag_resent_calls": [],
+        "last_line_after_video_end_s": 0.003,
+        "precut_s": null,
+        "replay_wall_s": 78.703
+      }
+    }
+  ]
+}

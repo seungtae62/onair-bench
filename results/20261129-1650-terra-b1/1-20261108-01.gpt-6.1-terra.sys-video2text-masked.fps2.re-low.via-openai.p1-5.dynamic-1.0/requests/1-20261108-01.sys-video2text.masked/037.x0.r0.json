@@ -1,0 +1,74 @@
+{
+ "job": "1-20261108-01.sys-video2text.masked",
+ "chunk": 37,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 44.75,
+ "t_chunk_end": 51.75,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.7 seconds from the start: Eleven runners are set for Seoul’s 1,000-metre opener: 1 Smart Bigbang, 2 Gwanaksan Jump, 3 Fire Tiger, 4 Happy Gem, 5 Samjeong Race, 6 Circle Star, 7 First Seogwi, 8 Sling Smile, 9 Yeonbaragi, 10 Wild Pitch and 11 Ghost Bullet; jockey names were not provided.\nutterance generated at 18.9 seconds from the start: They’re racing, and Samjeong Race has moved up alongside early leader Fire Tiger, with Ghost Bullet leading the chasing pack.\nutterance generated at 26.5 seconds from the start: Samjeong Race has moved clear, opening up about a length over Fire Tiger as the field begins to stretch out.\nutterance generated at 34.4 seconds from the start: Samjeong Race extends the lead around the bend, with Fire Tiger pursued by Ghost Bullet and Gwanaksan Jump.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 1, 2026-11-08, post time 10:35.\n1000 m on dirt, left-handed track. Class 6. 11 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | SMART BIGBANG | colt/horse, 2 | 55 kg | white | 71.6\n2 | GWANAKSAN JUMP | colt/horse, 2 | 55 kg | yellow | 4.7\n3 | FIRE TIGER | colt/horse, 2 | 55 kg | red | 8.6\n4 | HAPPY GEM | filly/mare, 2 | 53 kg | black | 48.0\n5 | SAMJEONG RACE | colt/horse, 2 | 55 kg | blue | 1.7\n6 | CIRCLE STAR | colt/horse, 2 | 55 kg | green | 24.6\n7 | FIRST SEOGWI | gelding, 2 | 55 kg | brown | 79.2\n8 | SLING SMILE | colt/horse, 2 | 55 kg | pink | 15.3\n9 | YEONBARAGI | filly/mare, 2 | 52 kg | purple | 145.8\n10 | WILD PITCH | colt/horse, 2 | 55 kg | light blue | 9.5\n11 | GHOST BULLET | colt/horse, 2 | 55 kg | light blue + white stripe (pom-pom) | 17.7\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:c40a1fea39a123f818134b1c4b71988461b00479073945525ac7d34a1f257739"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:bb28b9d621cf4efb72a6880f8c75855ae588f6e04e7e5d21c34d2ee1bfc58846"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 31.0 to 38.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "c40a1fea39a123f818134b1c4b71988461b00479073945525ac7d34a1f257739",
+   "source": "frame",
+   "chunk": 34,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261108-01.sys-video2text.masked/034",
+   "src_frame": 2865,
+   "t_video": 47.75
+  },
+  {
+   "sha256": "bb28b9d621cf4efb72a6880f8c75855ae588f6e04e7e5d21c34d2ee1bfc58846",
+   "source": "frame",
+   "chunk": 37,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261108-01.sys-video2text.masked/037",
+   "src_frame": 3075,
+   "t_video": 51.25
+  }
+ ]
+}

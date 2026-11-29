@@ -1,0 +1,66 @@
+{
+ "job": "1-20261108-09.sys-writer_ungated.masked",
+ "chunk": 7,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 21.25,
+ "t_chunk_end": 23.75,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 9, 2026-11-08, post time 16:55.\n1400 m on dirt, left-handed track. Class 3. 8 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | QUEEN DIA | filly/mare, 4 | *52.5 kg | white | 3.8\n2 | SLAM DRAGON | colt/horse, 5 | *52.5 kg | yellow | 10.4\n3 | SONGDANG HWANGTAEJA | colt/horse, 4 | 58 kg | red | 7.8\n4 | THEME TANSAENG | gelding, 6 | 51 kg | black | 35.3\n5 | IMRO | colt/horse, 4 | 53 kg | blue | 3.6\n6 | EAST GANGJEOK | colt/horse, 4 | 52.5 kg | green | 3.1\n7 | STILL PLAY | colt/horse, 6 | 56 kg | brown | 19.2\n8 | CHUPUNGNYEONG | colt/horse, 4 | 51 kg | pink | 13.1\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:00.0] There are 8 runners in the field.\n[0:02.5] The race is over 1400 metres.\n[0:07.5] This is a Class 3 race.\n[0:12.2] Number 6 East Gangjeok leads number 8 Chupungnyeong.\n[0:12.5] The weather is cloudy.\n[0:16.8] Number 5 Imro is second, number 7 Still Play third.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 0:15.0 to 0:17.5\n[0:12.2] #6 leads, then #5, #3, #2, #4, #7?, #8, #1; #3 up 3 places, #2 up 3 places, #7 down 3 places since the previous reading\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

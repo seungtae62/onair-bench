@@ -1,0 +1,42 @@
+{
+ "created": "2026-11-29T19:12:49+0900",
+ "invocation": [
+  "python",
+  "-I",
+  "-B",
+  "src/scoring/compare_systems.py",
+  "results/20261129-1920-terra-compare",
+  "--dirs",
+  "results/20261129-1830-terra-score-b1",
+  "results/20261129-1915-terra-score-b3",
+  "results/20261129-1920-terra-score-b4",
+  "results/20261129-1855-terra-score-b5",
+  "--reference",
+  "video2text"
+ ],
+ "code_sha256": {
+  "src/scoring/compare_systems.py": "c8ee18c8488631a8a2bb3f32d1edd031478a374de863fd2b5d62ce0e4a49722a"
+ },
+ "inputs_sha256": {
+  "results/20261129-1830-terra-score-b1/metrics_v1.json": "79e1079300418766577b01d91cd55e46835ed0ce7ec459e10213f6a076a5bcee",
+  "results/20261129-1830-terra-score-b1/per_race.csv": "be6394fb3b65ae2a621ce8dcfce30a4e4ad971ae27535224a060b07c01e0f6a8",
+  "results/20261129-1830-terra-score-b1/manifest.json": "cdd1f333ca37bd4291aca4587290b11d6206fa596a79f74199f1cbcad41edeff",
+  "results/20261129-1830-terra-score-b1/facts.jsonl": "377b9d73bd2d6cfb8c280be000b458c54b088084bbee1230ac98d7fd460051d9",
+  "results/20261129-1915-terra-score-b3/metrics_v1.json": "467e5d0af9f8cefa1737a392a3f8417954a33aea3ec1dc3dc4dd487c37d081c1",
+  "results/20261129-1915-terra-score-b3/per_race.csv": "e1c2d2e8bc76abc8564ae34473d61bca6a2ad058df45060a7a1a13b846ffeb74",
+  "results/20261129-1915-terra-score-b3/manifest.json": "88494420f0aeb9772eff64eda190875fd1a2bc01abc91fb53511d9bd67b50772",
+  "results/20261129-1915-terra-score-b3/facts.jsonl": "377b9d73bd2d6cfb8c280be000b458c54b088084bbee1230ac98d7fd460051d9",
+  "results/20261129-1920-terra-score-b4/metrics_v1.json": "145787b09ca23472b07e7a87352453a963a2cc2a1fe418a29797b8b55c2092b8",
+  "results/20261129-1920-terra-score-b4/per_race.csv": "43766bdea209f093c225f0a727c52b82548863cf394a75f42cb43660e9a72d83",
+  "results/20261129-1920-terra-score-b4/manifest.json": "cda414c3ea18b37b98940f5ab127fb189338ca70cd25658c7887e213be295196",
+  "results/20261129-1920-terra-score-b4/facts.jsonl": "377b9d73bd2d6cfb8c280be000b458c54b088084bbee1230ac98d7fd460051d9",
+  "results/20261129-1855-terra-score-b5/metrics_v1.json": "8f241feeafff4ffc90813bb532e7a90945b57a096b2fb84eb7a899d76e62156d",
+  "results/20261129-1855-terra-score-b5/per_race.csv": "5d5b0d2b556e07540e67c11d74d35c209e9397dfccaac2343cbd48a1c2c63670",
+  "results/20261129-1855-terra-score-b5/manifest.json": "aff73bdbd40dbe22f98b0b5f32ccbdb2f8740447afc1f7581cf4d4f4a5f0d782",
+  "results/20261129-1855-terra-score-b5/facts.jsonl": "377b9d73bd2d6cfb8c280be000b458c54b088084bbee1230ac98d7fd460051d9"
+ },
+ "outputs_sha256": {
+  "compare.json": "28e483961cbe1fa0b598faa47330f946bc0c85b0e7587413b2853075bb800183",
+  "compare.csv": "231838f4b2eabc8d819c6aef83d5a853c720041074c1e2b0f4006c7f3d6f96e5"
+ }
+}

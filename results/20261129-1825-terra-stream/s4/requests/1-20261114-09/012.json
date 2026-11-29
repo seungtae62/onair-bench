@@ -1,0 +1,106 @@
+{
+ "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+ "body": {
+  "model": "openai/gpt-6.1-terra",
+  "messages": [
+   {
+    "role": "user",
+    "content": [
+     {
+      "type": "text",
+      "text": "Three frames from a horse-race TV broadcast, in time order: 1.0 s before, 0.5 s before, and the moment to rank (frame 3). A black band near the bottom hides a graphics overlay. The frames can come from different camera shots.\n\nRACE CARD (saddle-cloth number | horse | jockey cap colour)\nSeoul Racecourse, Korea. Race 9, 2026-11-14. 1400 m on dirt, left-handed track. 9 runners.\nNo. | Horse | Cap colour\n1 | LOVERMAN | white\n2 | MIGHTY SHINE | yellow\n3 | BEOLGYO GRAMMY | red\n4 | YOUNG FIGHTER | black\n5 | CYCLONE STAR | blue\n6 | POWERFUL IMPACT | green\n7 | WONPYEONG TOWN | brown\n8 | HEART K | pink\n9 | G FLEX | purple"
+     },
+     {
+      "type": "text",
+      "text": "Frame 1 (1.0 s before):"
+     },
+     {
+      "type": "image_url",
+      "image_url": {
+       "url": "data:image/jpeg;sha256:c8c9330e638c7c3a133f8b19129e88512b8ee68a04e2abd78751d19b6490d402"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Frame 2 (0.5 s before):"
+     },
+     {
+      "type": "image_url",
+      "image_url": {
+       "url": "data:image/jpeg;sha256:6d3367e3f6be13e22de5d138f7a131dc5af0e7ecb958ba525a1e8a02f4c77e4f"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Frame 3 (the moment to rank):"
+     },
+     {
+      "type": "image_url",
+      "image_url": {
+       "url": "data:image/jpeg;sha256:9b90d5c6fe01573a2c4e5d566067fe0998e872a17794d8ef561e124c397aa759"
+      }
+     },
+     {
+      "type": "text",
+      "text": "Give the running order at the moment of frame 3, from the leader backwards. Identify horses by saddle-cloth number, cap colour, or by following a horse across the frames; do not guess. Use frames 1 and 2 for motion and occlusion.\nReply with JSON only: {\"order\": [...], \"confidence\": [...], \"unidentified\": N, \"finish_line\": true|false}\n- order: leader first; the saddle-cloth number of each horse you can identify, and null at the place of a horse you can see but cannot identify.\n- confidence: one number from 0 to 1 per entry of order, in the same order (0 for null): your probability that the horse is identified correctly and placed correctly relative to the other listed horses.\n- unidentified: how many horses you can see but cannot identify.\n- finish_line: true if the finish line or winning post is visible in frame 3."
+     }
+    ]
+   }
+  ],
+  "max_tokens": 1024,
+  "reasoning": {
+   "effort": "low"
+  },
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "running_order",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "order",
+      "confidence",
+      "unidentified",
+      "finish_line"
+     ],
+     "properties": {
+      "order": {
+       "type": "array",
+       "items": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "description": "leader first; saddle-cloth number, or null for a visible horse you cannot identify"
+      },
+      "confidence": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "description": "0 to 1, one per entry of order, same order"
+      },
+      "unidentified": {
+       "type": "integer",
+       "description": "horses visible but not identified"
+      },
+      "finish_line": {
+       "type": "boolean",
+       "description": "finish line or winning post visible in frame 3"
+      }
+     }
+    }
+   }
+  },
+  "provider": {
+   "only": [
+    "openai"
+   ],
+   "require_parameters": true,
+   "data_collection": "deny"
+  }
+ }
+}

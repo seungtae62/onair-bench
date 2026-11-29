@@ -1,0 +1,66 @@
+{
+ "job": "1-20261101-01.sys-verifier_gated.masked",
+ "chunk": 21,
+ "exchange": 1,
+ "round": 0,
+ "tag": "retry1",
+ "t_chunk_start": 72.95,
+ "t_chunk_end": 75.45,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 1, 2026-11-01, post time 10:35.\n1000 m on dirt, left-handed track. Class 6. 11 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | BOSTON HARBOR | colt/horse, 2 | 55 kg | white | 93.9\n2 | RISING STORM | colt/horse, 2 | 55 kg | yellow | 18.8\n3 | RUSH QUEEN | filly/mare, 2 | 53 kg | red | 31.5\n4 | NOW DAYS | filly/mare, 2 | 53 kg | black | 19.4\n5 | WINNER RISING | filly/mare, 2 | 53 kg | blue | 6.7\n6 | MORNING BELL | colt/horse, 2 | 55 kg | green | 5.0\n7 | NARU PARK | filly/mare, 2 | 52 kg | brown | 80.6\n8 | COWBOY STAR | colt/horse, 2 | 55 kg | pink | 63.3\n9 | NURI CHAMP | colt/horse, 2 | 55 kg | purple | 19.1\n10 | AWESOME MORNING | colt/horse, 2 | 55 kg | light blue | 1.8\n11 | WAWA SOCKS | filly/mare, 2 | 53 kg | light blue + white stripe (pom-pom) | 8.5\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:11.9] They're off! Number 6 Morning Bell leads number 5 Winner Rising.\n[0:16.9] Number 11 Wawa Socks advances into third.\n[0:24.2] Number 5 Winner Rising takes the lead from number 6 Morning Bell.\n[0:29.2] Number 10 Awesome Morning moves into second.\n[0:34.3] Number 10 Awesome Morning takes the lead from number 5 Winner Rising!\n[0:43.3] Number 5 Winner Rising leads, number 4 Now Days advancing!\n[0:54.6] Number 6 Morning Bell is third, number 10 Awesome Morning fourth.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 0:50.0 to 0:52.5\n[0:48.5] #5 leads, then #4, #6, #3, #10, #1, #2, #7, #8, #11, #9; #1 up 3 places, #2 up 3 places, #7 down 2 places since the previous reading\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n\n\nYOUR PREVIOUS ANSWER WAS NOT USED\nYou said: \"Number 1 Boston Harbor advances three places.\"\nIt states no running position that the events above confirm.\nAnswer again with JSON {\"commentary\": \"...\"}: state at least one position the events show and none they contradict.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

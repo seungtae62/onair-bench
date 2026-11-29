@@ -1,0 +1,74 @@
+{
+ "job": "1-20261108-09.sys-video2text.masked",
+ "chunk": 56,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 52.75,
+ "t_chunk_end": 60.75,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 3.7 seconds from the start: The eight runners are set for Seoul’s 1,400-metre Race 9: Queen Dia, Slam Dragon, Songdang Hwangtaeja, Theme Tansaeng, Imro, East Gangjeok, Still Play and Chupungnyeong, with the jockeys’ names not provided.\nutterance generated at 13.8 seconds from the start: They’re away, and East Gangjeok takes the early lead from Imro, with Queen Dia at the rear.\nutterance generated at 21.3 seconds from the start: East Gangjeok opens up a clear lead, with Imro second and Songdang Hwangtaeja heading the chasing pack.\nutterance generated at 36.8 seconds from the start: Still Play moves up alongside Imro in the chase for second, with Songdang Hwangtaeja just behind.\nutterance generated at 46.7 seconds from the start: Queen Dia has moved past Slam Dragon, who now trails the field.\nutterance generated at 53.1 seconds from the start: East Gangjeok’s clear lead has disappeared, with Imro and Still Play closing right up to challenge.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 9, 2026-11-08, post time 16:55.\n1400 m on dirt, left-handed track. Class 3. 8 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | QUEEN DIA | filly/mare, 4 | *52.5 kg | white | 3.8\n2 | SLAM DRAGON | colt/horse, 5 | *52.5 kg | yellow | 10.4\n3 | SONGDANG HWANGTAEJA | colt/horse, 4 | 58 kg | red | 7.8\n4 | THEME TANSAENG | gelding, 6 | 51 kg | black | 35.3\n5 | IMRO | colt/horse, 4 | 53 kg | blue | 3.6\n6 | EAST GANGJEOK | colt/horse, 4 | 52.5 kg | green | 3.1\n7 | STILL PLAY | colt/horse, 6 | 56 kg | brown | 19.2\n8 | CHUPUNGNYEONG | colt/horse, 4 | 51 kg | pink | 13.1\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:a2ddaf3a7774370c1302737f42fd3c67b7b0c41639655e216b77df668b53940d"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:adbeaaa8ae2520319d687f429e8f1a188a01b2b7604a58a9807995cf69dfee8c"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 49.0 to 57.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "a2ddaf3a7774370c1302737f42fd3c67b7b0c41639655e216b77df668b53940d",
+   "source": "frame",
+   "chunk": 52,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261108-09.sys-video2text.masked/052",
+   "src_frame": 3375,
+   "t_video": 56.25
+  },
+  {
+   "sha256": "adbeaaa8ae2520319d687f429e8f1a188a01b2b7604a58a9807995cf69dfee8c",
+   "source": "frame",
+   "chunk": 56,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261108-09.sys-video2text.masked/056",
+   "src_frame": 3615,
+   "t_video": 60.25
+  }
+ ]
+}

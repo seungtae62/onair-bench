@@ -1,0 +1,152 @@
+{
+  "status": "done",
+  "total_cost_usd": 0.145553,
+  "calls_cost_usd": 0.145553,
+  "maybe_billed_cost_usd": 0,
+  "preflight_cost_usd": 0.0,
+  "this_attempt_cost_usd": 0.145554,
+  "in_flight": null,
+  "jobs": [
+    {
+      "job": "1-20261101-11.sys-video2text.masked",
+      "source": "sys:video2text:openai/gpt-6.1-terra:masked",
+      "input": "frames@2fps",
+      "system": "video2text",
+      "params": {
+        "variant": "realtime",
+        "n_frames": 2,
+        "words_per_s": 4.0,
+        "max_tokens": 50,
+        "init_max_tokens": 150,
+        "request_max_tokens": 1024,
+        "force_after_s": 20.0,
+        "skip_s": 0.0
+      },
+      "complete": true,
+      "n_chunks": 91,
+      "n_calls": 20,
+      "n_steps": 20,
+      "n_exchanges": 20,
+      "n_rounds": 20,
+      "n_tool_rounds": 0,
+      "n_lines": 9,
+      "lines_by_kind": {
+        "claim": 9,
+        "fallback": 0,
+        "colour": 0,
+        "wait": 11
+      },
+      "flagged_calls": 0,
+      "json_fail": 0,
+      "tokens": {
+        "prompt_token_count": 110895,
+        "candidates_token_count": 371,
+        "thoughts_token_count": 619
+      },
+      "cost_usd": 0.145553,
+      "latency_s": {
+        "p50": 3.141,
+        "p90": 3.929,
+        "max": 4.349
+      },
+      "window": [
+        6.65,
+        97.15
+      ],
+      "realtime": {
+        "policy": "dynamic",
+        "chunk_s": 1.0,
+        "n_chunks": 91,
+        "n_calls": 20,
+        "n_flagged": 0,
+        "n_silent": 11,
+        "n_skipped": 71,
+        "lag_s": {
+          "p50": 3.826,
+          "p90": 4.551,
+          "max": 4.836,
+          "mean": 3.702
+        },
+        "lag_from_window_start_s": {
+          "p50": 6.836,
+          "p90": 11.374,
+          "max": 14.826
+        },
+        "lag_slope_s_per_s": 0.0135,
+        "lag_at_g1f": null,
+        "lag_at_finish": {
+          "chunk": 89,
+          "lag_s": 4.374,
+          "t_video": 101.024,
+          "delay_from_moment_s": 5.874,
+          "lag_from_window_start_s": 11.374
+        },
+        "lag_series": [
+          [
+            -1.5,
+            2.658
+          ],
+          [
+            9.5,
+            3.826
+          ],
+          [
+            16.5,
+            2.497
+          ],
+          [
+            36.5,
+            4.334
+          ],
+          [
+            49.5,
+            4.551
+          ],
+          [
+            59.5,
+            2.78
+          ],
+          [
+            68.5,
+            4.836
+          ],
+          [
+            80.5,
+            3.462
+          ],
+          [
+            87.5,
+            4.374
+          ]
+        ],
+        "final_lag_s": 4.374,
+        "final_lag_below_chunk": false,
+        "backlog_wait_s": 0.219,
+        "backlog_bounded": true,
+        "coverage": 1.0,
+        "frames_sent": 39,
+        "frames_available": 181,
+        "latency_s": {
+          "p50": 3.077,
+          "p90": 3.929,
+          "max": 4.349
+        },
+        "queue_wait_s": {
+          "p50": 0.467,
+          "max": 3.874
+        },
+        "history_staleness_s": {
+          "mean": 4.895,
+          "max": 17.0,
+          "n": 19
+        },
+        "max_in_flight": 1,
+        "retried_calls": [],
+        "flag_resent_calls": [],
+        "last_line_after_video_end_s": 3.874,
+        "precut_s": 11.203,
+        "replay_wall_s": 95.965
+      }
+    }
+  ]
+}

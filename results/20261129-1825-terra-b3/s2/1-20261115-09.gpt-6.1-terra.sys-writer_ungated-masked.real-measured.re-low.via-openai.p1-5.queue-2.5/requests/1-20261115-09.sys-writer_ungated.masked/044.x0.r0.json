@@ -1,0 +1,66 @@
+{
+ "job": "1-20261115-09.sys-writer_ungated.masked",
+ "chunk": 44,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 125.55,
+ "t_chunk_end": 128.05,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 9, 2026-11-15, post time 16:55.\n1800 m on dirt, left-handed track. Class 3. 11 runners.\nConditions: Sunny, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | DAEHAN POWER | colt/horse, 3 | *52.5 kg | white | 4.5\n2 | SMART CAT | colt/horse, 5 | 52.5 kg | yellow | 59.1\n3 | THE SUN STORY | filly/mare, 3 | *52.5 kg | red | 2.3\n4 | BEST THOR | gelding, 5 | *52.5 kg | black | 30.8\n5 | GEUPHAENG YEOLCHA | filly/mare, 4 | *52.5 kg | blue | 13.2\n6 | CHEONGSAN JILJU | colt/horse, 4 | *52.5 kg | green | 39.8\n7 | STUNNING FLATTER | gelding, 5 | *52.5 kg | brown | 13.6\n8 | MUJEOK HAMDAE | colt/horse, 3 | *52.5 kg | pink | 13.3\n9 | SEOBU CHAMP | filly/mare, 5 | 54.5 kg | purple | 7.5\n10 | ECLAIR POWER | gelding, 5 | 57.5 kg | light blue | 18.5\n11 | MULLEBANGA | gelding, 5 | *52.5 kg | light blue + white stripe (pom-pom) | 10.1\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:50.0] This is race 9 at Seoul.\n[0:54.2] Number 2 Smart Cat follows, with number 6 Cheongsan Jilju third.\n[0:57.5] Smart Cat is trained by Han Mandal.\n[1:04.4] Number 9 Seobu Champ moves ahead of number 4 Best Thor.\n[1:07.5] Smart Cat is a 5-year-old horse.\n[1:12.5] Smart Cat carries 52.5 kilograms.\n[1:16.8] Number 4 Best Thor retakes fifth from number 9 Seobu Champ.\n[1:22.1] Number 7 Stunning Flatter moves into third.\n[1:25.0] Smart Cat is rated 55.\n[1:30.0] Smart Cat was bred in Korea.\n[1:34.1] Number 3 The Sun Story leads number 2 Smart Cat.\n[1:47.3] Number 6 Cheongsan Jilju second; number 1 Daehan Power advancing.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 1:47.5 to 1:50.0\n(no new reading) [1:35.8] #3 leads, then #6, #2, #7, #1, #9, #8, #5, #4, #11, #10\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

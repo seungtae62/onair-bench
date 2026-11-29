@@ -1,0 +1,74 @@
+{
+ "job": "1-20261115-04.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 6.55,
+ "t_chunk_end": 7.55,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 4, 2026-11-15, post time 12:05.\n1300 m on dirt, left-handed track. Class 6. 11 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | GANGHAN PRINCESS | filly/mare, 3 | 54 kg | white | 53.0\n2 | SEMYEONG FAKER | colt/horse, 2 | 55 kg | yellow | 8.6\n3 | MASK GIRL | filly/mare, 3 | 54 kg | red | 5.2\n4 | YEONGWONHAN LUCEA | filly/mare, 3 | 54 kg | black | 2.8\n5 | WALLSTREET | filly/mare, 3 | 54 kg | blue | 70.7\n6 | MYSTIC GLOW | filly/mare, 3 | 54 kg | green | 50.2\n7 | CHEONSANGGEOMNYONG | colt/horse, 2 | 55 kg | brown | 8.6\n8 | GOD SPEED | filly/mare, 3 | 54 kg | pink | 20.9\n9 | METAL INVADER | gelding, 3 | 56 kg | purple | 5.7\n10 | TIGHT PLAY | colt/horse, 3 | 56 kg | light blue | 9.7\n11 | SMART RISE | colt/horse, 3 | 56 kg | light blue + white stripe (pom-pom) | 10.7\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:216c4bf891b4484c75ad0644dbdd8a47334938913b9401ed8e05629a99021e1c"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:f740f6638c60cde6ec0b019897994f3ec93ef1a41a8efc289234733d2511bb39"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from -0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "216c4bf891b4484c75ad0644dbdd8a47334938913b9401ed8e05629a99021e1c",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261115-04.sys-video2text.masked/000",
+   "src_frame": 393,
+   "t_video": 6.55
+  },
+  {
+   "sha256": "f740f6638c60cde6ec0b019897994f3ec93ef1a41a8efc289234733d2511bb39",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-04.sys-video2text.masked/000",
+   "src_frame": 423,
+   "t_video": 7.05
+  }
+ ]
+}

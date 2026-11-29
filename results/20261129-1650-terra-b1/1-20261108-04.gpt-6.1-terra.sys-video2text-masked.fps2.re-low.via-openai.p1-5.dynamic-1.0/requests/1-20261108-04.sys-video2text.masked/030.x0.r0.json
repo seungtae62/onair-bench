@@ -1,0 +1,74 @@
+{
+ "job": "1-20261108-04.sys-video2text.masked",
+ "chunk": 30,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 34.15,
+ "t_chunk_end": 37.15,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 3.7 seconds from the start: Eight runners are set for Seoul Race 4: Chrysol Nike, Excalibur, G B Ace, Sesang Neomeoro, Haksan Sword, Power Best, Hangang Captain and Kara K, with jockey names not provided.\nutterance generated at 13.5 seconds from the start: They’re off, and G B Ace moves to the early lead, with Hangang Captain and Kara K toward the rear.\nutterance generated at 22.2 seconds from the start: G B Ace opens up a lead over Chrysol Nike, with Haksan Sword and Sesang Neomeoro close behind.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 4, 2026-11-08, post time 12:05.\n1400 m on dirt, left-handed track. Class 5. 8 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | CHRYSOL NIKE | filly/mare, 5 | *52.5 kg | white | 15.9\n2 | EXCALIBUR | gelding, 3 | 53.5 kg | yellow | 5.6\n3 | G B ACE | colt/horse, 2 | 53.5 kg | red | 1.9\n4 | SESANG NEOMEORO | filly/mare, 3 | 53 kg | black | 37.8\n5 | HAKSAN SWORD | colt/horse, 3 | 57 kg | blue | 4.8\n6 | POWER BEST | colt/horse, 3 | 53 kg | green | 7.5\n7 | HANGANG CAPTAIN | gelding, 5 | 56 kg | brown | 40.9\n8 | KARA K | filly/mare, 4 | *52.5 kg | pink | 12.6\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:e281294d4fc2e8fde9aa7e70e66ceacdb22e7ef94a8fa731f7183617158b2981"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:57a70194ca26ee622534621ffc6a4a05efdd341e8d0cf4dc100c81b35f958bc8"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 28.0 to 31.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "e281294d4fc2e8fde9aa7e70e66ceacdb22e7ef94a8fa731f7183617158b2981",
+   "source": "frame",
+   "chunk": 29,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261108-04.sys-video2text.masked/029",
+   "src_frame": 2109,
+   "t_video": 35.15
+  },
+  {
+   "sha256": "57a70194ca26ee622534621ffc6a4a05efdd341e8d0cf4dc100c81b35f958bc8",
+   "source": "frame",
+   "chunk": 30,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261108-04.sys-video2text.masked/030",
+   "src_frame": 2199,
+   "t_video": 36.65
+  }
+ ]
+}

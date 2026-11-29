@@ -1,0 +1,105 @@
+{
+ "run_dir": "/Users/seungtae.moon/work/92-worktree/onair-bench/terra-vercel/results/20261129-1650-terra-b1/1-20261108-08.gpt-6.1-terra.sys-video2text-masked.fps2.re-low.via-openai.p1-5.dynamic-1.0",
+ "result": "PASS",
+ "run_status": "done",
+ "flagged_calls": 0,
+ "skipped": [],
+ "extra_files": [],
+ "checks": [
+  {
+   "check": "run finished (manifest status done)",
+   "status": "pass",
+   "detail": "done"
+  },
+  {
+   "check": "files match manifest sha256",
+   "status": "pass",
+   "detail": {
+    "files": 334,
+    "missing": [],
+    "changed": []
+   }
+  },
+  {
+   "check": "no files outside the manifest",
+   "status": "pass",
+   "detail": {
+    "extra": 0
+   }
+  },
+  {
+   "check": "code snapshot matches its SHA256SUMS",
+   "status": "pass",
+   "detail": {
+    "files": 49,
+    "bad": []
+   }
+  },
+  {
+   "check": "1-20261108-08.sys-video2text.masked: steps follow the dynamic plan and cover the schedule",
+   "status": "pass",
+   "detail": {
+    "chunks": 116,
+    "steps": 22,
+    "problems": [],
+    "chunks_never_shown": [],
+    "rules": "code snapshot"
+   }
+  },
+  {
+   "check": "1-20261108-08.sys-video2text.masked: raw responses hold the logged rounds (text, tool calls)",
+   "status": "pass",
+   "detail": {
+    "steps": 22,
+    "rounds": 22,
+    "mismatch": [],
+    "missing_files": [],
+    "cost_sum_mismatch": []
+   }
+  },
+  {
+   "check": "1-20261108-08.sys-video2text.masked: commentary lines re-derived byte-identical (code snapshot)",
+   "status": "pass"
+  },
+  {
+   "check": "1-20261108-08.sys-video2text.masked: still cut record covers the schedule",
+   "status": "pass",
+   "detail": {
+    "chunks": 116,
+    "planned": 116
+   }
+  },
+  {
+   "check": "1-20261108-08.sys-video2text.masked: saved stills and crops match their sha256",
+   "status": "pass",
+   "detail": {
+    "chunks": 116,
+    "crops": 0,
+    "bad": []
+   }
+  },
+  {
+   "check": "1-20261108-08.sys-video2text.masked: stills re-cut from source MP4 bit-exact",
+   "status": "pass",
+   "detail": {
+    "recut_chunks": 10,
+    "of": 116,
+    "bad": []
+   }
+  },
+  {
+   "check": "1-20261108-08.sys-video2text.masked: steps replayed from the code snapshot give the logged requests, crops and lines",
+   "status": "pass",
+   "detail": {
+    "steps": 22,
+    "replayed": 22,
+    "problems": []
+   }
+  }
+ ],
+ "info": {
+  "realtime": "Realtime timings (dispatch / response wall, latency, queue wait, lag) were measured on this machine's monotonic clock and cannot be re-derived: verify checks that they are consistent with each other and that the dispatches followed the policy; a rerun gives different lags. The OpenRouter backend opens a new HTTPS connection per call (urllib, no keep-alive), so latency includes connect and TLS setup; calls with attempts > 1 are listed in retried_calls.",
+  "current commentary/ code vs snapshot": "identical",
+  "ffmpeg now vs run": "identical"
+ }
+}

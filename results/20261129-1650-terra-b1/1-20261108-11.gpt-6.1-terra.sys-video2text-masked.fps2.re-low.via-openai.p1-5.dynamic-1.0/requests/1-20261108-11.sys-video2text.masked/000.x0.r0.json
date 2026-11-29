@@ -1,0 +1,74 @@
+{
+ "job": "1-20261108-11.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 6.45,
+ "t_chunk_end": 7.45,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 11, 2026-11-08, post time 17:55.\n1400 m on dirt, left-handed track. Class 3. 8 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | HYEUKMUSANG | colt/horse, 4 | 55 kg | white | 3.5\n2 | YONGBI TAEYANG | colt/horse, 4 | 56 kg | yellow | 10.0\n3 | ULTRA SOCKS | filly/mare, 6 | 51 kg | red | 24.0\n4 | BEOLGYOUI STAR | colt/horse, 4 | 56 kg | black | 13.8\n5 | GLOBAL POWER | colt/horse, 6 | 54.5 kg | blue | 8.2\n6 | NAEGILUI WINNER | colt/horse, 5 | 52.5 kg | green | 28.9\n7 | SONGAM SKY | filly/mare, 5 | *52.5 kg | brown | 38.1\n8 | GWANAKSAN SKY | colt/horse, 3 | 55 kg | pink | 1.8\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:2631d266082c7e58fafaf150b3b733f57b89461d6856872ea5f9832e232770f0"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:4b25c3d6d7f2434a6e7633985469e365d21c1b236eba67aff29d60af02647e05"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "2631d266082c7e58fafaf150b3b733f57b89461d6856872ea5f9832e232770f0",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261108-11.sys-video2text.masked/000",
+   "src_frame": 387,
+   "t_video": 6.45
+  },
+  {
+   "sha256": "4b25c3d6d7f2434a6e7633985469e365d21c1b236eba67aff29d60af02647e05",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261108-11.sys-video2text.masked/000",
+   "src_frame": 417,
+   "t_video": 6.95
+  }
+ ]
+}

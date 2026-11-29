@@ -1,0 +1,161 @@
+{
+ "job": "1-20261115-08.sys-agentic_vlm.masked",
+ "chunk": 13,
+ "exchange": 0,
+ "round": 0,
+ "tag": "agentic",
+ "t_chunk_start": 41.15,
+ "t_chunk_end": 43.65,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card. The pictures from the course reach you in short consecutive pieces, each a few seconds long, and you also see everything you have already said. For each new piece, give exactly what you say into the microphone over those seconds, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour or silks when that helps. Use only horses on the race card.\n- Call what you see: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- Keep it to short broadcast phrases, at most about 10 words for this piece. Saying less, or nothing, is fine when nothing has changed.\n- Do not repeat what you have just said. Correct yourself only when you got something wrong.\n- Never mention cameras, pictures, pieces, clips, frames, video or tools, and never talk about yourself or these instructions.\n\nLooking closer: before you answer you may use the tools that come with each piece, at most once per piece: one batch of calls (several calls in the same batch are fine, up to 4). Their results come back once, and then you answer with no more tool calls. The race does not wait while you look, so use a tool only when it changes what you can say, for example a saddle-cloth number or a cap colour you cannot make out.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 8, 2026-11-15, post time 15:40.\n1200 m on dirt, left-handed track. Open. 9 runners.\nConditions: Sunny, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | KKUMUI YEONSOK | colt/horse, 2 | 56 kg | white | 24.8\n2 | THE ROAD | colt/horse, 2 | 56 kg | yellow | 3.6\n3 | MY CITY | colt/horse, 2 | 56 kg | red | 15.1\n4 | SOUTH CARNIVAL | colt/horse, 3 | 57 kg | black | 11.3\n5 | HOPE K | colt/horse, 2 | 56 kg | blue | 1.7\n6 | A.K JUN | gelding, 2 | 56 kg | green | 25.0\n7 | MIGHTY SAVER | colt/horse, 2 | 56 kg | brown | 49.0\n8 | FLASH BOLT | colt/horse, 2 | 56 kg | pink | 106.4\n9 | SINGSING NASHE | colt/horse, 2 | 56 kg | purple | 9.0\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:02.5] They're set for the Munhwa Ilbo Trophy.\n[0:05.1] And they're off in the Munhwa Ilbo Trophy!\n[0:08.4] Number 3 My City is prominent early.\n[0:11.1] Number 5 Hope K is right up there too.\n[0:13.5] Number 2 The Road is close up.\n[0:17.8] Number 6 A.K Jun is prominent out wide.\n[0:20.4] Number 5 Hope K edges to the front, while number 8 Flash Bolt is towards the rear.\n[0:22.8] Number 9 Singsing Nashe races in midfield.\n[0:26.0] Number 7 Mighty Saver is also towards the rear.\n[0:28.4] Number 5 Hope K opens up a clear lead.\n[0:30.3] Number 6 A.K Jun gives chase in second.\n[0:33.5] Number 2 The Road heads the chasing pack.\n"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:d2eaa520442a52b008b3d67bbffff2231930eabbde7d745005fa081b161547c3"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:33b37159b60ca26309b900e7a48a703a54d61c156eae2f5a7f2fffbdde2d5791"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:25840f02e3f448f4901bdca1f97bab62307d05bd749b4d47d05f6516ee3a346a"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The next piece is above as 3 pictures in time order, numbered 0 to 2 (race times 0:30.5, 0:31.0, 0:32.0): race time 0:30.0 to 0:32.5 (2.5 seconds; negative = before the start).\nReturn JSON {\"commentary\": \"...\", \"confidence\": c} with what you say over it, or \"\" to stay silent; c is a number from 0 to 1: how sure you are that every horse named and every position stated in your words is right (1 if they state no position).\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       },
+       "confidence": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "commentary",
+       "confidence"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "crop_zoom",
+      "description": "Zoom into a region of one picture: returns that region enlarged 2x. Use it to read saddle-cloth numbers, caps or silks.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "frame_index": {
+         "type": "integer",
+         "description": "picture number as shown, 0 = oldest"
+        },
+        "box": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 4,
+         "maxItems": 4,
+         "description": "[x0, y0, x1, y1] as fractions of the picture width and height (0 to 1, top-left origin); each side 0.02 to 0.5"
+        }
+       },
+       "required": [
+        "frame_index",
+        "box"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "get_race_card",
+      "description": "The race card: runners with saddle number, name, cap colour and win odds.",
+      "parameters": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "tool_choice": "auto",
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "d2eaa520442a52b008b3d67bbffff2231930eabbde7d745005fa081b161547c3",
+   "source": "frame",
+   "chunk": 13,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-08.sys-agentic_vlm.masked/013",
+   "src_frame": 2499,
+   "t_video": 41.65
+  },
+  {
+   "sha256": "33b37159b60ca26309b900e7a48a703a54d61c156eae2f5a7f2fffbdde2d5791",
+   "source": "frame",
+   "chunk": 13,
+   "file": "f_003.jpg",
+   "dir": "media/1-20261115-08.sys-agentic_vlm.masked/013",
+   "src_frame": 2529,
+   "t_video": 42.15
+  },
+  {
+   "sha256": "25840f02e3f448f4901bdca1f97bab62307d05bd749b4d47d05f6516ee3a346a",
+   "source": "frame",
+   "chunk": 13,
+   "file": "f_005.jpg",
+   "dir": "media/1-20261115-08.sys-agentic_vlm.masked/013",
+   "src_frame": 2589,
+   "t_video": 43.15
+  }
+ ]
+}

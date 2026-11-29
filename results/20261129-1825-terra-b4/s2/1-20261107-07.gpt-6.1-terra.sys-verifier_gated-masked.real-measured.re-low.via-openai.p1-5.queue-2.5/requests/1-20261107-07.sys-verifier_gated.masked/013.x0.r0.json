@@ -1,0 +1,66 @@
+{
+ "job": "1-20261107-07.sys-verifier_gated.masked",
+ "chunk": 13,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 38.45,
+ "t_chunk_end": 40.95,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 7, 2026-11-07, post time 16:05.\n1600 m on dirt, left-handed track. Class 4. 10 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | NUNKKOT | filly/mare, 3 | *52.5 kg | white | 7.2\n2 | MYUNGJINBULLPAI | filly/mare, 5 | 55 kg | yellow | 13.0\n3 | SEMYEONG DIA | filly/mare, 4 | 53.5 kg | red | 6.5\n4 | M J BEST | colt/horse, 8 | 55 kg | black | 47.0\n5 | BEOLGYO LAVA | filly/mare, 4 | 53.5 kg | blue | 26.3\n6 | DDATTEUTHAN WIRO | colt/horse, 3 | *52.5 kg | green | 6.1\n7 | WONPYEONG GANGJA | gelding, 5 | 57.5 kg | brown | 3.3\n8 | UNICA | filly/mare, 3 | 52.5 kg | pink | 3.7\n9 | J ONE POWER | colt/horse, 4 | 53.5 kg | purple | 20.7\n10 | PURPLE SHINHWA | gelding, 6 | 53 kg | light blue | 26.8\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:12.9] There are 10 runners in the field.\n[0:20.9] The race is over 1600 metres.\n[0:22.8] Number 6 Ddatteuthan Wiro takes the lead from number 3 Semyeong Dia.\n[0:27.3] Number 10 Purple Shinhwa advances, with number 8 Unica third.\n[0:38.2] Number 3 Semyeong Dia leads, with number 6 Ddatteuthan Wiro second.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 0:30.0 to 0:32.5\n(no new reading) [0:26.5] #3 leads, then #6, #8, #1, #5, #4, #7?, #10, #2, #9\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

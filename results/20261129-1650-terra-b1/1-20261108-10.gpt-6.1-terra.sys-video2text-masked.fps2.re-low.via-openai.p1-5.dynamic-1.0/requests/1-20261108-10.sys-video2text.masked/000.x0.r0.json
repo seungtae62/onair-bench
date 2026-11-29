@@ -1,0 +1,74 @@
+{
+ "job": "1-20261108-10.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 1.25,
+ "t_chunk_end": 2.25,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 10, 2026-11-08, post time 17:25.\n1200 m on dirt, left-handed track. Class 4. 11 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | JEONGWANGSEOKHWA | filly/mare, 3 | 54.5 kg | white | 6.6\n2 | UNJU TIME | filly/mare, 4 | 53 kg | yellow | 9.0\n3 | HAKSAN TAEPUNG | filly/mare, 4 | 53 kg | red | 5.4\n4 | NAREUSYA LUCKY | filly/mare, 2 | *52.5 kg | black | 27.6\n5 | GLORY AND HONOR | filly/mare, 6 | 53.5 kg | blue | 10.6\n6 | ECLIPSE THE QUEEN | filly/mare, 4 | 55 kg | green | 28.9\n7 | MIGHTY LOVE | filly/mare, 4 | 54.5 kg | brown | 13.8\n8 | RAON FINAL | filly/mare, 3 | 55.5 kg | pink | 7.5\n9 | CHAOS | filly/mare, 3 | 55.5 kg | purple | 5.1\n10 | BYEOKSONG | filly/mare, 4 | 51.5 kg | light blue | 21.6\n11 | RAPTURE | filly/mare, 3 | 55 kg | light blue + white stripe (pom-pom) | 5.2\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:f2ae2f23dae9fa7e0f2eebc17a7947a3b392ffd994ef2761ca10480e420cdade"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:945302adf1b2b7316823b1a297a8cf5396606534aa2ae3399ae4204823f27579"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "f2ae2f23dae9fa7e0f2eebc17a7947a3b392ffd994ef2761ca10480e420cdade",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261108-10.sys-video2text.masked/000",
+   "src_frame": 75,
+   "t_video": 1.25
+  },
+  {
+   "sha256": "945302adf1b2b7316823b1a297a8cf5396606534aa2ae3399ae4204823f27579",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261108-10.sys-video2text.masked/000",
+   "src_frame": 105,
+   "t_video": 1.75
+  }
+ ]
+}

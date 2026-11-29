@@ -1,0 +1,74 @@
+{
+ "job": "1-20261101-10.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 6.35,
+ "t_chunk_end": 7.35,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 10, 2026-11-01, post time 17:25.\n1200 m on dirt, left-handed track. Class 3. 9 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | BRAVO PLAY | colt/horse, 5 | 54 kg | white | 39.0\n2 | THE SUN BULSAJO | filly/mare, 3 | 56.5 kg | yellow | 3.8\n3 | GLOBAL SERVE | gelding, 4 | 54.5 kg | red | 14.8\n4 | DIANA | filly/mare, 5 | 55 kg | black | 18.0\n5 | TOHO SKY | colt/horse, 6 | *52.5 kg | blue | 23.8\n6 | CRAZY MANGO | colt/horse, 4 | *52.5 kg | green | 35.5\n7 | MISS WIN STAR | colt/horse, 6 | 55.5 kg | brown | 38.3\n8 | EVERY TIME | colt/horse, 3 | 54 kg | pink | 1.6\n9 | WORLD SHANNONS | gelding, 5 | 54 kg | purple | 10.1\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:4904d0ef231754b4e5e1f94e7bd5449d6d32992aa212577ccab39f6bf4669520"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:d52084005e11c0955a98ca2dbd427f22cb6d9da8593a40ad329dfdb34897d20b"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "4904d0ef231754b4e5e1f94e7bd5449d6d32992aa212577ccab39f6bf4669520",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261101-10.sys-video2text.masked/000",
+   "src_frame": 381,
+   "t_video": 6.35
+  },
+  {
+   "sha256": "d52084005e11c0955a98ca2dbd427f22cb6d9da8593a40ad329dfdb34897d20b",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-10.sys-video2text.masked/000",
+   "src_frame": 411,
+   "t_video": 6.85
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "job": "1-20261101-02.sys-video2text.masked",
+ "chunk": 49,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 48.85,
+ "t_chunk_end": 54.85,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 3.9 seconds from the start: Eight runners are set for Seoul’s 1,400-metre second race: Blue Finish, Power Racer, Candles Star, Baeksan Race, Sisili, Myeong Beautiful, Over and Over and Sharp Guy; jockey names are not provided.\nutterance generated at 13.6 seconds from the start: They’re away, and Sharp Guy is prominent early alongside Power Racer, while Candles Star trails the field.\nutterance generated at 19.7 seconds from the start: Power Racer has opened a clear lead, with Baeksan Race heading the chasing group.\nutterance generated at 25.6 seconds from the start: Candles Star is making ground through the field, while Over and Over has dropped to the rear.\nutterance generated at 32.1 seconds from the start: Sharp Guy has swung very wide, racing well away from the main group.\nutterance generated at 40.8 seconds from the start: Sharp Guy has lost considerable ground and is now well behind the field.\nutterance generated at 46.6 seconds from the start: Baeksan Race is closing on Power Racer, with Candles Star now prominent in third.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 2, 2026-11-01, post time 11:00.\n1400 m on dirt, left-handed track. Class 6. 8 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | BLUE FINISH | gelding, 2 | 55 kg | white | 43.8\n2 | POWER RACER | filly/mare, 2 | 53 kg | yellow | 2.5\n3 | CANDLES STAR | filly/mare, 2 | 53 kg | red | 3.5\n4 | BAEKSAN RACE | colt/horse, 2 | 55 kg | black | 15.6\n5 | SISILI | filly/mare, 2 | 53 kg | blue | 20.3\n6 | MYEONG BEAUTIFUL | filly/mare, 2 | 53 kg | green | 3.7\n7 | OVER AND OVER | colt/horse, 2 | 55 kg | brown | 7.5\n8 | SHARP GUY | colt/horse, 2 | 55 kg | pink | 30.7\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:12d7b20d455790fbdfe2b1c1d677307e9b3935986d4ed1d4406ae31e8fe8bee2"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:8937055a9da47b9ec8ed0ec07147122fbb55bdd2b71da0b3ca54ae2ae4340556"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 44.0 to 50.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "12d7b20d455790fbdfe2b1c1d677307e9b3935986d4ed1d4406ae31e8fe8bee2",
+   "source": "frame",
+   "chunk": 46,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-02.sys-video2text.masked/046",
+   "src_frame": 3081,
+   "t_video": 51.35
+  },
+  {
+   "sha256": "8937055a9da47b9ec8ed0ec07147122fbb55bdd2b71da0b3ca54ae2ae4340556",
+   "source": "frame",
+   "chunk": 49,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-02.sys-video2text.masked/049",
+   "src_frame": 3261,
+   "t_video": 54.35
+  }
+ ]
+}

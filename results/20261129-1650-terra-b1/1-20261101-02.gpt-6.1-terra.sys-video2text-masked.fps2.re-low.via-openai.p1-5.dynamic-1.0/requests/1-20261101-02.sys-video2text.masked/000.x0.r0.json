@@ -1,0 +1,74 @@
+{
+ "job": "1-20261101-02.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 4.85,
+ "t_chunk_end": 5.85,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 2, 2026-11-01, post time 11:00.\n1400 m on dirt, left-handed track. Class 6. 8 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | BLUE FINISH | gelding, 2 | 55 kg | white | 43.8\n2 | POWER RACER | filly/mare, 2 | 53 kg | yellow | 2.5\n3 | CANDLES STAR | filly/mare, 2 | 53 kg | red | 3.5\n4 | BAEKSAN RACE | colt/horse, 2 | 55 kg | black | 15.6\n5 | SISILI | filly/mare, 2 | 53 kg | blue | 20.3\n6 | MYEONG BEAUTIFUL | filly/mare, 2 | 53 kg | green | 3.7\n7 | OVER AND OVER | colt/horse, 2 | 55 kg | brown | 7.5\n8 | SHARP GUY | colt/horse, 2 | 55 kg | pink | 30.7\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:97ab98e8746ad730a3b382343e4d7aaba4febb2651e0230fcb849bee9e9bdde2"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:b60542b8dfbf13669b87c67ad9347da82540bc782239006b850f544360938426"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "97ab98e8746ad730a3b382343e4d7aaba4febb2651e0230fcb849bee9e9bdde2",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261101-02.sys-video2text.masked/000",
+   "src_frame": 291,
+   "t_video": 4.85
+  },
+  {
+   "sha256": "b60542b8dfbf13669b87c67ad9347da82540bc782239006b850f544360938426",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-02.sys-video2text.masked/000",
+   "src_frame": 321,
+   "t_video": 5.35
+  }
+ ]
+}

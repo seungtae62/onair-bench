@@ -1,0 +1,74 @@
+{
+ "job": "1-20261107-03.sys-video2text.masked",
+ "chunk": 110,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 113.95,
+ "t_chunk_end": 122.95,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.0 seconds from the start: All 11 are set for Seoul’s 1,700-metre third race: 1 Thunder Run, 2 Geumseong Bulpae, 3 Big Wind, 4 Brown Sugar, 5 Haemaru Chat, 6 Jisan Forever, 7 Songdang Jilju, 8 Yeongwol Sarang, 9 Myeong Powerful, 10 Sincheon Heart and 11 Geumseong Shiny, with jockey names not provided.\nutterance generated at 18.8 seconds from the start: They’re off, but a jockey is down near the start with a horse running loose; Thunder Run leads early from Big Wind and Brown Sugar.\nutterance generated at 27.4 seconds from the start: Thunder Run has opened a clear lead, with Big Wind and Sincheon Heart heading the chase.\nutterance generated at 38.0 seconds from the start: Brown Sugar moves into second, with Haemaru Chat and Big Wind among the chasing group.\nutterance generated at 49.8 seconds from the start: Haemaru Chat moves ahead of Big Wind into third.\nutterance generated at 71.1 seconds from the start: Big Wind has regained third from Haemaru Chat as the chasing pack follows the two clear leaders.\nutterance generated at 88.9 seconds from the start: Songdang Jilju moves up into third as the field turns for home.\nutterance generated at 106.3 seconds from the start: Thunder Run remains well clear approaching the final 200 metres, with Brown Sugar leading the chase and Geumseong Bulpae making ground.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 3, 2026-11-07, post time 12:45.\n1700 m on dirt, left-handed track. Class 6. 11 runners.\nConditions: Sunny, going Wet, moisture 11%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | THUNDER RUN | gelding, 3 | 56 kg | white | 8.8\n2 | GEUMSEONG BULPAE | colt/horse, 3 | 56 kg | yellow | 2.5\n3 | BIG WIND | colt/horse, 2 | 55 kg | red | 28.9\n4 | BROWN SUGAR | filly/mare, 4 | 54 kg | black | 33.2\n5 | HAEMARU CHAT | filly/mare, 3 | 54 kg | blue | 94.0\n6 | JISAN FOREVER | colt/horse, 3 | 56 kg | green | 13.6\n7 | SONGDANG JILJU | filly/mare, 3 | 54 kg | brown | 12.4\n8 | YEONGWOL SARANG | filly/mare, 3 | 52 kg | pink | 106.8\n9 | MYEONG POWERFUL | colt/horse, 2 | 55 kg | purple | 3.8\n10 | SINCHEON HEART | filly/mare, 4 | 54 kg | light blue | 5.8\n11 | GEUMSEONG SHINY | filly/mare, 3 | 54 kg | light blue + white stripe (pom-pom) | 17.2\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:f283e9cf5be19ad753322ee423b897a9827f757c5c3deb44912205b80eb6d9ab"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:ddf973947bd13c9bad8d91da633fb8e7d27ada21ea963c08a8b8066e4c78baa3"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 102.0 to 111.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "f283e9cf5be19ad753322ee423b897a9827f757c5c3deb44912205b80eb6d9ab",
+   "source": "frame",
+   "chunk": 106,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261107-03.sys-video2text.masked/106",
+   "src_frame": 7077,
+   "t_video": 117.95
+  },
+  {
+   "sha256": "ddf973947bd13c9bad8d91da633fb8e7d27ada21ea963c08a8b8066e4c78baa3",
+   "source": "frame",
+   "chunk": 110,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261107-03.sys-video2text.masked/110",
+   "src_frame": 7347,
+   "t_video": 122.45
+  }
+ ]
+}

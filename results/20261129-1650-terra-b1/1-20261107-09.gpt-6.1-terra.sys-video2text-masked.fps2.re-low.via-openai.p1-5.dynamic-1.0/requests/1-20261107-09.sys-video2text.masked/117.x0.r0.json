@@ -1,0 +1,74 @@
+{
+ "job": "1-20261107-09.sys-video2text.masked",
+ "chunk": 117,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 122.65,
+ "t_chunk_end": 130.65,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 3.5 seconds from the start: Eight runners are set for Seoul Race 9 over 1,800 metres: Power Etched, Ultra Dragon, Super Bluemoon, My Munnings, Geosen Gangho, King Dia, Tristan Wangja and Grace Route; jockey names are not provided.\nutterance generated at 13.7 seconds from the start: They’re off, and King Dia and Tristan Wangja are prominent in the early stages, with the field spread across the track.\nutterance generated at 23.0 seconds from the start: Power Etched moves up along the inside rail to join the leading group.\nutterance generated at 30.9 seconds from the start: Grace Route draws alongside Super Bluemoon, with My Munnings following behind them.\nutterance generated at 36.1 seconds from the start: King Dia has opened a clear lead, with Tristan Wangja chasing in second and Power Etched next.\nutterance generated at 43.8 seconds from the start: Geosen Gangho advances on the outside of the chasing group, while Grace Route has dropped to the rear.\nutterance generated at 51.6 seconds from the start: Ultra Dragon moves ahead of Super Bluemoon in the chasing pack.\nutterance generated at 60.2 seconds from the start: Geosen Gangho draws alongside Ultra Dragon as they contest the positions behind the leading pair.\nutterance generated at 72.1 seconds from the start: Tristan Wangja closes on King Dia, while Geosen Gangho presses forward on the outside.\nutterance generated at 81.7 seconds from the start: Geosen Gangho edges ahead of Ultra Dragon in the chasing pack.\nutterance generated at 90.1 seconds from the start: Geosen Gangho moves past Power Etched into third, closing on the leading pair.\nutterance generated at 99.1 seconds from the start: Power Etched fights back along the inside to regain third from Geosen Gangho.\nutterance generated at 114.8 seconds from the start: Geosen Gangho and My Munnings are closing on the leaders from the outside.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 9, 2026-11-07, post time 17:25.\n1800 m on dirt, left-handed track. Class 3. 8 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | POWER ETCHED | gelding, 6 | 51 kg | white | 13.6\n2 | ULTRA DRAGON | colt/horse, 5 | 55 kg | yellow | 5.1\n3 | SUPER BLUEMOON | gelding, 5 | 53.5 kg | red | 4.7\n4 | MY MUNNINGS | colt/horse, 3 | 53.5 kg | black | 2.7\n5 | GEOSEN GANGHO | colt/horse, 4 | 55 kg | blue | 8.8\n6 | KING DIA | gelding, 6 | 53.5 kg | green | 10.5\n7 | TRISTAN WANGJA | gelding, 5 | *52.5 kg | brown | 19.0\n8 | GRACE ROUTE | filly/mare, 4 | 51.5 kg | pink | 7.5\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:364edc39b00a0026059d352249644e103361e0182f55c600ff7180b82fb497b1"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:d22312e455ca251d7e4ac9c7b55e1669c45eface67a3088097171dd1f0d726d5"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 110.0 to 118.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "364edc39b00a0026059d352249644e103361e0182f55c600ff7180b82fb497b1",
+   "source": "frame",
+   "chunk": 113,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261107-09.sys-video2text.masked/113",
+   "src_frame": 7569,
+   "t_video": 126.15
+  },
+  {
+   "sha256": "d22312e455ca251d7e4ac9c7b55e1669c45eface67a3088097171dd1f0d726d5",
+   "source": "frame",
+   "chunk": 117,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261107-09.sys-video2text.masked/117",
+   "src_frame": 7809,
+   "t_video": 130.15
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "job": "1-20261101-07.sys-video2text.masked",
+ "chunk": 105,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 104.65,
+ "t_chunk_end": 108.65,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.0 seconds from the start: The ten runners are loaded for Seoul Race 7: Traum King, G Motion, Musket Day, Eoseomareulhae, Zetta Master, East West, Global Socks, Black Belt, Yongam Sesang and Pepper X; their jockeys’ names have not been provided.\nutterance generated at 16.3 seconds from the start: They’re off, and Musket Day is prominent near the rail, with East West and Eoseomareulhae among the early challengers; Yongam Sesang trails the field.\nutterance generated at 25.4 seconds from the start: Pepper X moves to the front, with Musket Day and East West in pursuit.\nutterance generated at 33.4 seconds from the start: Black Belt advances on the outside to join the leading group.\nutterance generated at 46.5 seconds from the start: Pepper X still leads, but Black Belt is closing in on the outside alongside East West.\nutterance generated at 61.9 seconds from the start: The leading trio have opened a gap on Musket Day, who heads the chasing pack.\nutterance generated at 78.0 seconds from the start: East West has drawn alongside Pepper X at the front, with Black Belt just behind them.\nutterance generated at 87.6 seconds from the start: Musket Day is closing on the leaders between horses.\nutterance generated at 98.7 seconds from the start: Black Belt draws up on the outside to make it a three-way battle for the lead.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 7, 2026-11-01, post time 14:50.\n2300 m on dirt, left-handed track. Class 1. 10 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | TRAUM KING | colt/horse, 5 | 54 kg | white | 17.3\n2 | G MOTION | gelding, 6 | 54 kg | yellow | 30.1\n3 | MUSKET DAY | colt/horse, 4 | 54 kg | red | 2.7\n4 | EOSEOMAREULHAE | colt/horse, 5 | 54 kg | black | 29.4\n5 | ZETTA MASTER | gelding, 6 | 55 kg | blue | 19.1\n6 | EAST WEST | gelding, 5 | 54 kg | green | 10.3\n7 | GLOBAL SOCKS | gelding, 9 | 54 kg | brown | 46.0\n8 | BLACK BELT | colt/horse, 5 | 56 kg | pink | 8.1\n9 | YONGAM SESANG | gelding, 5 | 54 kg | purple | 6.3\n10 | PEPPER X | colt/horse, 4 | 57 kg | light blue | 3.4\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:1ec8555c1dbe9e5c5b5f997640e0446b43d1cfda4366d94b4913bca95eea2d05"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:37e6a7be6bb0c659d4f573e1f470cac4f23359d883959c69bfe3bba28f5e54b2"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 102.0 to 106.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "1ec8555c1dbe9e5c5b5f997640e0446b43d1cfda4366d94b4913bca95eea2d05",
+   "source": "frame",
+   "chunk": 103,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-07.sys-video2text.masked/103",
+   "src_frame": 6369,
+   "t_video": 106.15
+  },
+  {
+   "sha256": "37e6a7be6bb0c659d4f573e1f470cac4f23359d883959c69bfe3bba28f5e54b2",
+   "source": "frame",
+   "chunk": 105,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-07.sys-video2text.masked/105",
+   "src_frame": 6489,
+   "t_video": 108.15
+  }
+ ]
+}

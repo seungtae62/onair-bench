@@ -1,0 +1,161 @@
+{
+ "job": "1-20261101-06.sys-agentic_vlm.masked",
+ "chunk": 44,
+ "exchange": 0,
+ "round": 0,
+ "tag": "agentic",
+ "t_chunk_start": 118.55,
+ "t_chunk_end": 123.55,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card. The pictures from the course reach you in short consecutive pieces, each a few seconds long, and you also see everything you have already said. For each new piece, give exactly what you say into the microphone over those seconds, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour or silks when that helps. Use only horses on the race card.\n- Call what you see: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- Keep it to short broadcast phrases, at most about 20 words for this piece. Saying less, or nothing, is fine when nothing has changed.\n- Do not repeat what you have just said. Correct yourself only when you got something wrong.\n- Never mention cameras, pictures, pieces, clips, frames, video or tools, and never talk about yourself or these instructions.\n\nLooking closer: before you answer you may use the tools that come with each piece, at most once per piece: one batch of calls (several calls in the same batch are fine, up to 4). Their results come back once, and then you answer with no more tool calls. The race does not wait while you look, so use a tool only when it changes what you can say, for example a saddle-cloth number or a cap colour you cannot make out.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 6, 2026-11-01, post time 14:00.\n1700 m on dirt, left-handed track. Class 5. 11 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | BLACK SUN | filly/mare, 3 | 54 kg | white | 4.8\n2 | LUCKYRINGMAN | colt/horse, 3 | 57 kg | yellow | 15.4\n3 | CLOVER TOP | gelding, 3 | 57 kg | red | 12.9\n4 | K SOCKS | colt/horse, 2 | 54 kg | black | 3.2\n5 | SKYLOR TAEHA | gelding, 3 | 55 kg | blue | 7.4\n6 | NAEGEROWAJWO | gelding, 4 | 52.5 kg | green | 42.9\n7 | PERFECT GUN MAN | gelding, 6 | 51 kg | brown | 32.1\n8 | POWERFUL ARCTIC | filly/mare, 3 | 53 kg | pink | 8.8\n9 | O P S TAP | colt/horse, 4 | 54 kg | purple | 15.8\n10 | FINAL JILJU | filly/mare, 6 | *52.5 kg | light blue | 45.8\n11 | GLOBAL LAND | filly/mare, 3 | 52.5 kg | light blue + white stripe (pom-pom) | 5.0\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:02.2] They're set for the start at Seoul.\n[0:05.4] And they're off! A fairly even start.\n[0:08.6] Number 5 Skylor Taeha is prominent early.\n[0:11.0] Number 4 K Socks is right there too.\n[0:14.1] Number 2 Luckyringman is up close near the rail.\n[0:18.2] Number 11 Global Land is close up on the outside.\n[0:22.3] Number 4 K Socks has a narrow advantage over number 5 Skylor Taeha.\n[0:24.6] Number 9 O P S Tap is in midfield.\n[0:28.2] Number 4 K Socks opens up by a length.\n[0:32.4] Number 6 Naegerowajwo heads the next group, several lengths behind the leading four.\n[0:35.1] The field is well strung out already.\n[0:38.6] Number 10 Final Jilju trails the field.\n[0:43.8] Number 5 Skylor Taeha leads the chase in second.\n[0:46.3] Number 11 Global Land follows in third.\n[0:49.1] Number 2 Luckyringman is fourth, on the rail.\n[0:52.4] Number 1 Black Sun is in the following group.\n[0:55.0] Number 7 Perfect Gun Man races wider in midfield.\n[0:58.3] Number 8 Powerful Arctic is ahead of the trailing trio.\n[1:02.3] Number 5 Skylor Taeha is closing on the leader.\n[1:05.6] Number 6 Naegerowajwo follows along the inside.\n[1:09.2] Number 3 Clover Top is among the runners at the back.\n[1:12.9] Number 4 K Socks maintains the lead along the rail.\n[1:17.0] Number 3 Clover Top is now last, detached from the main field.\n[1:19.7] Number 5 Skylor Taeha presses the leader on the outside.\n[1:22.7] Number 8 Powerful Arctic advances on the outside.\n[1:26.5] Number 11 Global Land tracks the leading pair in third.\n[1:29.3] Number 4 K Socks and number 5 Skylor Taeha battle up front.\n[1:32.7] They swing into the home straight.\n[1:37.4] The front three are pulling clear of the chasing pack.\n[1:39.9] Number 5 Skylor Taeha draws alongside number 4 K Socks!\n[1:42.8] Number 11 Global Land is challenging on the outside!\n[1:46.4] 200 metres to go, and number 8 Powerful Arctic is chasing the leading trio.\n[1:50.4] Number 4 K Socks battles on, with number 11 Global Land closing!\n"
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:94bec3ee2790737911f22b86e214c0a40b87c27494dc5d23944de16fe97a72e4"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:08757c481bca7a3e343c09d4d70acfb48475a8b1a4f85d27df98d5b12fd5bdab"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:299c4f0652c341e29771b167cce87cb5dd0f345c80ad662510c4cd4672a2bce9"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The next piece is above as 3 pictures in time order, numbered 0 to 2 (race times 1:46.0, 1:48.0, 1:49.5): race time 1:45.0 to 1:50.0 (5.0 seconds; negative = before the start).\nReturn JSON {\"commentary\": \"...\", \"confidence\": c} with what you say over it, or \"\" to stay silent; c is a number from 0 to 1: how sure you are that every horse named and every position stated in your words is right (1 if they state no position).\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       },
+       "confidence": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "commentary",
+       "confidence"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "tools": [
+    {
+     "type": "function",
+     "function": {
+      "name": "crop_zoom",
+      "description": "Zoom into a region of one picture: returns that region enlarged 2x. Use it to read saddle-cloth numbers, caps or silks.",
+      "parameters": {
+       "type": "object",
+       "properties": {
+        "frame_index": {
+         "type": "integer",
+         "description": "picture number as shown, 0 = oldest"
+        },
+        "box": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 4,
+         "maxItems": 4,
+         "description": "[x0, y0, x1, y1] as fractions of the picture width and height (0 to 1, top-left origin); each side 0.02 to 0.5"
+        }
+       },
+       "required": [
+        "frame_index",
+        "box"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    {
+     "type": "function",
+     "function": {
+      "name": "get_race_card",
+      "description": "The race card: runners with saddle number, name, cap colour and win odds.",
+      "parameters": {
+       "type": "object",
+       "properties": {},
+       "additionalProperties": false
+      }
+     }
+    }
+   ],
+   "tool_choice": "auto",
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "94bec3ee2790737911f22b86e214c0a40b87c27494dc5d23944de16fe97a72e4",
+   "source": "frame",
+   "chunk": 43,
+   "file": "f_003.jpg",
+   "dir": "media/1-20261101-06.sys-agentic_vlm.masked/043",
+   "src_frame": 7173,
+   "t_video": 119.55
+  },
+  {
+   "sha256": "08757c481bca7a3e343c09d4d70acfb48475a8b1a4f85d27df98d5b12fd5bdab",
+   "source": "frame",
+   "chunk": 44,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-06.sys-agentic_vlm.masked/044",
+   "src_frame": 7293,
+   "t_video": 121.55
+  },
+  {
+   "sha256": "299c4f0652c341e29771b167cce87cb5dd0f345c80ad662510c4cd4672a2bce9",
+   "source": "frame",
+   "chunk": 44,
+   "file": "f_005.jpg",
+   "dir": "media/1-20261101-06.sys-agentic_vlm.masked/044",
+   "src_frame": 7383,
+   "t_video": 123.05
+  }
+ ]
+}

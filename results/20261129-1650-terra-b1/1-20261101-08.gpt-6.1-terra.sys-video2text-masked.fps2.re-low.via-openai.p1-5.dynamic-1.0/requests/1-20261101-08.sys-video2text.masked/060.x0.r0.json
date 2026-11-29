@@ -1,0 +1,74 @@
+{
+ "job": "1-20261101-08.sys-video2text.masked",
+ "chunk": 60,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 69.75,
+ "t_chunk_end": 71.75,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.8 seconds from the start: Eleven runners are set for Seoul’s eighth: 1 Mighty Dash, 2 Seongsil Daero, 3 Supreme Dia, 4 Flying Smart, 5 Amos Cheonha, 6 Raon The Belmont, 7 Sun Dolpung, 8 Arion Queen Car, 9 Cheongsan Dolpung, 10 Geomibulu and 11 Picture, with jockey names not provided.\nutterance generated at 18.7 seconds from the start: They’re away, and Picture takes the early lead, with Arion Queen Car and Cheongsan Dolpung prominent in the chasing pack.\nutterance generated at 27.6 seconds from the start: Flying Smart moves up on the inside to challenge as the field spreads across the track.\nutterance generated at 34.4 seconds from the start: Amos Cheonha and Sun Dolpung move into the leading group as the field remains tightly packed.\nutterance generated at 41.3 seconds from the start: Flying Smart edges into the lead along the rail, with Amos Cheonha and Picture in pursuit.\nutterance generated at 48.7 seconds from the start: Picture moves ahead on the outside, with Flying Smart and Amos Cheonha close behind as they round the turn.\nutterance generated at 56.2 seconds from the start: Picture opens a clear lead, with Flying Smart and Amos Cheonha chasing together.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 8, 2026-11-01, post time 15:40.\n1400 m on dirt, left-handed track. Class 4. 11 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | MIGHTY DASH | colt/horse, 4 | 53.5 kg | white | 24.7\n2 | SEONGSIL DAERO | filly/mare, 5 | 52.5 kg | yellow | 32.7\n3 | SUPREME DIA | filly/mare, 2 | *52.5 kg | red | 4.9\n4 | FLYING SMART | filly/mare, 3 | 51 kg | black | 4.7\n5 | AMOS CHEONHA | gelding, 4 | *52.5 kg | blue | 22.0\n6 | RAON THE BELMONT | filly/mare, 4 | *52.5 kg | green | 23.3\n7 | SUN DOLPUNG | colt/horse, 3 | 55.5 kg | brown | 4.3\n8 | ARION QUEEN CAR | filly/mare, 3 | 52.5 kg | pink | 4.8\n9 | CHEONGSAN DOLPUNG | colt/horse, 3 | 55.5 kg | purple | 8.4\n10 | GEOMIBULU | filly/mare, 6 | 55 kg | light blue | 40.8\n11 | PICTURE | gelding, 4 | 56.5 kg | light blue + white stripe (pom-pom) | 11.6\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:2a01ba6ddcc464d088beee2c7364f16ed7e79ed594ca40553687585cabb8190c"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:74e9709ab3ac8618ebee976d2fd6f6ad602de1a34a3730b5ddfb943cdf14dc1b"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 59.0 to 61.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "2a01ba6ddcc464d088beee2c7364f16ed7e79ed594ca40553687585cabb8190c",
+   "source": "frame",
+   "chunk": 59,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-08.sys-video2text.masked/059",
+   "src_frame": 4215,
+   "t_video": 70.25
+  },
+  {
+   "sha256": "74e9709ab3ac8618ebee976d2fd6f6ad602de1a34a3730b5ddfb943cdf14dc1b",
+   "source": "frame",
+   "chunk": 60,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-08.sys-video2text.masked/060",
+   "src_frame": 4275,
+   "t_video": 71.25
+  }
+ ]
+}

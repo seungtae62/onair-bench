@@ -1,0 +1,74 @@
+{
+ "job": "1-20261108-08.sys-video2text.masked",
+ "chunk": 97,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 95.55,
+ "t_chunk_end": 102.55,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.0 seconds from the start: Eight runners await the start of Seoul Race 8 over 1,700 metres: Myeong Dream, Naro Ma Star, Beolgyo Aladdin, Power Jilju, Navid, Eunbit Yuhok, Haek Dia and Taekwon V; jockey names have not been supplied.\nutterance generated at 15.1 seconds from the start: They’re off, and Beolgyo Aladdin takes the early lead, with Eunbit Yuhok and Taekwon V prominent.\nutterance generated at 27.9 seconds from the start: Eunbit Yuhok has taken the lead on the rail, with Taekwon V second and Beolgyo Aladdin behind them.\nutterance generated at 36.2 seconds from the start: Taekwon V has moved clear in front, with Eunbit Yuhok chasing in second.\nutterance generated at 43.2 seconds from the start: Eunbit Yuhok is back alongside Taekwon V on the rail, with the leading pair clear of Beolgyo Aladdin.\nutterance generated at 53.6 seconds from the start: Myeong Dream moves into third behind the leading pair, with Beolgyo Aladdin just outside.\nutterance generated at 69.7 seconds from the start: Beolgyo Aladdin moves up on the outside to challenge Myeong Dream for third.\nutterance generated at 78.6 seconds from the start: Beolgyo Aladdin has moved into third, passing Myeong Dream as Eunbit Yuhok and Taekwon V lead the field.\nutterance generated at 88.4 seconds from the start: Beolgyo Aladdin is closing on the outside, bringing the leading three almost abreast.\nutterance generated at 95.7 seconds from the start: Beolgyo Aladdin edges into the lead as they straighten for home.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 8, 2026-11-08, post time 15:40.\n1700 m on dirt, left-handed track. Class 4. 8 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | MYEONG DREAM | filly/mare, 3 | *52.5 kg | white | 22.4\n2 | NARO MA STAR | colt/horse, 3 | 53.5 kg | yellow | 9.0\n3 | BEOLGYO ALADDIN | gelding, 3 | 54.5 kg | red | 2.3\n4 | POWER JILJU | gelding, 4 | 56 kg | black | 3.5\n5 | NAVID | gelding, 4 | 57.5 kg | blue | 7.5\n6 | EUNBIT YUHOK | filly/mare, 3 | 52 kg | green | 8.3\n7 | HAEK DIA | filly/mare, 4 | *52.5 kg | brown | 40.1\n8 | TAEKWON V | gelding, 3 | 52 kg | pink | 10.9\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:5286436de9e069cc27417aa6c3b4685258245ae6fa4d6a8e51f09da722f14bd4"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:4dd9e667d299bb4db6386e23d65904d04fd3a699467d0b0ec3727598bdd9fff0"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 91.0 to 98.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "5286436de9e069cc27417aa6c3b4685258245ae6fa4d6a8e51f09da722f14bd4",
+   "source": "frame",
+   "chunk": 94,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261108-08.sys-video2text.masked/094",
+   "src_frame": 5913,
+   "t_video": 98.55
+  },
+  {
+   "sha256": "4dd9e667d299bb4db6386e23d65904d04fd3a699467d0b0ec3727598bdd9fff0",
+   "source": "frame",
+   "chunk": 97,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261108-08.sys-video2text.masked/097",
+   "src_frame": 6123,
+   "t_video": 102.05
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "job": "1-20261101-02.sys-video2text.masked",
+ "chunk": 16,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 15.85,
+ "t_chunk_end": 21.85,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 3.9 seconds from the start: Eight runners are set for Seoul’s 1,400-metre second race: Blue Finish, Power Racer, Candles Star, Baeksan Race, Sisili, Myeong Beautiful, Over and Over and Sharp Guy; jockey names are not provided.\nutterance generated at 13.6 seconds from the start: They’re away, and Sharp Guy is prominent early alongside Power Racer, while Candles Star trails the field.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 2, 2026-11-01, post time 11:00.\n1400 m on dirt, left-handed track. Class 6. 8 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | BLUE FINISH | gelding, 2 | 55 kg | white | 43.8\n2 | POWER RACER | filly/mare, 2 | 53 kg | yellow | 2.5\n3 | CANDLES STAR | filly/mare, 2 | 53 kg | red | 3.5\n4 | BAEKSAN RACE | colt/horse, 2 | 55 kg | black | 15.6\n5 | SISILI | filly/mare, 2 | 53 kg | blue | 20.3\n6 | MYEONG BEAUTIFUL | filly/mare, 2 | 53 kg | green | 3.7\n7 | OVER AND OVER | colt/horse, 2 | 55 kg | brown | 7.5\n8 | SHARP GUY | colt/horse, 2 | 55 kg | pink | 30.7\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:2c88b11f7785637e9b363cdec769eee60d9c74c97ef4635ab126610f14d6db8d"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:c0cde1f822ab9e83a6a97d9eafc7559cc4a3ca1b1631eb834584d138ec422536"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 11.0 to 17.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "2c88b11f7785637e9b363cdec769eee60d9c74c97ef4635ab126610f14d6db8d",
+   "source": "frame",
+   "chunk": 13,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-02.sys-video2text.masked/013",
+   "src_frame": 1101,
+   "t_video": 18.35
+  },
+  {
+   "sha256": "c0cde1f822ab9e83a6a97d9eafc7559cc4a3ca1b1631eb834584d138ec422536",
+   "source": "frame",
+   "chunk": 16,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-02.sys-video2text.masked/016",
+   "src_frame": 1281,
+   "t_video": 21.35
+  }
+ ]
+}

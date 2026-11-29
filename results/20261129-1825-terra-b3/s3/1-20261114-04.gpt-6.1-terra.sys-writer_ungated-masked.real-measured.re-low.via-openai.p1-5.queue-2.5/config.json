@@ -1,0 +1,167 @@
+{
+  "race_key": "1-20261114-04",
+  "video_id": "HSVVvjQuteo",
+  "start_offset_s": 9.05,
+  "win_time_s": 74.4,
+  "jobs": [
+    "sys:writer_ungated:masked"
+  ],
+  "model": "openai/gpt-6.1-terra",
+  "backend": "openrouter",
+  "backend_config": {
+    "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+    "provider_routing": {
+      "only": [
+        "openai"
+      ],
+      "require_parameters": true,
+      "data_collection": "deny"
+    },
+    "schema_name": "race_call",
+    "privacy": "OpenRouter -> openai only, data_collection deny (providers that may train on data excluded); zdr not requested: the provider's own retention policy applies",
+    "reasoning_effort": "low",
+    "reasoning_param": {
+      "effort": "low"
+    },
+    "reasoning_from": "--reasoning-effort",
+    "media_resolution": "provider default (not settable)",
+    "fps_control": "frames extracted locally"
+  },
+  "input": "frames",
+  "chunk_s": 2.5,
+  "pre_s": 2.5,
+  "post_s": 2.0,
+  "fps": 4.0,
+  "clip_fps": 24.0,
+  "crf": 23,
+  "jpeg_quality": 3,
+  "save_media": true,
+  "preflight": {
+    "check": "openrouter key",
+    "is_free_tier": false,
+    "limit_remaining": null,
+    "usage": 70854.8485020017,
+    "cost_usd": 0.0
+  },
+  "chunk_index": null,
+  "thinking_level": null,
+  "media_resolution": "high",
+  "base_url": "http://127.0.0.1:18787/v1",
+  "max_history": 60,
+  "odds_on_card": true,
+  "audio": "removed (source audio is the human commentary)",
+  "ticker_band_xyxy": [
+    540,
+    962,
+    1740,
+    1052
+  ],
+  "tiles": null,
+  "confidence": false,
+  "schema_name": "race_call",
+  "input_labels": {
+    "sys:writer_ungated": "text+stream:t_available"
+  },
+  "budget_estimate": {
+    "image_tokens": 2700,
+    "out_tokens": 512,
+    "image_tokens_from": "default"
+  },
+  "budget_usd": 0.5,
+  "list_prices_per_1M": [
+    1.0,
+    5.0
+  ],
+  "price_source": "--price-in / --price-out",
+  "realtime": "queue",
+  "mock_latency": null,
+  "prompt_sha256": {},
+  "sys_opt": [],
+  "systems": {
+    "sys:writer_ungated": {
+      "name": "writer_ungated",
+      "params": {
+        "policy": "prior",
+        "seed": 20261123,
+        "colour_p": 0.591,
+        "request_max_tokens": 1024
+      },
+      "uses_llm": true,
+      "needs_frames": false,
+      "needs_feed": true,
+      "code_sha256": "3deec23109aacaad8cf93a578f5759788d02144bd8ae5118589f8627939bfe4e",
+      "prompt_sha256": {
+        "writer_system.txt": "6f357d6fd2279a549d97cdb33678b4184bd968640d8a09d617005386af349bd7",
+        "writer_context.txt": "c5606125723c83342e06f1e8957edd056f9912174b4502d67c1cc7edbcddcd01",
+        "writer_turn.txt": "b7b1d6c554f4b174573f46eac55470463dd995bdc1c5522ed91e9998e95b3ebb",
+        "confirmed_sheets.txt": "2c756de8efa7e942e18c852d2687958858b98658edb9eec1c0aeac81383d47cc"
+      }
+    }
+  },
+  "oracle_stream": false,
+  "source": {
+    "video_id": "HSVVvjQuteo",
+    "path": "/Users/seungtae.moon/work/00-personal/onair-bench/data/raw/video/mp4/HSVVvjQuteo.mp4",
+    "alignment": {
+      "video_id": "HSVVvjQuteo",
+      "n_frames": "238",
+      "n_valid": "156",
+      "n_running": "149",
+      "n_inlier": "149",
+      "start_offset_s": "9.05",
+      "offset_mad_s": "0.0",
+      "offset_p10_s": "8.95",
+      "offset_p90_s": "9.05",
+      "offset_med_share": "0.732",
+      "clock_first_t": "9.25",
+      "clock_last_t": "83.25",
+      "clock_last": "74.2",
+      "clock_max": "74.2",
+      "clock_final": "74.4",
+      "clock_final_t": "83.75",
+      "note": ""
+    },
+    "video_index": {
+      "race_key": "1-20261114-04",
+      "meet_name": "Seoul",
+      "meet": "1",
+      "rc_date": "20261114",
+      "rc_no": "4",
+      "class_hint": "",
+      "distance_hint_m": "",
+      "title_rest": "",
+      "video_id": "HSVVvjQuteo",
+      "duration_s": "119",
+      "playlist_pos": "17",
+      "title": "(Seoul) 2026.11.14 R4",
+      "url": "https://www.youtube.com/watch?v=HSVVvjQuteo",
+      "videos_for_race": "1"
+    }
+  },
+  "data_files": {
+    "video_index.csv": "362ac000399f457d4dd24aa6c9be5b514391d30721f88e5857849fb1f6a722e2",
+    "video_alignment.csv": "6048e8d09a64e53fc3e9d87e568f28a4b650cd2f6ed94bd9ff9ad0a129d1574f",
+    "records/races.csv": "5f6bbf88cc159c8ad5aed16abdc46e891015afa6a6c58d59009947e8fba01f38",
+    "records/runners.csv": "e1fd70621317e3472b8ee98442cd9e64a02e3bf3b8453050434cc69477357e9d",
+    "cap_colors.csv": "f1ba249125d95bb1573dc2874a6fd38fa03b9e550f5e3f3ff147ddbad0413547",
+    "checkpoint_timeline.csv": "562c66b7af5f53e90ea25fc561ee0b7bf1674e1c9ef8b7dc62821bd830ff8c85"
+  },
+  "ffmpeg": "ffmpeg version 9.0 Copyright (c) 2000-2026 the FFmpeg developers",
+  "stream": {
+    "path": "/Users/seungtae.moon/work/92-worktree/onair-bench/terra-vercel/results/20261129-1825-terra-stream/s3/stream.jsonl",
+    "sha256": "d61a63b9103fc8460c845df984447beb03c92dbcb952ce1f678066c4663b6e3e",
+    "n_rows": 13,
+    "copy": "1-20261114-04.order-stream.jsonl",
+    "copy_sha256": "3041f4f83b4102ffc09a5c8ac78c336f08c01fe16529c4a2986acf9f8b635d0e",
+    "gate": {
+      "kind": "t_available",
+      "basis": "measured",
+      "rule": "realtime dispatch at video time t (schedule start + dispatch wall) for window [a, b): readings with t_available <= t and t_video <= b not shown to an earlier call",
+      "latency_s": null,
+      "latency_from": "t_available of each row (measured)"
+    }
+  },
+  "media_transport": "inline (base64 data URL on OpenRouter)",
+  "files_uploaded": 0,
+  "created": "2026-11-29T19:03:22+0900"
+}

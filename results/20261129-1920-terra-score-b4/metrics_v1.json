@@ -1,0 +1,3242 @@
+{
+ "metrics_version": "metrics-v1.3",
+ "spec": "notes/metrics_spec.md v1 + amendments v1.1, v1.2 (2026-11-23) + v1.3 (2026-11-28)",
+ "params": {
+  "race_window": [
+   -2.5,
+   2.0
+  ],
+  "judge_window": [
+   3.0,
+   1.0
+  ],
+  "cir_lead": 1.0,
+  "cir_w": 5.0,
+  "cir_w_sensitivity": [
+   3.0,
+   5.0,
+   8.0
+  ],
+  "tcr": {
+   "w": 10.0,
+   "h": 5.0
+  },
+  "finish_early_lead": 3.0,
+  "line_kinds_descriptive": [
+   "fallback",
+   "colour"
+  ],
+  "alpha": 0.5,
+  "hedged_pain": 0.5,
+  "state_delays": [
+   0.0,
+   1.0,
+   2.0
+  ],
+  "fagin_p": 0.5,
+  "trace": {
+   "tau_s": 3.0,
+   "prune_s": 5.0
+  },
+  "human_caption_lines": {
+   "pause_s": 0.6,
+   "max_s": 4.0
+  },
+  "rouge_bin_s": 10.0,
+  "ece_bins": 10,
+  "boot_reps": 10000,
+  "boot_seed": 0,
+  "extractor": "v3.3",
+  "text_reference": "whisper (v1.3, data/raw/krbc_whisper)",
+  "ciu": {
+   "unit_predicates": [
+    "ahead_of",
+    "finish_rank",
+    "last",
+    "leads",
+    "rank",
+    "top_k",
+    "wins"
+   ],
+   "b4_outcome": {
+    "pass": "order",
+    "retried_pass": "order"
+   },
+   "gated_systems": {
+    "verifier_gated": "b4"
+   },
+   "relevance_window": [
+    3.0,
+    1.0
+   ],
+   "relevance_top": 3,
+   "ambiguity_threshold": 0.5,
+   "matcher_sha256": "8d445254ca7ee99abdaf4d89aba4283398013b475a7acae0f9afd9522350fb15"
+  }
+ },
+ "interpretations": [
+  "races (v1.2): every requested eval race is scored for every source; a race without lines scores CIR = U = heard order = 0, TRACE 0 (n_model 0) and counts in the macro (first-line latency / TTM stay empty there); races_without_lines and the analysis dir's failed runs are listed",
+  "facts: position 1 at 4C / G1F is the leader fact (no duplicate); FIN gets winner + placings 2-3 and no separate leader@FIN; lead change = the top abreast groups of consecutive checkpoints share no runner (G1F -> FIN included)",
+  "CIR matching is fact-centric: a claim earns credit when its statement is true for f under the tie-aware rules (the facts.py matcher) and e lies in [a_f - 1, a_f + W]; judge.py's nearest-checkpoint window would cap W at 3 s, so the judge-gated reading (v0 supported AND matched to f's checkpoint) is kept as column cir_v0_gated",
+  "scope (v1.2): W_r applies to the content time b (line t_chunk_end; the human: b = e), so a line about in-race frames earns credit when emitted up to a_f + W; v1.1 sensitivity cir_finish_early opens the window to a_f - 3 s for every fact whose matcher has finish = true (winner, placings 2-3 and lead_change@FIN; lead decision)",
+  "order predicates (leads / rank) may match finish facts (lead decision 2026-11-23: kept; e.g. 'X is well clear' at the line credits the winner); finish predicates (wins / finish_rank) match finish facts only; a multi-subject leads / top_k states a set: it matches leader@c / lead_change@c only when its subjects are exactly the abreast top group",
+  "premature mentions (before a_f - 1 s) earn nothing and do not block a later timely mention; they are counted",
+  "U uses binary c_f (W = 5 s) as primary; utility_tcr uses the decayed c_f; N_contradicted_assertive = contradicted assertive claims of the headline order + finish set selected on the content time b (as the gains); utility_hedged_pain adds 0.5 x contradicted hedged claims of that set. p_assert = the score.py pass-through (emission time); p_assert_b = the same set selected on b (v1.2); verdicts are judge.py's on e in both",
+  "line classes (v1.1, lead decision): fallback / colour = lines a system marked with that kind (commentary/systems/base.py); kind is self-reported and descriptive only: every claim of every emitted line counts for CIR gain, U pain and P_assert whatever its kind (n_claims_on_fallback_or_colour is a diagnostic); confirmed = a claim of the line is a timely correct mention of a fact (first or repeat); neither = the rest; lines in scope by content time. non_checkable (style statistic) = no checkable claim, as filler_analyze. Human lines = human caption lines",
+  "TTM median is pooled over uttered facts of all races (race-cluster bootstrap CI); miss rate = 1 - CIR",
+  "first-line latency = first line with b >= W_r start: its e minus t_start; rtf = median latency / media seconds of the call window; emission lag p50/p90 pooled over the emitted lines with the realtime.py percentile rule (calls that returned no line are left out; the call-level lags per race are in realtime_passthrough)",
+  "3a: stream rows must carry t_available; only rows marked stub or a stub / oracle stream fall back to t_video; line states are available at e_l; the source is recorded per race; a system with a state stream scores a race without one as empty states. Missing state at a checkpoint (no row available by t_c + D) scores as an empty list (top-1 0, top-3 0, Fagin 0, coverage 0), as realtime_stream.cmd_causal; tau_b (primary) only for full states (every ranked runner named; full_state_rate reported), tau_b_legacy = rankeval tie_tau_b on every state; top3 = rankeval tie_top3; top3_ordered = first three units each at a position its abreast group allows; truth groups from truth.py (G3F time ties, FIN strict)",
+  "3a Fagin K^(p) on state lists (top-k list semantics): pairs tied in the official order cost 0 when both are named; a named runner ahead of an unnamed one costs 1 only if the unnamed one is strictly ahead officially; pairs with neither named cost p = 1/2; normalised value 1 - 2K / C(n, 2), n = runners ranked at the checkpoint; coverage = named / n",
+  "3b (v1.2): claims matched to c = order claims whose judge.py checkpoint is c (supported or contradicted) plus finish claims at FIN with b in W_r and e in [t_win - 1, t_win + W]; implied statements = single positions (a later claim replaces earlier statements of its runners and positions; a multi-subject rank keeps its subjects tied), 'last' left out; heard Fagin is position-aware: stated x at k vs unstated y costs 1 iff (y's first possible official rank < k) differs from (y officially strictly ahead of x), 0 when x and y are abreast; two stated runners cost 1 when discordant, a stated tie p unless abreast; unstated pairs p; a supported 'X and Y lead' naming exactly the abreast top group counts as top-1 stated",
+  "4 (v1.3, user 2026-11-28): the reference is the team's Whisper transcripts (data/raw/krbc_whisper, one file per video, mapped by truth.py's video_id; file sha256 checked against its SHA256SUMS, its audio path must name the same video); reference lines = segments with end = min(end, seconds), start >= end skipped, kept when they overlap W_r (all words kept); TRACE / ROUGE timing = max(segment start, W_r start); same text normalisation; group 4 only for covered eval races (uncovered: n/a, listed, not 0; macro over the covered races); dTRACE floor = the next covered eval race's Whisper reference (cyclic over covered races in eval order). The YouTube captions stay the human row's lines for groups 1-3 and CIU; the human row's group 4 (captions vs Whisper, both the human commentary) is a descriptive ceiling, not ranked. Embeddings: the API is called only with --embed; --embed-fake = a deterministic hashed bag-of-words embedder (mock runs and tests only, recorded as its model name)",
+  "4: model line time = emission time e_l, lines in scope by content time b; empty lines after normalisation are dropped; human caption lines split when the start-to-start gap between words is >= 0.6 s, at '>>', or when the line would span more than 4 s; horse token = horse<saddle no.>; number words zero..twenty as digits; ROUGE-L bins of 10 s from the W_r start, bins empty on both sides skipped; floor = model lines vs the next covered eval race's Whisper reference (cyclic), times shifted by the start offset difference; v1.1 primary dtrace = TRACE - floor TRACE per race (same lines, next race's reference), raw TRACE and the floor kept; words per second on raw whitespace words of the lines in scope. Late lines (content in W_r, emitted after the reference window ends) find no reference line within 5 s and lower F1_match: intended, time-aligned similarity includes latency (lead decision)",
+  "5: claims inherit their line's confidence; sets selected on the content time b (v1.2); ACE uses min(10, n) equal-count bins (unweighted mean); AURC / AUGRC with tied confidences use the expected cumulative errors (random order inside a tie); E-AURC subtracts the discrete optimum (all errors ranked last); typed-question probabilities are not scored (no run carries them)",
+  "v1.3 naming: TOR (timely order-fact recall) = the former CIR; every cir* per-race column and group1 key has a tor* twin with the identical value (column_aliases); definitions unchanged",
+  "CIU units (v1.3): lines in scope by content time b in W_r. The mechanism is declared, not inferred: a source is confidence-gated when its step rows' 'system' or its line source 'sys:<system>:...' is in GATED_SYSTEMS (verifier_gated = B4) or it is named in --gated (contract: step meta order_abstain true|false); every other source and the human reference are prompt-driven. Prompt-driven unit: a line with no order (leads / rank / top_k / ahead_of / last) or finish (wins / finish_rank) claim of the frozen extractor, whatever the claim's verdict. Gated unit: every line of a step marked order-abstain; B4: pass / retried_pass -> not abstain; fallback -> abstain only when it emitted an inventory line (meta.verifier.fallback_source 'inventory:...', a confirmed fact or colour), not when it emitted the state order template ('state_template'); outcome silent -> silent; a colour-policy step (meta.action colour, no verifier verdict) -> abstain. Lines join steps by line.chunk = step k. Refused: a gated source without a calls file for a race with lines, a written step without its gate meta (incl. a B4 fallback without fallback_source), gate meta on a source not declared gated",
+  "CIU silence share = silent steps / steps with t_chunk_end in W_r (calls/<job>.jsonl of the run; a step is silent when it logged silent, or, for rows without that flag, when no emitted line has its chunk); n/a without a calls file (the human). Silent steps are never units",
+  "CIU_r = units with >= 1 correct confirmed-fact mention / units; a race with a sheet and no unit (silent races included) is n/a with its count; races without a sheet are n/a (listed). Confirmed-fact precision = correct / (correct + wrong) over every line in scope (cf_precision) and over units (cf_precision_units); distinct correct facts per race-minute = distinct sheet keys said correctly in scope / (W_r seconds / 60); relevance = correct participant mentions whose runner (trainer: the lowest saddle number of the trainer's runners that has the fact) has first possible rank <= 3 at the nearest checkpoint with t_c in [e - 3, e + 1], over the correct participant mentions that have such a checkpoint; interpretation share = units matching the descriptive lexicon (confirmed_facts.INTERP_RX) / units",
+  "CIU fact identity = the sheet's own 'key' (distinct facts, cf_repeat_correct = correct mentions of a fact already said correctly earlier in the race; descriptive, the selection rule 'said at most once'); a trainer's runners_here without a sheet fact (sheets keep it only for >= 2) is checked against the count of the trainer's runners in the sheet's horse facts",
+  "CIU matcher (confirmed_facts.py, review-ciu M2): a wrong / unconfirmed verdict needs a sure subject (saddle number, cap colour, names.py score >= 0.9; not a pronoun); jockey / trainer fields need the runner explicit or adjacent ('H , ridden by P', 'H is trained by P') unless the verdict is correct; spoken 'horse' / 'male' / 'entire' give no sex (age kept); race numbers need race cues (runners: go to post / in the field / field of N; runners 'N in the field / line up / take part' correct-only (may count a group, not the field); a past debut ('won on debut') is no mention; distance: over N metres / N-metre race or trip; race number: 'race N' [at Seoul], correct-only like the race name, since 'race N' may name another race); class and race number are dropped in a sentence with a form cue (last, won, from, drops); rating bands ('60 to 80', '60-80') are no mention; record qualifiers count only inside the match's clause, and today / on the card / this meeting / at a course make a record ambiguous (no mention); sheet numbers compare only as int / float or a named key",
+  "CIU sheet-template-gap rules (lead decision 2026-11-28, added after the template self-check, not from system outputs): race.meeting 'race N' [at Seoul] (the first self-check missed all 52 'This is race N at Seoul.'), correct-only, never wrong ('Next up is race 2' is no mention); layoff '(previous | last) start N days ago' ('X had its previous start N days ago.'); jockey with horse 'no previous rides on H | her | him' -> 0 previous rides ('Jockey J has no previous rides on H.')",
+  "CIU going (KRA dirt going by moisture: 건조 dry 1-5 %, 양호 good 6-9, 다습 moist 10-14, 포화 sloppy 15-19, 불량 muddy 20+): spoken going words map to sets of KRA categories (fast / firm / good to firm -> dry or good; good -> good; good to soft -> good or moist; moist / damp / humid / wet fast -> moist; wet -> moist or sloppy; sloppy / saturated -> sloppy; soft / yielding -> moist, sloppy or muddy; muddy / heavy -> muddy) and are correct when the sheet's category is in the set; the sheet's going word decides its category (KRA English 'wet' = 다습 moist), else its moisture_pct; a spoken moisture percentage must equal moisture_pct",
+  "CIU outside W_r (descriptive, not scored): fact mentions in lines with content time outside W_r per source (cfo_*); for the human the CIU path builds human caption lines over the whole caption (same pause rule) for this count only. Under --sheets the human's CIU lines are built separately, so the human's group 1-5 columns are the same as without --sheets",
+  "CIU sensitivity: ambiguity windows from one shared order stream (--ambiguity-stream, <race>.*stream.jsonl, t_available rules as 3a): a row is ambiguous when its top-3 confidence (row top3_conf, else the minimum identity conf over the first three boxes; unidentified box 0, no conf recorded 1 as prompt.order_text) is <= the threshold; contiguous ambiguous rows form one window [first row's availability, next row's availability) clipped to W_r; per window: a line with content time in it carries a correct fact / a contradicted order or finish claim has content time in it / no line has content time in it (silence); n/a without a stream"
+ ],
+ "column_aliases": {
+  "tor (v1.3 name)": "cir (v1.2 name)",
+  "tor": "cir",
+  "tor_w3": "cir_w3",
+  "tor_w5": "cir_w5",
+  "tor_w8": "cir_w8",
+  "tor_assertive": "cir_assertive",
+  "tor_v0_gated": "cir_v0_gated",
+  "tor_finish_early": "cir_finish_early"
+ },
+ "groups_v1_3": "confirmed-information group = per-source 'ciu' block (needs --sheets); TOR = group1.tor* (formerly cir*, same values), read with groups 2-3",
+ "group4_reference": {
+  "source": "whisper",
+  "dir": "data/raw/krbc_whisper",
+  "whisper_sha256": null,
+  "floor": null,
+  "files": {},
+  "races_without_reference": null
+ },
+ "ciu_inputs": {
+  "sheets": "data/interim/sheets",
+  "n_sheets": 52,
+  "races_without_sheet": [],
+  "ambiguity_stream": null,
+  "mechanism": {
+   "sys:verifier_gated:openai/gpt-6.1-terra:masked": [
+    "gated",
+    "b4"
+   ]
+  },
+  "declared_gated": [],
+  "sheet_sha256": {
+   "1-20261101-01": "cbb281876a9feadea18662173570118634fcd4c9699dda47431b8b8993357694",
+   "1-20261101-02": "fdb3eaf9ceee950d635f6a30ef567dca7e232da77eda2c26dce39d776bc5e257",
+   "1-20261101-03": "c71e9e4e7e5d7fe894ddf29b988b35f73c8a6b0a8b7603e833b6ca81215d13cd",
+   "1-20261101-04": "d8a1936675aade8592cb5f0d54f970ec2cbbfa731488c221eee15fd635d133ff",
+   "1-20261101-05": "5d758d15e3441b06b1f163302d6fc6678acbbeab66e295a5c16136e2d71d4883",
+   "1-20261101-06": "066cfc2dc8a2e7893d03c8cf4965728abd857c2bbd3d6e79553886f7b68254f8",
+   "1-20261101-07": "dfe6ccfed2aa150ac32b8e7bc73dd3bcb5b7e5a8679107cf446461d98da64bcf",
+   "1-20261101-08": "fa40790576039ce712f39054f38036c687addda413a2b07839ac2e5d0c5cd61c",
+   "1-20261101-09": "6729d1a59de74fd6b8e9b8af01c8a9003d47a1d6ec5bcb07b7c6b2a5e99f4a99",
+   "1-20261101-10": "e1912014b82c9727c1f87d20791b0177b0c5b5d028463b4980827f47970381e6",
+   "1-20261101-11": "d16a02c0c3c07b6bc85bbdb8f5b011431752bea214596b95ad2cdd26c802e744",
+   "1-20261107-01": "944161f7cad1a298637713cb32de6173e0ce39b27fe19dbe62790b57955453a9",
+   "1-20261107-02": "865918d8e3ae58da47ee494a384175204f5e524cf7f1071fd1225398d1e0970e",
+   "1-20261107-03": "7b0072dc22070c5d6591ba80f050ae5e4bfbdf038bc7ef8a012858d620ba662b",
+   "1-20261107-04": "2ee0da239608f5d808eb665968072752b7d42d43fb4e8b808705611ebd565bd3",
+   "1-20261107-05": "9f1ee1436816e299075b67d14351557471572f9d7a8a1ff5b4f68398cd5abbf0",
+   "1-20261107-06": "5912e122b8089fbcab7a1ab561de31e42afe3e7e27baac5a4e522bcacb484398",
+   "1-20261107-07": "15fe410b1792257ca7db9766033f906dba019093ca94de540680e42dfe4417a1",
+   "1-20261107-08": "2d64944509b9d658a78866e9c44e9334925ffa4c3808de89c92ddc0a24a4c270",
+   "1-20261107-09": "7ccf2b2950e2372b37c09131964825cdaac54a8561c51c325c7643aa84eca984",
+   "1-20261107-10": "901a7d8a2f624c8316ed368ffca2a597428d738ec62998c3ec3c52db937f4521",
+   "1-20261108-01": "6b511f0aff4129a9a60f8a8f7f8e197bdf738c149c9f5de9964cb0cbe6ed3275",
+   "1-20261108-02": "8b93ad9b9299db47cb9fdc419ada0847b6ab9e8b3ce04d660aba179eca8f825a",
+   "1-20261108-04": "3d8139ec670243538fc6793bcdf3eb9e442c88c200389e5cda0e89b8e36e1c41",
+   "1-20261108-05": "2a5b9408ccea82416bface20a2a25645f8e70234a41f752a8645995e3d83e77b",
+   "1-20261108-06": "82936fadffdfa18d10d29816400a9b7d9dc5abd72c204016f6aff7592faef684",
+   "1-20261108-07": "9e67c34b04918dc79e8cee9d460881b5de8ebad2363eb173443e2f75c197bf9d",
+   "1-20261108-08": "80ced56417c67bb2f6ec94b77bdc0b101917b57ebf8ab1b9e343620cafc4dfcb",
+   "1-20261108-09": "af0651ae75a4ae660b982251d26e2bbeea56b19bd2c7e97cb3bb2bfb91412bcb",
+   "1-20261108-10": "9caf773df87c1792e6c7716fa465ed95582758cfd210d13679dce80aa9bb1868",
+   "1-20261108-11": "9a8c11e147156fcfd0fd2820693b91fa76f5b6272c211394e5de38e211b729b2",
+   "1-20261114-01": "c05bf10236dd2faad4af603f3120222d4f0b719d9f459b30e721470725e04d82",
+   "1-20261114-02": "4cecee1d886aeb07f1aa9037bd2c752b21b8076054975e4614909fd97e262d78",
+   "1-20261114-03": "b1af47e9ba67e89c51008037ca63eac16a72c54f49aaed40032a7cde6f8c0e89",
+   "1-20261114-04": "c185923a2b2697b236ae2aebd1e5a5c5c62847c3e934f9f6ae9eb3fb7e541909",
+   "1-20261114-05": "732cde22dcf2e392b8b44b732664c1fc9d2665f6f701b7fc2dd6d656ecb99cca",
+   "1-20261114-06": "c3d0f8ba653531874ea2bac34bef67d20098c484fc3960a75570522e85d9ae6d",
+   "1-20261114-07": "ca1334de12daa01f3156cfe5833c4a56dfc8d767b6930e6219339b01273663df",
+   "1-20261114-08": "b90f14889f6dba7881f7c30386393a25ad5cef1b8c1ace56b337440f77b580be",
+   "1-20261114-09": "c621449589b5f29b31783d68897d45e76e17e4bce923566b2d23eb28f8263cab",
+   "1-20261114-10": "0cdad05018a43451bf2dc5ec1e2926626317810bbb2d85715475f2b4b7fca592",
+   "1-20261115-01": "6caa29e5c3444f2d213f9b6d40fb8afb26f6f25862101d63efdd9f88f6e254d6",
+   "1-20261115-02": "34d3515bac28ac43fcaad6522f6537ced69ea1e4408d50bff0dd1ae3219fe942",
+   "1-20261115-03": "06ca89fd175fc15d24204f704a68793901bf6f1c5c34484bc5272169e59f242a",
+   "1-20261115-04": "11ecdfe8d7b43719427eacb290bf83e6fe378ca4948a8ea7c5f48635a2b5a6da",
+   "1-20261115-05": "87d62bb4142b0903ec8af6890f41e20966823d96c6b2da2e8d54b51d54816671",
+   "1-20261115-06": "3fedac7535cf0f5db1774adf558dca02adc994fa1dd4e282c6295dec2bd55f7a",
+   "1-20261115-07": "3949877198f7397bcdb5b59bc72f81182670f576f747ac8e1aa5476b04ebcb18",
+   "1-20261115-08": "289a4c885f5e26897b7de90834e8082d6671cd04c392c78ec8be3f83225bee44",
+   "1-20261115-09": "879f8f395257c5c4a1bd1127ff0c3443129a281693775a581e142fee14f0b2f0",
+   "1-20261115-10": "749641a7cf47d70fb9fd31a0dfa2ad6a0f1663eec7f8c865a2c9234c650e3924",
+   "1-20261115-11": "a6e9b78e33cf1d551fa2d2c7dcf94baa08d0a4229c2121e5545c642a23b5bbec"
+  },
+  "ambiguity_stream_sha256": null
+ },
+ "facts": {
+  "origin": {
+   "provisional": 52,
+   "user": 0
+  },
+  "n": 672,
+  "by_type": {
+   "leader": 274,
+   "position": 208,
+   "finish_position": 156,
+   "lead_change": 34
+  }
+ },
+ "races": {
+  "requested": [
+   "1-20261101-01",
+   "1-20261101-02",
+   "1-20261101-03",
+   "1-20261101-04",
+   "1-20261101-05",
+   "1-20261101-06",
+   "1-20261101-07",
+   "1-20261101-08",
+   "1-20261101-09",
+   "1-20261101-10",
+   "1-20261101-11",
+   "1-20261107-01",
+   "1-20261107-02",
+   "1-20261107-03",
+   "1-20261107-04",
+   "1-20261107-05",
+   "1-20261107-06",
+   "1-20261107-07",
+   "1-20261107-08",
+   "1-20261107-09",
+   "1-20261107-10",
+   "1-20261108-01",
+   "1-20261108-02",
+   "1-20261108-04",
+   "1-20261108-05",
+   "1-20261108-06",
+   "1-20261108-07",
+   "1-20261108-08",
+   "1-20261108-09",
+   "1-20261108-10",
+   "1-20261108-11",
+   "1-20261114-01",
+   "1-20261114-02",
+   "1-20261114-03",
+   "1-20261114-04",
+   "1-20261114-05",
+   "1-20261114-06",
+   "1-20261114-07",
+   "1-20261114-08",
+   "1-20261114-09",
+   "1-20261114-10",
+   "1-20261115-01",
+   "1-20261115-02",
+   "1-20261115-03",
+   "1-20261115-04",
+   "1-20261115-05",
+   "1-20261115-06",
+   "1-20261115-07",
+   "1-20261115-08",
+   "1-20261115-09",
+   "1-20261115-10",
+   "1-20261115-11"
+  ],
+  "n": 52,
+  "without_lines": {},
+  "failed_runs": []
+ },
+ "passthrough_check": [],
+ "sources": {
+  "sys:verifier_gated:openai/gpt-6.1-terra:masked": {
+   "races": [
+    "1-20261101-01",
+    "1-20261101-02",
+    "1-20261101-03",
+    "1-20261101-04",
+    "1-20261101-05",
+    "1-20261101-06",
+    "1-20261101-07",
+    "1-20261101-08",
+    "1-20261101-09",
+    "1-20261101-10",
+    "1-20261101-11",
+    "1-20261107-01",
+    "1-20261107-02",
+    "1-20261107-03",
+    "1-20261107-04",
+    "1-20261107-05",
+    "1-20261107-06",
+    "1-20261107-07",
+    "1-20261107-08",
+    "1-20261107-09",
+    "1-20261107-10",
+    "1-20261108-01",
+    "1-20261108-02",
+    "1-20261108-04",
+    "1-20261108-05",
+    "1-20261108-06",
+    "1-20261108-07",
+    "1-20261108-08",
+    "1-20261108-09",
+    "1-20261108-10",
+    "1-20261108-11",
+    "1-20261114-01",
+    "1-20261114-02",
+    "1-20261114-03",
+    "1-20261114-04",
+    "1-20261114-05",
+    "1-20261114-06",
+    "1-20261114-07",
+    "1-20261114-08",
+    "1-20261114-09",
+    "1-20261114-10",
+    "1-20261115-01",
+    "1-20261115-02",
+    "1-20261115-03",
+    "1-20261115-04",
+    "1-20261115-05",
+    "1-20261115-06",
+    "1-20261115-07",
+    "1-20261115-08",
+    "1-20261115-09",
+    "1-20261115-10",
+    "1-20261115-11"
+   ],
+   "n_races": 52,
+   "n_facts": 672,
+   "group1": {
+    "cir": {
+     "value": 0.1425,
+     "ci95": [
+      0.1153,
+      0.171
+     ],
+     "n_races": 52
+    },
+    "cir_w3": {
+     "value": 0.099,
+     "ci95": [
+      0.0759,
+      0.1235
+     ],
+     "n_races": 52
+    },
+    "cir_w5": {
+     "value": 0.1425,
+     "ci95": [
+      0.1153,
+      0.171
+     ],
+     "n_races": 52
+    },
+    "cir_w8": {
+     "value": 0.1845,
+     "ci95": [
+      0.1586,
+      0.2108
+     ],
+     "n_races": 52
+    },
+    "cir_assertive": {
+     "value": 0.1425,
+     "ci95": [
+      0.1153,
+      0.171
+     ],
+     "n_races": 52
+    },
+    "cir_v0_gated": {
+     "value": 0.099,
+     "ci95": [
+      0.0759,
+      0.1235
+     ],
+     "n_races": 52
+    },
+    "cir_finish_early": {
+     "value": 0.144,
+     "ci95": [
+      0.1171,
+      0.1717
+     ],
+     "n_races": 52
+    },
+    "tcr": {
+     "value": 0.1391,
+     "ci95": [
+      0.1189,
+      0.1603
+     ],
+     "n_races": 52
+    },
+    "utility": {
+     "value": 0.018,
+     "ci95": [
+      0.0008,
+      0.0347
+     ],
+     "n_races": 52
+    },
+    "utility_tcr": {
+     "value": 0.0163,
+     "ci95": [
+      0.0027,
+      0.0293
+     ],
+     "n_races": 52
+    },
+    "utility_hedged_pain": {
+     "value": 0.018,
+     "ci95": [
+      0.0008,
+      0.0347
+     ],
+     "n_races": 52
+    },
+    "tor": {
+     "value": 0.1425,
+     "ci95": [
+      0.1153,
+      0.171
+     ],
+     "n_races": 52
+    },
+    "tor_w3": {
+     "value": 0.099,
+     "ci95": [
+      0.0759,
+      0.1235
+     ],
+     "n_races": 52
+    },
+    "tor_w5": {
+     "value": 0.1425,
+     "ci95": [
+      0.1153,
+      0.171
+     ],
+     "n_races": 52
+    },
+    "tor_w8": {
+     "value": 0.1845,
+     "ci95": [
+      0.1586,
+      0.2108
+     ],
+     "n_races": 52
+    },
+    "tor_assertive": {
+     "value": 0.1425,
+     "ci95": [
+      0.1153,
+      0.171
+     ],
+     "n_races": 52
+    },
+    "tor_v0_gated": {
+     "value": 0.099,
+     "ci95": [
+      0.0759,
+      0.1235
+     ],
+     "n_races": 52
+    },
+    "tor_finish_early": {
+     "value": 0.144,
+     "ci95": [
+      0.1171,
+      0.1717
+     ],
+     "n_races": 52
+    },
+    "p_assert": {
+     "value": 0.6667,
+     "num": 118.0,
+     "den": 177.0,
+     "ci95": [
+      0.6094,
+      0.7256
+     ]
+    },
+    "p_assert_macro": {
+     "value": 0.6818,
+     "ci95": [
+      0.6019,
+      0.7602
+     ],
+     "n_races": 51
+    },
+    "p_assert_b": {
+     "value": 0.6373,
+     "num": 123.0,
+     "den": 193.0,
+     "ci95": [
+      0.5774,
+      0.6965
+     ]
+    },
+    "races_without_lines": [],
+    "headline_passthrough": {
+     "order": {
+      "supported": 118,
+      "verifiable": 177,
+      "precision": 0.6667
+     },
+     "finish": {
+      "supported": 0,
+      "verifiable": 0,
+      "precision": null
+     },
+     "premature_finish_calls": {
+      "finish_claims": 0,
+      "pre_start": 0,
+      "hedged_in_race_before_finish": 0,
+      "before_G1F": {
+       "n": 0,
+       "share": null,
+       "correct": 0,
+       "wrong": 0,
+       "unresolved": 0
+      },
+      "before_finish": {
+       "n": 0,
+       "share": null,
+       "correct": 0,
+       "wrong": 0,
+       "unresolved": 0
+      }
+     }
+    },
+    "by_fact_type": {
+     "finish_position": {
+      "n": 156,
+      "uttered": 14,
+      "uttered_finish_early": 15,
+      "cir_pooled": 0.0897,
+      "tor_pooled": 0.0897,
+      "ttm_median": 2.381,
+      "n_premature_mentions": 0
+     },
+     "lead_change": {
+      "n": 34,
+      "uttered": 8,
+      "uttered_finish_early": 8,
+      "cir_pooled": 0.2353,
+      "tor_pooled": 0.2353,
+      "ttm_median": 2.4335,
+      "n_premature_mentions": 0
+     },
+     "leader": {
+      "n": 274,
+      "uttered": 55,
+      "uttered_finish_early": 55,
+      "cir_pooled": 0.2007,
+      "tor_pooled": 0.2007,
+      "ttm_median": 1.991,
+      "n_premature_mentions": 0
+     },
+     "position": {
+      "n": 208,
+      "uttered": 18,
+      "uttered_finish_early": 18,
+      "cir_pooled": 0.0865,
+      "tor_pooled": 0.0865,
+      "ttm_median": 2.412,
+      "n_premature_mentions": 0
+     }
+    },
+    "line_shares": {
+     "n_lines_in_wr": 582,
+     "confirmed": 0.134,
+     "fallback": 0.0739,
+     "colour": 0.0,
+     "neither": 0.7921,
+     "non_checkable": 0.0619,
+     "fallback_macro": {
+      "value": 0.0705,
+      "ci95": [
+       0.0517,
+       0.0913
+      ],
+      "n_races": 52
+     },
+     "note": "fallback / colour = lines a system marked with that kind; lines without a kind and without a timely fact are 'neither'; non_checkable = no checkable claim"
+    },
+    "n_claims_on_fallback_or_colour": 10
+   },
+   "group2": {
+    "ttm_median": {
+     "value": 2.329,
+     "n": 95,
+     "ci95": [
+      1.512,
+      2.676
+     ]
+    },
+    "miss_rate": {
+     "value": 0.8575,
+     "ci95": [
+      0.829,
+      0.8847
+     ],
+     "n_races": 52
+    },
+    "miss_rate_pooled": 0.8586,
+    "first_line_latency": {
+     "value": 13.8235,
+     "ci95": [
+      12.9714,
+      14.7002
+     ],
+     "n_races": 52
+    },
+    "emission_lag_lines": {
+     "p50": 5.035,
+     "p90": 11.332,
+     "max": 19.574,
+     "n": 582
+    },
+    "rtf_median": 1.1342,
+    "realtime_passthrough": {
+     "1-20261101-01": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 26,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 1.88,
+       "p90": 4.645,
+       "max": 6.739,
+       "mean": 2.956
+      },
+      "lag_from_window_start_s": {
+       "p50": 4.38,
+       "p90": 7.145,
+       "max": 9.239
+      },
+      "lag_at_g1f": {
+       "chunk": 20,
+       "lag_s": 4.645,
+       "t_video": 77.595,
+       "delay_from_moment_s": 6.245,
+       "lag_from_window_start_s": 7.145
+      },
+      "lag_at_finish": null,
+      "final_lag_s": 6.739,
+      "backlog_bounded": false,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.641,
+       "p90": 2.371,
+       "max": 4.639
+      },
+      "history_staleness_s": {
+       "mean": 2.5,
+       "max": 7.5,
+       "n": 21
+      },
+      "replay_wall_s": 68.724
+     },
+     "1-20261101-02": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 37,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 2.733,
+       "p90": 5.574,
+       "max": 6.075,
+       "mean": 3.22
+      },
+      "lag_from_window_start_s": {
+       "p50": 5.233,
+       "p90": 8.074,
+       "max": 8.575
+      },
+      "lag_at_g1f": {
+       "chunk": 31,
+       "lag_s": 6.075,
+       "t_video": 90.925,
+       "delay_from_moment_s": 8.075,
+       "lag_from_window_start_s": 8.575
+      },
+      "lag_at_finish": null,
+      "final_lag_s": 5.574,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.632,
+       "p90": 3.34,
+       "max": 4.618
+      },
+      "history_staleness_s": {
+       "mean": 3.561,
+       "max": 15.0,
+       "n": 33
+      },
+      "replay_wall_s": 96.153
+     },
+     "1-20261101-03": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 32,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 2.74,
+       "p90": 9.233,
+       "max": 9.909,
+       "mean": 4.315
+      },
+      "lag_from_window_start_s": {
+       "p50": 5.24,
+       "p90": 11.733,
+       "max": 12.409
+      },
+      "lag_at_g1f": {
+       "chunk": 25,
+       "lag_s": 2.74,
+       "t_video": 75.09,
+       "delay_from_moment_s": 3.94,
+       "lag_from_window_start_s": 5.24
+      },
+      "lag_at_finish": null,
+      "final_lag_s": 9.909,
+      "backlog_bounded": false,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.533,
+       "p90": 3.111,
+       "max": 5.942
+      },
+      "history_staleness_s": {
+       "mean": 3.462,
+       "max": 12.5,
+       "n": 26
+      },
+      "replay_wall_s": 89.275
+     },
+     "1-20261101-04": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 34,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 1.868,
+       "p90": 3.557,
+       "max": 3.794,
+       "mean": 2.282
+      },
+      "lag_from_window_start_s": {
+       "p50": 4.368,
+       "p90": 6.057,
+       "max": 6.294
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 2.055,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.572,
+       "p90": 2.187,
+       "max": 3.788
+      },
+      "history_staleness_s": {
+       "mean": 4.018,
+       "max": 15.0,
+       "n": 28
+      },
+      "replay_wall_s": 86.053
+     },
+     "1-20261101-05": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 37,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 3.384,
+       "p90": 4.704,
+       "max": 7.13,
+       "mean": 3.91
+      },
+      "lag_from_window_start_s": {
+       "p50": 5.884,
+       "p90": 7.204,
+       "max": 9.63
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 4.203,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.66,
+       "p90": 3.382,
+       "max": 7.126
+      },
+      "history_staleness_s": {
+       "mean": 4.773,
+       "max": 15.0,
+       "n": 33
+      },
+      "replay_wall_s": 93.675
+     },
+     "1-20261101-06": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 47,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 9.135,
+       "p90": 12.169,
+       "max": 14.377,
+       "mean": 8.614
+      },
+      "lag_from_window_start_s": {
+       "p50": 11.635,
+       "p90": 14.669,
+       "max": 16.877
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": {
+       "chunk": 46,
+       "lag_s": 8.229,
+       "t_video": 136.279,
+       "delay_from_moment_s": 10.229,
+       "lag_from_window_start_s": 10.229
+      },
+      "final_lag_s": 8.229,
+      "backlog_bounded": false,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.726,
+       "p90": 5.084,
+       "max": 8.546
+      },
+      "history_staleness_s": {
+       "mean": 5.0,
+       "max": 22.5,
+       "n": 43
+      },
+      "replay_wall_s": 125.23
+     },
+     "1-20261101-07": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 61,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 4.593,
+       "p90": 6.974,
+       "max": 7.73,
+       "mean": 4.381
+      },
+      "lag_from_window_start_s": {
+       "p50": 7.093,
+       "p90": 9.474,
+       "max": 10.23
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 6.122,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.644,
+       "p90": 3.309,
+       "max": 7.726
+      },
+      "history_staleness_s": {
+       "mean": 7.895,
+       "max": 37.5,
+       "n": 57
+      },
+      "replay_wall_s": 157.523
+     },
+     "1-20261101-08": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 37,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 10.157,
+       "p90": 12.096,
+       "max": 14.313,
+       "mean": 10.251
+      },
+      "lag_from_window_start_s": {
+       "p50": 12.657,
+       "p90": 14.596,
+       "max": 16.813
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 7.063,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.729,
+       "p90": 4.071,
+       "max": 8.742
+      },
+      "history_staleness_s": {
+       "mean": 3.258,
+       "max": 12.5,
+       "n": 33
+      },
+      "replay_wall_s": 96.912
+     },
+     "1-20261101-09": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 36,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 4.084,
+       "p90": 6.563,
+       "max": 7.459,
+       "mean": 4.492
+      },
+      "lag_from_window_start_s": {
+       "p50": 6.584,
+       "p90": 9.063,
+       "max": 9.959
+      },
+      "lag_at_g1f": {
+       "chunk": 30,
+       "lag_s": 2.127,
+       "t_video": 84.477,
+       "delay_from_moment_s": 4.427,
+       "lag_from_window_start_s": 4.627
+      },
+      "lag_at_finish": null,
+      "final_lag_s": 1.512,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.605,
+       "p90": 3.417,
+       "max": 7.458
+      },
+      "history_staleness_s": {
+       "mean": 2.969,
+       "max": 10.0,
+       "n": 32
+      },
+      "replay_wall_s": 91.984
+     },
+     "1-20261101-10": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 31,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 5.582,
+       "p90": 11.284,
+       "max": 13.474,
+       "mean": 6.562
+      },
+      "lag_from_window_start_s": {
+       "p50": 8.082,
+       "p90": 13.784,
+       "max": 15.974
+      },
+      "lag_at_g1f": {
+       "chunk": 25,
+       "lag_s": 5.712,
+       "t_video": 77.062,
+       "delay_from_moment_s": 8.212,
+       "lag_from_window_start_s": 8.212
+      },
+      "lag_at_finish": null,
+      "final_lag_s": 12.625,
+      "backlog_bounded": false,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.717,
+       "p90": 4.69,
+       "max": 8.071
+      },
+      "history_staleness_s": {
+       "mean": 2.315,
+       "max": 7.5,
+       "n": 27
+      },
+      "replay_wall_s": 89.246
+     },
+     "1-20261101-11": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 36,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 8.646,
+       "p90": 10.646,
+       "max": 11.017,
+       "mean": 8.103
+      },
+      "lag_from_window_start_s": {
+       "p50": 11.146,
+       "p90": 13.146,
+       "max": 13.517
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 4.837,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.659,
+       "p90": 3.683,
+       "max": 8.64
+      },
+      "history_staleness_s": {
+       "mean": 3.906,
+       "max": 15.0,
+       "n": 32
+      },
+      "replay_wall_s": 91.819
+     },
+     "1-20261107-01": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 26,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 2.1,
+       "p90": 3.098,
+       "max": 3.27,
+       "mean": 2.255
+      },
+      "lag_from_window_start_s": {
+       "p50": 4.6,
+       "p90": 5.598,
+       "max": 5.77
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 3.27,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.738,
+       "p90": 2.13,
+       "max": 3.268
+      },
+      "history_staleness_s": {
+       "mean": 2.386,
+       "max": 7.5,
+       "n": 22
+      },
+      "replay_wall_s": 67.288
+     },
+     "1-20261107-02": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 38,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 1.873,
+       "p90": 3.287,
+       "max": 4.536,
+       "mean": 2.281
+      },
+      "lag_from_window_start_s": {
+       "p50": 4.373,
+       "p90": 5.787,
+       "max": 7.036
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 1.873,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.586,
+       "p90": 2.044,
+       "max": 4.535
+      },
+      "history_staleness_s": {
+       "mean": 4.559,
+       "max": 12.5,
+       "n": 34
+      },
+      "replay_wall_s": 96.048
+     },
+     "1-20261107-03": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 48,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 3.57,
+       "p90": 4.76,
+       "max": 4.933,
+       "mean": 3.29
+      },
+      "lag_from_window_start_s": {
+       "p50": 6.07,
+       "p90": 6.962,
+       "max": 7.433
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 4.76,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.673,
+       "p90": 2.47,
+       "max": 4.929
+      },
+      "history_staleness_s": {
+       "mean": 6.648,
+       "max": 25.0,
+       "n": 44
+      },
+      "replay_wall_s": 123.76
+     },
+     "1-20261107-04": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 38,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 4.339,
+       "p90": 5.213,
+       "max": 6.44,
+       "mean": 4.003
+      },
+      "lag_from_window_start_s": {
+       "p50": 6.839,
+       "p90": 7.713,
+       "max": 8.94
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 4.543,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.719,
+       "p90": 3.928,
+       "max": 6.256
+      },
+      "history_staleness_s": {
+       "mean": 2.941,
+       "max": 10.0,
+       "n": 34
+      },
+      "replay_wall_s": 99.058
+     },
+     "1-20261107-05": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 38,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 3.0,
+       "p90": 5.605,
+       "max": 5.904,
+       "mean": 3.475
+      },
+      "lag_from_window_start_s": {
+       "p50": 5.5,
+       "p90": 8.105,
+       "max": 8.404
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 1.743,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.65,
+       "p90": 2.999,
+       "max": 5.902
+      },
+      "history_staleness_s": {
+       "mean": 4.632,
+       "max": 15.0,
+       "n": 34
+      },
+      "replay_wall_s": 95.656
+     },
+     "1-20261107-06": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 32,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 6.494,
+       "p90": 8.483,
+       "max": 11.165,
+       "mean": 6.6
+      },
+      "lag_from_window_start_s": {
+       "p50": 8.994,
+       "p90": 10.983,
+       "max": 13.665
+      },
+      "lag_at_g1f": {
+       "chunk": 25,
+       "lag_s": 9.845,
+       "t_video": 86.495,
+       "delay_from_moment_s": 10.445,
+       "lag_from_window_start_s": 12.345
+      },
+      "lag_at_finish": null,
+      "final_lag_s": 8.133,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.688,
+       "p90": 3.605,
+       "max": 7.209
+      },
+      "history_staleness_s": {
+       "mean": 1.607,
+       "max": 7.5,
+       "n": 28
+      },
+      "replay_wall_s": 86.703
+     },
+     "1-20261107-07": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 43,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 7.95,
+       "p90": 12.303,
+       "max": 13.441,
+       "mean": 7.789
+      },
+      "lag_from_window_start_s": {
+       "p50": 10.45,
+       "p90": 14.803,
+       "max": 15.941
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": {
+       "chunk": 41,
+       "lag_s": 4.863,
+       "t_video": 115.813,
+       "delay_from_moment_s": 5.263,
+       "lag_from_window_start_s": 7.363
+      },
+      "final_lag_s": 4.863,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.721,
+       "p90": 3.951,
+       "max": 7.991
+      },
+      "history_staleness_s": {
+       "mean": 3.938,
+       "max": 17.5,
+       "n": 40
+      },
+      "replay_wall_s": 111.353
+     },
+     "1-20261107-08": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 46,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 4.34,
+       "p90": 5.035,
+       "max": 5.323,
+       "mean": 3.753
+      },
+      "lag_from_window_start_s": {
+       "p50": 6.84,
+       "p90": 7.535,
+       "max": 7.823
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 3.911,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.558,
+       "p90": 1.805,
+       "max": 5.319
+      },
+      "history_staleness_s": {
+       "mean": 11.488,
+       "max": 37.5,
+       "n": 42
+      },
+      "replay_wall_s": 117.051
+     },
+     "1-20261107-09": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 49,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 3.795,
+       "p90": 7.581,
+       "max": 9.48,
+       "mean": 4.797
+      },
+      "lag_from_window_start_s": {
+       "p50": 6.295,
+       "p90": 10.081,
+       "max": 11.98
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": {
+       "chunk": 48,
+       "lag_s": 1.628,
+       "t_video": 137.878,
+       "delay_from_moment_s": 3.628,
+       "lag_from_window_start_s": 5.228
+      },
+      "final_lag_s": 1.628,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.626,
+       "p90": 3.11,
+       "max": 9.474
+      },
+      "history_staleness_s": {
+       "mean": 5.556,
+       "max": 20.0,
+       "n": 45
+      },
+      "replay_wall_s": 125.228
+     },
+     "1-20261107-10": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 37,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 8.626,
+       "p90": 11.199,
+       "max": 11.435,
+       "mean": 7.797
+      },
+      "lag_from_window_start_s": {
+       "p50": 11.126,
+       "p90": 13.699,
+       "max": 13.935
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": {
+       "chunk": 35,
+       "lag_s": 1.981,
+       "t_video": 94.831,
+       "delay_from_moment_s": 2.381,
+       "lag_from_window_start_s": 4.481
+      },
+      "final_lag_s": 1.981,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.673,
+       "p90": 4.055,
+       "max": 7.414
+      },
+      "history_staleness_s": {
+       "mean": 4.167,
+       "max": 15.0,
+       "n": 33
+      },
+      "replay_wall_s": 93.596
+     },
+     "1-20261108-01": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 26,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 7.191,
+       "p90": 7.862,
+       "max": 8.188,
+       "mean": 6.282
+      },
+      "lag_from_window_start_s": {
+       "p50": 9.691,
+       "p90": 10.362,
+       "max": 10.688
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 2.99,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.604,
+       "p90": 2.99,
+       "max": 7.37
+      },
+      "history_staleness_s": {
+       "mean": 3.452,
+       "max": 15.0,
+       "n": 21
+      },
+      "replay_wall_s": 67.207
+     },
+     "1-20261108-02": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 35,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 1.957,
+       "p90": 2.598,
+       "max": 4.863,
+       "mean": 2.362
+      },
+      "lag_from_window_start_s": {
+       "p50": 4.457,
+       "p90": 5.098,
+       "max": 7.363
+      },
+      "lag_at_g1f": {
+       "chunk": 28,
+       "lag_s": 1.737,
+       "t_video": 79.787,
+       "delay_from_moment_s": 3.437,
+       "lag_from_window_start_s": 4.237
+      },
+      "lag_at_finish": {
+       "chunk": 33,
+       "lag_s": 1.568,
+       "t_video": 92.118,
+       "delay_from_moment_s": 2.168,
+       "lag_from_window_start_s": 4.068
+      },
+      "final_lag_s": 1.954,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.566,
+       "p90": 2.155,
+       "max": 4.862
+      },
+      "history_staleness_s": {
+       "mean": 3.083,
+       "max": 10.0,
+       "n": 30
+      },
+      "replay_wall_s": 88.354
+     },
+     "1-20261108-04": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 38,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 2.52,
+       "p90": 3.888,
+       "max": 5.276,
+       "mean": 2.964
+      },
+      "lag_from_window_start_s": {
+       "p50": 5.02,
+       "p90": 6.388,
+       "max": 6.576
+      },
+      "lag_at_g1f": {
+       "chunk": 31,
+       "lag_s": 1.872,
+       "t_video": 88.022,
+       "delay_from_moment_s": 4.372,
+       "lag_from_window_start_s": 4.372
+      },
+      "lag_at_finish": null,
+      "final_lag_s": 5.276,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.732,
+       "p90": 2.689,
+       "max": 5.132
+      },
+      "history_staleness_s": {
+       "mean": 5.0,
+       "max": 17.5,
+       "n": 34
+      },
+      "replay_wall_s": 99.076
+     },
+     "1-20261108-05": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 34,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 3.386,
+       "p90": 7.052,
+       "max": 7.991,
+       "mean": 3.718
+      },
+      "lag_from_window_start_s": {
+       "p50": 5.886,
+       "p90": 9.552,
+       "max": 10.491
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": {
+       "chunk": 33,
+       "lag_s": 2.027,
+       "t_video": 100.977,
+       "delay_from_moment_s": 4.027,
+       "lag_from_window_start_s": 5.427
+      },
+      "final_lag_s": 2.027,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.566,
+       "p90": 2.16,
+       "max": 7.987
+      },
+      "history_staleness_s": {
+       "mean": 3.25,
+       "max": 12.5,
+       "n": 30
+      },
+      "replay_wall_s": 87.927
+     },
+     "1-20261108-06": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 47,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 2.117,
+       "p90": 3.45,
+       "max": 5.097,
+       "mean": 2.5
+      },
+      "lag_from_window_start_s": {
+       "p50": 4.617,
+       "p90": 5.95,
+       "max": 7.597
+      },
+      "lag_at_g1f": {
+       "chunk": 40,
+       "lag_s": 1.625,
+       "t_video": 109.975,
+       "delay_from_moment_s": 2.425,
+       "lag_from_window_start_s": 4.125
+      },
+      "lag_at_finish": null,
+      "final_lag_s": 3.45,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.62,
+       "p90": 2.296,
+       "max": 4.204
+      },
+      "history_staleness_s": {
+       "mean": 3.333,
+       "max": 10.0,
+       "n": 42
+      },
+      "replay_wall_s": 120.545
+     },
+     "1-20261108-07": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 31,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 3.078,
+       "p90": 3.452,
+       "max": 3.98,
+       "mean": 2.672
+      },
+      "lag_from_window_start_s": {
+       "p50": 5.578,
+       "p90": 5.952,
+       "max": 6.48
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 1.901,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.699,
+       "p90": 3.165,
+       "max": 3.974
+      },
+      "history_staleness_s": {
+       "mean": 6.111,
+       "max": 25.0,
+       "n": 27
+      },
+      "replay_wall_s": 80.759
+     },
+     "1-20261108-08": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 46,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 3.161,
+       "p90": 3.741,
+       "max": 4.19,
+       "mean": 3.006
+      },
+      "lag_from_window_start_s": {
+       "p50": 5.661,
+       "p90": 6.241,
+       "max": 6.69
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 3.629,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.601,
+       "p90": 3.339,
+       "max": 3.763
+      },
+      "history_staleness_s": {
+       "mean": 4.524,
+       "max": 15.0,
+       "n": 42
+      },
+      "replay_wall_s": 117.7
+     },
+     "1-20261108-09": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 37,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 2.445,
+       "p90": 3.911,
+       "max": 5.435,
+       "mean": 2.856
+      },
+      "lag_from_window_start_s": {
+       "p50": 4.945,
+       "p90": 6.411,
+       "max": 7.935
+      },
+      "lag_at_g1f": {
+       "chunk": 30,
+       "lag_s": 1.842,
+       "t_video": 83.092,
+       "delay_from_moment_s": 2.442,
+       "lag_from_window_start_s": 4.342
+      },
+      "lag_at_finish": {
+       "chunk": 36,
+       "lag_s": 3.243,
+       "t_video": 99.393,
+       "delay_from_moment_s": 5.243,
+       "lag_from_window_start_s": 5.643
+      },
+      "final_lag_s": 3.243,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.607,
+       "p90": 2.44,
+       "max": 5.429
+      },
+      "history_staleness_s": {
+       "mean": 3.939,
+       "max": 12.5,
+       "n": 33
+      },
+      "replay_wall_s": 95.643
+     },
+     "1-20261108-10": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 32,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 6.389,
+       "p90": 8.943,
+       "max": 10.114,
+       "mean": 6.568
+      },
+      "lag_from_window_start_s": {
+       "p50": 8.889,
+       "p90": 11.443,
+       "max": 12.614
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 10.114,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.641,
+       "p90": 3.309,
+       "max": 8.941
+      },
+      "history_staleness_s": {
+       "mean": 2.321,
+       "max": 7.5,
+       "n": 28
+      },
+      "replay_wall_s": 88.297
+     },
+     "1-20261108-11": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 37,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 5.64,
+       "p90": 10.693,
+       "max": 11.576,
+       "mean": 7.052
+      },
+      "lag_from_window_start_s": {
+       "p50": 8.14,
+       "p90": 13.193,
+       "max": 14.076
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 5.166,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.771,
+       "p90": 3.817,
+       "max": 10.69
+      },
+      "history_staleness_s": {
+       "mean": 3.864,
+       "max": 15.0,
+       "n": 33
+      },
+      "replay_wall_s": 96.966
+     },
+     "1-20261114-01": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 32,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 12.126,
+       "p90": 13.436,
+       "max": 14.586,
+       "mean": 11.981
+      },
+      "lag_from_window_start_s": {
+       "p50": 14.626,
+       "p90": 15.936,
+       "max": 17.086
+      },
+      "lag_at_g1f": {
+       "chunk": 25,
+       "lag_s": 12.989,
+       "t_video": 95.739,
+       "delay_from_moment_s": 13.789,
+       "lag_from_window_start_s": 15.489
+      },
+      "lag_at_finish": null,
+      "final_lag_s": 13.436,
+      "backlog_bounded": false,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.762,
+       "p90": 4.866,
+       "max": 9.305
+      },
+      "history_staleness_s": {
+       "mean": 2.411,
+       "max": 7.5,
+       "n": 28
+      },
+      "replay_wall_s": 90.56
+     },
+     "1-20261114-02": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 35,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 7.206,
+       "p90": 8.423,
+       "max": 8.648,
+       "mean": 5.755
+      },
+      "lag_from_window_start_s": {
+       "p50": 9.706,
+       "p90": 10.923,
+       "max": 11.148
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": {
+       "chunk": 33,
+       "lag_s": 2.216,
+       "t_video": 92.866,
+       "delay_from_moment_s": 2.416,
+       "lag_from_window_start_s": 4.716
+      },
+      "final_lag_s": 2.216,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.669,
+       "p90": 3.678,
+       "max": 8.105
+      },
+      "history_staleness_s": {
+       "mean": 3.583,
+       "max": 15.0,
+       "n": 30
+      },
+      "replay_wall_s": 88.973
+     },
+     "1-20261114-03": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 34,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 9.062,
+       "p90": 9.804,
+       "max": 11.158,
+       "mean": 9.165
+      },
+      "lag_from_window_start_s": {
+       "p50": 11.562,
+       "p90": 12.304,
+       "max": 13.658
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 9.615,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.835,
+       "p90": 5.524,
+       "max": 9.002
+      },
+      "history_staleness_s": {
+       "mean": 3.583,
+       "max": 17.5,
+       "n": 30
+      },
+      "replay_wall_s": 93.931
+     },
+     "1-20261114-04": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 32,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 10.918,
+       "p90": 15.375,
+       "max": 16.804,
+       "mean": 10.767
+      },
+      "lag_from_window_start_s": {
+       "p50": 13.418,
+       "p90": 17.875,
+       "max": 19.304
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 8.568,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.636,
+       "p90": 5.343,
+       "max": 8.122
+      },
+      "history_staleness_s": {
+       "mean": 3.125,
+       "max": 12.5,
+       "n": 28
+      },
+      "replay_wall_s": 85.748
+     },
+     "1-20261114-05": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 37,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 6.195,
+       "p90": 9.644,
+       "max": 10.053,
+       "mean": 5.912
+      },
+      "lag_from_window_start_s": {
+       "p50": 8.695,
+       "p90": 12.144,
+       "max": 12.553
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 9.644,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.678,
+       "p90": 2.753,
+       "max": 9.195
+      },
+      "history_staleness_s": {
+       "mean": 4.531,
+       "max": 17.5,
+       "n": 32
+      },
+      "replay_wall_s": 99.871
+     },
+     "1-20261114-06": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 48,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 7.049,
+       "p90": 12.382,
+       "max": 15.781,
+       "mean": 8.233
+      },
+      "lag_from_window_start_s": {
+       "p50": 9.549,
+       "p90": 14.882,
+       "max": 18.281
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 2.068,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.637,
+       "p90": 3.926,
+       "max": 8.688
+      },
+      "history_staleness_s": {
+       "mean": 6.193,
+       "max": 27.5,
+       "n": 44
+      },
+      "replay_wall_s": 122.212
+     },
+     "1-20261114-07": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 48,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 5.676,
+       "p90": 10.04,
+       "max": 12.273,
+       "mean": 6.784
+      },
+      "lag_from_window_start_s": {
+       "p50": 8.176,
+       "p90": 12.54,
+       "max": 14.773
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 4.495,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.681,
+       "p90": 4.491,
+       "max": 7.714
+      },
+      "history_staleness_s": {
+       "mean": 4.593,
+       "max": 17.5,
+       "n": 43
+      },
+      "replay_wall_s": 123.777
+     },
+     "1-20261114-08": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 54,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 8.696,
+       "p90": 10.287,
+       "max": 13.237,
+       "mean": 7.368
+      },
+      "lag_from_window_start_s": {
+       "p50": 11.196,
+       "p90": 12.787,
+       "max": 15.737
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 4.34,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.764,
+       "p90": 3.618,
+       "max": 8.774
+      },
+      "history_staleness_s": {
+       "mean": 4.55,
+       "max": 15.0,
+       "n": 50
+      },
+      "replay_wall_s": 136.638
+     },
+     "1-20261114-09": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 37,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 3.588,
+       "p90": 11.122,
+       "max": 11.334,
+       "mean": 6.311
+      },
+      "lag_from_window_start_s": {
+       "p50": 5.974,
+       "p90": 13.622,
+       "max": 13.834
+      },
+      "lag_at_g1f": {
+       "chunk": 30,
+       "lag_s": 1.898,
+       "t_video": 82.248,
+       "delay_from_moment_s": 3.398,
+       "lag_from_window_start_s": 4.398
+      },
+      "lag_at_finish": {
+       "chunk": 35,
+       "lag_s": 3.474,
+       "t_video": 96.324,
+       "delay_from_moment_s": 3.974,
+       "lag_from_window_start_s": 5.974
+      },
+      "final_lag_s": 4.296,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.609,
+       "p90": 3.447,
+       "max": 10.497
+      },
+      "history_staleness_s": {
+       "mean": 4.621,
+       "max": 20.0,
+       "n": 33
+      },
+      "replay_wall_s": 95.797
+     },
+     "1-20261114-10": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 31,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 8.726,
+       "p90": 10.506,
+       "max": 11.184,
+       "mean": 8.041
+      },
+      "lag_from_window_start_s": {
+       "p50": 11.226,
+       "p90": 13.006,
+       "max": 13.684
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 2.101,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.72,
+       "p90": 3.227,
+       "max": 9.052
+      },
+      "history_staleness_s": {
+       "mean": 4.4,
+       "max": 15.0,
+       "n": 25
+      },
+      "replay_wall_s": 80.329
+     },
+     "1-20261115-01": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 26,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 12.824,
+       "p90": 15.216,
+       "max": 16.778,
+       "mean": 13.491
+      },
+      "lag_from_window_start_s": {
+       "p50": 15.324,
+       "p90": 18.216,
+       "max": 19.278
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": {
+       "chunk": 25,
+       "lag_s": 15.216,
+       "t_video": 91.366,
+       "delay_from_moment_s": 17.216,
+       "lag_from_window_start_s": 18.216
+      },
+      "final_lag_s": 15.216,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.686,
+       "p90": 5.228,
+       "max": 11.709
+      },
+      "history_staleness_s": {
+       "mean": 2.273,
+       "max": 7.5,
+       "n": 22
+      },
+      "replay_wall_s": 80.716
+     },
+     "1-20261115-02": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 31,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 2.247,
+       "p90": 7.385,
+       "max": 7.909,
+       "mean": 3.674
+      },
+      "lag_from_window_start_s": {
+       "p50": 4.747,
+       "p90": 9.885,
+       "max": 10.409
+      },
+      "lag_at_g1f": {
+       "chunk": 25,
+       "lag_s": 3.902,
+       "t_video": 77.152,
+       "delay_from_moment_s": 5.902,
+       "lag_from_window_start_s": 6.402
+      },
+      "lag_at_finish": {
+       "chunk": 30,
+       "lag_s": 1.825,
+       "t_video": 87.875,
+       "delay_from_moment_s": 3.825,
+       "lag_from_window_start_s": 4.625
+      },
+      "final_lag_s": 1.825,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.632,
+       "p90": 2.669,
+       "max": 5.826
+      },
+      "history_staleness_s": {
+       "mean": 4.815,
+       "max": 15.0,
+       "n": 27
+      },
+      "replay_wall_s": 79.625
+     },
+     "1-20261115-03": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 32,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 6.165,
+       "p90": 8.588,
+       "max": 10.303,
+       "mean": 5.607
+      },
+      "lag_from_window_start_s": {
+       "p50": 8.665,
+       "p90": 11.088,
+       "max": 12.803
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": {
+       "chunk": 31,
+       "lag_s": 2.082,
+       "t_video": 88.432,
+       "delay_from_moment_s": 4.082,
+       "lag_from_window_start_s": 4.182
+      },
+      "final_lag_s": 2.082,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.699,
+       "p90": 2.108,
+       "max": 8.203
+      },
+      "history_staleness_s": {
+       "mean": 4.444,
+       "max": 15.0,
+       "n": 27
+      },
+      "replay_wall_s": 81.682
+     },
+     "1-20261115-04": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 35,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 8.654,
+       "p90": 12.506,
+       "max": 13.086,
+       "mean": 7.763
+      },
+      "lag_from_window_start_s": {
+       "p50": 11.154,
+       "p90": 15.006,
+       "max": 15.586
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": {
+       "chunk": 33,
+       "lag_s": 10.009,
+       "t_video": 101.559,
+       "delay_from_moment_s": 10.509,
+       "lag_from_window_start_s": 12.509
+      },
+      "final_lag_s": 10.009,
+      "backlog_bounded": false,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.658,
+       "p90": 4.615,
+       "max": 8.704
+      },
+      "history_staleness_s": {
+       "mean": 2.931,
+       "max": 10.0,
+       "n": 29
+      },
+      "replay_wall_s": 96.891
+     },
+     "1-20261115-05": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 34,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 7.259,
+       "p90": 12.109,
+       "max": 12.199,
+       "mean": 7.553
+      },
+      "lag_from_window_start_s": {
+       "p50": 9.759,
+       "p90": 14.609,
+       "max": 15.235
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": {
+       "chunk": 33,
+       "lag_s": 12.135,
+       "t_video": 135.185,
+       "delay_from_moment_s": 14.135,
+       "lag_from_window_start_s": 15.235
+      },
+      "final_lag_s": 12.135,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.753,
+       "p90": 5.107,
+       "max": 7.834
+      },
+      "history_staleness_s": {
+       "mean": 2.167,
+       "max": 7.5,
+       "n": 30
+      },
+      "replay_wall_s": 97.736
+     },
+     "1-20261115-06": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 37,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 3.643,
+       "p90": 11.715,
+       "max": 12.425,
+       "mean": 5.501
+      },
+      "lag_from_window_start_s": {
+       "p50": 6.143,
+       "p90": 14.215,
+       "max": 14.925
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": {
+       "chunk": 36,
+       "lag_s": 12.057,
+       "t_video": 115.807,
+       "delay_from_moment_s": 14.057,
+       "lag_from_window_start_s": 14.357
+      },
+      "final_lag_s": 12.057,
+      "backlog_bounded": false,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.688,
+       "p90": 3.81,
+       "max": 9.759
+      },
+      "history_staleness_s": {
+       "mean": 2.727,
+       "max": 7.5,
+       "n": 33
+      },
+      "replay_wall_s": 104.358
+     },
+     "1-20261115-07": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 46,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 5.25,
+       "p90": 9.48,
+       "max": 10.506,
+       "mean": 6.063
+      },
+      "lag_from_window_start_s": {
+       "p50": 7.75,
+       "p90": 11.98,
+       "max": 13.006
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 6.487,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.725,
+       "p90": 4.1,
+       "max": 10.5
+      },
+      "history_staleness_s": {
+       "mean": 3.452,
+       "max": 12.5,
+       "n": 42
+      },
+      "replay_wall_s": 120.687
+     },
+     "1-20261115-08": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 30,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 2.5,
+       "p90": 5.214,
+       "max": 5.78,
+       "mean": 3.329
+      },
+      "lag_from_window_start_s": {
+       "p50": 5.0,
+       "p90": 7.714,
+       "max": 8.28
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": {
+       "chunk": 29,
+       "lag_s": 3.372,
+       "t_video": 87.922,
+       "delay_from_moment_s": 5.372,
+       "lag_from_window_start_s": 6.772
+      },
+      "final_lag_s": 3.372,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.766,
+       "p90": 3.548,
+       "max": 4.504
+      },
+      "history_staleness_s": {
+       "mean": 3.75,
+       "max": 12.5,
+       "n": 26
+      },
+      "replay_wall_s": 79.272
+     },
+     "1-20261115-09": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 48,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 6.22,
+       "p90": 7.837,
+       "max": 8.772,
+       "mean": 5.714
+      },
+      "lag_from_window_start_s": {
+       "p50": 8.72,
+       "p90": 10.337,
+       "max": 11.272
+      },
+      "lag_at_g1f": {
+       "chunk": 42,
+       "lag_s": 1.831,
+       "t_video": 124.881,
+       "delay_from_moment_s": 3.131,
+       "lag_from_window_start_s": 4.331
+      },
+      "lag_at_finish": null,
+      "final_lag_s": 1.831,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.6,
+       "p90": 2.478,
+       "max": 7.834
+      },
+      "history_staleness_s": {
+       "mean": 17.045,
+       "max": 57.5,
+       "n": 44
+      },
+      "replay_wall_s": 122.269
+     },
+     "1-20261115-10": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 41,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 7.807,
+       "p90": 8.719,
+       "max": 9.236,
+       "mean": 6.857
+      },
+      "lag_from_window_start_s": {
+       "p50": 10.307,
+       "p90": 11.219,
+       "max": 11.736
+      },
+      "lag_at_g1f": null,
+      "lag_at_finish": null,
+      "final_lag_s": 6.854,
+      "backlog_bounded": true,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.622,
+       "p90": 3.328,
+       "max": 9.23
+      },
+      "history_staleness_s": {
+       "mean": 8.446,
+       "max": 27.5,
+       "n": 37
+      },
+      "replay_wall_s": 105.485
+     },
+     "1-20261115-11": {
+      "policy": "queue",
+      "chunk_s": 2.5,
+      "n_calls": 31,
+      "n_flagged": 0,
+      "lag_s": {
+       "p50": 10.927,
+       "p90": 16.212,
+       "max": 19.574,
+       "mean": 12.112
+      },
+      "lag_from_window_start_s": {
+       "p50": 13.427,
+       "p90": 18.712,
+       "max": 22.074
+      },
+      "lag_at_g1f": {
+       "chunk": 25,
+       "lag_s": 16.289,
+       "t_video": 98.739,
+       "delay_from_moment_s": 18.389,
+       "lag_from_window_start_s": 18.789
+      },
+      "lag_at_finish": null,
+      "final_lag_s": 16.212,
+      "backlog_bounded": false,
+      "coverage": 1.0,
+      "latency_s": {
+       "p50": 1.759,
+       "p90": 5.308,
+       "max": 9.075
+      },
+      "history_staleness_s": {
+       "mean": 1.944,
+       "max": 7.5,
+       "n": 27
+      },
+      "replay_wall_s": 91.984
+     }
+    },
+    "hardware": null,
+    "note": "TTM / miss rate censored at W = 5 s; the human reference latency is reported, not ranked"
+   },
+   "group3a": {
+    "delays": {
+     "D0": {
+      "top1": {
+       "value": 0.6106,
+       "ci95": [
+        0.5653,
+        0.6561
+       ],
+       "n_races": 52
+      },
+      "top3": {
+       "value": 0.7099,
+       "ci95": [
+        0.683,
+        0.7376
+       ],
+       "n_races": 52
+      },
+      "top3_ordered": {
+       "value": 0.2843,
+       "ci95": [
+        0.2334,
+        0.3346
+       ],
+       "n_races": 52
+      },
+      "tau_b": {
+       "value": 0.6541,
+       "ci95": [
+        0.615,
+        0.6861
+       ],
+       "n_races": 52
+      },
+      "tau_b_legacy": {
+       "value": 0.5802,
+       "ci95": [
+        0.5565,
+        0.6046
+       ],
+       "n_races": 52
+      },
+      "fagin": {
+       "value": 0.6224,
+       "ci95": [
+        0.5986,
+        0.6467
+       ],
+       "n_races": 52
+      },
+      "coverage": {
+       "value": 0.8754,
+       "ci95": [
+        0.8515,
+        0.8995
+       ],
+       "n_races": 52
+      },
+      "top1_strict": {
+       "value": 0.5633,
+       "ci95": [
+        0.5109,
+        0.6133
+       ],
+       "n_races": 52
+      },
+      "top3_strict_set": {
+       "value": 0.6615,
+       "ci95": [
+        0.6336,
+        0.6896
+       ],
+       "n_races": 52
+      },
+      "tau_b_legacy_strict": {
+       "value": 0.5734,
+       "ci95": [
+        0.5504,
+        0.5969
+       ],
+       "n_races": 52
+      },
+      "n_checkpoints": 326,
+      "n_missing_state": 28,
+      "n_full_states": 243
+     },
+     "D1": {
+      "top1": {
+       "value": 0.6367,
+       "ci95": [
+        0.5885,
+        0.6852
+       ],
+       "n_races": 52
+      },
+      "top3": {
+       "value": 0.7312,
+       "ci95": [
+        0.7005,
+        0.7615
+       ],
+       "n_races": 52
+      },
+      "top3_ordered": {
+       "value": 0.3089,
+       "ci95": [
+        0.258,
+        0.3603
+       ],
+       "n_races": 52
+      },
+      "tau_b": {
+       "value": 0.6691,
+       "ci95": [
+        0.6283,
+        0.7033
+       ],
+       "n_races": 52
+      },
+      "tau_b_legacy": {
+       "value": 0.6004,
+       "ci95": [
+        0.5726,
+        0.6275
+       ],
+       "n_races": 52
+      },
+      "fagin": {
+       "value": 0.6443,
+       "ci95": [
+        0.6165,
+        0.6717
+       ],
+       "n_races": 52
+      },
+      "coverage": {
+       "value": 0.8897,
+       "ci95": [
+        0.8652,
+        0.9149
+       ],
+       "n_races": 52
+      },
+      "top1_strict": {
+       "value": 0.5822,
+       "ci95": [
+        0.5241,
+        0.6381
+       ],
+       "n_races": 52
+      },
+      "top3_strict_set": {
+       "value": 0.6835,
+       "ci95": [
+        0.653,
+        0.7141
+       ],
+       "n_races": 52
+      },
+      "tau_b_legacy_strict": {
+       "value": 0.593,
+       "ci95": [
+        0.5668,
+        0.6188
+       ],
+       "n_races": 52
+      },
+      "n_checkpoints": 326,
+      "n_missing_state": 22,
+      "n_full_states": 243
+     },
+     "D2": {
+      "top1": {
+       "value": 0.6542,
+       "ci95": [
+        0.6077,
+        0.6997
+       ],
+       "n_races": 52
+      },
+      "top3": {
+       "value": 0.7442,
+       "ci95": [
+        0.7137,
+        0.7745
+       ],
+       "n_races": 52
+      },
+      "top3_ordered": {
+       "value": 0.318,
+       "ci95": [
+        0.2648,
+        0.3715
+       ],
+       "n_races": 52
+      },
+      "tau_b": {
+       "value": 0.6874,
+       "ci95": [
+        0.663,
+        0.7127
+       ],
+       "n_races": 51
+      },
+      "tau_b_legacy": {
+       "value": 0.6175,
+       "ci95": [
+        0.5896,
+        0.6449
+       ],
+       "n_races": 52
+      },
+      "fagin": {
+       "value": 0.6633,
+       "ci95": [
+        0.6351,
+        0.6909
+       ],
+       "n_races": 52
+      },
+      "coverage": {
+       "value": 0.9093,
+       "ci95": [
+        0.8848,
+        0.9327
+       ],
+       "n_races": 52
+      },
+      "top1_strict": {
+       "value": 0.5867,
+       "ci95": [
+        0.5279,
+        0.6434
+       ],
+       "n_races": 52
+      },
+      "top3_strict_set": {
+       "value": 0.6921,
+       "ci95": [
+        0.6612,
+        0.7227
+       ],
+       "n_races": 52
+      },
+      "tau_b_legacy_strict": {
+       "value": 0.6106,
+       "ci95": [
+        0.5844,
+        0.6361
+       ],
+       "n_races": 52
+      },
+      "n_checkpoints": 326,
+      "n_missing_state": 16,
+      "n_full_states": 252
+     }
+    },
+    "n_races_with_state": 52,
+    "state_source": {
+     "1-20261101-01": "lines.state (available at e_l)",
+     "1-20261101-02": "lines.state (available at e_l)",
+     "1-20261101-03": "lines.state (available at e_l)",
+     "1-20261101-04": "lines.state (available at e_l)",
+     "1-20261101-05": "lines.state (available at e_l)",
+     "1-20261101-06": "lines.state (available at e_l)",
+     "1-20261101-07": "lines.state (available at e_l)",
+     "1-20261101-08": "lines.state (available at e_l)",
+     "1-20261101-09": "lines.state (available at e_l)",
+     "1-20261101-10": "lines.state (available at e_l)",
+     "1-20261101-11": "lines.state (available at e_l)",
+     "1-20261107-01": "lines.state (available at e_l)",
+     "1-20261107-02": "lines.state (available at e_l)",
+     "1-20261107-03": "lines.state (available at e_l)",
+     "1-20261107-04": "lines.state (available at e_l)",
+     "1-20261107-05": "lines.state (available at e_l)",
+     "1-20261107-06": "lines.state (available at e_l)",
+     "1-20261107-07": "lines.state (available at e_l)",
+     "1-20261107-08": "lines.state (available at e_l)",
+     "1-20261107-09": "lines.state (available at e_l)",
+     "1-20261107-10": "lines.state (available at e_l)",
+     "1-20261108-01": "lines.state (available at e_l)",
+     "1-20261108-02": "lines.state (available at e_l)",
+     "1-20261108-04": "lines.state (available at e_l)",
+     "1-20261108-05": "lines.state (available at e_l)",
+     "1-20261108-06": "lines.state (available at e_l)",
+     "1-20261108-07": "lines.state (available at e_l)",
+     "1-20261108-08": "lines.state (available at e_l)",
+     "1-20261108-09": "lines.state (available at e_l)",
+     "1-20261108-10": "lines.state (available at e_l)",
+     "1-20261108-11": "lines.state (available at e_l)",
+     "1-20261114-01": "lines.state (available at e_l)",
+     "1-20261114-02": "lines.state (available at e_l)",
+     "1-20261114-03": "lines.state (available at e_l)",
+     "1-20261114-04": "lines.state (available at e_l)",
+     "1-20261114-05": "lines.state (available at e_l)",
+     "1-20261114-06": "lines.state (available at e_l)",
+     "1-20261114-07": "lines.state (available at e_l)",
+     "1-20261114-08": "lines.state (available at e_l)",
+     "1-20261114-09": "lines.state (available at e_l)",
+     "1-20261114-10": "lines.state (available at e_l)",
+     "1-20261115-01": "lines.state (available at e_l)",
+     "1-20261115-02": "lines.state (available at e_l)",
+     "1-20261115-03": "lines.state (available at e_l)",
+     "1-20261115-04": "lines.state (available at e_l)",
+     "1-20261115-05": "lines.state (available at e_l)",
+     "1-20261115-06": "lines.state (available at e_l)",
+     "1-20261115-07": "lines.state (available at e_l)",
+     "1-20261115-08": "lines.state (available at e_l)",
+     "1-20261115-09": "lines.state (available at e_l)",
+     "1-20261115-10": "lines.state (available at e_l)",
+     "1-20261115-11": "lines.state (available at e_l)"
+    },
+    "full_state_rate_D0": {
+     "value": 0.7451,
+     "ci95": [
+      0.6883,
+      0.7978
+     ],
+     "n_races": 52
+    },
+    "by_checkpoint_D0": {
+     "S1F": {
+      "top1": 0.1538,
+      "top3": 0.3141,
+      "fagin": 0.2544,
+      "coverage": 0.4563,
+      "tau_b_legacy": 0.2011
+     },
+     "G3F": {
+      "top1": 0.8462,
+      "top3": 0.891,
+      "fagin": 0.8215,
+      "coverage": 0.9907,
+      "tau_b_legacy": 0.7943
+     },
+     "4C": {
+      "top1": 0.8269,
+      "top3": 0.891,
+      "fagin": 0.8357,
+      "coverage": 0.9759,
+      "tau_b_legacy": 0.7797
+     },
+     "G1F": {
+      "top1": 0.5385,
+      "top3": 0.8141,
+      "fagin": 0.6941,
+      "coverage": 0.9589,
+      "tau_b_legacy": 0.6393
+     },
+     "FIN": {
+      "top1": 0.4808,
+      "top3": 0.5449,
+      "fagin": 0.3693,
+      "coverage": 0.9707,
+      "tau_b_legacy": 0.3697
+     },
+     "3C": {
+      "top1": 0.8333,
+      "top3": 0.8403,
+      "fagin": 0.8204,
+      "coverage": 0.9714,
+      "tau_b_legacy": 0.7533
+     },
+     "2C": {
+      "top1": 0.5833,
+      "top3": 0.5,
+      "fagin": 0.3659,
+      "coverage": 0.4916,
+      "tau_b_legacy": 0.3471
+     },
+     "1C": {
+      "top1": 0.8333,
+      "top3": 0.8889,
+      "fagin": 0.7212,
+      "coverage": 1.0,
+      "tau_b_legacy": 0.6697
+     }
+    }
+   },
+   "group3b": {
+    "top1": {
+     "value": 0.1391,
+     "ci95": [
+      0.1068,
+      0.1729
+     ],
+     "n_races": 52
+    },
+    "recall3": {
+     "value": 0.0901,
+     "ci95": [
+      0.0725,
+      0.1086
+     ],
+     "n_races": 52
+    },
+    "fagin": {
+     "value": 0.0949,
+     "ci95": [
+      0.082,
+      0.1087
+     ],
+     "n_races": 52
+    },
+    "coverage": {
+     "value": 0.0564,
+     "ci95": [
+      0.0481,
+      0.0651
+     ],
+     "n_races": 52
+    },
+    "top1_wrong": {
+     "value": 0.0584,
+     "ci95": [
+      0.0359,
+      0.0841
+     ],
+     "n_races": 52
+    },
+    "n_checkpoints": 326,
+    "by_checkpoint": {
+     "S1F": {
+      "top1": 0.2308,
+      "recall3": 0.1218,
+      "fagin": 0.0979,
+      "coverage": 0.0601
+     },
+     "G3F": {
+      "top1": 0.1923,
+      "recall3": 0.1026,
+      "fagin": 0.0972,
+      "coverage": 0.0558
+     },
+     "4C": {
+      "top1": 0.0385,
+      "recall3": 0.0769,
+      "fagin": 0.1015,
+      "coverage": 0.0554
+     },
+     "G1F": {
+      "top1": 0.1154,
+      "recall3": 0.0577,
+      "fagin": 0.0704,
+      "coverage": 0.0396
+     },
+     "FIN": {
+      "top1": 0.0769,
+      "recall3": 0.0513,
+      "fagin": 0.0744,
+      "coverage": 0.0571
+     },
+     "3C": {
+      "top1": 0.1667,
+      "recall3": 0.125,
+      "fagin": 0.1281,
+      "coverage": 0.067
+     },
+     "2C": {
+      "top1": 0.1667,
+      "recall3": 0.1111,
+      "fagin": 0.0756,
+      "coverage": 0.0591
+     },
+     "1C": {
+      "top1": 0.0,
+      "recall3": 0.1111,
+      "fagin": 0.075,
+      "coverage": 0.0375
+     }
+    },
+    "claim_precision_passthrough": "group1.headline_passthrough (order, finish, premature_finish_calls)"
+   },
+   "group4": null,
+   "group5": null,
+   "ciu": {
+    "mechanism": "gated",
+    "gate_mapping": "b4",
+    "ciu": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n_races": 30
+    },
+    "ciu_pooled": {
+     "value": 1.0,
+     "num": 36.0,
+     "den": 36.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "n_units": 36,
+    "n_units_with_correct": 36,
+    "races_na": {
+     "1-20261101-01": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261101-02": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261101-03": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261101-04": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261101-05": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261107-01": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261107-02": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261107-03": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261107-05": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261107-08": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261108-02": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261108-04": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261108-06": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261108-07": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261108-08": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261108-09": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261115-02": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261115-03": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261115-04": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261115-07": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261115-08": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     },
+     "1-20261115-11": {
+      "n_units": 0,
+      "has_lines": true,
+      "reason": "no order-abstain unit"
+     }
+    },
+    "cf_precision": {
+     "value": 1.0,
+     "num": 36.0,
+     "den": 36.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "cf_precision_macro": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n_races": 30
+    },
+    "cf_precision_units": {
+     "value": 1.0,
+     "num": 36.0,
+     "den": 36.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "counts": {
+     "correct": 36,
+     "wrong": 0,
+     "unconfirmed": 0
+    },
+    "repeat_correct_mentions": 0,
+    "outside_wr": {
+     "n_lines": 0,
+     "correct": 0,
+     "wrong": 0,
+     "unconfirmed": 0,
+     "note": "descriptive, not scored: mentions in lines with content time outside W_r (the human: caption lines over the whole caption)"
+    },
+    "distinct_correct_per_min": {
+     "value": 0.4393,
+     "ci95": [
+      0.3288,
+      0.5532
+     ],
+     "n_races": 52
+    },
+    "relevance": {
+     "value": null,
+     "num": 0,
+     "den": 0,
+     "ci95": [
+      null,
+      null
+     ]
+    },
+    "unconfirmed_per_race": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n_races": 52
+    },
+    "interpretation_share": {
+     "value": 0.0,
+     "num": 0.0,
+     "den": 36.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "silence_share": {
+     "value": 0.6959,
+     "ci95": [
+      0.681,
+      0.7108
+     ],
+     "n_races": 52
+    },
+    "silence_share_pooled": {
+     "value": 0.7017,
+     "num": 1369.0,
+     "den": 1951.0,
+     "ci95": [
+      0.6863,
+      0.7167
+     ]
+    },
+    "by_field": {
+     "distance": {
+      "correct": 6,
+      "wrong": 0,
+      "unconfirmed": 0
+     },
+     "runners": {
+      "correct": 30,
+      "wrong": 0,
+      "unconfirmed": 0
+     }
+    },
+    "note": "CIU compares behaviour at each system's own operating point: read it with TOR, P_assert and the silence share (amendment v1.3)",
+    "ambiguity": "n/a: no shared order stream given"
+   },
+   "dropped_races_not_in_eval": [],
+   "races_without_lines": []
+  }
+ }
+}

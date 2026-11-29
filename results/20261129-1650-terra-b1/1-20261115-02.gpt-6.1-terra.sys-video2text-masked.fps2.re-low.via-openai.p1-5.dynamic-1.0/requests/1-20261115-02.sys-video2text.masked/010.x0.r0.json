@@ -1,0 +1,74 @@
+{
+ "job": "1-20261115-02.sys-video2text.masked",
+ "chunk": 10,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 9.25,
+ "t_chunk_end": 19.25,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.0 seconds from the start: Seven runners are set for Seoul’s 1,200-metre second race: Storm Petrel, Bolt K, Namsan Bufalo, Forever K, Pink Boy, favourite Torrens and Geumeundong, with jockey names not provided.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 2, 2026-11-15, post time 11:00.\n1200 m on dirt, left-handed track. Class 4. 7 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | STORM PETREL | colt/horse, 2 | 55 kg | white | 5.7\n2 | BOLT K | colt/horse, 2 | 55 kg | yellow | 11.9\n3 | NAMSAN BUFALO | colt/horse, 2 | 55 kg | red | 59.7\n4 | FOREVER K | colt/horse, 2 | 55 kg | black | 21.8\n5 | PINK BOY | colt/horse, 2 | 55 kg | blue | 31.1\n6 | TORRENS | filly/mare, 2 | 53 kg | green | 1.2\n7 | GEUMEUNDONG | filly/mare, 2 | 53 kg | brown | 14.2\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:50323fa6dd9dfbb88727173b29e0e7af4a2efb3b4cf748949bd2c4c18d708641"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:6021e7eec29b484362ebd08e51bee4b0940993e1edf27659ce090126407c5320"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 1.0 to 11.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "50323fa6dd9dfbb88727173b29e0e7af4a2efb3b4cf748949bd2c4c18d708641",
+   "source": "frame",
+   "chunk": 5,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-02.sys-video2text.masked/005",
+   "src_frame": 825,
+   "t_video": 13.75
+  },
+  {
+   "sha256": "6021e7eec29b484362ebd08e51bee4b0940993e1edf27659ce090126407c5320",
+   "source": "frame",
+   "chunk": 10,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-02.sys-video2text.masked/010",
+   "src_frame": 1125,
+   "t_video": 18.75
+  }
+ ]
+}

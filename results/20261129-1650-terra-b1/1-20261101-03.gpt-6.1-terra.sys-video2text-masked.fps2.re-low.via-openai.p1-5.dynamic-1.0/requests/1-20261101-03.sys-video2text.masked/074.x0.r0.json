@@ -1,0 +1,74 @@
+{
+ "job": "1-20261101-03.sys-video2text.masked",
+ "chunk": 74,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 75.35,
+ "t_chunk_end": 82.35,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.0 seconds from the start: All 11 are set for Seoul’s 1,200-metre third race: Full Strike, Gunju Minsu, Touch the Sky, My Dolpung, Rise Power, Gold Rain, Powerful Dawn, Marius Gil, White Storm, Mighty Champ and Hanwharyung, with jockey names not provided.\nutterance generated at 15.5 seconds from the start: They’re away, and Full Strike is prominent early alongside Gunju Minsu and Touch the Sky, with the field spreading out behind them.\nutterance generated at 23.8 seconds from the start: Full Strike opens up a lead, with Gunju Minsu giving chase and Touch the Sky just behind.\nutterance generated at 31.3 seconds from the start: Gold Rain moves into third, ahead of Touch the Sky.\nutterance generated at 39.6 seconds from the start: Mighty Champ advances on the outside, moving into contention behind the leading pair.\nutterance generated at 46.6 seconds from the start: Mighty Champ draws alongside the leaders on the outside as the front group bunches up.\nutterance generated at 56.1 seconds from the start: Gunju Minsu challenges Full Strike for the lead as they straighten up, with Mighty Champ pressing on the outside.\nutterance generated at 63.8 seconds from the start: Gunju Minsu takes the lead and begins to draw clear of Full Strike, with Mighty Champ chasing in third.\nutterance generated at 71.1 seconds from the start: Gunju Minsu extends the lead, while Mighty Champ closes on Full Strike in the battle for second.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 3, 2026-11-01, post time 11:25.\n1200 m on dirt, left-handed track. Class 6. 11 runners.\nConditions: Cloudy, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | FULL STRIKE | filly/mare, 2 | 53 kg | white | 4.2\n2 | GUNJU MINSU | gelding, 3 | 56 kg | yellow | 47.9\n3 | TOUCH THE SKY | filly/mare, 4 | 54 kg | red | 8.4\n4 | MY DOLPUNG | filly/mare, 3 | 54 kg | black | 8.3\n5 | RISE POWER | colt/horse, 3 | 55 kg | blue | 107.5\n6 | GOLD RAIN | filly/mare, 3 | 54 kg | green | 96.0\n7 | POWERFUL DAWN | filly/mare, 3 | 54 kg | brown | 97.7\n8 | MARIUS GIL | colt/horse, 2 | 55 kg | pink | 18.1\n9 | WHITE STORM | filly/mare, 3 | 54 kg | purple | 15.9\n10 | MIGHTY CHAMP | colt/horse, 3 | 56 kg | light blue | 1.9\n11 | HANWHARYUNG | filly/mare, 3 | 54 kg | light blue + white stripe (pom-pom) | 15.4\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:3c487ec396f713af5d8741763a7d0e72187a6353bb2d69547e280d3c8480c4cb"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:2827e60e75a79cf79d33338bde6f923bb3429327e24ba6aa24cffa379fc8ef14"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 68.0 to 75.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "3c487ec396f713af5d8741763a7d0e72187a6353bb2d69547e280d3c8480c4cb",
+   "source": "frame",
+   "chunk": 71,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261101-03.sys-video2text.masked/071",
+   "src_frame": 4701,
+   "t_video": 78.35
+  },
+  {
+   "sha256": "2827e60e75a79cf79d33338bde6f923bb3429327e24ba6aa24cffa379fc8ef14",
+   "source": "frame",
+   "chunk": 74,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-03.sys-video2text.masked/074",
+   "src_frame": 4911,
+   "t_video": 81.85
+  }
+ ]
+}

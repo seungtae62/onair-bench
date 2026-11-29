@@ -1,0 +1,94 @@
+{
+ "run_dir": "/Users/seungtae.moon/work/92-worktree/onair-bench/terra-vercel/results/20261129-1825-terra-b3/s2/1-20261101-06.gpt-6.1-terra.sys-writer_ungated-masked.real-measured.re-low.via-openai.p1-5.queue-2.5",
+ "result": "PASS",
+ "run_status": "done",
+ "flagged_calls": 0,
+ "skipped": [],
+ "extra_files": [],
+ "checks": [
+  {
+   "check": "run finished (manifest status done)",
+   "status": "pass",
+   "detail": "done"
+  },
+  {
+   "check": "files match manifest sha256",
+   "status": "pass",
+   "detail": {
+    "files": 103,
+    "missing": [],
+    "changed": []
+   }
+  },
+  {
+   "check": "no files outside the manifest",
+   "status": "pass",
+   "detail": {
+    "extra": 0
+   }
+  },
+  {
+   "check": "code snapshot matches its SHA256SUMS",
+   "status": "pass",
+   "detail": {
+    "files": 49,
+    "bad": []
+   }
+  },
+  {
+   "check": "order-stream rows readable and match config.json",
+   "status": "pass",
+   "detail": {
+    "rows": 20
+   }
+  },
+  {
+   "check": "1-20261101-06.sys-writer_ungated.masked: steps follow the queue plan and cover the schedule",
+   "status": "pass",
+   "detail": {
+    "chunks": 47,
+    "steps": 47,
+    "problems": [],
+    "chunks_never_shown": [],
+    "rules": "code snapshot"
+   }
+  },
+  {
+   "check": "1-20261101-06.sys-writer_ungated.masked: raw responses hold the logged rounds (text, tool calls)",
+   "status": "pass",
+   "detail": {
+    "steps": 47,
+    "rounds": 22,
+    "mismatch": [],
+    "missing_files": [],
+    "cost_sum_mismatch": []
+   }
+  },
+  {
+   "check": "1-20261101-06.sys-writer_ungated.masked: commentary lines re-derived byte-identical (code snapshot)",
+   "status": "pass"
+  },
+  {
+   "check": "1-20261101-06.sys-writer_ungated.masked: feed = order-stream readings that existed at each dispatch (none from the future)",
+   "status": "pass",
+   "detail": {
+    "steps": 47,
+    "bad": []
+   }
+  },
+  {
+   "check": "1-20261101-06.sys-writer_ungated.masked: steps replayed from the code snapshot give the logged requests, crops and lines",
+   "status": "pass",
+   "detail": {
+    "steps": 47,
+    "replayed": 47,
+    "problems": []
+   }
+  }
+ ],
+ "info": {
+  "realtime": "Realtime timings (dispatch / response wall, latency, queue wait, lag) were measured on this machine's monotonic clock and cannot be re-derived: verify checks that they are consistent with each other and that the dispatches followed the policy; a rerun gives different lags. The OpenRouter backend opens a new HTTPS connection per call (urllib, no keep-alive), so latency includes connect and TLS setup; calls with attempts > 1 are listed in retried_calls.",
+  "current commentary/ code vs snapshot": "identical",
+  "ffmpeg now vs run": "identical"
+ }
+}

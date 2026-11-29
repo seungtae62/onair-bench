@@ -1,0 +1,74 @@
+{
+ "job": "1-20261115-10.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 4.15,
+ "t_chunk_end": 5.15,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 10, 2026-11-15, post time 17:25.\n1600 m on dirt, left-handed track. Class 2. 10 runners.\nConditions: Sunny, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | NANO MASIN | gelding, 5 | 53 kg | white | 15.3\n2 | CHEONGRYONGUI CAL | gelding, 4 | 51 kg | yellow | 12.6\n3 | CONCORD BLUE | colt/horse, 3 | 53.5 kg | red | 3.5\n4 | ARGO RICH | colt/horse, 6 | 54 kg | black | 40.4\n5 | GREAT STORM | gelding, 5 | 57 kg | blue | 18.8\n6 | JEONGSANG ACE | colt/horse, 5 | 53 kg | green | 24.9\n7 | SMILING PRINCE | colt/horse, 4 | 56.5 kg | brown | 8.3\n8 | CLUTCH MAGIC | colt/horse, 3 | 58 kg | pink | 2.1\n9 | STUNNING MONEY | gelding, 5 | *52.5 kg | purple | 19.4\n10 | MARU JANGGUN | colt/horse, 4 | 53.5 kg | light blue | 16.3\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:d92af5a666bda12f66833a9f47505f8a7a24734794f838ddee6da8df656f7220"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:575df081753e377dd9d21de098a09e410da9e9f20701b28f76323053f6999f2a"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "d92af5a666bda12f66833a9f47505f8a7a24734794f838ddee6da8df656f7220",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261115-10.sys-video2text.masked/000",
+   "src_frame": 249,
+   "t_video": 4.15
+  },
+  {
+   "sha256": "575df081753e377dd9d21de098a09e410da9e9f20701b28f76323053f6999f2a",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-10.sys-video2text.masked/000",
+   "src_frame": 279,
+   "t_video": 4.65
+  }
+ ]
+}

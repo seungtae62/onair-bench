@@ -1,0 +1,74 @@
+{
+ "job": "1-20261108-11.sys-video2text.masked",
+ "chunk": 43,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 48.45,
+ "t_chunk_end": 50.45,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 3.9 seconds from the start: Eight runners are set for Seoul’s 1,400-metre Race 11: Hyeukmusang, Yongbi Taeyang, Ultra Socks, Beolgyoui Star, Global Power, Naegilui Winner, Songam Sky and favourite Gwanaksan Sky; their jockeys’ names are not provided.\nutterance generated at 14.7 seconds from the start: They’re away, and Yongbi Taeyang moves up to contest the early lead, while Naegilui Winner trails the field.\nutterance generated at 21.3 seconds from the start: Yongbi Taeyang opens up a clear lead as the chasing pack begins to string out behind.\nutterance generated at 30.6 seconds from the start: Beolgyoui Star moves into pursuit of the leader, with Ultra Socks close up.\nutterance generated at 39.8 seconds from the start: Gwanaksan Sky moves up on the outside to join the leading chase.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 11, 2026-11-08, post time 17:55.\n1400 m on dirt, left-handed track. Class 3. 8 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | HYEUKMUSANG | colt/horse, 4 | 55 kg | white | 3.5\n2 | YONGBI TAEYANG | colt/horse, 4 | 56 kg | yellow | 10.0\n3 | ULTRA SOCKS | filly/mare, 6 | 51 kg | red | 24.0\n4 | BEOLGYOUI STAR | colt/horse, 4 | 56 kg | black | 13.8\n5 | GLOBAL POWER | colt/horse, 6 | 54.5 kg | blue | 8.2\n6 | NAEGILUI WINNER | colt/horse, 5 | 52.5 kg | green | 28.9\n7 | SONGAM SKY | filly/mare, 5 | *52.5 kg | brown | 38.1\n8 | GWANAKSAN SKY | colt/horse, 3 | 55 kg | pink | 1.8\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:fd4976fc24dab6584e1e0e535e174d065ccf80beb1491efb4523bc3da263937c"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:4ea6313197d255fb18b09c229b878170dd8168c6447ede132dba2001f54aba1b"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 42.0 to 44.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "fd4976fc24dab6584e1e0e535e174d065ccf80beb1491efb4523bc3da263937c",
+   "source": "frame",
+   "chunk": 42,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261108-11.sys-video2text.masked/042",
+   "src_frame": 2937,
+   "t_video": 48.95
+  },
+  {
+   "sha256": "4ea6313197d255fb18b09c229b878170dd8168c6447ede132dba2001f54aba1b",
+   "source": "frame",
+   "chunk": 43,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261108-11.sys-video2text.masked/043",
+   "src_frame": 2997,
+   "t_video": 49.95
+  }
+ ]
+}

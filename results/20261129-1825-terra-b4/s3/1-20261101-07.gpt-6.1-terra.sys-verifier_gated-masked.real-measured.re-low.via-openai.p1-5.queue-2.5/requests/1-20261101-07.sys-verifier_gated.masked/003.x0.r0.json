@@ -1,0 +1,66 @@
+{
+ "job": "1-20261101-07.sys-verifier_gated.masked",
+ "chunk": 3,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 10.15,
+ "t_chunk_end": 12.65,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 7, 2026-11-01, post time 14:50.\n2300 m on dirt, left-handed track. Class 1. 10 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | TRAUM KING | colt/horse, 5 | 54 kg | white | 17.3\n2 | G MOTION | gelding, 6 | 54 kg | yellow | 30.1\n3 | MUSKET DAY | colt/horse, 4 | 54 kg | red | 2.7\n4 | EOSEOMAREULHAE | colt/horse, 5 | 54 kg | black | 29.4\n5 | ZETTA MASTER | gelding, 6 | 55 kg | blue | 19.1\n6 | EAST WEST | gelding, 5 | 54 kg | green | 10.3\n7 | GLOBAL SOCKS | gelding, 9 | 54 kg | brown | 46.0\n8 | BLACK BELT | colt/horse, 5 | 56 kg | pink | 8.1\n9 | YONGAM SESANG | gelding, 5 | 54 kg | purple | 6.3\n10 | PEPPER X | colt/horse, 4 | 57 kg | light blue | 3.4\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n(nothing yet)\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 0:05.0 to 0:07.5\n[0:01.5] #10? leads, then #8?, #4?, #7?, #6?, #5?, #3?, #2?, #1?, #9\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

@@ -1,0 +1,74 @@
+{
+ "job": "1-20261107-01.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 18.75,
+ "t_chunk_end": 19.75,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 1, 2026-11-07, post time 10:35.\n1000 m on dirt, left-handed track. Class 6. 9 runners.\nConditions: Sunny, going Wet, moisture 11%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | GHOST WIND | filly/mare, 2 | 53 kg | white | 57.3\n2 | HAKSAN WIND | filly/mare, 2 | 53 kg | yellow | 78.4\n3 | SARANGGWA JINSIL | filly/mare, 2 | 51 kg | red | 47.9\n4 | HAENGUN STAR | filly/mare, 2 | 53 kg | black | 9.1\n5 | WILD CAVIAR | filly/mare, 2 | 53 kg | blue | 3.8\n6 | DANAEUN QUEEN | filly/mare, 2 | 53 kg | green | 12.1\n7 | SILVER WAVE | filly/mare, 2 | 53 kg | brown | 1.7\n8 | RAON THE SKY | filly/mare, 2 | 53 kg | pink | 7.4\n9 | GOLDEN RISING | filly/mare, 2 | 53 kg | purple | 35.7\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:526694229de421d2862811e8bfba57440c0a5d5f1daf77dfd780eeee6c96eb4f"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:d6c47016b46830d75557484aee8ae236783c076a590272069c4fa1a78572d0e6"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "526694229de421d2862811e8bfba57440c0a5d5f1daf77dfd780eeee6c96eb4f",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261107-01.sys-video2text.masked/000",
+   "src_frame": 1125,
+   "t_video": 18.75
+  },
+  {
+   "sha256": "d6c47016b46830d75557484aee8ae236783c076a590272069c4fa1a78572d0e6",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261107-01.sys-video2text.masked/000",
+   "src_frame": 1155,
+   "t_video": 19.25
+  }
+ ]
+}

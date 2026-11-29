@@ -1,0 +1,74 @@
+{
+ "job": "1-20261114-01.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 17.75,
+ "t_chunk_end": 18.75,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 1, 2026-11-14, post time 10:35.\n1200 m on dirt, left-handed track. Class 6. 10 runners.\nConditions: Rain, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | RED HORSE | filly/mare, 2 | 53 kg | white | 30.2\n2 | ART PITCHER | colt/horse, 2 | 55 kg | yellow | 45.7\n3 | BEAT PLAY | filly/mare, 2 | 53 kg | red | 15.9\n4 | MEMENTO | filly/mare, 2 | 53 kg | black | 2.5\n5 | CUPID CHEONGUNG | colt/horse, 2 | 55 kg | blue | 2.1\n6 | GEOLJAK YUNSEUL | filly/mare, 2 | 53 kg | green | 9.6\n7 | GYEONGA QUEEN | filly/mare, 2 | 53 kg | brown | 84.3\n8 | STAR A.I | gelding, 2 | 55 kg | pink | 46.9\n9 | CUPID LUCKY | colt/horse, 2 | 55 kg | purple | 13.1\n10 | CAREI KHAN | colt/horse, 2 | 55 kg | light blue | 16.8\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:8e364062bfe12e30f19a621cd17fcb38a6bdeeb49cbcd2ba4058e38e4b189a19"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:36c80e0ba672b2eff97969d4425e247266007e2bfc3f75daec6c6b32a1bec01a"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "8e364062bfe12e30f19a621cd17fcb38a6bdeeb49cbcd2ba4058e38e4b189a19",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261114-01.sys-video2text.masked/000",
+   "src_frame": 1065,
+   "t_video": 17.75
+  },
+  {
+   "sha256": "36c80e0ba672b2eff97969d4425e247266007e2bfc3f75daec6c6b32a1bec01a",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-01.sys-video2text.masked/000",
+   "src_frame": 1095,
+   "t_video": 18.25
+  }
+ ]
+}

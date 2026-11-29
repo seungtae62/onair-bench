@@ -1,0 +1,74 @@
+{
+ "job": "1-20261114-10.sys-video2text.masked",
+ "chunk": 46,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 42.55,
+ "t_chunk_end": 57.55,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.4 seconds from the start: Eleven runners are set for Seoul’s 1,200-metre Race 10: 1 Bultaneun Simjang, 2 Hwasan Pokpal, 3 Bonghwa Stay, 4 Miracle Hangang, 5 Storm Crown, 6 Anyang Gippeum, 7 Geosen Bigman, 8 Toho Sky, 9 Mucho Macho Rapido, 10 Hwasangwihwan and 11 Duson Eutteum; jockey names are not provided.\nutterance generated at 19.6 seconds from the start: They’re racing, and Duson Eutteum is prominent on the outside, with Miracle Hangang and Bultaneun Simjang also showing early speed.\nutterance generated at 28.8 seconds from the start: Duson Eutteum opens a clear lead, with Mucho Macho Rapido among the pursuing pack.\nutterance generated at 43.8 seconds from the start: Miracle Hangang moves into the leading group of pursuers as the field begins to string out.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 10, 2026-11-14, post time 17:55.\n1200 m on dirt, left-handed track. Class 3. 11 runners.\nConditions: Cloudy, going Wet, moisture 13%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | BULTANEUN SIMJANG | gelding, 5 | *52.5 kg | white | 13.4\n2 | HWASAN POKPAL | colt/horse, 3 | 53 kg | yellow | 8.4\n3 | BONGHWA STAY | gelding, 5 | 55.5 kg | red | 13.1\n4 | MIRACLE HANGANG | gelding, 5 | 58 kg | black | 44.3\n5 | STORM CROWN | gelding, 4 | 54.5 kg | blue | 2.9\n6 | ANYANG GIPPEUM | filly/mare, 4 | *52.5 kg | green | 15.6\n7 | GEOSEN BIGMAN | colt/horse, 4 | 51 kg | brown | 16.6\n8 | TOHO SKY | colt/horse, 6 | *52.5 kg | pink | 68.4\n9 | MUCHO MACHO RAPIDO | colt/horse, 3 | 55.5 kg | purple | 4.2\n10 | HWASANGWIHWAN | colt/horse, 5 | 52 kg | light blue | 25.7\n11 | DUSON EUTTEUM | filly/mare, 4 | 53.5 kg | light blue + white stripe (pom-pom) | 4.9\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:667ee2dbc8864ce731ca1d770c91c62f44328d314cf9ac2e4a93f8bf8f538702"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:224ac0a7db84aa7b8793b60d435198caec6f97d7ed50c0de629d3daddd375baa"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 32.0 to 47.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "667ee2dbc8864ce731ca1d770c91c62f44328d314cf9ac2e4a93f8bf8f538702",
+   "source": "frame",
+   "chunk": 39,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261114-10.sys-video2text.masked/039",
+   "src_frame": 2973,
+   "t_video": 49.55
+  },
+  {
+   "sha256": "224ac0a7db84aa7b8793b60d435198caec6f97d7ed50c0de629d3daddd375baa",
+   "source": "frame",
+   "chunk": 46,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-10.sys-video2text.masked/046",
+   "src_frame": 3423,
+   "t_video": 57.05
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "job": "1-20261115-11.sys-writer_ungated.masked",
+ "chunk": 21,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 69.95,
+ "t_chunk_end": 72.45,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 11, 2026-11-15, post time 17:55.\n1200 m on dirt, left-handed track. Class 4. 11 runners.\nConditions: Sunny, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | BULTAOREUNE | colt/horse, 2 | *52.5 kg | white | 35.7\n2 | COMPLETE STEP | filly/mare, 6 | 54 kg | yellow | 40.1\n3 | BEST SUN | gelding, 6 | 53.5 kg | red | 12.5\n4 | GAON HERO | gelding, 4 | *52.5 kg | black | 19.6\n5 | SAMJEONG SPIDER | colt/horse, 4 | 54.5 kg | blue | 6.6\n6 | COMPLETE BRO | gelding, 5 | 53 kg | green | 22.3\n7 | GARAKAI | colt/horse, 2 | *52.5 kg | brown | 4.5\n8 | SAHARA KHAN | colt/horse, 4 | 56.5 kg | pink | 6.1\n9 | CHOEGANG BELT | colt/horse, 3 | *52.5 kg | purple | 7.3\n10 | UWA UN | filly/mare, 3 | *52.5 kg | light blue | 13.7\n11 | GEOSEN DAERO | colt/horse, 3 | 53.5 kg | light blue + white stripe (pom-pom) | 3.6\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:12.5] This is a Class 4 race.\n[0:16.7] Number 3 BEST SUN leads, number 5 SAMJEONG SPIDER second.\n[0:20.0] Number 3, Best Sun, is ridden by Jo Seong Hwan.\n[0:22.5] The weather is sunny.\n[0:25.0] Number 10, Uwa Un, is ridden by Kazuya Asano.\n[0:27.5] The going is good, with 9 percent moisture.\n[0:30.0] Best Sun is trained by Park Chun Seo.\n[0:32.5] This is race 11 at Seoul.\n[0:35.0] Uwa Un is trained by Hong Yunwhoa.\n[0:41.8] Number 3 Best Sun back in front, number 5 Samjeong Spider second.\n[0:45.0] Uwa Un is a 3-year-old filly.\n[0:50.0] Best Sun is a 6-year-old gelding.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 0:50.0 to 0:52.5\n[0:39.8] #10 leads, then #5, #3, #8, #7, #6, #4, #9, #11, #1, #2; #1 down 3 places, #10 up 2 places, #3 down 2 places since the previous reading; new leader #10 (was #3)\n[0:44.5] #3 leads, then #5, #10, #8, #7, #6, #1?, #9?, #4, #11, #2; #1 up 3 places, #3 up 2 places, #10 down 2 places since the previous reading; new leader #3 (was #10)\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

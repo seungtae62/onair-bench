@@ -1,0 +1,66 @@
+{
+ "job": "1-20261115-08.sys-writer_ungated.masked",
+ "chunk": 28,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 78.65,
+ "t_chunk_end": 81.15,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 8, 2026-11-15, post time 15:40.\n1200 m on dirt, left-handed track. Open. 9 runners.\nConditions: Sunny, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | KKUMUI YEONSOK | colt/horse, 2 | 56 kg | white | 24.8\n2 | THE ROAD | colt/horse, 2 | 56 kg | yellow | 3.6\n3 | MY CITY | colt/horse, 2 | 56 kg | red | 15.1\n4 | SOUTH CARNIVAL | colt/horse, 3 | 57 kg | black | 11.3\n5 | HOPE K | colt/horse, 2 | 56 kg | blue | 1.7\n6 | A.K JUN | gelding, 2 | 56 kg | green | 25.0\n7 | MIGHTY SAVER | colt/horse, 2 | 56 kg | brown | 49.0\n8 | FLASH BOLT | colt/horse, 2 | 56 kg | pink | 106.4\n9 | SINGSING NASHE | colt/horse, 2 | 56 kg | purple | 9.0\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:25.0] The going is good, with 9 percent moisture.\n[0:27.5] Hope K is a 2-year-old colt.\n[0:32.1] Number 5 Hope K leads, number 6 A.K Jun second.\n[0:32.5] This is race 8 at Seoul.\n[0:37.5] Hope K carries 56 kilograms.\n[0:42.5] Hope K is rated 61.\n[0:49.4] Number 2 The Road third, number 1 Kkumui Yeonsok advancing.\n[0:50.0] Hope K was bred in the USA.\n[0:57.5] Trainer Moon Byeong Ki has 2 runners in this race.\n[1:02.0] Number 2 The Road moves into second behind Hope K.\n[1:04.3] Number 3 My City advances; number 6 A.K Jun drops back.\n[1:07.5] Number 2, The Road, is ridden by Lim Gi Won.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 1:07.5 to 1:10.0\n[1:02.0] #5 leads, then #2, #4, #3, #1, #9, #6, #8; #4 up 2 places, #1 down 2 places since the previous reading\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

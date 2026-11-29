@@ -1,0 +1,74 @@
+{
+ "job": "1-20261115-10.sys-video2text.masked",
+ "chunk": 30,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 28.15,
+ "t_chunk_end": 35.15,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.6 seconds from the start: Ten runners are set for Seoul’s 1,600-metre Race 10: No. 1 Nano Masin, 2 Cheongryongui Cal, 3 Concord Blue, 4 Argo Rich, 5 Great Storm, 6 Jeongsang Ace, 7 Smiling Prince, 8 Clutch Magic, 9 Stunning Money and 10 Maru Janggun; jockey names were not provided.\nutterance generated at 18.3 seconds from the start: They’re off, and Nano Masin takes the early lead from Cheongryongui Cal, with Clutch Magic close behind.\nutterance generated at 27.5 seconds from the start: Jeongsang Ace settles in fourth as the field stretches out, with Stunning Money at the rear.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 10, 2026-11-15, post time 17:25.\n1600 m on dirt, left-handed track. Class 2. 10 runners.\nConditions: Sunny, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | NANO MASIN | gelding, 5 | 53 kg | white | 15.3\n2 | CHEONGRYONGUI CAL | gelding, 4 | 51 kg | yellow | 12.6\n3 | CONCORD BLUE | colt/horse, 3 | 53.5 kg | red | 3.5\n4 | ARGO RICH | colt/horse, 6 | 54 kg | black | 40.4\n5 | GREAT STORM | gelding, 5 | 57 kg | blue | 18.8\n6 | JEONGSANG ACE | colt/horse, 5 | 53 kg | green | 24.9\n7 | SMILING PRINCE | colt/horse, 4 | 56.5 kg | brown | 8.3\n8 | CLUTCH MAGIC | colt/horse, 3 | 58 kg | pink | 2.1\n9 | STUNNING MONEY | gelding, 5 | *52.5 kg | purple | 19.4\n10 | MARU JANGGUN | colt/horse, 4 | 53.5 kg | light blue | 16.3\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:e4258aa1683d6aaa2d2523a85c768c83d384039a8f68a4945db4267be1829fa1"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:1ce1d00e271203fbb5c2244368ce602066d80b8b4ba34b7c87d7772563e99872"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 24.0 to 31.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "e4258aa1683d6aaa2d2523a85c768c83d384039a8f68a4945db4267be1829fa1",
+   "source": "frame",
+   "chunk": 27,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261115-10.sys-video2text.masked/027",
+   "src_frame": 1869,
+   "t_video": 31.15
+  },
+  {
+   "sha256": "1ce1d00e271203fbb5c2244368ce602066d80b8b4ba34b7c87d7772563e99872",
+   "source": "frame",
+   "chunk": 30,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-10.sys-video2text.masked/030",
+   "src_frame": 2079,
+   "t_video": 34.65
+  }
+ ]
+}

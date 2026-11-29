@@ -1,0 +1,66 @@
+{
+ "job": "1-20261107-10.sys-verifier_gated.masked",
+ "chunk": 19,
+ "exchange": 1,
+ "round": 0,
+ "tag": "retry1",
+ "t_chunk_start": 50.35,
+ "t_chunk_end": 52.85,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 10, 2026-11-07, post time 17:55.\n1400 m on dirt, left-handed track. Class 2. 11 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | SPARK THUNDER | filly/mare, 5 | 53 kg | white | 5.6\n2 | GAMSAUI HIM | colt/horse, 3 | 53 kg | yellow | 2.9\n3 | SLING STAR | gelding, 4 | 52.5 kg | red | 5.1\n4 | BLUE PIORA | filly/mare, 4 | *52.5 kg | black | 12.2\n5 | SAENAE TOWN | colt/horse, 6 | 54.5 kg | blue | 56.1\n6 | DAESARI | gelding, 7 | 55.5 kg | green | 58.5\n7 | DOKKI DRAGON | gelding, 5 | 53.5 kg | brown | 8.3\n8 | SSOARA STAR | colt/horse, 4 | 55.5 kg | pink | 49.5\n9 | MIGHTY EVER | colt/horse, 4 | 53 kg | purple | 12.7\n10 | FAIR SKIES | gelding, 5 | 51 kg | light blue | 36.1\n11 | TAP TIER | colt/horse, 4 | 54 kg | light blue + white stripe (pom-pom) | 5.9\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:09.3] They're off! Number 10 Fair Skies leads number 11 Tap Tier.\n[0:19.9] There are 11 runners in the field.\n[0:22.0] Number 11 Tap Tier leads number 6 Daesari.\n[0:31.1] Number 1 Spark Thunder leads number 6 Daesari.\n[0:44.3] Number 7 Dokki Dragon moves into second.\n[0:52.1] Number 11 Tap Tier leads, number 7 Dokki Dragon second.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 0:45.0 to 0:47.5\n[0:45.5] #11 leads, then #7, #10, #6, #8, #1, #2, #3, #9, #4, #5; #6 up 2 places since the previous reading\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n\n\nYOUR PREVIOUS ANSWER WAS NOT USED\nYou said: \"Number 6 Daesari advances two places into fourth.\"\nIt states no running position that the events above confirm.\nAnswer again with JSON {\"commentary\": \"...\"}: state at least one position the events show and none they contradict.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

@@ -1,0 +1,74 @@
+{
+ "job": "1-20261114-02.sys-video2text.masked",
+ "chunk": 11,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 6.65,
+ "t_chunk_end": 17.65,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.0 seconds from the start: Eleven runners are set for Seoul Race 2: Blue Rose, PNS Guns, Cheongun Bisang, Super Chaser, Pureundolpung, Twotwo Magic, Honey Sky, Cheonggang Bom, Breedo Epic, Full Strike and Eclipse Soda, with jockey names not provided.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 2, 2026-11-14, post time 11:25.\n1300 m on dirt, left-handed track. Class 6. 11 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | BLUE ROSE | filly/mare, 3 | 54 kg | white | 6.2\n2 | PNS GUNS | filly/mare, 4 | 54 kg | yellow | 21.1\n3 | CHEONGUN BISANG | filly/mare, 3 | 54 kg | red | 76.5\n4 | SUPER CHASER | filly/mare, 3 | 54 kg | black | 65.0\n5 | PUREUNDOLPUNG | filly/mare, 2 | 53 kg | blue | 16.8\n6 | TWOTWO MAGIC | filly/mare, 3 | 54 kg | green | 31.6\n7 | HONEY SKY | filly/mare, 3 | 53 kg | brown | 12.0\n8 | CHEONGGANG BOM | filly/mare, 3 | 54 kg | pink | 2.9\n9 | BREEDO EPIC | filly/mare, 3 | 54 kg | purple | 3.0\n10 | FULL STRIKE | filly/mare, 2 | 53 kg | light blue | 12.0\n11 | ECLIPSE SODA | filly/mare, 2 | 53 kg | light blue + white stripe (pom-pom) | 14.2\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:da2aaabe7eb87b9c3e82649cdb9ab266d5e0ab242012d7bd00c84d93628e07a7"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:3eda038d57e8d81e69aebfaa72572489507841744a7ce7d0463b799e2f2b4884"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 1.0 to 12.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "da2aaabe7eb87b9c3e82649cdb9ab266d5e0ab242012d7bd00c84d93628e07a7",
+   "source": "frame",
+   "chunk": 6,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261114-02.sys-video2text.masked/006",
+   "src_frame": 699,
+   "t_video": 11.65
+  },
+  {
+   "sha256": "3eda038d57e8d81e69aebfaa72572489507841744a7ce7d0463b799e2f2b4884",
+   "source": "frame",
+   "chunk": 11,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-02.sys-video2text.masked/011",
+   "src_frame": 1029,
+   "t_video": 17.15
+  }
+ ]
+}

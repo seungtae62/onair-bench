@@ -1,0 +1,74 @@
+{
+ "job": "1-20261115-07.sys-video2text.masked",
+ "chunk": 92,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 101.55,
+ "t_chunk_end": 104.55,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.0 seconds from the start: The 11 runners are set for Seoul’s 1,700-metre seventh: 1 Eclipse Sunny, 2 Best Joy, 3 Point I, 4 Lucky Joy, 5 Haksan Cairo, 6 Mr.Cara, 7 Best Cheonha, 8 Master Plan, 9 Love O Mine, 10 Songdang Sky and 11 Breedo Trophy, with jockey names not supplied.\nutterance generated at 18.1 seconds from the start: They’re away, and Eclipse Sunny takes the early lead from Point I, with Lucky Joy next in pursuit.\nutterance generated at 26.0 seconds from the start: Haksan Cairo moves up behind the leading pair as the field rounds the bend.\nutterance generated at 38.1 seconds from the start: Haksan Cairo draws alongside Point I in the chase for second as Eclipse Sunny opens a clear lead.\nutterance generated at 46.8 seconds from the start: Point I edges ahead of Haksan Cairo to take a clear second.\nutterance generated at 65.2 seconds from the start: Point I closes on Eclipse Sunny, while Lucky Joy moves up into contention behind them.\nutterance generated at 78.3 seconds from the start: Best Cheonha moves up on the outside, joining Lucky Joy in the chasing group.\nutterance generated at 87.4 seconds from the start: Point I draws alongside Eclipse Sunny to challenge for the lead.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 7, 2026-11-15, post time 14:50.\n1700 m on dirt, left-handed track. Class 4. 11 runners.\nConditions: Sunny, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | ECLIPSE SUNNY | filly/mare, 3 | *52.5 kg | white | 8.8\n2 | BEST JOY | gelding, 4 | 52.5 kg | yellow | 13.5\n3 | POINT I | filly/mare, 3 | 53 kg | red | 3.6\n4 | LUCKY JOY | gelding, 3 | 52.5 kg | black | 10.1\n5 | HAKSAN CAIRO | colt/horse, 4 | 57.5 kg | blue | 7.2\n6 | MR.CARA | gelding, 4 | 57 kg | green | 13.5\n7 | BEST CHEONHA | filly/mare, 3 | 51 kg | brown | 16.4\n8 | MASTER PLAN | colt/horse, 3 | *52.5 kg | pink | 12.0\n9 | LOVE O MINE | filly/mare, 5 | *52.5 kg | purple | 27.4\n10 | SONGDANG SKY | filly/mare, 3 | 54.5 kg | light blue | 4.2\n11 | BREEDO TROPHY | colt/horse, 4 | 54 kg | light blue + white stripe (pom-pom) | 18.0\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:c899930422970b1b2708f010ae556cbb2eeb69b1d467dac96bdb9077057205e2"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:ee2e109a0902004d34ba4ea5427add99b7d95271c06633acc279f5284a38e3be"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 90.0 to 93.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "c899930422970b1b2708f010ae556cbb2eeb69b1d467dac96bdb9077057205e2",
+   "source": "frame",
+   "chunk": 91,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261115-07.sys-video2text.masked/091",
+   "src_frame": 6153,
+   "t_video": 102.55
+  },
+  {
+   "sha256": "ee2e109a0902004d34ba4ea5427add99b7d95271c06633acc279f5284a38e3be",
+   "source": "frame",
+   "chunk": 92,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-07.sys-video2text.masked/092",
+   "src_frame": 6243,
+   "t_video": 104.05
+  }
+ ]
+}

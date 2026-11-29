@@ -1,0 +1,74 @@
+{
+ "job": "1-20261101-01.sys-video2text.masked",
+ "chunk": 65,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 85.45,
+ "t_chunk_end": 86.55,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.9 seconds from the start: Eleven runners are set for the start: 1 Boston Harbor, 2 Rising Storm, 3 Rush Queen, 4 Now Days, 5 Winner Rising, 6 Morning Bell, 7 Naru Park, 8 Cowboy Star, 9 Nuri Champ, 10 Awesome Morning and 11 Wawa Socks, with jockey names not provided.\nutterance generated at 18.8 seconds from the start: They’re racing, and Winner Rising has taken the early lead from Morning Bell, with the field beginning to stretch out behind them.\nutterance generated at 28.1 seconds from the start: Winner Rising opens a clearer lead, while the leading group has pulled well away from the rest of the field.\nutterance generated at 37.4 seconds from the start: Now Days is moving up along the inside to challenge Winner Rising.\nutterance generated at 44.0 seconds from the start: Morning Bell and Awesome Morning are chasing the leading pair, with the rest of the field strung out behind.\nutterance generated at 52.3 seconds from the start: Winner Rising is drawing clear, with Morning Bell giving chase as Now Days comes under pressure on the inside.\nutterance generated at 61.7 seconds from the start: Morning Bell has moved clear of Now Days in second as they approach the final 100 metres.\nutterance generated at 68.0 seconds from the start: Winner Rising crosses the line first, with Morning Bell second and Now Days a clear third.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 1, 2026-11-01, post time 10:35.\n1000 m on dirt, left-handed track. Class 6. 11 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | BOSTON HARBOR | colt/horse, 2 | 55 kg | white | 93.9\n2 | RISING STORM | colt/horse, 2 | 55 kg | yellow | 18.8\n3 | RUSH QUEEN | filly/mare, 2 | 53 kg | red | 31.5\n4 | NOW DAYS | filly/mare, 2 | 53 kg | black | 19.4\n5 | WINNER RISING | filly/mare, 2 | 53 kg | blue | 6.7\n6 | MORNING BELL | colt/horse, 2 | 55 kg | green | 5.0\n7 | NARU PARK | filly/mare, 2 | 52 kg | brown | 80.6\n8 | COWBOY STAR | colt/horse, 2 | 55 kg | pink | 63.3\n9 | NURI CHAMP | colt/horse, 2 | 55 kg | purple | 19.1\n10 | AWESOME MORNING | colt/horse, 2 | 55 kg | light blue | 1.8\n11 | WAWA SOCKS | filly/mare, 2 | 53 kg | light blue + white stripe (pom-pom) | 8.5\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:f6d86d1c0c955e2e4387e9df1b5711760955f9dd25ae43d4e7894b00a8fe5f4f"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:6698b856a4aae76873fd297680e25e5aad6cbe4c1c37886f35f272d692638597"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 65.0 to 66.1 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "f6d86d1c0c955e2e4387e9df1b5711760955f9dd25ae43d4e7894b00a8fe5f4f",
+   "source": "frame",
+   "chunk": 65,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261101-01.sys-video2text.masked/065",
+   "src_frame": 5127,
+   "t_video": 85.45
+  },
+  {
+   "sha256": "6698b856a4aae76873fd297680e25e5aad6cbe4c1c37886f35f272d692638597",
+   "source": "frame",
+   "chunk": 65,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-01.sys-video2text.masked/065",
+   "src_frame": 5157,
+   "t_video": 85.95
+  }
+ ]
+}

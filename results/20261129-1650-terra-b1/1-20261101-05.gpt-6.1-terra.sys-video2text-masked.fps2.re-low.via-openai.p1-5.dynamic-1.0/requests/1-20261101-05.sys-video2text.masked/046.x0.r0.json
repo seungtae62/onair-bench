@@ -1,0 +1,74 @@
+{
+ "job": "1-20261101-05.sys-video2text.masked",
+ "chunk": 46,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 50.35,
+ "t_chunk_end": 58.35,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 3.8 seconds from the start: Eleven runners are set for Seoul’s 1,400-metre fifth race: Beolgyo Emperor, Naegilui Yeojeong, Muhan Argo, Breedo Galaxy, Smart Haeseong, Ilgeup Bisul, Haksan Henny, Wonderful Chief, Ean First, Blazing Engine and Glory Joy, with jockey names not provided.\nutterance generated at 15.7 seconds from the start: They’re away, and Blazing Engine shows early speed with Naegilui Yeojeong close up, while Haksan Henny trails the field.\nutterance generated at 24.2 seconds from the start: Breedo Galaxy heads the chasing group behind the leading pair, while the field begins to stretch out.\nutterance generated at 32.7 seconds from the start: Naegilui Yeojeong edges into a narrow lead over Blazing Engine.\nutterance generated at 43.4 seconds from the start: Naegilui Yeojeong opens a clearer advantage over Blazing Engine, with Glory Joy moving up on the outside.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 5, 2026-11-01, post time 13:10.\n1400 m on dirt, left-handed track. Class 5. 11 runners.\nConditions: Cloudy, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | BEOLGYO EMPEROR | colt/horse, 3 | 55 kg | white | 4.8\n2 | NAEGILUI YEOJEONG | gelding, 4 | 56.5 kg | yellow | 9.1\n3 | MUHAN ARGO | filly/mare, 5 | 53 kg | red | 40.1\n4 | BREEDO GALAXY | gelding, 3 | 54 kg | black | 3.6\n5 | SMART HAESEONG | filly/mare, 3 | *52.5 kg | blue | 36.3\n6 | ILGEUP BISUL | filly/mare, 3 | *52.5 kg | green | 30.0\n7 | HAKSAN HENNY | colt/horse, 3 | *52.5 kg | brown | 20.2\n8 | WONDERFUL CHIEF | colt/horse, 4 | 53.5 kg | pink | 7.7\n9 | EAN FIRST | colt/horse, 3 | 54 kg | purple | 4.2\n10 | BLAZING ENGINE | colt/horse, 3 | 55 kg | light blue | 10.9\n11 | GLORY JOY | gelding, 4 | *52.5 kg | light blue + white stripe (pom-pom) | 17.7\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:a6df6653374bac07af776ea3ab22909aa9d703ed402d6bba41022edfe31b6628"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:0108d6915dcb2377be322fb3b0ac5e2301010efd3c861c75ab00dc7f2009a9b7"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 39.0 to 47.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "a6df6653374bac07af776ea3ab22909aa9d703ed402d6bba41022edfe31b6628",
+   "source": "frame",
+   "chunk": 42,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-05.sys-video2text.masked/042",
+   "src_frame": 3231,
+   "t_video": 53.85
+  },
+  {
+   "sha256": "0108d6915dcb2377be322fb3b0ac5e2301010efd3c861c75ab00dc7f2009a9b7",
+   "source": "frame",
+   "chunk": 46,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-05.sys-video2text.masked/046",
+   "src_frame": 3471,
+   "t_video": 57.85
+  }
+ ]
+}

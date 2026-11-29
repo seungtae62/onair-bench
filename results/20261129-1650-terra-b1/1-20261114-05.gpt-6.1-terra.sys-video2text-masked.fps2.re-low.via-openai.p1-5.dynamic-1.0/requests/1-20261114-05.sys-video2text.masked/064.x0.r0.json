@@ -1,0 +1,74 @@
+{
+ "job": "1-20261114-05.sys-video2text.masked",
+ "chunk": 64,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 79.15,
+ "t_chunk_end": 87.15,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 3.9 seconds from the start: Nine runners are set for Seoul’s 1,400-metre Class 4: Viva Cheongsu, Su Bu Tai, Baramgaebi, Eclipse Tango, Jechuk Sanjiro, Isimnyeon Sewol, Cheonghae Star, Haengunui Yeosin and favourite Tiger Bulpae; the jockeys’ names are not provided.\nutterance generated at 15.2 seconds from the start: They’re away, and Haengunui Yeosin shows early speed to lead the closely packed field, with Eclipse Tango prominent.\nutterance generated at 22.8 seconds from the start: Isimnyeon Sewol moves up to challenge for the lead, while Baramgaebi heads the chasing group as the field begins to stretch out.\nutterance generated at 31.0 seconds from the start: Tiger Bulpae advances on the outside to join the leading group, with Jechuk Sanjiro also prominent.\nutterance generated at 38.3 seconds from the start: Tiger Bulpae takes the lead, with Isimnyeon Sewol and Haengunui Yeosin in pursuit.\nutterance generated at 53.3 seconds from the start: The leading trio have opened a gap, with Eclipse Tango and Jechuk Sanjiro heading the chase.\nutterance generated at 61.3 seconds from the start: Haengunui Yeosin has moved to the front, with Tiger Bulpae and Isimnyeon Sewol close behind.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 5, 2026-11-14, post time 14:25.\n1400 m on dirt, left-handed track. Class 4. 9 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | VIVA CHEONGSU | filly/mare, 5 | *52.5 kg | white | 58.8\n2 | SU BU TAI | gelding, 3 | 55 kg | yellow | 5.8\n3 | BARAMGAEBI | colt/horse, 3 | 52 kg | red | 3.8\n4 | ECLIPSE TANGO | colt/horse, 4 | 51 kg | black | 41.6\n5 | JECHUK SANJIRO | gelding, 3 | *52.5 kg | blue | 12.8\n6 | ISIMNYEON SEWOL | colt/horse, 3 | 55 kg | green | 6.9\n7 | CHEONGHAE STAR | filly/mare, 4 | *52.5 kg | brown | 27.6\n8 | HAENGUNUI YEOSIN | filly/mare, 3 | *52.5 kg | pink | 20.5\n9 | TIGER BULPAE | filly/mare, 3 | 53.5 kg | purple | 2.2\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:7a935446837b70b1c7ee140bf90852fc938de8ea257a54d74f47fc786df86050"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:8186a6c573a5285ba96ce0d95518a87b4e738b7d88e964d0fdd59230748795b9"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 57.0 to 65.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "7a935446837b70b1c7ee140bf90852fc938de8ea257a54d74f47fc786df86050",
+   "source": "frame",
+   "chunk": 60,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-05.sys-video2text.masked/060",
+   "src_frame": 4959,
+   "t_video": 82.65
+  },
+  {
+   "sha256": "8186a6c573a5285ba96ce0d95518a87b4e738b7d88e964d0fdd59230748795b9",
+   "source": "frame",
+   "chunk": 64,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-05.sys-video2text.masked/064",
+   "src_frame": 5199,
+   "t_video": 86.65
+  }
+ ]
+}

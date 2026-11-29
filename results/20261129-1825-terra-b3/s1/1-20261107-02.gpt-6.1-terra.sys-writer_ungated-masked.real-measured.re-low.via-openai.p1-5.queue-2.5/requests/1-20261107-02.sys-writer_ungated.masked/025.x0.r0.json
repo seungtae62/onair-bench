@@ -1,0 +1,66 @@
+{
+ "job": "1-20261107-02.sys-writer_ungated.masked",
+ "chunk": 25,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 81.25,
+ "t_chunk_end": 83.75,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 2, 2026-11-07, post time 11:25.\n1400 m on dirt, left-handed track. Class 6. 9 runners.\nConditions: Sunny, going Wet, moisture 11%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | GOLDEN WARRIOR | filly/mare, 3 | 54 kg | white | 7.7\n2 | CHEONMAUI HANSEONG | colt/horse, 2 | 54 kg | yellow | 5.9\n3 | BLITZ CARA | colt/horse, 2 | 55 kg | red | 2.3\n4 | WONDERFUL CATHY | filly/mare, 4 | 54 kg | black | 5.4\n5 | PERFECT GAME | gelding, 4 | 56 kg | blue | 11.0\n6 | RISING WIND | filly/mare, 3 | 54 kg | green | 13.0\n7 | BURGUNDY | gelding, 4 | 52 kg | brown | 43.7\n8 | BLUE HORIZON | filly/mare, 2 | 53 kg | pink | 29.2\n9 | OPUS ONE | gelding, 3 | 56 kg | purple | 9.1\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:12.5] Number 3, Blitz Cara, is ridden by Song Jae Chul.\n[0:16.6] Number 3 Blitz Cara takes the lead!\n[0:19.1] Number 2 Cheonmaui Hanseong advances into second.\n[0:20.0] The weather is sunny.\n[0:26.3] Number 1 Golden Warrior advances; number 7 Burgundy drops back.\n[0:26.3] The going is wet, with 11 percent moisture.\n[0:27.5] This is race 2 at Seoul.\n[0:32.5] Blitz Cara is trained by Lim Chae Deok.\n[0:37.5] Blitz Cara is a 2-year-old colt.\n[0:45.0] Blitz Cara carries 55 kilograms.\n[0:57.2] Number 5 Perfect Game has moved up to third.\n[1:00.0] Number 2, Cheonmaui Hanseong, is ridden by Woo In Cheol.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 1:00.0 to 1:02.5\n[0:54.2] #2 leads, then #9, #8, #3, #5, #6, #4, #1, #7; #3 down 3 places, #9 up 2 places, #8 up 2 places since the previous reading; new leader #2 (was #3)\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

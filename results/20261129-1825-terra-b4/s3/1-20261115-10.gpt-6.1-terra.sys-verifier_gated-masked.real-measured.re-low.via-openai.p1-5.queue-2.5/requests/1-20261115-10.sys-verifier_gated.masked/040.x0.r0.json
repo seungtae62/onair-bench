@@ -1,0 +1,66 @@
+{
+ "job": "1-20261115-10.sys-verifier_gated.masked",
+ "chunk": 40,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 104.15,
+ "t_chunk_end": 107.85,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 15 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 10, 2026-11-15, post time 17:25.\n1600 m on dirt, left-handed track. Class 2. 10 runners.\nConditions: Sunny, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | NANO MASIN | gelding, 5 | 53 kg | white | 15.3\n2 | CHEONGRYONGUI CAL | gelding, 4 | 51 kg | yellow | 12.6\n3 | CONCORD BLUE | colt/horse, 3 | 53.5 kg | red | 3.5\n4 | ARGO RICH | colt/horse, 6 | 54 kg | black | 40.4\n5 | GREAT STORM | gelding, 5 | 57 kg | blue | 18.8\n6 | JEONGSANG ACE | colt/horse, 5 | 53 kg | green | 24.9\n7 | SMILING PRINCE | colt/horse, 4 | 56.5 kg | brown | 8.3\n8 | CLUTCH MAGIC | colt/horse, 3 | 58 kg | pink | 2.1\n9 | STUNNING MONEY | gelding, 5 | *52.5 kg | purple | 19.4\n10 | MARU JANGGUN | colt/horse, 4 | 53.5 kg | light blue | 16.3\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:16.7] There are 10 runners in the field.\n[0:18.7] Number 1 Nano Masin leads, number 10 Maru Janggun advancing.\n[0:20.7] Number 2 Cheongryongui Cal second, number 8 Clutch Magic third.\n[0:28.3] Number 6 Jeongsang Ace fourth, number 3 Concord Blue fifth.\n[0:50.7] Number 3 Concord Blue moves fourth, number 6 Jeongsang Ace fifth.\n[0:56.0] Number 6 Jeongsang Ace third, number 8 Clutch Magic fifth.\n[1:10.3] The race is over 1600 metres.\n[1:13.3] Number 8 Clutch Magic advances into third.\n[1:16.9] Number 8 Clutch Magic takes the lead from number 1 Nano Masin!\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 1:37.5 to 1:41.2\n(no new reading) [1:14.2] #1 leads, then #8, #2, #3, #10?, #6?, #7, #4, #5, #9\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

@@ -1,0 +1,66 @@
+{
+ "job": "1-20261108-04.sys-writer_ungated.masked",
+ "chunk": 1,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 8.65,
+ "t_chunk_end": 11.15,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 4, 2026-11-08, post time 12:05.\n1400 m on dirt, left-handed track. Class 5. 8 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | CHRYSOL NIKE | filly/mare, 5 | *52.5 kg | white | 15.9\n2 | EXCALIBUR | gelding, 3 | 53.5 kg | yellow | 5.6\n3 | G B ACE | colt/horse, 2 | 53.5 kg | red | 1.9\n4 | SESANG NEOMEORO | filly/mare, 3 | 53 kg | black | 37.8\n5 | HAKSAN SWORD | colt/horse, 3 | 57 kg | blue | 4.8\n6 | POWER BEST | colt/horse, 3 | 53 kg | green | 7.5\n7 | HANGANG CAPTAIN | gelding, 5 | 56 kg | brown | 40.9\n8 | KARA K | filly/mare, 4 | *52.5 kg | pink | 12.6\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:00.0] There are 8 runners in the field.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 0:00.0 to 0:02.5\n(no reading yet)\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

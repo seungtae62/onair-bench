@@ -1,0 +1,66 @@
+{
+ "job": "1-20261107-03.sys-writer_ungated.masked",
+ "chunk": 16,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 51.95,
+ "t_chunk_end": 54.45,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 3, 2026-11-07, post time 12:45.\n1700 m on dirt, left-handed track. Class 6. 11 runners.\nConditions: Sunny, going Wet, moisture 11%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | THUNDER RUN | gelding, 3 | 56 kg | white | 8.8\n2 | GEUMSEONG BULPAE | colt/horse, 3 | 56 kg | yellow | 2.5\n3 | BIG WIND | colt/horse, 2 | 55 kg | red | 28.9\n4 | BROWN SUGAR | filly/mare, 4 | 54 kg | black | 33.2\n5 | HAEMARU CHAT | filly/mare, 3 | 54 kg | blue | 94.0\n6 | JISAN FOREVER | colt/horse, 3 | 56 kg | green | 13.6\n7 | SONGDANG JILJU | filly/mare, 3 | 54 kg | brown | 12.4\n8 | YEONGWOL SARANG | filly/mare, 3 | 52 kg | pink | 106.8\n9 | MYEONG POWERFUL | colt/horse, 2 | 55 kg | purple | 3.8\n10 | SINCHEON HEART | filly/mare, 4 | 54 kg | light blue | 5.8\n11 | GEUMSEONG SHINY | filly/mare, 3 | 54 kg | light blue + white stripe (pom-pom) | 17.2\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:02.5] The race is over 1700 metres.\n[0:07.5] This is a Class 6 race.\n[0:11.7] Number 11 Geumseong Shiny leads them away!\n[0:12.5] Number 1, Thunder Run, is ridden by Kim Tae Hui.\n[0:15.0] The weather is sunny.\n[0:19.6] Number 1 Thunder Run leads, number 4 Brown Sugar second.\n[0:20.0] The going is wet, with 11 percent moisture.\n[0:22.5] Number 5, Haemaru Chat, is ridden by O Su Cheol.\n[0:28.0] Number 5 Haemaru Chat leads, number 2 Geumseong Bulpae follows!\n[0:28.0] Thunder Run is trained by Tony Castanheira.\n[0:33.6] Number 1 Thunder Run back in front, number 3 Big Wind second!\n[0:36.7] This is race 3 at Seoul.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 0:37.5 to 0:40.0\n(no new reading) [0:26.8] #1 leads, then #4, ?, #3?, #2, ?, #6, ?, #9\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

@@ -1,0 +1,74 @@
+{
+ "job": "1-20261115-09.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 15.55,
+ "t_chunk_end": 16.55,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 9, 2026-11-15, post time 16:55.\n1800 m on dirt, left-handed track. Class 3. 11 runners.\nConditions: Sunny, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | DAEHAN POWER | colt/horse, 3 | *52.5 kg | white | 4.5\n2 | SMART CAT | colt/horse, 5 | 52.5 kg | yellow | 59.1\n3 | THE SUN STORY | filly/mare, 3 | *52.5 kg | red | 2.3\n4 | BEST THOR | gelding, 5 | *52.5 kg | black | 30.8\n5 | GEUPHAENG YEOLCHA | filly/mare, 4 | *52.5 kg | blue | 13.2\n6 | CHEONGSAN JILJU | colt/horse, 4 | *52.5 kg | green | 39.8\n7 | STUNNING FLATTER | gelding, 5 | *52.5 kg | brown | 13.6\n8 | MUJEOK HAMDAE | colt/horse, 3 | *52.5 kg | pink | 13.3\n9 | SEOBU CHAMP | filly/mare, 5 | 54.5 kg | purple | 7.5\n10 | ECLAIR POWER | gelding, 5 | 57.5 kg | light blue | 18.5\n11 | MULLEBANGA | gelding, 5 | *52.5 kg | light blue + white stripe (pom-pom) | 10.1\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:f63e5f9259db348f8c877dd103da38b26c9b694b3542dcbba11e752d8ca06bf3"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:cbdb012627b6c5a55d3c090949034bb11c0ebd6b4285c2c52350af4aa55ab930"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "f63e5f9259db348f8c877dd103da38b26c9b694b3542dcbba11e752d8ca06bf3",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261115-09.sys-video2text.masked/000",
+   "src_frame": 933,
+   "t_video": 15.55
+  },
+  {
+   "sha256": "cbdb012627b6c5a55d3c090949034bb11c0ebd6b4285c2c52350af4aa55ab930",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261115-09.sys-video2text.masked/000",
+   "src_frame": 963,
+   "t_video": 16.05
+  }
+ ]
+}

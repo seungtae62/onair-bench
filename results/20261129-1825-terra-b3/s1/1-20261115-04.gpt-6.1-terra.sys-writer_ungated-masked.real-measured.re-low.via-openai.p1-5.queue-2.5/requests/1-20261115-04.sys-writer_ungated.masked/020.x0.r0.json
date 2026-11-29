@@ -1,0 +1,66 @@
+{
+ "job": "1-20261115-04.sys-writer_ungated.masked",
+ "chunk": 20,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 56.55,
+ "t_chunk_end": 59.05,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 4, 2026-11-15, post time 12:05.\n1300 m on dirt, left-handed track. Class 6. 11 runners.\nConditions: Sunny, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | GANGHAN PRINCESS | filly/mare, 3 | 54 kg | white | 53.0\n2 | SEMYEONG FAKER | colt/horse, 2 | 55 kg | yellow | 8.6\n3 | MASK GIRL | filly/mare, 3 | 54 kg | red | 5.2\n4 | YEONGWONHAN LUCEA | filly/mare, 3 | 54 kg | black | 2.8\n5 | WALLSTREET | filly/mare, 3 | 54 kg | blue | 70.7\n6 | MYSTIC GLOW | filly/mare, 3 | 54 kg | green | 50.2\n7 | CHEONSANGGEOMNYONG | colt/horse, 2 | 55 kg | brown | 8.6\n8 | GOD SPEED | filly/mare, 3 | 54 kg | pink | 20.9\n9 | METAL INVADER | gelding, 3 | 56 kg | purple | 5.7\n10 | TIGHT PLAY | colt/horse, 3 | 56 kg | light blue | 9.7\n11 | SMART RISE | colt/horse, 3 | 56 kg | light blue + white stripe (pom-pom) | 10.7\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:00.0] There are 11 runners in the field.\n[0:07.5] The race is over 1300 metres.\n[0:10.0] This is a Class 6 race.\n[0:12.5] Metal Invader is trained by Kang Hwan Min.\n[0:15.0] The weather is sunny.\n[0:17.5] The going is wet, with 10 percent moisture.\n[0:20.0] Number 3, Mask Girl, is ridden by Jang Chu Youl.\n[0:22.5] This is race 4 at Seoul.\n[0:31.9] Number 7 Cheonsanggeomnyong leads number 3 Mask Girl!\n[0:36.7] Number 3 Mask Girl retakes the lead from number 7 Cheonsanggeomnyong!\n[0:47.2] Number 2 Semyeong Faker follows, with number 9 Metal Invader.\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 0:47.5 to 0:50.0\n(no new reading) [0:38.2] #3 leads, then #7, #2, #9, #10, #8, #4, #1, #5, #6, ?\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

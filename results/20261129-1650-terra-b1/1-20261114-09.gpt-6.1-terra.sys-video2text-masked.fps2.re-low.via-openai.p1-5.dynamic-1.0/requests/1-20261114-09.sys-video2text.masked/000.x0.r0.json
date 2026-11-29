@@ -1,0 +1,74 @@
+{
+ "job": "1-20261114-09.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 2.85,
+ "t_chunk_end": 3.85,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 9, 2026-11-14, post time 17:25.\n1400 m on dirt, left-handed track. Class 4. 9 runners.\nConditions: Cloudy, going Wet, moisture 13%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | LOVERMAN | colt/horse, 3 | *52.5 kg | white | 5.7\n2 | MIGHTY SHINE | filly/mare, 3 | 53.5 kg | yellow | 3.9\n3 | BEOLGYO GRAMMY | filly/mare, 4 | *52.5 kg | red | 66.8\n4 | YOUNG FIGHTER | colt/horse, 3 | 54.5 kg | black | 3.6\n5 | CYCLONE STAR | gelding, 5 | 53 kg | blue | 31.0\n6 | POWERFUL IMPACT | colt/horse, 3 | 52.5 kg | green | 10.3\n7 | WONPYEONG TOWN | colt/horse, 6 | 52 kg | brown | 94.6\n8 | HEART K | gelding, 6 | *52.5 kg | pink | 29.1\n9 | G FLEX | colt/horse, 3 | 57.5 kg | purple | 2.8\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:7e015a46c79bac3525ce906472caa669ce33b8d8bfacf1d6ab4357f8b680c9f6"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:aa55fb3688292409a15c3e69846f43b3dd95b76236248fd54c240b611d62b7e1"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "7e015a46c79bac3525ce906472caa669ce33b8d8bfacf1d6ab4357f8b680c9f6",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261114-09.sys-video2text.masked/000",
+   "src_frame": 171,
+   "t_video": 2.85
+  },
+  {
+   "sha256": "aa55fb3688292409a15c3e69846f43b3dd95b76236248fd54c240b611d62b7e1",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-09.sys-video2text.masked/000",
+   "src_frame": 201,
+   "t_video": 3.35
+  }
+ ]
+}

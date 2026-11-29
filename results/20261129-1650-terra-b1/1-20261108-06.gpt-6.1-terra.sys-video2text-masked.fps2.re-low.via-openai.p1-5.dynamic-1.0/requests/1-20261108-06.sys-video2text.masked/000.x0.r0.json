@@ -1,0 +1,74 @@
+{
+ "job": "1-20261108-06.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 5.85,
+ "t_chunk_end": 6.85,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 6, 2026-11-08, post time 14:00.\n1700 m on dirt, left-handed track. Class 5. 11 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | LUCKY SUNNY | colt/horse, 4 | 55 kg | white | 6.0\n2 | SAMJEONG BLUE | gelding, 3 | 53.5 kg | yellow | 12.6\n3 | CHROMITE | gelding, 6 | 53 kg | red | 48.8\n4 | HYEOKMYEONGUIJILJU | filly/mare, 4 | *52.5 kg | black | 5.6\n5 | GLOBAL GISANG | filly/mare, 4 | *52.5 kg | blue | 27.4\n6 | HYPER EX | gelding, 4 | 55 kg | green | 22.9\n7 | HAKSAN DAESE | filly/mare, 5 | *52.5 kg | brown | 19.0\n8 | HERO PUMA | gelding, 3 | 52 kg | pink | 34.7\n9 | CHRYSOL STEP | colt/horse, 3 | 53 kg | purple | 2.9\n10 | BEST RAZI | filly/mare, 4 | *52.5 kg | light blue | 13.2\n11 | AMOS BULPAE | colt/horse, 4 | 54 kg | light blue + white stripe (pom-pom) | 4.6\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:f4aaa0d35bd14b4ef9879b9c4749cef5787bb41924788922ef933da05dd41f70"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:09f32111df9c61c94a46b668115415922bfa0d524d68d03c26b075a78dad9438"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "f4aaa0d35bd14b4ef9879b9c4749cef5787bb41924788922ef933da05dd41f70",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261108-06.sys-video2text.masked/000",
+   "src_frame": 351,
+   "t_video": 5.85
+  },
+  {
+   "sha256": "09f32111df9c61c94a46b668115415922bfa0d524d68d03c26b075a78dad9438",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261108-06.sys-video2text.masked/000",
+   "src_frame": 381,
+   "t_video": 6.35
+  }
+ ]
+}

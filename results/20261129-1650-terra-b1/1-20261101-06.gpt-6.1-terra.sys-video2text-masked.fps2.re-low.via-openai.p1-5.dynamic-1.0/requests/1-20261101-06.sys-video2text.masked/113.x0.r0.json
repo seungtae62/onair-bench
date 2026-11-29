@@ -1,0 +1,74 @@
+{
+ "job": "1-20261101-06.sys-video2text.masked",
+ "chunk": 113,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 117.05,
+ "t_chunk_end": 125.05,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.2 seconds from the start: Eleven runners are set for Seoul’s 1,700-metre Race 6: No. 1 Black Sun, 2 Luckyringman, 3 Clover Top, 4 K Socks, 5 Skylor Taeha, 6 Naegerowajwo, 7 Perfect Gun Man, 8 Powerful Arctic, 9 O P S Tap, 10 Final Jilju and 11 Global Land, with jockey names not provided.\nutterance generated at 19.8 seconds from the start: They’re away, and K Socks takes an early lead, with Skylor Taeha and Global Land close up.\nutterance generated at 27.0 seconds from the start: Luckyringman moves into the leading group as the field begins to string out behind them.\nutterance generated at 35.0 seconds from the start: The leading four have opened a sizeable gap on the rest of the field.\nutterance generated at 41.7 seconds from the start: K Socks has opened a clear lead, with Skylor Taeha heading the pursuing group.\nutterance generated at 48.7 seconds from the start: Skylor Taeha is closing on K Socks, while Global Land moves into third ahead of Luckyringman.\nutterance generated at 62.4 seconds from the start: Skylor Taeha draws nearly alongside K Socks, putting the leader under pressure.\nutterance generated at 72.3 seconds from the start: Luckyringman moves back into third, edging ahead of Global Land behind the leading pair.\nutterance generated at 78.5 seconds from the start: Global Land moves back into third, ahead of Luckyringman as they round the bend.\nutterance generated at 92.7 seconds from the start: Powerful Arctic advances into fourth as Luckyringman drops back behind the leading trio.\nutterance generated at 101.3 seconds from the start: Global Land is closing on K Socks and Skylor Taeha as the leading trio race clear of the rest.\nutterance generated at 109.8 seconds from the start: Global Land sweeps up on the outside to challenge K Socks for the lead, with Skylor Taeha just behind.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 6, 2026-11-01, post time 14:00.\n1700 m on dirt, left-handed track. Class 5. 11 runners.\nConditions: Rain, going Wet, moisture 10%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | BLACK SUN | filly/mare, 3 | 54 kg | white | 4.8\n2 | LUCKYRINGMAN | colt/horse, 3 | 57 kg | yellow | 15.4\n3 | CLOVER TOP | gelding, 3 | 57 kg | red | 12.9\n4 | K SOCKS | colt/horse, 2 | 54 kg | black | 3.2\n5 | SKYLOR TAEHA | gelding, 3 | 55 kg | blue | 7.4\n6 | NAEGEROWAJWO | gelding, 4 | 52.5 kg | green | 42.9\n7 | PERFECT GUN MAN | gelding, 6 | 51 kg | brown | 32.1\n8 | POWERFUL ARCTIC | filly/mare, 3 | 53 kg | pink | 8.8\n9 | O P S TAP | colt/horse, 4 | 54 kg | purple | 15.8\n10 | FINAL JILJU | filly/mare, 6 | *52.5 kg | light blue | 45.8\n11 | GLOBAL LAND | filly/mare, 3 | 52.5 kg | light blue + white stripe (pom-pom) | 5.0\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:6223d8b735c3cb8cb811f8cb3a50a5ccbb82d45e2cce0ddc26c73ae71d90cc25"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:e1d2ccb506905d91466a04b8c080d8518140241f45cc675423ee2492d582c245"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 106.0 to 114.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "6223d8b735c3cb8cb811f8cb3a50a5ccbb82d45e2cce0ddc26c73ae71d90cc25",
+   "source": "frame",
+   "chunk": 109,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-06.sys-video2text.masked/109",
+   "src_frame": 7233,
+   "t_video": 120.55
+  },
+  {
+   "sha256": "e1d2ccb506905d91466a04b8c080d8518140241f45cc675423ee2492d582c245",
+   "source": "frame",
+   "chunk": 113,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261101-06.sys-video2text.masked/113",
+   "src_frame": 7473,
+   "t_video": 124.55
+  }
+ ]
+}

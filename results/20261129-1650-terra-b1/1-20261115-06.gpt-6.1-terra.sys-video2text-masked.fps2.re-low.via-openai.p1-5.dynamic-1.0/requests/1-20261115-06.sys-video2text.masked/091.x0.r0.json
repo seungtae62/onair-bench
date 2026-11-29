@@ -1,0 +1,74 @@
+{
+ "job": "1-20261115-06.sys-video2text.masked",
+ "chunk": 91,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 101.45,
+ "t_chunk_end": 103.75,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.3 seconds from the start: The 11 runners are in the gates for Seoul’s 1,400-metre sixth race: Macheon World, Steeple, Saeroun Bisul, Golden Ball, My Music, Soul Beat, Seungni Barows, Queen Abigail, My Superman, Savers and Vincero King; jockey names have not been supplied.\nutterance generated at 17.3 seconds from the start: They’re away, and Steeple moves into an early lead with My Superman close up, while Golden Ball trails the field.\nutterance generated at 25.5 seconds from the start: Soul Beat is prominent just behind the leading pair as the field begins to string out.\nutterance generated at 33.4 seconds from the start: My Superman draws alongside Steeple, and the pair dispute the lead.\nutterance generated at 45.1 seconds from the start: My Superman takes a clear lead, with Steeple chasing in second.\nutterance generated at 50.4 seconds from the start: Savers moves into second behind My Superman, with Steeple next along the rail.\nutterance generated at 57.6 seconds from the start: Savers draws alongside My Superman and challenges for the lead.\nutterance generated at 70.6 seconds from the start: They straighten for home, with My Superman and Savers still locked together at the head of the field.\nutterance generated at 77.8 seconds from the start: Steeple moves up to challenge the leaders, while Saeroun Bisul makes ground on the outside.\nutterance generated at 86.7 seconds from the start: Saeroun Bisul surges to the front on the outside, with Steeple and My Superman chasing.\nutterance generated at 93.7 seconds from the start: Saeroun Bisul opens up a commanding lead, while My Music moves into second ahead of Steeple.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 6, 2026-11-15, post time 14:00.\n1400 m on dirt, left-handed track. Class 5. 11 runners.\nConditions: Sunny, going Good, moisture 9%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | MACHEON WORLD | filly/mare, 4 | 51 kg | white | 44.3\n2 | STEEPLE | filly/mare, 3 | *52.5 kg | yellow | 11.1\n3 | SAEROUN BISUL | colt/horse, 3 | 56 kg | red | 1.9\n4 | GOLDEN BALL | filly/mare, 5 | *52.5 kg | black | 23.9\n5 | MY MUSIC | colt/horse, 2 | 56 kg | blue | 47.4\n6 | SOUL BEAT | gelding, 5 | 56 kg | green | 83.3\n7 | SEUNGNI BAROWS | colt/horse, 4 | 56 kg | brown | 9.2\n8 | QUEEN ABIGAIL | filly/mare, 5 | *52.5 kg | pink | 35.1\n9 | MY SUPERMAN | colt/horse, 3 | 57 kg | purple | 6.3\n10 | SAVERS | colt/horse, 3 | 54 kg | light blue | 5.6\n11 | VINCERO KING | gelding, 7 | 53.5 kg | light blue + white stripe (pom-pom) | 21.1\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:3241329dc7257e49624441cb6504c5713a0ba432c540eeb830fd3613bc7ffd17"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:50d1d5d7400a8024364423878119ea831f11b5a6f8e11959e97a4c8165c18450"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 90.0 to 92.3 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "3241329dc7257e49624441cb6504c5713a0ba432c540eeb830fd3613bc7ffd17",
+   "source": "frame",
+   "chunk": 91,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261115-06.sys-video2text.masked/091",
+   "src_frame": 6147,
+   "t_video": 102.45
+  },
+  {
+   "sha256": "50d1d5d7400a8024364423878119ea831f11b5a6f8e11959e97a4c8165c18450",
+   "source": "frame",
+   "chunk": 91,
+   "file": "f_003.jpg",
+   "dir": "media/1-20261115-06.sys-video2text.masked/091",
+   "src_frame": 6207,
+   "t_video": 103.45
+  }
+ ]
+}

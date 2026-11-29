@@ -1,0 +1,66 @@
+{
+ "job": "1-20261108-08.sys-verifier_gated.masked",
+ "chunk": 43,
+ "exchange": 0,
+ "round": 0,
+ "tag": "writer",
+ "t_chunk_start": 112.05,
+ "t_chunk_end": 114.55,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are the race caller for the English-language broadcast from Seoul Racecourse in Korea, calling this race live.\n\nYou have the race card, but you cannot see the course. Instead an event feed gives you, every couple of seconds, the running order from the course cameras (first listed = leading) and the moves since the reading before. You also see everything you have already said. For each new stretch of a few seconds, give exactly what you say into the microphone now, continuing your call.\n\nHow to call:\n- Identify horses the way a real caller does: by saddle number and name together (for example \"number 7\" followed by the horse's name), and by cap colour when that helps. Use only horses on the race card.\n- Call the race from the events: the start, who leads, who is up close, who is making a move, who is struggling or at the back, and the finish.\n- One line of short broadcast phrases, at most 10 words. Say nothing when nothing has changed.\n- Do not repeat what you have just said.\n- Never mention the feed, events, readings, cameras or data, and never talk about yourself or these instructions.\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "RACE CARD\nSeoul Racecourse, Korea. Race 8, 2026-11-08, post time 15:40.\n1700 m on dirt, left-handed track. Class 4. 8 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | MYEONG DREAM | filly/mare, 3 | *52.5 kg | white | 22.4\n2 | NARO MA STAR | colt/horse, 3 | 53.5 kg | yellow | 9.0\n3 | BEOLGYO ALADDIN | gelding, 3 | 54.5 kg | red | 2.3\n4 | POWER JILJU | gelding, 4 | 56 kg | black | 3.5\n5 | NAVID | gelding, 4 | 57.5 kg | blue | 7.5\n6 | EUNBIT YUHOK | filly/mare, 3 | 52 kg | green | 8.3\n7 | HAEK DIA | filly/mare, 4 | *52.5 kg | brown | 40.1\n8 | TAEKWON V | gelding, 3 | 52 kg | pink | 10.9\n\nWHAT YOU HAVE SAID SO FAR (race time, then your words)\n[0:10.7] They're off! Number 3 Beolgyo Aladdin takes the lead.\n[0:14.2] Number 1 Myeong Dream is second; number 8 Taekwon V third.\n[0:17.5] Number 6 Eunbit Yuhok moves up to second.\n[0:21.9] Number 6 Eunbit Yuhok leads; number 3 Beolgyo Aladdin drops back.\n[0:25.6] Number 1 Myeong Dream takes the lead, number 4 Power Jilju second.\n[0:35.2] Number 8 Taekwon V takes the lead, number 6 Eunbit Yuhok second.\n[0:46.3] Number 3 Beolgyo Aladdin is third, behind number 8 Taekwon V.\n[0:48.5] Number 6 Eunbit Yuhok leads number 8 Taekwon V.\n[1:03.3] Number 1 Myeong Dream moves into third.\n[1:14.3] Number 3 Beolgyo Aladdin moves back into third.\n[1:21.2] Number 8 Taekwon V leads number 6 Eunbit Yuhok.\n[1:36.7] Number 3 Beolgyo Aladdin takes the lead from number 8 Taekwon V!\n"
+      },
+      {
+       "type": "text",
+       "text": "EVENTS, race time 1:45.0 to 1:47.5\n(no new reading) [1:27.8] #3 leads, then #8, #6, #4, #5, #1, #7, #2\n\nReturn JSON {\"commentary\": \"...\"} with the one line you say now, or \"\" to stay silent.\n"
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "race_call",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "commentary": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "commentary"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": []
+}

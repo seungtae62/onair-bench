@@ -1,0 +1,74 @@
+{
+ "job": "1-20261108-07.sys-video2text.masked",
+ "chunk": 0,
+ "exchange": 0,
+ "round": 0,
+ "tag": "init",
+ "t_chunk_start": 5.25,
+ "t_chunk_end": 6.25,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You will be provided with a video clip that represents the start of a race. Your task is to generate one sentence of commentary.\n1) You should identify the number of horses and their names, along with their jockeys.\n2) Ignore the background information and refrain from describing the scenery.\n3) Initial information about the race without being too verbose.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 7, 2026-11-08, post time 14:50.\n1200 m on dirt, left-handed track. Class 5. 10 runners.\nConditions: Cloudy, going Good, moisture 8%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | THE CLASSIC | colt/horse, 3 | 55 kg | white | 9.2\n2 | UNICORN ACE | colt/horse, 2 | 53 kg | yellow | 3.4\n3 | DAEWONYONGMA | gelding, 5 | 53 kg | red | 13.4\n4 | YONGBI KING | gelding, 4 | *52.5 kg | black | 38.1\n5 | WANGCHOEGO | colt/horse, 4 | 54.5 kg | blue | 42.9\n6 | B WORK | colt/horse, 2 | 53.5 kg | green | 3.2\n7 | K SIMON | gelding, 4 | 51 kg | brown | 51.7\n8 | HIGHLIGHT | colt/horse, 2 | 54 kg | pink | 5.4\n9 | MACHEON MAMA | filly/mare, 2 | *52.5 kg | purple | 5.3\n10 | HANEUL GAMDONG | gelding, 4 | 53 kg | light blue | 41.7\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:8e778a69659ba00709d782c6af7410a3b862c575f35347c8b1c37462c00d23d6"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:724c8ebccfce1e31f5e00b75bd84c966f3e49ac5a742fdd22f4c59451a7acdd9"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 0.0 to 1.0 seconds from the start. Reply with the commentary text only."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "8e778a69659ba00709d782c6af7410a3b862c575f35347c8b1c37462c00d23d6",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261108-07.sys-video2text.masked/000",
+   "src_frame": 315,
+   "t_video": 5.25
+  },
+  {
+   "sha256": "724c8ebccfce1e31f5e00b75bd84c966f3e49ac5a742fdd22f4c59451a7acdd9",
+   "source": "frame",
+   "chunk": 0,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261108-07.sys-video2text.masked/000",
+   "src_frame": 345,
+   "t_video": 5.75
+  }
+ ]
+}

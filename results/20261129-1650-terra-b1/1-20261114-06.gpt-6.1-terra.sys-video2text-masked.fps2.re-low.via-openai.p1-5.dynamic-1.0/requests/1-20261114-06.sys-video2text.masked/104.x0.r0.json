@@ -1,0 +1,74 @@
+{
+ "job": "1-20261114-06.sys-video2text.masked",
+ "chunk": 104,
+ "exchange": 0,
+ "round": 0,
+ "tag": "feedback",
+ "t_chunk_start": 114.35,
+ "t_chunk_end": 117.35,
+ "backend": "openrouter",
+ "request": {
+  "endpoint": "http://127.0.0.1:18787/v1/chat/completions",
+  "body": {
+   "model": "openai/gpt-6.1-terra",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a professional commentator for horse racing. You are provided with a video clip from an ongoing horse race and commentary generated for the race so far.\nPrevious generated Commentary: utterance generated at 4.7 seconds from the start: The 11 runners are set for Seoul’s 1,800-metre sixth race: Katarinara, Naegilui Yeojeong, Soft Power, Wonderful Darshaan, Super Ecton, Eclipse Bay, Sharkten, Powerful Slew, Hwarangsan Jeonggi, Chrysol Peace and With Dis Kuro; jockey names have not been provided.\nutterance generated at 16.6 seconds from the start: They’re off, with Naegilui Yeojeong prominent near the inside and Eclipse Bay moving forward among a closely grouped field.\nutterance generated at 23.7 seconds from the start: Naegilui Yeojeong edges ahead, with Eclipse Bay and Powerful Slew pressing close behind.\nutterance generated at 34.2 seconds from the start: Naegilui Yeojeong opens up about a length, with Katarinara moving into third behind Eclipse Bay.\nutterance generated at 46.0 seconds from the start: Katarinara moves into second on the inside, edging ahead of Eclipse Bay.\nutterance generated at 51.2 seconds from the start: With Dis Kuro surges up on the outside to challenge Naegilui Yeojeong for the lead.\nutterance generated at 59.2 seconds from the start: With Dis Kuro has taken the lead, with Naegilui Yeojeong chasing in second.\nutterance generated at 66.3 seconds from the start: Eclipse Bay moves up alongside Naegilui Yeojeong in the chasing group.\nutterance generated at 77.7 seconds from the start: With Dis Kuro stretches the lead to around two lengths over the chasing group.\nutterance generated at 84.0 seconds from the start: Katarinara moves up on the inside to challenge Naegilui Yeojeong and Eclipse Bay for second.\nutterance generated at 92.0 seconds from the start: Powerful Slew advances on the outside to join the battle for second behind With Dis Kuro.\nutterance generated at 98.4 seconds from the start: With Dis Kuro opens up a commanding lead, while Powerful Slew and Katarinara battle for second.\nYour task is to compare the given video with the previously generated commentary.\n1) Identify if the video has any new development as compared to the already provided commentary.\n2) Ignore the background information and refrain from describing the scenery too much.\n3) If the state of the race as compared to the provided commentary has not changed, then generate <WAIT>\n4) If there are new developments in the provided video, then generate 1 - 2 lines of commentary to describe it.\n\nRACE CARD\nSeoul Racecourse, Korea. Race 6, 2026-11-14, post time 15:15.\n1800 m on dirt, left-handed track. Class 5. 11 runners.\nConditions: Rain, going Wet, moisture 11%.\n\nNo. | Horse | Sex, age | Weight | Cap colour | Win odds\n1 | KATARINARA | filly/mare, 3 | *52.5 kg | white | 9.8\n2 | NAEGILUI YEOJEONG | gelding, 4 | 56 kg | yellow | 32.0\n3 | SOFT POWER | filly/mare, 5 | 55 kg | red | 14.8\n4 | WONDERFUL DARSHAAN | colt/horse, 4 | *52.5 kg | black | 21.8\n5 | SUPER ECTON | gelding, 9 | 54.5 kg | blue | 53.7\n6 | ECLIPSE BAY | colt/horse, 3 | 54 kg | green | 5.0\n7 | SHARKTEN | gelding, 5 | 57 kg | brown | 20.5\n8 | POWERFUL SLEW | colt/horse, 3 | 56 kg | pink | 2.8\n9 | HWARANGSAN JEONGGI | colt/horse, 4 | *52.5 kg | purple | 33.9\n10 | CHRYSOL PEACE | colt/horse, 4 | 54.5 kg | light blue | 3.8\n11 | WITH DIS KURO | colt/horse, 5 | 56.5 kg | light blue + white stripe (pom-pom) | 11.8\n"
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:78c976b16bb5c4354894163de7f0e1fb1aff442bd0492f1f4b0ba360f223f8f7"
+       }
+      },
+      {
+       "type": "image_url",
+       "image_url": {
+        "url": "data:image/jpeg;sha256:0046674026feb58e4dc0ad0af00ba989a5d411374bc03cb8619d1ec5c3d169e0"
+       }
+      },
+      {
+       "type": "text",
+       "text": "The video clip is given above as 2 frames from 102.0 to 105.0 seconds from the start. Reply with the commentary text only. If there is a clear new development, give one sentence of new commentary that does not repeat earlier commentary; otherwise reply <WAIT>."
+      }
+     ]
+    }
+   ],
+   "max_tokens": 1024,
+   "reasoning": {
+    "effort": "low"
+   },
+   "provider": {
+    "only": [
+     "openai"
+    ],
+    "require_parameters": true,
+    "data_collection": "deny"
+   }
+  }
+ },
+ "images": [
+  {
+   "sha256": "78c976b16bb5c4354894163de7f0e1fb1aff442bd0492f1f4b0ba360f223f8f7",
+   "source": "frame",
+   "chunk": 103,
+   "file": "f_001.jpg",
+   "dir": "media/1-20261114-06.sys-video2text.masked/103",
+   "src_frame": 6921,
+   "t_video": 115.35
+  },
+  {
+   "sha256": "0046674026feb58e4dc0ad0af00ba989a5d411374bc03cb8619d1ec5c3d169e0",
+   "source": "frame",
+   "chunk": 104,
+   "file": "f_002.jpg",
+   "dir": "media/1-20261114-06.sys-video2text.masked/104",
+   "src_frame": 7011,
+   "t_video": 116.85
+  }
+ ]
+}
