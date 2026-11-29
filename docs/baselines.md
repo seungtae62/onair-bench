@@ -11,7 +11,7 @@ Classes: [T] trained end-to-end video LLM, [P] zero-shot prompting harness on an
 | ID | System (code) | Source | Class | What the source trains | Our adaptation |
 |---|---|---|---|---|---|
 | B1 | Pause-aware VLM prompting (`commentary/systems/video2text.py`) | Video2Text, Afzal et al., LREC 2026, arXiv 2603.02655 | [P] | nothing (GPT-4.1, LLaVA-NeXT-Video-7B, Qwen2.5-VL-7B zero-shot, Sec 4.3) | reimplemented from the paper and the behaviour of its code (no code or text copied; the repository has no licence); realtime variant: `<WAIT>` or one line, 2 stills per query, history with times, next call after words / 4 s; prompts adapted to horse racing; race card appended |
-| B2 | LiveCC-7B-Instruct (`gpu_baselines/livecc/`) | LiveCC, Chen et al., CVPR 2025, arXiv 2504.16030 | [T] | full LLM of Qwen2-VL-7B on YouTube ASR (Live-CC-5M pretrain, Live-WhisperX-526K SFT) | official weights, upstream `live_cc` unchanged, zero-shot; race card in the previous-commentary slot |
+| B2 | LiveCC-7B-Instruct (`gpu_baselines/livecc/`) | LiveCC, Chen et al., CVPR 2025, arXiv 2504.16030 | [T] | full LLM of Qwen2-VL-7B on YouTube ASR (Live-CC-5M pretrain, Live-WhisperX-526K SFT) | official weights, upstream `live_cc` unchanged, zero-shot; race card in the previous-commentary slot; run 2026-11-29: masked, `CLOCK=sim`, on an L40S (g6e.xlarge; the L4 smoke had RTF 1.087), ~$2.1 at list prices, `results/20261129-gpu-livecc-runs.md` |
 | B3 | Perception -> LLM writer, ungated (`commentary/systems/writer_ungated.py`) | Mori et al., ACL 2025 demo (2025.acl-demo.38); Renella and Eger 2023 (CEUR-WS vol. 3626, paper 7) | [M] | Mori: nothing (third-party tracker / OCR, GPT-4o writer) | shared order stream as the state, template event string, zero-shot writer; colour lines at the human non-checkable share (prior-rate policy) |
 | B4 | Verifier-gated writer (`commentary/systems/verifier_gated.py`) | Pitwall, arXiv 2607.06495 | [V] | LoRA Phi-4-mini serving generator on verifier-gated targets (Sec 6.2, 7.7) | training-free: Pitwall's corpus loop run online (write, extract typed claims, verify against the current state, retry up to 2x, template / inventory fallback) with B3's writer |
 | B5 | Agentic VLM with bounded tools (`commentary/systems/agentic_vlm.py`) | DVD, NeurIPS 2025, arXiv 2505.18079; VideoAgent, ECCV 2024, arXiv 2403.10517 | [A] | nothing (DVD: GPT-4.1 + o3; VideoAgent: GPT-4) | causal tools over the current context only (crop / zoom, race card, ticker read in the ticker condition), 1 tool round; a deadline variant is a sensitivity |
@@ -58,7 +58,9 @@ the same window.
   video time (20 s since the last spoken line). Full list: `video2text.py` `DEVIATIONS`.
 - B2: frames pass ffmpeg bicubic scaling and intra-only x264 (CRF 12) instead of decord; generation follows the
   streaming demo (16 new tokens per turn, KV cache across turns) with the evaluation repetition penalty 1.15 instead of
-  the demo's 1.05; the card sits in a slot trained on ASR text.
+  the demo's 1.05; the card sits in a slot trained on ASR text. The KV cache is never trimmed (upstream), so long
+  races run past the model's 32,768-token limit (max_position_embeddings; 36 of 52 races, 15% of turns in the
+  2026-11-29 run).
 - B3: Mori's soccer perception replaced by the shared order stream; colour probability 0.591 = the human
   non-checkable sentence share on 7 of the eval races (a style statistic, not tuned on any system metric).
 - B4: the verifier's extractor is the scorer's frozen extractor (Pitwall used an LLM extractor; this favours the

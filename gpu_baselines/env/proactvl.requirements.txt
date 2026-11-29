@@ -19,3 +19,5 @@ numpy==2.2.6
 pillow==11.3.0
 imageio-ffmpeg==0.8.1
 pytest==8.3.5
+# triton imports setuptools at runtime; uv venv on py3.11 does not seed it (torch requires it only for py>=3.12)
+setuptools==75.8.0

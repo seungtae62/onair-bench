@@ -1,0 +1,26 @@
+$ ONAIR_STATE_DIR=/home/seungtae/work/82-prj-yonsei/gpu_baselines/cloud/state-b2 gpu_baselines/cloud/network.sh
+# attempt 1 failed at check_account: profile personal region in ~/.aws/config is ap-east-2 -> STS InvalidClientTokenId; all later commands run with AWS_REGION=AWS_DEFAULT_REGION=ap-northeast-2
+$ ONAIR_STATE_DIR=/home/seungtae/work/82-prj-yonsei/gpu_baselines/cloud/state-b2 AWS_REGION=ap-northeast-2 AWS_DEFAULT_REGION=ap-northeast-2 gpu_baselines/cloud/network.sh
+$ ONAIR_STATE_DIR=... AWS_REGION=ap-northeast-2 gpu_baselines/cloud/launch.sh --model livecc --max-hours 5
+# FIX (lead-approved, 2026-11-29): gpu_baselines/cloud/network.sh lines 24-25: appended `| tr '\t' ' '` to the azs=$(...)
+#   command. Why: `--output text` separates AZs with TABs; line 26 matches " $NET_AZ " between spaces, so the first AZ in
+#   the list (ap-northeast-2a for g6.xlarge) failed ("not offered"). Dry runs missed it (placeholder = one AZ).
+#   Validation: commentary/.venv/bin/python -m pytest gpu_baselines/tests/test_cloud_dry_run.py -q (test_cloud_dry_run.log)
+$ ONAIR_STATE_DIR=/home/seungtae/work/82-prj-yonsei/gpu_baselines/cloud/state-b2 AWS_REGION=ap-northeast-2 AWS_DEFAULT_REGION=ap-northeast-2 gpu_baselines/cloud/network.sh   # attempt 3, after fix
+$ (same env) gpu_baselines/cloud/launch.sh --model livecc --max-hours 5
+$ (same env) gpu_baselines/cloud/sync.sh
+$ (same env) gpu_baselines/cloud/run.sh setup   # started 2026-11-29T18:48:02+09:00
+# setup attempt 1 failed at the GPU smoke test: ModuleNotFoundError setuptools (setup.fail1-setuptools.log)
+# FIX (lead-approved a+b, 2026-11-29): appended `setuptools==75.8.0` (+ one comment line) to gpu_baselines/env/livecc.requirements.txt
+#   and gpu_baselines/env/proactvl.requirements.txt. Why: torch 2.6.0 -> triton 3.2.0, whose runtime/build.py imports setuptools
+#   unconditionally; torch METADATA requires setuptools only for python>=3.12 and `uv venv` on py3.11 does not seed it.
+#   Then sync.sh again (incremental) so the instance code equals the local tree, then run.sh setup again.
+$ (same env) gpu_baselines/cloud/sync.sh   # 2nd, after the requirements fix 2026-11-29T18:56:22+09:00
+$ (same env) gpu_baselines/cloud/run.sh setup   # 2nd 2026-11-29T18:57:06+09:00
+# setup attempt 2 OK; L4 smoke RTF 1.087 (1-20261101-01 ticker, sim; first turn 9.52 s incl. warm-up; rest 62.22 s / 63 s media = 0.988) -> rule "RTF > 1 on the L4: teardown, relaunch on g6e.xlarge"; smoke saved in l4_setup_smoke/
+$ (same env) gpu_baselines/cloud/teardown.sh   # 2026-11-29T19:00:06+09:00
+$ (same env) gpu_baselines/cloud/network.sh   # g6e relaunch 2026-11-29T19:08:52+09:00
+$ (same env) gpu_baselines/cloud/launch.sh --model livecc --instance-type g6e.xlarge --max-hours 5
+$ (same env) gpu_baselines/cloud/sync.sh && gpu_baselines/cloud/run.sh setup   # g6e 2026-11-29T19:11:32+09:00
+$ (same env) PLAN_ENV="ONAIR_CONDITIONS=masked CLOCK=sim" gpu_baselines/cloud/run.sh plan   # 2026-11-29T19:16:56+09:00
+$ (same env) gpu_baselines/cloud/fetch.sh 20261129-1916-gpu-livecc && gpu_baselines/cloud/teardown.sh   # 2026-11-29T19:56:14+09:00

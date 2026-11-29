@@ -8,7 +8,9 @@ __pycache__/
 # secrets and credentials
 .env
 *.pem
-gpu_baselines/cloud/state/
+*.pem.deleted-*
+# cloud state dirs (state/, or ONAIR_STATE_DIR such as state-b2/) hold the caller's IP and keys
+gpu_baselines/cloud/state*/
 
 # media: race videos are fetched (scripts/restore_videos.sh), never committed
 *.mp4
@@ -52,3 +54,15 @@ data/raw/krbc_whisper/*
 /results/20261129-*-terra-*/**/code/*
 !/results/20261129-*-terra-*/**/code/SHA256SUMS
 /results/20261129-*-terra-*/**/chunks-*/
+# B2 LiveCC GPU run (2026-11-29): run records committed; the code snapshot (except SHA256SUMS), the preflight and
+# the ops logs (public IPs, key paths, account details) left out (results/20261129-gpu-livecc-runs.md)
+!/results/20261129-1916-gpu-livecc/
+/results/20261129-1916-gpu-livecc/code/*
+!/results/20261129-1916-gpu-livecc/code/SHA256SUMS
+!/results/20261129-1837-gpu-b2-ops/
+/results/20261129-1837-gpu-b2-ops/*
+!/results/20261129-1837-gpu-b2-ops/command.txt
+!/results/20261129-1837-gpu-b2-ops/test_cloud_dry_run.log
+!/results/20261129-1837-gpu-b2-ops/l4_setup_smoke/
+!/results/20261129-gpu-livecc-runs.md
+!/results/20261129-2004-score-livecc/

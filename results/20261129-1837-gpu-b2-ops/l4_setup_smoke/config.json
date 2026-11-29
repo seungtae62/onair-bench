@@ -1,0 +1,58 @@
+{
+ "system": "sys-livecc",
+ "label": "livecc-7b-instruct",
+ "profile": "livecc",
+ "clock": "sim",
+ "policy": "queue",
+ "races": [
+  "1-20261101-01"
+ ],
+ "conditions": [
+  "ticker"
+ ],
+ "pre_s": 2.5,
+ "post_s": 2.0,
+ "fps": 2,
+ "turn_s": 1.0,
+ "first_turn_s": 3.0,
+ "max_line_turns": 3,
+ "silence_break": true,
+ "silence_turns": 2,
+ "line_kind": "claim",
+ "odds_on_card": true,
+ "clips": "/home/seungtae/work/82-prj-yonsei/gpu_baselines/clips",
+ "rtf_check": {
+  "after_runs": 0,
+  "max": 1.0
+ },
+ "deadline_epoch": null,
+ "settings": {
+  "max_pixels": 301056,
+  "repetition_penalty": 1.15,
+  "max_new_tokens": 16,
+  "do_sample": false,
+  "streaming_eos_base_threshold": 0.0,
+  "streaming_eos_threshold_step": 0,
+  "fps": 2,
+  "initial_fps_frames": 6,
+  "streaming_fps_frames": 2,
+  "seed": 0
+ },
+ "argv": [
+  "/home/seungtae/work/82-prj-yonsei/gpu_baselines/livecc/run_livecc.py",
+  "--model-dir",
+  "/opt/dlami/nvme/gpu-baselines/models/LiveCC-7B-Instruct",
+  "--repo-dir",
+  "/opt/dlami/nvme/gpu-baselines/src/livecc",
+  "/opt/dlami/nvme/gpu-baselines/smoke",
+  "--races",
+  "1-20261101-01",
+  "--conditions",
+  "ticker",
+  "--clock",
+  "sim",
+  "--rtf-after",
+  "0"
+ ],
+ "created": "2026-11-29T09:58:11+0000"
+}
