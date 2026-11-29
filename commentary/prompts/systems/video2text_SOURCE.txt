@@ -1,0 +1,24 @@
+Video2Text prompts (B1 baseline, commentary/systems/video2text.py). Not sent to any model.
+
+Source: Afzal, A. et al., "Real-Time Generation of Game Video Commentary with Multimodal LLMs: Pause-Aware Decoding
+Approaches", LREC 2026, arXiv:2603.02655v2, Appendix 10 "Full Prompts": Table 8 (initialization prompt, Car Racing
+(English)) and Table 9 (decoding prompt, Car Racing (English)). Wording quoted verbatim from the paper with these logged
+changes, made because the paper itself adapts its prompts per dataset (Tables 8-9 differ for Car Racing (Japanese)
+and Fighting): "car racing games" -> "horse racing" (singular: "an ongoing car racing game" -> "an ongoing horse
+race"); "players and their names, along with cars" -> "horses and their names, along with their jockeys"; "game" ->
+"race". The RACE CARD block is our addition (every system gets the same card). Revised 2026-11-25 after the literature
+check (earlier runs kept "players", "cars" and "game"; each run's snapshot holds the prompts it used). The code repository
+(anum94/Video2Text @9503473) has no licence: no code or text was copied from it.
+
+video2text_init.txt      Table 8, Car Racing (English) + race card
+video2text_feedback.txt  Table 9, Car Racing (English) + race card; $context = previous utterances
+video2text_force.txt     ours: Table 9 with rule 3 (<WAIT>) removed and rule 4 reworded, used when force_after_s (20 s)
+                         or more of video have passed since the last spoken line (the paper's code drops the WAIT rule
+                         after int(20 / step) consecutive WAITs, 20 s at its 2 s step; wording not in the paper)
+video2text_turn.txt      ours: one line after the frames (frame count and times, plain-text reply; ", or <WAIT>" on
+                         feedback prompts of the feedback variant), then in the realtime variant on feedback and force
+                         prompts REALTIME_CLOSING (video2text.py): the behaviour of the paper code's realtime closing
+                         line (main.py:469: one sentence, no repeats, new commentary only on a clear change, else
+                         <WAIT>), reworded, no text copied. Added 2026-11-25.
+History line format (realtime variant, our reconstruction from the recipe notes):
+  "utterance generated at {t} seconds from the start: {u}"

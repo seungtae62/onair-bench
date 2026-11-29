@@ -1,0 +1,185 @@
+# GPU streaming baselines: B2 LiveCC-7B-Instruct, B6 Proact-VL (optional)
+
+Runners that replay each onair-v1 race (52 eval races x ticker / masked) through an open-weights streaming
+commentator on a rented AWS GPU and write the harness line schema, so the metrics suite (`src/scoring/metrics_v1.py`)
+reads them like a `commentary/run.py` realtime run. Nothing here launches by itself; see "After approval".
+
+## Layout
+
+| Path | What |
+|---|---|
+| `core.py` | races, causal frame guard, wall / sim clock, queue replay, line assembly, outputs, `verify` |
+| `preencode.py` | race window -> 2 fps clip at the model input size, ticker + masked, per-frame sha256 (CPU, local) |
+| `livecc/run_livecc.py` | B2 adapter around `LiveCCDemoInfer.live_cc` (showlab/livecc @ fdaa91e) |
+| `proactvl/run_proactvl.py` | B6 adapter around `MultiAssistantStreamInference.infer_one_chunk` (AnthropomorphicIntelligence @ ff6a7d8) |
+| `fakes.py` | CPU fakes of both upstream objects (`--fake`, tests); the LiveCC fake ports the upstream frame-selection code |
+| `env/` | pinned requirements per model, `expected_weights.json` (Hub revisions + sha256), `remote_setup.sh` |
+| `cloud/` | copies of `cloud/*.sh` adapted per model (network, launch, sync, run, fetch, teardown, remote_plan) |
+| `tests/` | CPU tests (no torch), incl. dry runs of every cloud script and local runs of `remote_plan.sh` |
+| `clips/` | pre-encoded clips (generated; `clips/<profile>/<race>.<cond>.{mp4,frames.json}`) |
+
+## Replay contract (both models)
+
+- Window: official start - 2.5 s to winner time + 2 s (as `commentary/run.py`), cut to whole seconds (the last
+  partial second is dropped; the finish is always inside). Clip time 0 = window start.
+- Frames: slot i = the latest source frame at or before t0 + i / 2 (checked against ffmpeg showinfo pts; a test traces
+  frames of a synthetic video back to their source index). Mask = ticker band (540, 962, 1740, 1052) at 1080p before
+  scaling. Sizes are qwen-vl-utils `smart_resize` of 1080p with each model's own limits: LiveCC 728x392, Proact-VL
+  Qwen3-VL 864x480 (fallback LiveCC-Base 840x476). The GPU runner re-decodes and compares every frame's sha256.
+- Turns: LiveCC first turn [0, 3) s (6 frames), then 1 s turns (2 frames); Proact-VL 1 s turns. A turn is dispatched
+  only after its end has passed on the replay clock (as `commentary/realtime.py`: a chunk is available at its end).
+  Policy `queue`: one turn at a time, all turns in order, lag grows when compute > 1 s.
+- Causality: a turn can read only its own frames and only frames with t <= now (`TurnFrames`, else `CausalityError`);
+  every frame read is logged in the turn row with its time, `now` and sha256. The clips are intra-only x264
+  (`keyint=1:bframes=0:rc-lookahead=0:mbtree=0`, checked: every decoded frame is type I), so no decoded frame is shaped
+  by a later one. `core.py verify` rebuilds the turn schedule from the race tables, the clip record and
+  `first_turn_s`, checks the queue rules (`realtime.check_plan`) and causality, that every speaking turn sits in exactly
+  one line, and that the line file equals the lines re-assembled from calls/.
+- Clocks: `wall` (default; the race plays while the model computes) or `sim` (virtual time advanced by measured compute,
+  same inputs and emission formula, no idle wait; saves time only when RTF < 1).
+- Lines (rule pre-registered in docs/metrics.md section 7): turn texts are joined into lines that close on
+  . ! ?, after 2 consecutive silent turns (one silent turn neither closes nor counts), or at 3 speaking turns. The
+  closing turn = the line's last speaking turn: t_video = its emission time, t_chunk_start / t_chunk_end = its window
+  (content time; latency / window span stays a per-turn ratio), t_line_start = the first turn's start. Needed because
+  the claim extractor ends a sentence at every line end. Line fields = `commentary/run.py` write_call schema
+  (+ `t_line_start`, `kind` "claim", `turns`, `close` = punct / silence / cap / end). Lines are a pure function of
+  calls/: `python -I gpu_baselines/core.py assemble VARIANT_DIR OUT_DIR --max-turns {1,3,6} --silence-break on|off`
+  rebuilds them for the sensitivity (non-default rules get a `-mt<N>-sb<on|off>` system suffix; no GPU time).
+- Outputs per variant dir: `<race>.<system>.<cond>.jsonl` (lines), `calls/` (one row per turn: dispatch / response
+  wall, latency, lag, tokens, raw text, frames), `prompts/`, `metrics.json` (`jobs[].realtime` = `realtime.summary`,
+  `rtf`, `frames_check`), `config.json`, `manifest.json` (code sha256, upstream commit + clean check, Hub revision and
+  weight sha256 vs `env/expected_weights.json`, env incl. GPU / torch / transformers, RTF per race-run, output hashes).
+- RTF = sum of turn compute / media time. Each variant stops after its first 3 race-runs if pooled RTF > 1 (exit 3)
+  and before any race that would end within 20 min of the instance's max-hours shutdown (exit 4).
+
+Sources: `model:livecc-7b-instruct:sys-livecc:<cond>`, `model:proactvl-qwen3vl:sys-proactvl-tau<t>-seed<s>:<cond>`.
+
+## Model settings (logged in every manifest; see docs/baselines.md)
+
+- LiveCC: upstream `live_cc` unchanged, frames from a decord-compatible guarded reader; greedy (`do_sample` False;
+  the checkpoint's generation_config has top_k 1, so the demo is greedy too), repetition_penalty 1.15 (evaluation value),
+  max_new_tokens 16 (upstream constant), EOS threshold as `demo/cli.py`; `" ..."` = silence. [Con] = the
+  LiveSports-3K-CC template: `This is a video titled "Horse racing at Seoul Racecourse, Korea: Race N, date"`, the race
+  card (same text as the API pipeline, `racecard.race_card`, odds on) in the "previous commentary" slot,
+  "Please continue to comment the video."
+- Proact-VL: `infer_one_chunk(sec)` per second, threshold tau 0.3 (paper main) / 0.5 (sensitivity), sampling as the
+  gaming driver (T 0.7, top_p 0.9, rep 1.15, max_new_tokens 12) with seed s per race (random / numpy / torch / cuda),
+  KV 16,384. System prompt = our prefix "You are a live commentator for a horse race at Seoul Racecourse, Korea." +
+  our persona, joined with upstream SOLO_COMMENTARY_PROMPTS[0] like `construct_val_system_prompt` (checked against the
+  checkout). Race card in the history slot at second 0 only. Checkpoint `oaaoaa/proactvl_base_qwen3vl` (loads base
+  Qwen/Qwen3-VL-8B-Instruct first), fallback `oaaoaa/proactvl_base_liveccbase`.
+
+Deviations (documented, not tunable without a re-run):
+- Frames pass ffmpeg bicubic scaling + intra-only x264 CRF 12 instead of decord + torchvision bicubic on the 1080p60
+  source.
+- Proact-VL frames are the exact 2 fps grid instead of `linspace` over 60 s segments, and their Qwen3-VL timestamps are
+  clip-relative (metadata fps 2, frame indices from the clip start = race window start) instead of absolute times in
+  the source file.
+- LiveCC: the [Con] text follows the evaluation path (`distributed_generate_livecc.py`: title + previous commentary),
+  but generation follows the streaming demo (`live_cc`: max_new_tokens 16, KV cache across turns) with the evaluation
+  repetition_penalty 1.15 instead of the demo's 1.05 (fewer repeats; 16 tokens keep a turn
+  inside 1 s); the evaluation path's 32 tokens are not used.
+- The card sits in slots trained on ASR / history text; lines are assembled by the pre-registered rule above.
+- `--no-odds` drops the win odds from the card (recorded as `odds_on_card` in config.json); default on, as
+  `commentary/run.py`.
+
+## Before approval (local, free)
+
+```
+commentary/.venv/bin/python -I gpu_baselines/preencode.py --all --profiles livecc,proactvl-qwen3vl   # ~1.5 h CPU, ~4 GB
+commentary/.venv/bin/python -m pytest gpu_baselines/tests -q
+```
+Clips are generated locally from the race videos (`clips/` is git-ignored). Their `frames.json` records keep the
+exact encode / decode commands, with absolute local paths; they never enter git, but `sync.sh` copies them to the GPU
+instance. Tests that need the `1-20261101-01` clip
+skip until it is pre-encoded (`--races 1-20261101-01`). `sync.sh` refuses to start with clips missing.
+
+## After approval (exact commands, from the project root)
+
+Needs: the AWS CLI with a profile that may create EC2 resources, and these settings (environment, read by
+`cloud/common.sh`): `AWS_PROFILE` (default `default`), `ONAIR_AWS_ACCOUNT_ID` (required: the account the profile must
+resolve to), optional `ONAIR_REGION` (default `ap-northeast-2`; `ONAIR_AMI` must then be that region's DLAMI id),
+`ONAIR_AZ`, `ONAIR_PROJECT_TAG` (Project tag, default `onair-bench`), `ONAIR_CREATED_BY` (CreatedBy tag),
+`ONAIR_PROTECTED_IDS` (ids of your own VPC / subnets / route tables / gateways / security groups that no call may
+name; required for every real run, `none` when there are none), `ONAIR_REMOTE_ROOT` (repository path on the instance, default `/home/ubuntu/onair-bench`). For Proact-VL also a
+Hugging Face token with the gated terms of `oaaoaa/proactvl_base_qwen3vl` accepted, as `HF_TOKEN` in the environment
+(or a `HF_TOKEN=` line in `~/.env`; never printed, piped over ssh). Run every script with `--dry-run` first: it
+prints each AWS / ssh / rsync call without executing any.
+
+```
+# B2 LiveCC, g6.xlarge (L4), hard stop 5 h
+gpu_baselines/cloud/network.sh
+gpu_baselines/cloud/launch.sh --model livecc --max-hours 5
+gpu_baselines/cloud/sync.sh
+gpu_baselines/cloud/run.sh setup              # env, weights + hashes, CPU tests, 1-race GPU smoke test with its RTF
+PLAN_ENV="ONAIR_CONDITIONS=masked" gpu_baselines/cloud/run.sh plan   # results/YYYYMMDD-HHMM-gpu-livecc; masked only (first evaluation)
+gpu_baselines/cloud/run.sh status             # any time
+gpu_baselines/cloud/fetch.sh                  # safe mid-run; after PLAN_DONE / PLAN_FAILED appends the runs.md row
+gpu_baselines/cloud/teardown.sh               # instance, then network; verifies nothing tagged remains
+# score with metrics_v1: "Scoring a GPU run" below
+
+# If the plan stops on RTF > 1 on the L4: teardown, then relaunch the same model on an L40S
+gpu_baselines/cloud/launch.sh --model livecc --instance-type g6e.xlarge --max-hours 5
+
+# B6 Proact-VL (optional), g6e.xlarge (L40S), hard stop 14 h
+gpu_baselines/cloud/network.sh
+gpu_baselines/cloud/launch.sh --model proactvl --max-hours 14
+gpu_baselines/cloud/sync.sh
+gpu_baselines/cloud/run.sh hf-login
+gpu_baselines/cloud/run.sh setup              # setup --fallback = proactvl_base_liveccbase (launch with
+                                              # CLIP_PROFILE=proactvl-liveccbase and pre-encode that profile first)
+PLAN_ENV="ONAIR_CONDITIONS=masked SEEDS=0,1,2 TAU_SENS=0.5 SENS_SEEDS=0" gpu_baselines/cloud/run.sh plan
+gpu_baselines/cloud/fetch.sh && gpu_baselines/cloud/teardown.sh
+# score with metrics_v1: "Scoring a GPU run" below
+```
+`PLAN_ENV` also takes `CLOCK=sim`, `RACES=r1,r2`, `RTF_MAX`, `TAU`, `TAU_SENS=off` (no sensitivity run),
+`POST_PLAN_SHUTDOWN_MIN` and `ONAIR_CONDITIONS` (`ticker,masked` by default; `masked` for the first evaluation, which
+reports the masked condition only; `remote_plan.sh` refuses any other value). The scripts refuse to start next to
+existing resources with the same Project tag. The time and cost table below assumes both conditions; masked only
+roughly halves the replay hours (setup, sync and fetch stay the same).
+
+Compute billing stops without anyone running teardown: the instance powers off at `--max-hours` after boot, and also
+`POST_PLAN_SHUTDOWN_MIN` (default 45) after the plan ends (PLAN_DONE or PLAN_FAILED), whichever comes first (the later
+one never postpones the earlier). Power-off STOPS the instance (instance-initiated shutdown behaviour `stop`): no
+compute or public-IPv4 charge, but the 200 GB gp3 volume keeps billing (~$0.025/h, ~$0.60/day) until `teardown.sh`
+terminates the instance, which deletes the volume. The results stay on the volume: fetch while the plan runs or
+within the window, or later with
+```
+gpu_baselines/cloud/run.sh start      # start-instances, new public IP recorded, power-off re-armed (default 60 min)
+gpu_baselines/cloud/fetch.sh && gpu_baselines/cloud/teardown.sh
+```
+`teardown.sh` terminates stopped instances too and its final check lists any instance in pending / running /
+shutting-down / stopping / stopped and any volume tagged with the Project tag. The network (VPC, subnet, gateway) and
+the key pair have no hourly cost.
+
+## Cost and time estimate (estimates; on-demand list prices of 2026-11-23, ap-northeast-2, not re-checked)
+
+Assumptions: media 4,849 s per condition (52 races, whole seconds), so one variant (2 conditions) = 2.69 h of wall-clock
+replay + ~10 s per race-run overhead (clip decode ~4 s measured locally) = ~3.0 h; RTF <= 1 (unmeasured); g6.xlarge
+$0.990/h, g6e.xlarge $2.288/h; EBS 200 GB gp3 ~$0.025/h; setup 0.5 h (LiveCC, 17 GB weights) / 0.75 h (Proact-VL,
+35 GB incl. base); sync 0.2 h (1.6-2.2 GB of clips); fetch + teardown 0.1 h.
+
+| Run | Instance | Hours | Cost |
+|---|---|---|---|
+| B2 LiveCC, 1 variant | g6.xlarge | ~3.8 (cap 5) | ~$3.9 (cap ~$5.1) |
+| B2 LiveCC if L4 RTF > 1 (stop after 3 race-runs, rerun on L40S) | g6.xlarge then g6e.xlarge | ~1 + ~3.8 | ~$1 + ~$8.8 |
+| B6 Proact-VL tau 0.3 x 3 seeds + tau 0.5 x 1 seed | g6e.xlarge | ~13 (cap 14) | ~$30 (cap ~$32.4) |
+| B6 reduced: tau 0.3 x 3 seeds, no sensitivity | g6e.xlarge | ~10 | ~$23 |
+| B6 reduced: tau 0.3 x 1 seed + tau 0.5 x 1 seed | g6e.xlarge | ~7 | ~$16 |
+
+The wall-clock replay costs at least the media time whatever the GPU speed; `CLOCK=sim` shortens a variant to its
+compute time (e.g. RTF 0.6 -> ~1.9 h instead of ~3.0 h) with the same inputs and emission formula.
+
+## Scoring a GPU run
+
+Each variant dir holds the harness line files, so it is scored like the API baselines (from the repository root;
+`--embed-fake` instead of `--embed` only for mock or `--fake` runs):
+```
+uv run python -I -B src/scoring/metrics_v1.py results/<ts>-score-livecc --lines results/<RUN_ID>/livecc/*.masked.jsonl \
+  --sheets data/interim/sheets --embed \
+  --hardware "model:livecc-7b-instruct:sys-livecc:masked=g6.xlarge L4"
+for v in results/<RUN_ID>/proactvl-*; do uv run python -I -B src/scoring/metrics_v1.py "results/<ts>-score-${v##*/}" \
+  --lines "$v"/*.masked.jsonl --sheets data/interim/sheets --embed; done
+```
+Group 4 needs the team's Whisper transcripts (`docs/data.md` section 5); without them use `--no-text` instead of
+`--embed`.

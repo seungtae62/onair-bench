@@ -1,0 +1,15 @@
+[project]
+name = "onair-commentary"
+version = "0.1.0"
+description = "Gemini live-commentary generator for race videos (VLM baseline and order-stream pipeline modes)"
+requires-python = ">=3.13,<3.15"
+dependencies = [
+    "google-genai",
+    "imageio-ffmpeg",
+]
+
+[dependency-groups]
+dev = ["numpy", "pytest"]
+
+[tool.uv]
+package = false

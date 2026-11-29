@@ -1,0 +1,43 @@
+# environments and caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# secrets and credentials
+.env
+*.pem
+gpu_baselines/cloud/state/
+
+# media: race videos are fetched (scripts/restore_videos.sh), never committed
+*.mp4
+*.mkv
+*.webm
+*.m4a
+*.jpg
+*.jpeg
+*.part
+*.ytdl
+data/raw/video/mp4/*.vtt
+!data/raw/video/mp4/*.en-orig.vtt
+data/raw/video/mp4/*.info.json
+data/raw/video/download_archive.txt
+data/raw/video/batch_*.txt
+data/raw/video/logs/
+data/raw/video/playlist_flat.*
+
+# downloaded or generated data
+data/external/
+gpu_baselines/clips/
+
+# team Whisper transcripts and human claim files: local copies only (docs/data.md section 5)
+data/processed/claims/
+data/raw/krbc_whisper/*
+!data/raw/krbc_whisper/SHA256SUMS
+!data/raw/krbc_whisper/README.md
+
+# run outputs (results/<YYYYMMDD-HHMM>-<name>/), except the frozen claim-extractor hash lists the scorer reads
+/results/*
+!/results/20261120-2143-claims-v3.3/
+!/results/20261120-2157-claims-v3.4/

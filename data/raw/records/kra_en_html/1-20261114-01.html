@@ -1,0 +1,2170 @@
+
+
+
+
+
+<!doctype html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+ <head>
+ <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+ <meta charset="euc-kr" />
+  <title>RACE RESULTS | SEOUL RACE RESULTS</title>
+  <meta name="description" content="" />
+  <link rel="shortcut icon" href="/images/letsrunico.ico" />
+  <link rel="stylesheet" type="text/css" href="/globalEn/css/common.css" media="screen,print" />
+  <link rel="stylesheet" type="text/css" href="/globalEn/css/sub.css" media="all" />
+  <!-- javascript 정의 -->
+<script type="text/javascript">
+    var contextPath = "";
+</script>
+  <script type="text/javascript" src="/globalEn/js/jquery-1.9.1.min.js"></script>
+  <script type="text/javascript" src="/globalEn/js/jquery-ui.js"></script>
+  <script type="text/javascript" src="/globalEn/js/common.js"></script>
+  <script type="text/javascript" src="/globalEn/js/jquery.extend.js"></script>
+  <script type="text/javascript" src="/globalEn/js/jquery.datePicker.js"></script>
+  <script type="text/javascript" src="/js/jquery.cookie.js"></script>
+ </head>
+
+ <body>
+    <p id="skipNavi">
+		<a href="#gnb">Go to navigation</a>
+		<a href="#lnb">Go to sub navigation</a>
+		<a href="#contents">Go to contents</a>
+		<a href="#footer">Go to site information</a>
+	</p>
+
+    <div id="wrap">
+        <!--header-->
+        
+
+
+
+
+
+<div id="header">
+	<!--공통 유틸-->
+	<div class="utilmenu">
+		<dl>
+			<dt class="haze">family site</dt>
+			<dd><a href="http://www.kra.co.kr/globalEn/" target="_blank" title="새창열림"><img  src="/globalEn/images/common/menuUtil1.png" alt="company" /></a></dd>
+			<!--dd><a href="http://www.kra.co.kr/globalEn/bizMain.do" target="_blank" title="새창열림"><img src="/globalEn/images/common/menuUtil8.png" alt="BIZ" /></a></dd-->
+			<dd><a href="/globalEn/main.do"><img src="/globalEn/images/common/menuUtil2.png" alt="Racing" /></a></dd>
+			<dd><a href="http://studbook.kra.co.kr/neweng/main.jsp" target="_blank" title="새창열림"><img  src="/globalEn/images/common/menuUtil3.png" alt="Studbook" /></a></dd>
+		</dl>
+
+		<p>
+        
+        <script type="text/javascript">
+            document.domain ='kra.co.kr';
+            var resultArr = new Array();
+
+            var returnUrl = window.location.href;
+
+            resultArr.push('<a id="globalLogin" href="#">Login</a>');
+			//var obj = $.cookie('cardLoginResult');
+			var obj = "";
+			if(obj == "OK")
+			{
+				resultArr = new Array();
+				resultArr.push('<a id="globalLogOut" href="#">Logout</a>');
+			}
+            document.write(resultArr.join(''));
+        </script>
+        
+			<a href="/seoulMain.do" target="_blank" title="새창열림">Korean</a>
+			<a href="/pdf/jpKRA.pdf" target="_blank" title="새창열림">Japanese</a>
+			<a href="/pdf/chKRA.pdf" target="_blank" title="새창열림">Chinese</a>
+		</p>
+	</div>
+	<!--//공통 유틸-->
+<div class="mt">
+	<h1 class="logo"><a href="/globalEn/main.do"><img  src="/globalEn/images/common/logo_letsRun_racing.png" alt="LetsRun Racing" /></a></h1>
+
+	<ul id="gnb">
+		<li><a href="/globalEn/racingInfomation.do"><img  src="/globalEn/images/common/menuGnb01.png" alt="Racing Info" /></a>
+			<ul>
+				<li><a href="/globalEn/racingInfomation.do">General Information</a></li>
+				<li><a href="/globalEn/racingFixtures.do">Calendar</a></li>
+				<li><a href="/globalEn/racingPrincipal.do">Principal Races</a></li>
+				<li><a href="/globalEn/racingStatistic.do">Racing Statistics</a></li>
+				<li><a href="/globalEn/racingRules.do">Rules of Racing</a></li>
+				<li><a href="/globalEn/racingJobs.do">Racing Jobs</a></li>
+			</ul>
+		</li>
+		<li><a href="/globalEn/raceCardsSeoul.do"><img  src="/globalEn/images/common/menuGnb02.png" alt="Race Card" /></a>
+			<ul>
+				<li><a href="/globalEn/raceCardsSeoul.do">Seoul Race Card</a></li>
+				<li><a href="/globalEn/raceCardsBusan.do">Yeongnam Race Card</a></li>
+				<li><a href="/globalEn/raceCardsJeju.do">Jeju Race Card</a></li>
+				<li><a href="/globalEn/racecardChangesSeoul.do">Changes</a></li>
+				<li><a href="/globalEn/trackConditionSeoul.do">Track Condition</a></li>
+				<li><a href="/globalEn/horseWeightSeoul.do">Horse Weight</a></li>
+			</ul>
+		</li>
+		<li><a href="/globalEn/todaysRaceResultsSeoul.do"><img  src="/globalEn/images/common/menuGnb03.png" alt="Race Results" /></a>
+			<ul style="left:-25px">
+				<li><a href="/globalEn/todaysRaceResultsSeoul.do">Today's Race Results</a></li>
+				<li><a href="/globalEn/resultsRaceSeoul.do">Seoul Race Results</a></li>
+				<li><a href="/globalEn/resultsRaceBusan.do">Yeongnam Race Results</a></li>
+				<li><a href="/globalEn/resultsRaceJeju.do">Jeju Race Results</a></li>
+				<li><a href="/globalEn/barrierTrialsSeoul.do">Barrier Trials</a></li>
+				<li><a href="/globalEn/racingReport.do">Stewards' Report</a></li>
+				<li><a href="/globalEn/trackRecordsSeoul.do">Track Records</a></li>
+			</ul>
+		</li>
+		<li><a href="/globalEn/newRacing.do"><img  src="/globalEn/images/common/menuGnb04.png" alt="Racing News & Resources" /></a>
+			<ul style="left:250px">
+				<li><a href="/globalEn/newRacing.do">Racing News</a></li>
+				<li><a href="/globalEn/multimedia.do">Multimedia</a></li>
+				<li><a href="/globalEn/horsesSeoul.do">Horses</a></li>
+				<li><a href="/globalEn/jockeysSeoul.do">Jockeys</a></li>
+				<li><a href="/globalEn/trainersSeoul.do">Trainers</a></li>
+				<li><a href="/globalEn/ownerSeoul.do">Owners</a></li>
+			</ul>
+		</li>
+		<li><a href="/globalEn/introduction.do"><img  src="/globalEn/images/common/menuGnb05.png" alt="International Races" /></a>
+			<ul style="left:420px">
+				<li><a href="/globalEn/introduction.do">Introduction</a></li>
+				<li><a href="/globalEn/news.do">News &amp; Photos</a></li>
+				<li><a href="/globalEn/koreaCupRaceInfo.do">KOREA CUP</a></li>
+				<li><a href="/globalEn/sprintRaceInfo.do">KOREA SPRINT</a></li>
+			</ul>
+		</li>
+	</ul>
+
+	<!-- p>
+		<a id="allMenuList" href="#"><img  src="/globalEn/images/common/menuGnb7.png" alt="All MENU" /></a>
+	</p -->
+</div>
+</div>
+<script type="text/javascript">
+$(document).ready(function(){
+	/*
+    $('#allMenuList').popup({
+            url: 'globalEnMainAllMenuList.do'
+        });
+	*/
+    $('#globalLogin').popup({
+            url: 'raceCardsLogin.do'
+        });
+
+    $('#globalLogOut').click(function(){
+	 	location.href = "/globalEn/globalLogOut.do";
+	});
+
+});
+</script>
+
+        <!--//header-->
+
+        <!--container-->
+        <div id="container">
+            <!--lnb-->
+             
+ 
+       
+        
+        
+       
+		
+       <dl id="lnb">
+				<dt>
+					<img  src="/globalEn/images/lnb/menu_lnb03.png" alt="Race Results" />
+				</dt>
+				<dd>
+					<ul>
+						<li id="lnb1"><a href="/globalEn/todaysRaceResultsSeoul.do">Today's Race Results</a></li>
+						<li id="lnb2"><a href="/globalEn/resultsRaceSeoul.do">Seoul Race Results</a></li>
+						<li id="lnb3"><a href="/globalEn/resultsRaceBusan.do">Yeongnam Race Results</a></li>
+						<li id="lnb4"><a href="/globalEn/resultsRaceJeju.do">Jeju Race Results</a></li>
+						<li id="lnb5"><a href="/globalEn/barrierTrialsSeoul.do">Barrier Trials</a></li>
+						<li id="lnb6"><a href="/globalEn/racingReport.do">Stewards' Report</a></li>
+						<li id="lnb7"><a href="/globalEn/trackRecordsSeoul.do">Track Records</a></li>
+					</ul>
+				</dd>
+			</dl>
+        
+
+       
+        
+       
+
+<script type="text/javascript">
+
+$(function() {
+	var $lnb = $("#lnb");
+  	var Sub = "2";
+    if($lnb.length > 0 && Sub){
+    	var $Sub = $lnb.find("#lnb"+Sub).addClass("on");
+    	$Sub = $Sub.closest("ul").closest("li:eq(0)");
+    	if($Sub.length > 0){
+    		$Sub.addClass("on");
+    	}
+    }
+});
+
+</script>
+
+            <!--//lnb-->
+
+            <!--contents-->
+            <div id="contents">
+                
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+	function _overMouse(desc,title,object){
+		var obj = $(object).position();
+		var overDiv = $("#overDiv");
+	
+		var inHtml = "";
+		inHtml += "<dl class=\"dfn_layer\" style=\"top:0; right:0;\">";
+		inHtml += "<dt>"+title+"</dt>";
+		inHtml += "<dd>"+desc+"</dd>";
+		inHtml += "</dl>";
+	
+		overDiv.css({'position':'absolute','top':Number(obj.top),'left':Number(obj.left)});
+		overDiv.html(inHtml);
+		overDiv.show();
+	}
+	
+	function _outMouse(){
+		var overDiv = $("#overDiv");
+		overDiv.hide();
+	}
+</script>
+<h1><img  src="/globalEn/images/tit/t_results1.png" alt="Seoul Race Results" /></h1>
+<p class="crumbs"><img  src="/globalEn/images/sub/ico_home.png" alt="Home" /><img  src="/globalEn/images/sub/bu_gt_gray.png" alt="&gt;" />Race Results<img  src="/globalEn/images/sub/bu_gt_gray.png"alt="&gt;" /><em>Seoul Race Results</em></p>
+
+<h2 class="haze">Seoul</h2>
+
+<!--sub_tab-->
+<ul class="tabNavi2 case">
+<li><a href="/globalEn/resultsRaceSeoul.do" id="raceResultsSeoul" >List</a></li>
+<li><a href="#" onclick="goResultsDaily('20261114'); return false;">Daily Summary</a></li>
+<li class="on"><a href="#">Detail Information</a></li>
+</ul>
+<!--//sub_tab-->
+
+    
+        <p class="video">
+			
+				&nbsp;&nbsp;<a class="btn3" href="http://www.youtube.com/watch?v=s2JoDMm_NcY" target="_blank"><span>Race Video (English)</span></a>
+			
+        	<a href="javascript:playVod('1','20261114','1','1');" class="btn3"><span>Race Video (Korean)</span></a>
+			<a href="/globalEn/racingReport.do" class="btn3"><span>Stewards' Report</span></a>
+        </p>
+    
+    
+
+
+<div class="table2">
+	<table>
+		<caption></caption>
+		<colgroup>
+			<col width="55%" />
+			<col width="30%" />
+			<col width="15%" />
+		</colgroup>
+		<tr class="alignC">
+			<td colspan="2">2026.11.14(SAT) 1Race Seoul 88day Rainy Good (9%)</td>
+			<td>10:35</td>
+		</tr>
+		<tr class="alignC">
+			<td>Class 6 / 1200M / Special Weight A</td>
+			<td></td>
+			<td>
+				&nbsp;2yo
+				<a onmouseover="javascript:_overMouse(' ',' ',this);" onmouseout="javascript:_outMouse();"> </a>
+			</td>
+		</tr>
+	</table>
+</div>
+
+<div class="table2">
+	<table>
+		<caption></caption>
+		<colgroup>
+			<col width="15%" /><col span="5" width="17%" />
+		</colgroup>
+		<tr>
+			
+				
+				
+					<th scope="row">Prize Money(￦)</th>
+					<td class="textRight">24,750,000</td>
+					<td class="textRight">9,900,000</td>
+					<td class="textRight">6,300,000</td>
+					<td class="textRight">2,250,000</td>
+					<td class="textRight">1,800,000</td>
+				
+			
+		</tr>
+		
+        
+	</table>
+</div>
+
+<div class="table1 font11" >
+	<table>
+		<caption></caption>
+		<colgroup>
+			<col width="4%" />
+			<col width="4%" />
+			<col width="11%" />
+			<col width="4%" />
+			<col width="5%" />
+			<col width="4%" />
+			<col width="6%" />
+			<col/>
+			<col/>
+			<col/>
+			<col width="5%" />
+			<col width="6%" />
+			<col width="6%" />
+			<col width="5%" />
+			<col width="5%" />
+			<col width="6%" />
+		</colgroup>
+		<thead>
+		<tr>
+			<th scope="col">Ord</th>
+			<th scope="col">Gate</th>
+			<th scope="col">Horse<br />Name</th>
+			<th scope="col">Age</th>
+			<th scope="col">Origin</th>
+			<th scope="col">Sex</th>
+			<th scope="col">Weight</th>
+			<th scope="col">Jockey</th>
+			<th scope="col">Trainer</th>
+			<th scope="col">Owner</th>
+			<th scope="col">Finish</th>
+			<th scope="col">Margin</th>
+			<th scope="col">Horse<br/>Weight</th>
+			<th scope="col">Win<br/>odds</th>
+			<th scope="col">Plc<br />odds</th>
+			<th scope="col">Gear</th>
+		</tr>
+		</thead>
+		<tbody>
+        
+        
+		<tr>
+		<td>1</td>
+		<td>5</td>
+		<td><a href="http://studbook.kra.co.kr/neweng/html/eng_hr_retrieve.jsp?mabun=0056141" target="_blank">CUPID<br/>CHEONGUNG</a></td>
+		<td>2</td>
+		<td>KOR</td>
+		<td>C    </td>
+		<td>55</td>
+		<td><a href="#" class="view_jockey" data-jkno="080616" data-meet="1">RUAN<br/>MERARI<br/>MAIA</a></td>
+		<td><a href="#" class="view_trainer" data-trNo="070164" data-meet="1">PARK<br/>JAE<br/>WOO</a></td>
+		<td>SEO<br/>SUN<br/>BAE</td>
+		<td>1:15.3</td>
+		<td></td>
+		<td>498(4)</td>
+        
+        
+        <td>2.1</td>
+        
+        
+        
+        <td>1.1</td>
+        
+        <td>SB, P</td>
+		</tr>
+        
+		<tr>
+		<td>2</td>
+		<td>4</td>
+		<td><a href="http://studbook.kra.co.kr/neweng/html/eng_hr_retrieve.jsp?mabun=0055273" target="_blank">MEMENTO</a></td>
+		<td>2</td>
+		<td>KOR</td>
+		<td>F    </td>
+		<td>53</td>
+		<td><a href="#" class="view_jockey" data-jkno="080547" data-meet="1">LEE<br/>YONG<br/>HO</a></td>
+		<td><a href="#" class="view_trainer" data-trNo="070225" data-meet="1">MOON<br/>BYEONG<br/>KI</a></td>
+		<td>NASCA</td>
+		<td>1:15.4</td>
+		<td>1</td>
+		<td>495(12)</td>
+        
+        
+        <td>2.5</td>
+        
+        
+        
+        <td>1.4</td>
+        
+        <td>SB, P</td>
+		</tr>
+        
+		<tr>
+		<td>3</td>
+		<td>6</td>
+		<td><a href="http://studbook.kra.co.kr/neweng/html/eng_hr_retrieve.jsp?mabun=0055193" target="_blank">GEOLJAK<br/>YUNSEUL</a></td>
+		<td>2</td>
+		<td>KOR</td>
+		<td>F    </td>
+		<td>53</td>
+		<td><a href="#" class="view_jockey" data-jkno="080533" data-meet="1">JO<br/>SANG<br/>BEOM</a></td>
+		<td><a href="#" class="view_trainer" data-trNo="070293" data-meet="1">JUNG<br/>HABACK</a></td>
+		<td>PARK<br/>DEOKHUI</td>
+		<td>1:15.5</td>
+		<td>neck</td>
+		<td>446(-4)</td>
+        
+        
+        <td>9.6</td>
+        
+        
+        
+        <td>1.8</td>
+        
+        <td>PB, SB</td>
+		</tr>
+        
+		<tr>
+		<td>4</td>
+		<td>9</td>
+		<td><a href="http://studbook.kra.co.kr/neweng/html/eng_hr_retrieve.jsp?mabun=0056121" target="_blank">CUPID<br/>LUCKY</a></td>
+		<td>2</td>
+		<td>KOR</td>
+		<td>C    </td>
+		<td>55</td>
+		<td><a href="#" class="view_jockey" data-jkno="080530" data-meet="1">JEONG<br/>JEONG<br/>HEE</a></td>
+		<td><a href="#" class="view_trainer" data-trNo="070096" data-meet="1">SEO<br/>BUM<br/>SEOK</a></td>
+		<td>SEO<br/>SUN<br/>BAE</td>
+		<td>1:16.0</td>
+		<td>3</td>
+		<td>446(16)</td>
+        
+        
+        <td>13.1</td>
+        
+        
+        
+        <td>2.1</td>
+        
+        <td>SB, P</td>
+		</tr>
+        
+		<tr>
+		<td>5</td>
+		<td>3</td>
+		<td><a href="http://studbook.kra.co.kr/neweng/html/eng_hr_retrieve.jsp?mabun=0055657" target="_blank">BEAT<br/>PLAY</a></td>
+		<td>2</td>
+		<td>KOR</td>
+		<td>F    </td>
+		<td>53</td>
+		<td><a href="#" class="view_jockey" data-jkno="080611" data-meet="1">FURKAN<br/>YUKSEL</a></td>
+		<td><a href="#" class="view_trainer" data-trNo="070181" data-meet="1">LEE<br/>GWAN<br/>HO</a></td>
+		<td>HWANG<br/>EUN<br/>HO</td>
+		<td>1:16.4</td>
+		<td>2</td>
+		<td>465(7)</td>
+        
+        
+        <td>15.9</td>
+        
+        
+        
+        <td>3.3</td>
+        
+        <td>SB, PB</td>
+		</tr>
+        
+		<tr>
+		<td>6</td>
+		<td>10</td>
+		<td><a href="http://studbook.kra.co.kr/neweng/html/eng_hr_retrieve.jsp?mabun=0056780" target="_blank">CAREI<br/>KHAN</a></td>
+		<td>2</td>
+		<td>KOR</td>
+		<td>C    </td>
+		<td>55</td>
+		<td><a href="#" class="view_jockey" data-jkno="080550" data-meet="1">JO<br/>JAE<br/>RO</a></td>
+		<td><a href="#" class="view_trainer" data-trNo="070165" data-meet="1">SEO<br/>IN<br/>SEOK</a></td>
+		<td>JEON<br/>EUN<br/>YOUNG</td>
+		<td>1:17.0</td>
+		<td>3</td>
+		<td>504(20)</td>
+        
+        
+        <td>16.8</td>
+        
+        
+        
+        <td>3.6</td>
+        
+        <td>SB, PB</td>
+		</tr>
+        
+		<tr>
+		<td>7</td>
+		<td>7</td>
+		<td><a href="http://studbook.kra.co.kr/neweng/html/eng_hr_retrieve.jsp?mabun=0055616" target="_blank">GYEONGA<br/>QUEEN</a></td>
+		<td>2</td>
+		<td>KOR</td>
+		<td>F    </td>
+		<td>53</td>
+		<td><a href="#" class="view_jockey" data-jkno="080582" data-meet="1">JOHAN<br/>VICTOIRE</a></td>
+		<td><a href="#" class="view_trainer" data-trNo="070244" data-meet="1">LUIGI<br/>RICCARDI</a></td>
+		<td>GU<br/>IN<br/>TAEK</td>
+		<td>1:17.5</td>
+		<td>3</td>
+		<td>480(1)</td>
+        
+        
+        <td>84.3</td>
+        
+        
+        
+        <td>16.1</td>
+        
+        <td>SB, PB+, NR-</td>
+		</tr>
+        
+		<tr>
+		<td>8</td>
+		<td>8</td>
+		<td><a href="http://studbook.kra.co.kr/neweng/html/eng_hr_retrieve.jsp?mabun=0055642" target="_blank">STAR<br/>A.I</a></td>
+		<td>2</td>
+		<td>KOR</td>
+		<td>G    </td>
+		<td>55</td>
+		<td><a href="#" class="view_jockey" data-jkno="080578" data-meet="1">KIM<br/>HYO<br/>JUNG</a></td>
+		<td><a href="#" class="view_trainer" data-trNo="070306" data-meet="1">HONG<br/>YUNWHOA</a></td>
+		<td>JUNG<br/>YOUNG<br/>KWANG</td>
+		<td>1:17.9</td>
+		<td>2</td>
+		<td>449(-3)</td>
+        
+        
+        <td>46.9</td>
+        
+        
+        
+        <td>5.8</td>
+        
+        <td>SB+, P, TT+</td>
+		</tr>
+        
+		<tr>
+		<td>9</td>
+		<td>2</td>
+		<td><a href="http://studbook.kra.co.kr/neweng/html/eng_hr_retrieve.jsp?mabun=0056192" target="_blank">ART<br/>PITCHER</a></td>
+		<td>2</td>
+		<td>KOR</td>
+		<td>C    </td>
+		<td>55</td>
+		<td><a href="#" class="view_jockey" data-jkno="080361" data-meet="1">CHOI<br/>BUM<br/>HYUN</a></td>
+		<td><a href="#" class="view_trainer" data-trNo="070290" data-meet="1">MOON<br/>SEYOUNG</a></td>
+		<td>SANGKYUN<br/>WOO</td>
+		<td>1:18.2</td>
+		<td>1¾</td>
+		<td>496(13)</td>
+        
+        
+        <td>45.7</td>
+        
+        
+        
+        <td>11.5</td>
+        
+        <td>SB, PB+</td>
+		</tr>
+        
+		<tr>
+		<td>10</td>
+		<td>1</td>
+		<td><a href="http://studbook.kra.co.kr/neweng/html/eng_hr_retrieve.jsp?mabun=0056271" target="_blank">RED<br/>HORSE</a></td>
+		<td>2</td>
+		<td>KOR</td>
+		<td>F    </td>
+		<td>53</td>
+		<td><a href="#" class="view_jockey" data-jkno="080617" data-meet="1">KAZUYA<br/>ASANO</a></td>
+		<td><a href="#" class="view_trainer" data-trNo="070181" data-meet="1">LEE<br/>GWAN<br/>HO</a></td>
+		<td>LEE<br/>DONG<br/>JOA</td>
+		<td>1:19.0</td>
+		<td>5</td>
+		<td>443(2)</td>
+        
+        
+        <td>30.2</td>
+        
+        
+        
+        <td>7.1</td>
+        
+        <td>SB, P</td>
+		</tr>
+        
+	</table>
+</div>
+
+<!-- 코너별 기록 -->
+<div class="table1 font11" >
+	<table>
+		<caption></caption>
+		<colgroup>
+			<col style="width: 5%;" />
+			<col style="width: 5%;" />
+			<col style="width: 26%;" />
+			<col style="width: 8%;" />
+			<col style="width: 8%;" />
+			<col style="width: 8%;" />
+			<col style="width: 8%;" />
+			<col style="width: 8%;" />
+			<col style="width: 8%;" />
+			<col style="width: 8%;" />
+			<col style="width: 8%;" />
+		</colgroup>
+		<thead>
+		<tr>
+			<th scope="col">Ord</th>
+			<th scope="col">Gate</th>
+			<th scope="col">Section Position<br/>(S1F-1C-2C-3C-4C-G1F)</th>
+			<th scope="col">S-1F</th>
+			<th scope="col">1Corner</th>
+			<th scope="col">2Corner</th>
+			<th scope="col">3Corner</th>
+			<th scope="col">4Corner</th>
+			<th scope="col">G-3F</th>
+			<th scope="col">G-1F</th>
+			<th scope="col">Finish<br/>Time</th>
+		</tr>
+		</thead>
+		<tbody>
+		
+		<tr>
+			<td>1</td>
+			<td>5</td>
+			<td>
+				
+                    
+                    
+						3-
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                    
+						3-
+                    
+                
+
+                
+                    
+                    
+						1-
+                    
+                
+
+                
+                    
+                    
+						1
+                    
+                
+			</td>
+			<td>
+				
+					
+					
+						0:13.9
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:25.0
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:43.1
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:38.1
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:13.6
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						1:15.3
+					
+				
+			</td>
+		</tr>
+		
+		<tr>
+			<td>2</td>
+			<td>4</td>
+			<td>
+				
+                    
+                    
+						2-
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                    
+						2-
+                    
+                
+
+                
+                    
+                    
+						2-
+                    
+                
+
+                
+                    
+                    
+						2
+                    
+                
+			</td>
+			<td>
+				
+					
+					
+						0:13.9
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:25.0
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:43.2
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:38.3
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:13.4
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						1:15.4
+					
+				
+			</td>
+		</tr>
+		
+		<tr>
+			<td>3</td>
+			<td>6</td>
+			<td>
+				
+                    
+                    
+						4-
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                    
+						4-
+                    
+                
+
+                
+                    
+                    
+						4-
+                    
+                
+
+                
+                    
+                    
+						3
+                    
+                
+			</td>
+			<td>
+				
+					
+					
+						0:14.1
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:25.3
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:43.7
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:37.9
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:13.0
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						1:15.5
+					
+				
+			</td>
+		</tr>
+		
+		<tr>
+			<td>4</td>
+			<td>9</td>
+			<td>
+				
+                    
+                    
+						5-
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                    
+						5-
+                    
+                
+
+                
+                    
+                    
+						5-
+                    
+                
+
+                
+                    
+                    
+						4
+                    
+                
+			</td>
+			<td>
+				
+					
+					
+						0:14.1
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:25.3
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:43.7
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:38.4
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:13.4
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						1:16.0
+					
+				
+			</td>
+		</tr>
+		
+		<tr>
+			<td>5</td>
+			<td>3</td>
+			<td>
+				
+                    
+                    
+						7-
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                    
+						7-
+                    
+                
+
+                
+                    
+                    
+						6-
+                    
+                
+
+                
+                    
+                    
+						5
+                    
+                
+			</td>
+			<td>
+				
+					
+					
+						0:14.3
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:25.5
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:43.9
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:38.6
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:13.3
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						1:16.4
+					
+				
+			</td>
+		</tr>
+		
+		<tr>
+			<td>6</td>
+			<td>10</td>
+			<td>
+				
+                    
+                    
+						8-
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                    
+						8-
+                    
+                
+
+                
+                    
+                    
+						8-
+                    
+                
+
+                
+                    
+                    
+						6
+                    
+                
+			</td>
+			<td>
+				
+					
+					
+						0:14.3
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:25.5
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:43.9
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:39.2
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:13.9
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						1:17.0
+					
+				
+			</td>
+		</tr>
+		
+		<tr>
+			<td>7</td>
+			<td>7</td>
+			<td>
+				
+                    
+                    
+						9-
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                    
+						9-
+                    
+                
+
+                
+                    
+                    
+						7-
+                    
+                
+
+                
+                    
+                    
+						7
+                    
+                
+			</td>
+			<td>
+				
+					
+					
+						0:14.5
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:25.6
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:43.9
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:39.6
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:14.0
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						1:17.5
+					
+				
+			</td>
+		</tr>
+		
+		<tr>
+			<td>8</td>
+			<td>8</td>
+			<td>
+				
+                    
+                    
+						10-
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                    
+						10-
+                    
+                
+
+                
+                    
+                    
+						10-
+                    
+                
+
+                
+                    
+                    
+						9
+                    
+                
+			</td>
+			<td>
+				
+					
+					
+						0:14.8
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:26.2
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:44.6
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:39.5
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:13.9
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						1:17.9
+					
+				
+			</td>
+		</tr>
+		
+		<tr>
+			<td>9</td>
+			<td>2</td>
+			<td>
+				
+                    
+                    
+						1-
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                    
+						1-
+                    
+                
+
+                
+                    
+                    
+						3-
+                    
+                
+
+                
+                    
+                    
+						8
+                    
+                
+			</td>
+			<td>
+				
+					
+					
+						0:13.8
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:24.9
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:43.3
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:41.1
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:14.6
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						1:18.2
+					
+				
+			</td>
+		</tr>
+		
+		<tr>
+			<td>10</td>
+			<td>1</td>
+			<td>
+				
+                    
+                    
+						6-
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                        &nbsp;&nbsp;-
+                    
+                    
+                
+
+                
+                    
+                    
+						6-
+                    
+                
+
+                
+                    
+                    
+						9-
+                    
+                
+
+                
+                    
+                    
+						10
+                    
+                
+			</td>
+			<td>
+				
+					
+					
+						0:14.3
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+						&nbsp;&nbsp;
+					
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:25.5
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:44.3
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:41.0
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						0:14.6
+					
+				
+			</td>
+			<td>
+				
+					
+					
+						1:19.0
+					
+				
+			</td>
+		</tr>
+		
+		</tbody>
+	</table>
+</div>
+
+<!-- 우승마 -->
+<div class="table2">
+	<table>
+		<caption></caption>
+		<colgroup>					
+		<col width="10%" />
+		<col width="90%" />
+		</colgroup>
+		<tr>
+			<th scope="row" class="alignC">Winner</th>
+			<td>
+			
+				CUPID CHEONGUNG ( Sire : CONCERT TOUR / Dam : ELITE LADY ) 
+			
+			</td>
+		</tr>
+	</table>
+</div>
+
+<!-- 매출액 -->
+<div class="table2">
+	<table>
+		<caption>Turnover</caption>
+		<colgroup>
+		<col style="width: 10%;" />
+		<col style="width: 45%;" span="2" />
+		</colgroup>
+		<tbody>
+			<tr>
+				<th rowspan="4">Turnover<br/>(￦)</th>
+				<td>Win:
+				
+					
+						
+						      18,661,900
+					
+				
+					
+				
+					
+				
+					
+				
+					
+				
+					
+				
+					
+				
+				</td>
+				<td>Place:
+				
+					
+				
+					
+				
+					
+				
+					
+				
+					
+				
+					
+						      30,611,500
+					
+				
+					
+				
+				</td>
+			</tr>
+			<tr>
+				<td class="leftline">Quinella:
+				
+					
+				
+					
+				
+					
+				
+					
+				
+					
+						     403,765,900
+					
+				
+					
+				
+					
+				
+				</td>
+				<td>Exacta:
+				
+					
+				
+					
+				
+					
+				
+					
+				
+					
+				
+					
+				
+					
+						     144,186,000
+					
+				
+				</td>
+			</tr>
+			<tr>
+				<td class="leftline">Quinella Place:
+				
+					
+				
+					
+				
+					
+				
+					
+						      66,996,100
+					
+				
+					
+				
+					
+				
+					
+				
+				</td>
+				<td>Trio:
+				
+					
+				
+					
+				
+					
+						     586,344,000
+					
+				
+					
+				
+					
+				
+					
+				
+					
+				
+				</td>
+			</tr>
+			<tr>
+				<td class="leftline">Tierce:
+					
+						
+					
+						
+						     439,648,000
+						
+					
+						
+					
+						
+					
+						
+					
+						
+					
+						
+					
+				</td>
+				<td>Total:   1,690,213,400</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
+
+<!-- 배당률 -->
+<div class="table2">
+	<table>
+		<caption>Dividends</caption>
+		<colgroup>
+			<col style="width: 10%;" />
+			<col style="width: 45%;" span="2" />
+		</colgroup>
+		<tbody>
+			<tr>
+				<th rowspan="4">Dividends</th>
+				<td>Win: &#9316; 2.1 </td>
+				<td>Place: &#9316; 1.1 &#9315; 1.4 &#9317; 1.8 </td>
+			</tr>
+			<tr>
+				<td class="leftline">Quinella: &#9316;&#9315; 2.3 </td>
+				<td>Exacta: &#9316;&#9315; 4.1 </td>
+			</tr>
+			<tr>
+				<td class="leftline">Quinella Place: &#9316;&#9315; 1.3 &#9316;&#9317; 2.8 &#9315;&#9317; 2.7 </td>
+				<td>Trio: &#9316;&#9315;&#9317; 4.1 </td>
+			</tr>
+			<tr>
+				<td class="leftline">Tierce: &#9316;&#9315;&#9317; 12.6 </td>
+				<td>&nbsp;</td>
+			</tr>
+		</tbody>
+	</table>
+</div>
+
+<!-- 펄롱타임, 통과거리, 통과타임 -->
+<div class="table2">
+	<table>
+		<caption>Furlong Time</caption>
+		<colgroup>
+			<col width="20%" /><col width="*" />
+		</colgroup>
+		<tbody>
+			<tr class="alignC">
+				<th>Furlong Time</th>
+				
+				
+				<td>0:13.8</td>
+				
+				<td>0:11.1</td>
+				
+				<td>0:12.2</td>
+				
+				<td>0:12.0</td>
+				
+				<td>0:12.6</td>
+				
+				<td>0:13.6</td>
+				
+			</tr>
+			<tr class="alignC">
+				<th>Distance</th>
+				
+				
+				<td>200</td>
+				
+				<td>400</td>
+				
+				<td>600</td>
+				
+				<td>800</td>
+				
+				<td>1000</td>
+				
+				<td>1200</td>
+				
+			</tr>
+			<tr class="alignC">
+				<th>Accumulated Time</th>
+				
+				
+				<td>0:13.8</td>
+				
+				<td>0:24.9</td>
+				
+				<td>0:37.1</td>
+				
+				<td>0:49.1</td>
+				
+				<td>1:01.7</td>
+				
+				<td>1:15.3</td>
+				
+			</tr>
+		</tbody>
+	</table>
+</div>
+
+<div class="txt1 marginB10">
+	<p>(-4kg): 0-9 wins, (-3kg): 10-19 wins, (-2kg): 20-29 wins, (-1kg): 30-39 wins </p>
+	<p>
+		<em>(B)</em> Blinkers, <em>(BB)</em> Bit Burr, <em>(P)</em> Pacifier, <em>(PB)</em> Pacifier with Blinkers, <em>(NR)</em> Nose Roll, <em>(TT)</em> Tongue Tie, <em>(WK)</em> Winkers,<br/>
+		<em>(CC)</em> Cornell Collar, <em>(SB)</em> Special Bit, <em>(SP)</em> Special Plate, “<em>+</em>” On , “<em>-</em>” Removed<br/>
+		* (SB) Tongue Control Bit, Butterfly Bit, Full Spoon Snaffle, Half Spoon Snaffle, Half Spoon Ring Bit, Dexter Ring Bit,<br/> 
+		&nbsp;&nbsp;&nbsp;Racing Dee ring Bit, Butterfly Ring Bit, Triabit lugging bit, JR lugging Bit<br/>
+		* (SP) BlueBond Shoe, Glue-on Shoe, Equiloxed shoe, 3/4(three quarters) shoe
+	</p>
+</div>
+
+<p class="btns">
+    
+    
+	<a href="#" class="btn2">Prev Race</a>
+    
+    <a href="/globalEn/resultsRaceSeoul.do" id="raceResults" class="btn2">Race Results List</a>
+    
+    <a href="#" class="btn2" onclick="goResultsDetail('2','20261114')">Next Race</a>
+    
+    
+</p>
+
+<form id="resultsDetail" name="resultsDetail">
+    <input type="hidden" id="meet"     name="meet" value="1" />
+    <input type="hidden" id="rcNo"    name="rcNo"/>
+    <input type="hidden" id="rcDate"    name="rcDate"   />
+</form>
+
+<form id="resultsDaily" name="resultsDaily">
+    <input type="hidden" id="meet"      name="meet" value="1" />
+    <input type="hidden" id="realRcDate" name="realRcDate"   />
+</form>
+
+<div id="overDiv" style="position:absolute; z-index: 10;"></div>
+
+<script type="text/javascript">
+
+    function goResultsDaily(strRcDate) {
+        
+        var resultsDaily = document.resultsDaily;
+        var url = "/globalEn/resultsRaceDailySeoul.do";
+        resultsDaily.realRcDate.value = strRcDate;
+        resultsDaily.action = url;
+        resultsDaily.method = "post";
+        resultsDaily.submit();
+    
+    }
+    
+	function goResultsDetail(rcNo, strRcDate) {
+        
+        var resultsDetail = document.resultsDetail;
+        var url = "/globalEn/resultsRaceDetailSeoul.do";
+        
+        resultsDetail.rcNo.value = rcNo;
+        resultsDetail.rcDate.value = strRcDate;
+        resultsDetail.action = url;
+        resultsDetail.method = "post";
+        resultsDetail.submit();
+    
+    }
+
+	function playVod(meet, rc_date, rc_no, type){
+		$.ajax({
+			type : "POST",
+			url : "/comm/VodPlayer.do",
+			data : {
+				"meet" : meet,
+				"rc_date" : rc_date,
+				"rc_no" : rc_no,
+				"type" : type
+			},
+			async : false,
+			success : function(data){
+				if(data != ""){
+					window.open(data, "_blank", "width=1000, height=650, location=no");
+				}else{
+					alert("동영상 재생에 실패하였습니다.");
+				}
+			}
+		});
+	}
+    
+// 	setInterval("location.reload();", 60000);
+    
+    $(document).ready(function(){
+        $(".view_jockey").each(function(){
+			$(this).popup(
+					{
+					url: 'jockeysProfile.do',
+					data:{	"jkNo"	: $(this).data('jkno'),
+							"meet"	: $(this).data('meet')
+					}	
+			});
+		});
+        
+        $(".view_trainer").each(function(){
+			$(this).popup(
+					{
+					url: 'trainersProfile.do',
+					data:{ 	"trNo"	: $(this).data('trno'),
+							"meet"	: $(this).data('meet')
+					}	
+			});
+		});
+        
+        $(".btn3").bind("contextmenu", function(){
+			return false;
+	    });
+    });
+
+</script>
+
+            </div>
+            <!--//contents-->
+        </div>
+        <!--//container-->
+</div><!--//wrap-->
+
+
+
+
+<div id="footer">
+	<div class="foot_wrap">
+		<address>Gyeongmagongwon-daero 107, Gwacheon-si, Gyeonggi-do, Korea(427-711) <span>TEL : +82-2-509-2991∼5</span><span>FAX : +82-2-509-2999</span><span>Email : inter@kra.co.kr</span></address>
+		<p>Copyright 2014 KRA Corporation All Rights Reserved</p>
+	</div>
+</div>
+
+ </body>
+</html>
+
+

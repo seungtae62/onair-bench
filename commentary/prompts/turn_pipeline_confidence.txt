@@ -1,0 +1,4 @@
+TRACKING FEED, race time $t_from to $t_to ($dur seconds; negative = before the start)
+$feed
+
+Return JSON {"commentary": "...", "confidence": c} with what you say over this stretch, or "" to stay silent; c is a number from 0 to 1: how sure you are that every horse named and every position stated in your words is right (1 if they state no position).

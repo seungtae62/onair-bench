@@ -1,0 +1,21 @@
+# B6 Proact-VL, Python 3.11 (Proact-VL/script/env/prepare_env.sh @ ff6a7d8: torch 2.8.0 cu128, transformers 4.57.1,
+# qwen-omni-utils 0.0.8, qwen-vl-utils 0.0.14, peft 0.17.1, torchcodec 0.6, flash-attn 2.8.3).
+# torch / torchvision / torchcodec from https://download.pytorch.org/whl/cu128 (remote_setup.sh); flash-attn 2.8.3
+# prebuilt wheel (cu12, torch 2.8, cp311, ABI matched to torch) installed by remote_setup.sh. Training, TTS, web and
+# evaluation extras of prepare_env.sh (deepspeed, wandb, kokoro, fastapi, datasets, openai) are not needed for inference.
+# The conda ffmpeg<8 of prepare_env.sh is only used by torchcodec's video decoding, which the replay does not call.
+torch==2.8.0
+torchvision==0.23.0
+torchcodec==0.6.0
+transformers==4.57.1
+tokenizers==0.22.1
+accelerate==1.10.1
+huggingface-hub==0.35.3
+safetensors==0.6.2
+peft==0.17.1
+qwen-vl-utils==0.0.14
+qwen-omni-utils==0.0.8
+numpy==2.2.6
+pillow==11.3.0
+imageio-ffmpeg==0.8.1
+pytest==8.3.5

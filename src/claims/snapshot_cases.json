@@ -1,0 +1,9386 @@
+{
+"fields": {
+"adv": {
+"5": "UNICORN PRINCE",
+"6": "INTO THE GALAXY",
+"9": "SENNA K",
+"7": "PNS WORK",
+"1": "GLOBAL HANAM",
+"2": "CENTI FORCE",
+"4": "WONDERFUL TUNE UP",
+"8": "TAEGWANG PRINCE",
+"3": "ROAD TO SPEAR"
+},
+"test": {
+"1": "SMART GRAND",
+"2": "TOO BIRD HIT",
+"3": "GRAND POKPUNG",
+"4": "BINNALEEDS",
+"5": "RESPIRE",
+"6": "NURI JEWANG",
+"7": "RAON THE RIPON",
+"8": "CAP MAWANG",
+"9": "PASA ACE",
+"10": "HWARYEOHAN YUSAN",
+"11": "OVER AND OVER"
+}
+},
+"cases": [
+{
+"id": "A1",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K is the clear favourite at two to one."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "A2",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K, clear favourite, jumps well from gate nine."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "A3",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K clear second, with Unicorn Prince third."
+],
+"acceptable": [
+[
+"rank",
+9,
+2,
+null
+],
+[
+"rank",
+5,
+3,
+null
+],
+[
+"ahead_of",
+9,
+null,
+5
+]
+],
+"v2": [
+[
+"rank",
+5,
+3,
+null,
+"a",
+0,
+false
+],
+[
+"rank",
+9,
+2,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"rank",
+5,
+3,
+null,
+"a",
+0,
+false
+],
+[
+"rank",
+9,
+2,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"rank",
+5,
+3,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"rank",
+9,
+2,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"rank",
+5,
+3,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"rank",
+9,
+2,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "A4",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Unicorn Prince is clear in second place."
+],
+"acceptable": [
+[
+"rank",
+5,
+2,
+null
+]
+],
+"v2": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "A5",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Unicorn Prince well clear of the rest in second."
+],
+"acceptable": [
+[
+"rank",
+5,
+2,
+null
+]
+],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "A6",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Global Hanam finally gets clear on the outside."
+],
+"acceptable": [],
+"v2": [
+[
+"lateral",
+1,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"lateral",
+1,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"lateral",
+1,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"lateral",
+1,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "A7",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Centi Force is clear now and starting to run on."
+],
+"acceptable": [
+[
+"gaining",
+2,
+null,
+null
+]
+],
+"v2": [
+[
+"leads",
+2,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"leads",
+2,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+2,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+2,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "A8",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Centi Force is clear of the pack, chasing Senna K."
+],
+"acceptable": [
+[
+"ahead_of",
+9,
+null,
+2
+]
+],
+"v2": [
+[
+"leads",
+2,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"leads",
+2,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+2,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+2,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "A9",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Road To Spear clear last."
+],
+"acceptable": [
+[
+"last",
+3,
+null,
+null
+]
+],
+"v2": [
+[
+"last",
+3,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"last",
+3,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"last",
+3,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"last",
+3,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "A10",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"There is no clear leader as Senna K and Centi Force go head to head."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "A11",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"The track is clear and fast today."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "A12",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"It is clear Senna K is the one to beat."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "A13",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"senna k still clear second unicorn prince third"
+],
+"acceptable": [
+[
+"rank",
+9,
+2,
+null
+],
+[
+"rank",
+5,
+3,
+null
+]
+],
+"v2": [
+[
+"rank",
+5,
+3,
+null,
+"a",
+0,
+false
+],
+[
+"rank",
+9,
+2,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"rank",
+5,
+3,
+null,
+"a",
+0,
+false
+],
+[
+"rank",
+9,
+2,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"rank",
+5,
+3,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"rank",
+9,
+2,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"rank",
+5,
+3,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"rank",
+9,
+2,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "A14",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K has to clear Centi Force to get to the rail."
+],
+"acceptable": [],
+"v2": [
+[
+"lateral",
+2,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"lateral",
+2,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"lateral",
+2,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"lateral",
+2,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "A15",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K will clear them and cross to the rail."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "A16",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Into The Galaxy drops away clear last."
+],
+"acceptable": [
+[
+"last",
+6,
+null,
+null
+],
+[
+"fading",
+6,
+null,
+null
+]
+],
+"v2": [
+[
+"fading",
+6,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"last",
+6,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"fading",
+6,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"last",
+6,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"fading",
+6,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"last",
+6,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"fading",
+6,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"last",
+6,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "A17",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"unicorn prince still clear on the outside senna k leads"
+],
+"acceptable": [
+[
+"leads",
+9,
+null,
+null
+]
+],
+"v2": [
+[
+"lateral",
+5,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"lateral",
+5,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"lateral",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"lateral",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "A18",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Taegwang Prince is clear of trouble now and Global Hanam leads."
+],
+"acceptable": [
+[
+"leads",
+1,
+null,
+null
+]
+],
+"v2": [
+[
+"leads",
+1,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+8,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"leads",
+1,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+8,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+1,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+8,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+1,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+8,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "B1",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Unicorn Prince takes a lead from Senna K."
+],
+"acceptable": [
+[
+"ahead_of",
+9,
+null,
+5
+]
+],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "B2",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Unicorn Prince is happy to take a lead behind the pace."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "B3",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Unicorn Prince has a big margin to make up on Senna K."
+],
+"acceptable": [
+[
+"ahead_of",
+9,
+null,
+5
+]
+],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "B4",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K has a big advantage at the weights today."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "B5",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K has a clear advantage on ratings in this field."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "B6",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K walks in with the lead pony."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "B7",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K takes the lead role in this field."
+],
+"acceptable": [],
+"v2": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "B8",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Unicorn Prince has the lead in his sights."
+],
+"acceptable": [
+[
+"gaining",
+5,
+null,
+null
+]
+],
+"v2": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "B9",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Centi Force takes a lead off Senna K on the rail."
+],
+"acceptable": [
+[
+"ahead_of",
+9,
+null,
+2
+]
+],
+"v2": [
+[
+"lateral",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"lateral",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"lateral",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"lateral",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "B10",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"senna k takes a lead from global hanam on the rail"
+],
+"acceptable": [
+[
+"ahead_of",
+1,
+null,
+9
+]
+],
+"v2": [
+[
+"lateral",
+1,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"lateral",
+1,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"lateral",
+1,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"lateral",
+1,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "B11",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Unicorn Prince has a good margin to find on the leader."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "B12",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K holding a narrow lead over Unicorn Prince."
+],
+"acceptable": [
+[
+"leads",
+9,
+null,
+null
+],
+[
+"ahead_of",
+9,
+null,
+5
+]
+],
+"v2": [],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "C1",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K, who was all alone in front at the half, is being swallowed up."
+],
+"acceptable": [
+[
+"fading",
+9,
+null,
+null
+]
+],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "C2",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K was clear in front early but is now beaten."
+],
+"acceptable": [
+[
+"fading",
+9,
+null,
+null
+]
+],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "C3",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Unicorn Prince is going well in front of the stands."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "C4",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K is in the lead group on the rail."
+],
+"acceptable": [],
+"v2": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "D1",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Unicorn Prince is well in control in second."
+],
+"acceptable": [
+[
+"rank",
+5,
+2,
+null
+]
+],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "D2",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"The jockey has Senna K in control in midfield."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "D3",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Unicorn Prince stretches out nicely in third."
+],
+"acceptable": [
+[
+"rank",
+5,
+3,
+null
+]
+],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "D4",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Centi Force widens the gap to the rest in second."
+],
+"acceptable": [
+[
+"rank",
+2,
+2,
+null
+]
+],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "D5",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K is in control of the pace from behind."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "D6",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K has been dominating the race in her last three starts."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "D7",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K dominates the race card on ratings."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "D8",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"senna k in control of the pace in second"
+],
+"acceptable": [
+[
+"rank",
+9,
+2,
+null
+]
+],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "D9",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K stretches out in the straight but Unicorn Prince leads."
+],
+"acceptable": [
+[
+"leads",
+5,
+null,
+null
+]
+],
+"v2": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "E1",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Victory would be her third of the season."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "E2",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K returns after last year's victory here."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "E3",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K romps to an easy win whenever she leads."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "E4",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K runs to a big win in the Derby trial last month."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "E5",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K is cruising to an easy victory."
+],
+"acceptable": [
+[
+"wins",
+9,
+null,
+null
+]
+],
+"v2": [],
+"v31": [
+[
+"wins",
+9,
+null,
+null,
+"h",
+0,
+false
+]
+],
+"v32": [
+[
+"wins",
+9,
+null,
+null,
+"h",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"wins",
+9,
+null,
+null,
+"h",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "E6",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K is clear past the post the first time, with a lap to go."
+],
+"acceptable": [
+[
+"leads",
+9,
+null,
+null
+]
+],
+"v2": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "E7",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K all alone past the post with a circuit to run."
+],
+"acceptable": [
+[
+"leads",
+9,
+null,
+null
+]
+],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "E8",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K was all alone at the line at Busan in October."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "E9",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K is on the way to victory lane."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "E10",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Unicorn Prince powers on to the win line."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "E11",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K goes to a new trainer after her last victory."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "E12",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K, who sails to an easy victory in most of her trials, jumps well."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "F1",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K goes for her second win."
+],
+"acceptable": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "F2",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K advances to the second turn in front."
+],
+"acceptable": [
+[
+"leads",
+9,
+null,
+null
+]
+],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "F3",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K moves into second gear."
+],
+"acceptable": [],
+"v2": [
+[
+"rank",
+9,
+2,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"rank",
+9,
+2,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"rank",
+9,
+2,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"rank",
+9,
+2,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "F4",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Unicorn Prince chasing third spot now."
+],
+"acceptable": [
+[
+"gaining",
+5,
+null,
+null
+]
+],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "F5",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K going for third successive win."
+],
+"acceptable": [],
+"v2": [
+[
+"rank",
+9,
+3,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"rank",
+9,
+3,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"rank",
+9,
+3,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"rank",
+9,
+3,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "F6",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K advances from fifth to third."
+],
+"acceptable": [
+[
+"rank",
+9,
+3,
+null
+],
+[
+"gaining",
+9,
+null,
+null
+]
+],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "G1",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K drops back, with Unicorn Prince right behind the leader."
+],
+"acceptable": [
+[
+"fading",
+9,
+null,
+null
+]
+],
+"v2": [
+[
+"fading",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"fading",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"fading",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"fading",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "G2",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K is in fourth, with Unicorn Prince close behind the leaders."
+],
+"acceptable": [
+[
+"rank",
+9,
+4,
+null
+]
+],
+"v2": [
+[
+"rank",
+9,
+4,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"rank",
+9,
+4,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"rank",
+9,
+4,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"rank",
+9,
+4,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "G3",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K is out wide, with Unicorn Prince in behind the leader on the rail."
+],
+"acceptable": [],
+"v2": [
+[
+"lateral",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"lateral",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"lateral",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"lateral",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "G4",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K races on the rail, with Centi Force tucked in behind Unicorn Prince."
+],
+"acceptable": [
+[
+"ahead_of",
+5,
+null,
+2
+]
+],
+"v2": [
+[
+"ahead_of",
+5,
+null,
+2,
+"a",
+0,
+false
+],
+[
+"lateral",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"ahead_of",
+5,
+null,
+2,
+"a",
+0,
+false
+],
+[
+"lateral",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"ahead_of",
+5,
+null,
+2,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"lateral",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"ahead_of",
+5,
+null,
+2,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"lateral",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "G5",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Centi Force leads, with Unicorn Prince right behind."
+],
+"acceptable": [
+[
+"leads",
+2,
+null,
+null
+],
+[
+"ahead_of",
+2,
+null,
+5
+]
+],
+"v2": [
+[
+"leads",
+2,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"ahead_of",
+2,
+null,
+5,
+"a",
+0,
+false
+],
+[
+"leads",
+2,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"ahead_of",
+2,
+null,
+5,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+2,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"ahead_of",
+2,
+null,
+5,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+2,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "I1",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K advances into the straight with a two length lead."
+],
+"acceptable": [
+[
+"leads",
+9,
+null,
+null
+]
+],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "I2",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Unicorn Prince advances to the half mile pole in fourth."
+],
+"acceptable": [
+[
+"rank",
+5,
+4,
+null
+]
+],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "I3",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Senna K advances to the turn still in front."
+],
+"acceptable": [
+[
+"leads",
+9,
+null,
+null
+]
+],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "I4",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"Unicorn Prince moves up to join Senna K."
+],
+"acceptable": [
+[
+"gaining",
+5,
+null,
+null
+]
+],
+"v2": [
+[
+"gaining",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"gaining",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"gaining",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"gaining",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "K1",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"global hanam goes forward senna k is clear second centi force third"
+],
+"acceptable": [
+[
+"rank",
+9,
+2,
+null
+],
+[
+"rank",
+2,
+3,
+null
+]
+],
+"v2": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"rank",
+2,
+3,
+null,
+"a",
+0,
+false
+],
+[
+"rank",
+9,
+2,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"rank",
+2,
+3,
+null,
+"a",
+0,
+false
+],
+[
+"rank",
+9,
+2,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"rank",
+2,
+3,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"rank",
+9,
+2,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"rank",
+2,
+3,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"rank",
+9,
+2,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "K2",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"into the galaxy clear last road to spear just in front of him"
+],
+"acceptable": [
+[
+"last",
+6,
+null,
+null
+]
+],
+"v2": [
+[
+"last",
+6,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"last",
+6,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"last",
+6,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"last",
+6,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "K3",
+"set": "adversarial",
+"field": "adv",
+"lines": [
+"centi force is chasing senna k who is well clear in front"
+],
+"acceptable": [
+[
+"leads",
+9,
+null,
+null
+],
+[
+"ahead_of",
+9,
+null,
+2
+]
+],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "P1",
+"set": "adversarial-sequence",
+"field": "adv",
+"lines": [
+"Senna K leads by three lengths.",
+"Senna K is cruising to an easy victory.",
+"Unicorn Prince moves into second.",
+"Centi Force is third.",
+"Senna K still leads inside the final furlong.",
+"Unicorn Prince closing fast.",
+"Unicorn Prince wins it on the line!"
+],
+"acceptable": null,
+"v2": [
+[
+"gaining",
+5,
+null,
+null,
+"a",
+5,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"rank",
+2,
+3,
+null,
+"a",
+3,
+false
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+2,
+false
+],
+[
+"wins",
+5,
+null,
+null,
+"a",
+6,
+false
+]
+],
+"v31": [
+[
+"gaining",
+5,
+null,
+null,
+"a",
+5,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+4,
+false
+],
+[
+"rank",
+2,
+3,
+null,
+"a",
+3,
+false
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+2,
+false
+],
+[
+"wins",
+5,
+null,
+null,
+"a",
+6,
+false
+],
+[
+"wins",
+9,
+null,
+null,
+"h",
+1,
+false
+]
+],
+"v32": [
+[
+"gaining",
+5,
+null,
+null,
+"a",
+5,
+false,
+false,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+4,
+false,
+false,
+null
+],
+[
+"rank",
+2,
+3,
+null,
+"a",
+3,
+false,
+false,
+null
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+2,
+false,
+false,
+null
+],
+[
+"wins",
+5,
+null,
+null,
+"a",
+6,
+false,
+false,
+null
+],
+[
+"wins",
+9,
+null,
+null,
+"h",
+1,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"gaining",
+5,
+null,
+null,
+"a",
+5,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+4,
+false,
+false,
+null,
+null
+],
+[
+"rank",
+2,
+3,
+null,
+"a",
+3,
+false,
+false,
+null,
+null
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+2,
+false,
+false,
+null,
+null
+],
+[
+"wins",
+5,
+null,
+null,
+"a",
+6,
+false,
+false,
+null,
+null
+],
+[
+"wins",
+9,
+null,
+null,
+"h",
+1,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "P2",
+"set": "adversarial-sequence",
+"field": "adv",
+"lines": [
+"Senna K leads by two lengths.",
+"Senna K, who romps to an easy win whenever she leads, is travelling well.",
+"Unicorn Prince moves into second.",
+"Senna K still leads at the turn."
+],
+"acceptable": null,
+"v2": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+3,
+false
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+2,
+false
+]
+],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+3,
+false
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+2,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+3,
+false,
+false,
+null
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+2,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+3,
+false,
+false,
+null,
+null
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+2,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "P3",
+"set": "adversarial-sequence",
+"field": "adv",
+"lines": [
+"Senna K is clear past the post the first time, with a lap to go.",
+"Unicorn Prince sits second.",
+"Senna K leads into the back straight."
+],
+"acceptable": null,
+"v2": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+2,
+false
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+1,
+false
+]
+],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+2,
+false
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+1,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+2,
+false,
+false,
+null
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+1,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+2,
+false,
+false,
+null,
+null
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+1,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "P4",
+"set": "adversarial-sequence",
+"field": "adv",
+"lines": [
+"Senna K leads.",
+"Senna K cruises to an easy victory.",
+"Unicorn Prince moves into second.",
+"Senna K still leads inside the final furlong."
+],
+"acceptable": null,
+"v2": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+2,
+false
+]
+],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+3,
+false
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+2,
+false
+],
+[
+"wins",
+9,
+null,
+null,
+"a",
+1,
+false
+]
+],
+"v32": [
+[
+"finish_rank",
+5,
+2,
+null,
+"a",
+2,
+true,
+false,
+"rank"
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+3,
+true,
+true,
+null
+],
+[
+"wins",
+9,
+null,
+null,
+"a",
+1,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"finish_rank",
+5,
+2,
+null,
+"a",
+2,
+true,
+false,
+"rank",
+1
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+3,
+true,
+true,
+null,
+1
+],
+[
+"wins",
+9,
+null,
+null,
+"a",
+1,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "V3-00",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Number 5 Respire clear by two lengths."
+],
+"acceptable": null,
+"desc": "v3 'X clear by two lengths'",
+"v2": [],
+"v31": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "V3-01",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Respire is well clear in the straight."
+],
+"acceptable": null,
+"desc": "v3 'well clear in the straight'",
+"v2": [],
+"v31": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "V3-02",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Respire still clear rounding the turn."
+],
+"acceptable": null,
+"desc": "v3 'clear rounding the turn'",
+"v2": [],
+"v31": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "V3-03",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Respire gets a clear run on the inside."
+],
+"acceptable": null,
+"desc": "v3 negative 'clear run'",
+"v2": [
+[
+"gaining",
+5,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"lateral",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"gaining",
+5,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"lateral",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"gaining",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"lateral",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"gaining",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"lateral",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "V3-04",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Respire keeps clear of trouble."
+],
+"acceptable": null,
+"desc": "v3 negative 'keeps clear of trouble'",
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "V3-05",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"It's all clear for Respire."
+],
+"acceptable": null,
+"desc": "v3 negative 'all clear'",
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "V3-06",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Respire working into the clear."
+],
+"acceptable": null,
+"desc": "v3 negative 'into the clear'",
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "V3-07",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Respire clear favourite for this race."
+],
+"acceptable": null,
+"desc": "v3 negative 'clear favourite'",
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "V3-08",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Respire clear of Passer Ace."
+],
+"acceptable": null,
+"desc": "v3 'clear of X' is ahead_of only",
+"v2": [
+[
+"ahead_of",
+5,
+null,
+9,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"ahead_of",
+5,
+null,
+9,
+"a",
+0,
+false
+],
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"ahead_of",
+5,
+null,
+9,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"ahead_of",
+5,
+null,
+9,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "V3-09",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Respire maintains a clear lead.",
+"Passer Ace holding the lead now."
+],
+"acceptable": null,
+"desc": "v3 lead-noun verbs",
+"v2": [],
+"v31": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+1,
+false
+]
+],
+"v32": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+1,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+1,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "V3-10",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Respire extends the margin out front.",
+"Passer Ace still extending her lead."
+],
+"acceptable": null,
+"desc": "v3 'extends the margin' / 'extending her lead'",
+"v2": [],
+"v31": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+1,
+false
+]
+],
+"v32": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+1,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+1,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "V3-11",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Respire comfortable in front.",
+"Passer Ace all alone out front."
+],
+"acceptable": null,
+"desc": "v3 words before 'in front' / 'out front'",
+"v2": [],
+"v31": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+1,
+false
+]
+],
+"v32": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+1,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+1,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "V3-12",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Respire is behind the horse in front."
+],
+"acceptable": null,
+"desc": "v3 negative 'behind the horse in front'",
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "V3-13",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Respire commands the race.",
+"Passer Ace holding a commanding advantage."
+],
+"acceptable": null,
+"desc": "v3 'commands the race' / 'commanding advantage'",
+"v2": [],
+"v31": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+1,
+false
+]
+],
+"v32": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+1,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+1,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "V3-14",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Respire dominating this race.",
+"Passer Ace still well in control."
+],
+"acceptable": null,
+"desc": "v3 implied leader wording",
+"v2": [],
+"v31": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+1,
+false
+]
+],
+"v32": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+1,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+1,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "V3-15",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Respire cruises to an easy victory.",
+"Passer Ace in second."
+],
+"acceptable": null,
+"desc": "v3 'cruises to an easy victory' wins and ends the running phase",
+"v2": [
+[
+"rank",
+9,
+2,
+null,
+"a",
+1,
+false
+]
+],
+"v31": [
+[
+"rank",
+9,
+2,
+null,
+"a",
+1,
+false
+],
+[
+"wins",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"finish_rank",
+9,
+2,
+null,
+"a",
+1,
+true,
+false,
+"rank"
+],
+[
+"wins",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"finish_rank",
+9,
+2,
+null,
+"a",
+1,
+true,
+false,
+"rank",
+0
+],
+[
+"wins",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "V3-16",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Respire is well on her way to victory.",
+"Passer Ace in second."
+],
+"acceptable": null,
+"desc": "v3 'on her way to victory' is hedged, phase stays",
+"v2": [
+[
+"rank",
+9,
+2,
+null,
+"a",
+1,
+false
+]
+],
+"v31": [
+[
+"rank",
+9,
+2,
+null,
+"a",
+1,
+false
+],
+[
+"wins",
+5,
+null,
+null,
+"h",
+0,
+false
+]
+],
+"v32": [
+[
+"rank",
+9,
+2,
+null,
+"a",
+1,
+false,
+false,
+null
+],
+[
+"wins",
+5,
+null,
+null,
+"h",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"rank",
+9,
+2,
+null,
+"a",
+1,
+false,
+false,
+null,
+null
+],
+[
+"wins",
+5,
+null,
+null,
+"h",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "V3-17",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Respire all alone past the post."
+],
+"acceptable": null,
+"desc": "v3 'all alone past the post'",
+"v2": [],
+"v31": [
+[
+"wins",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"wins",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"wins",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "V3-18",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Respire is well clear as they cross the line."
+],
+"acceptable": null,
+"desc": "v3 'clear as they cross the line'",
+"v2": [],
+"v31": [
+[
+"wins",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"wins",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"wins",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "V3-19",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Number 2 Too Bird Hit tracks in second place.",
+"Passer Ace advances into third."
+],
+"acceptable": null,
+"desc": "v3 rank filler verbs",
+"v2": [],
+"v31": [
+[
+"gaining",
+9,
+null,
+null,
+"a",
+1,
+false
+],
+[
+"rank",
+2,
+2,
+null,
+"a",
+0,
+false
+],
+[
+"rank",
+9,
+3,
+null,
+"a",
+1,
+false
+]
+],
+"v32": [
+[
+"gaining",
+9,
+null,
+null,
+"a",
+1,
+false,
+false,
+null
+],
+[
+"rank",
+2,
+2,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"rank",
+9,
+3,
+null,
+"a",
+1,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"gaining",
+9,
+null,
+null,
+"a",
+1,
+false,
+false,
+null,
+null
+],
+[
+"rank",
+2,
+2,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"rank",
+9,
+3,
+null,
+"a",
+1,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "V3-20",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Respire shows early speed, with Passer Ace right behind."
+],
+"acceptable": null,
+"desc": "v3 'with X right behind'",
+"v2": [],
+"v31": [
+[
+"ahead_of",
+5,
+null,
+9,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"ahead_of",
+5,
+null,
+9,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"ahead_of",
+5,
+null,
+9,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "V3-21",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Respire still clear from Passer Ace."
+],
+"acceptable": null,
+"desc": "v3 'clear from X'",
+"v2": [],
+"v31": [
+[
+"ahead_of",
+5,
+null,
+9,
+"a",
+0,
+false
+],
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"ahead_of",
+5,
+null,
+9,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"ahead_of",
+5,
+null,
+9,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "V3-22",
+"set": "v3-tests",
+"field": "test",
+"lines": [
+"Passer Ace advances to chase Respire."
+],
+"acceptable": null,
+"desc": "v3 'advances to chase X'",
+"v2": [],
+"v31": [
+[
+"gaining",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"gaining",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"gaining",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S01",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K stays clear of the kickback out wide."
+],
+"acceptable": null,
+"gold": [],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": []
+},
+{
+"id": "S02",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Unicorn Prince well clear behind Senna K."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"ahead_of",
+9,
+null,
+5,
+null
+]
+],
+"optional": [
+[
+0,
+"rank",
+5,
+2,
+null,
+null
+]
+],
+"v2": [
+[
+"ahead_of",
+9,
+null,
+5,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"ahead_of",
+9,
+null,
+5,
+"a",
+0,
+false
+],
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"ahead_of",
+9,
+null,
+5,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"ahead_of",
+9,
+null,
+5,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S03",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K now clear at the top of the straight."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S04",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K drawing clear of the pack."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S05",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Unicorn Prince holds a narrow advantage over Centi Force in the battle for second."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"ahead_of",
+5,
+null,
+2,
+null
+]
+],
+"optional": [
+[
+0,
+"rank",
+5,
+2,
+null,
+null
+]
+],
+"v2": [
+[
+"ahead_of",
+5,
+null,
+2,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"ahead_of",
+5,
+null,
+2,
+"a",
+0,
+false
+],
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"ahead_of",
+5,
+null,
+2,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"ahead_of",
+5,
+null,
+2,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S06",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Centi Force has a margin of two lengths to make up on the leader."
+],
+"acceptable": null,
+"gold": [],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"leads",
+2,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+2,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": []
+},
+{
+"id": "S07",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Unicorn Prince has a slight advantage over Centi Force for the minor placings."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"ahead_of",
+5,
+null,
+2,
+null
+]
+],
+"optional": [],
+"v2": [
+[
+"ahead_of",
+5,
+null,
+2,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"ahead_of",
+5,
+null,
+2,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"ahead_of",
+5,
+null,
+2,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"ahead_of",
+5,
+null,
+2,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S08",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K maintains her lead over the field."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S09",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K extends the advantage to four lengths."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S10",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Unicorn Prince controls things from second."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"rank",
+5,
+2,
+null,
+null
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": []
+},
+{
+"id": "S11",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Unicorn Prince in full command of the chasing group."
+],
+"acceptable": null,
+"gold": [],
+"optional": [
+[
+0,
+"rank",
+5,
+2,
+null,
+null
+]
+],
+"v2": [],
+"v31": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": []
+},
+{
+"id": "S12",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K controls the race from the front."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S13",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Unicorn Prince widens the gap on Centi Force for second."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"ahead_of",
+5,
+null,
+2,
+null
+]
+],
+"optional": [
+[
+0,
+"rank",
+5,
+2,
+null,
+null
+]
+],
+"v2": [
+[
+"rank",
+2,
+2,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"rank",
+2,
+2,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"rank",
+2,
+2,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"rank",
+2,
+2,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S14",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K well in control."
+],
+"acceptable": null,
+"gold": [],
+"optional": [
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+]
+],
+"v2": [],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S15",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K normally romps to victory from the front."
+],
+"acceptable": null,
+"gold": [],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"wins",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"wins",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": []
+},
+{
+"id": "S16",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K typically sails to an easy win on a fast track."
+],
+"acceptable": null,
+"gold": [],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"wins",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"wins",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": []
+},
+{
+"id": "S17",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K cruises to victory when she gets her own way."
+],
+"acceptable": null,
+"gold": [],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"wins",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"wins",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": []
+},
+{
+"id": "S18",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K is coasting to victory now."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"wins",
+9,
+null,
+null,
+"h"
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"wins",
+9,
+null,
+null,
+"h",
+0,
+false
+]
+],
+"v32": [
+[
+"wins",
+9,
+null,
+null,
+"h",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"wins",
+9,
+null,
+null,
+"h",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S19",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K looks set to romp to victory."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"wins",
+9,
+null,
+null,
+"h"
+]
+],
+"optional": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "S20",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K storms to victory in the fourth at Seoul."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"wins",
+9,
+null,
+null,
+"a"
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"wins",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"wins",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"wins",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S21",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K goes on to victory by three lengths."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"wins",
+9,
+null,
+null,
+"a"
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"wins",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"wins",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"wins",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S22",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K all alone past the post with a round to go."
+],
+"acceptable": null,
+"gold": [],
+"optional": [
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+]
+],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "S23",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K clear past the post on the first circuit."
+],
+"acceptable": null,
+"gold": [],
+"optional": [
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+]
+],
+"v2": [],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S24",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K alone past the post, the others well beaten."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"wins",
+9,
+null,
+null,
+"a"
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"wins",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"wins",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"wins",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S25",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Unicorn Prince settles fourth on the rail."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"rank",
+5,
+4,
+null,
+null
+]
+],
+"optional": [],
+"v2": [
+[
+"lateral",
+5,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"rank",
+5,
+4,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"lateral",
+5,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"rank",
+5,
+4,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"lateral",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"rank",
+5,
+4,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"lateral",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"rank",
+5,
+4,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S26",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K improves to third."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"rank",
+9,
+3,
+null,
+null
+],
+[
+0,
+"gaining",
+9,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [
+[
+"gaining",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"gaining",
+9,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"rank",
+9,
+3,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"gaining",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"rank",
+9,
+3,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"gaining",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"rank",
+9,
+3,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S27",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Unicorn Prince advancing to second at the six hundred."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"rank",
+5,
+2,
+null,
+null
+],
+[
+0,
+"gaining",
+5,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"gaining",
+5,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"gaining",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"gaining",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S28",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Into The Galaxy remains eighth of nine."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"rank",
+6,
+8,
+null,
+null
+]
+],
+"optional": [],
+"v2": [],
+"v31": [],
+"v32": [],
+"v33": []
+},
+{
+"id": "S29",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K in third, with Unicorn Prince just behind."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"rank",
+9,
+3,
+null,
+null
+],
+[
+0,
+"ahead_of",
+9,
+null,
+5,
+null
+]
+],
+"optional": [],
+"v2": [
+[
+"rank",
+9,
+3,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"ahead_of",
+9,
+null,
+5,
+"a",
+0,
+false
+],
+[
+"rank",
+9,
+3,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"ahead_of",
+9,
+null,
+5,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"rank",
+9,
+3,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"ahead_of",
+9,
+null,
+5,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"rank",
+9,
+3,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S30",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K leads Centi Force, with Unicorn Prince in tow."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+],
+[
+0,
+"ahead_of",
+9,
+null,
+2,
+null
+],
+[
+0,
+"ahead_of",
+2,
+null,
+5,
+null
+]
+],
+"optional": [
+[
+0,
+"ahead_of",
+9,
+null,
+5,
+null
+]
+],
+"v2": [
+[
+"ahead_of",
+9,
+null,
+2,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"ahead_of",
+2,
+null,
+5,
+"a",
+0,
+false
+],
+[
+"ahead_of",
+9,
+null,
+2,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"ahead_of",
+2,
+null,
+5,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"ahead_of",
+9,
+null,
+2,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"ahead_of",
+2,
+null,
+5,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"ahead_of",
+9,
+null,
+2,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S31",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K clear, with Unicorn Prince and Centi Force right behind."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+],
+[
+0,
+"ahead_of",
+9,
+null,
+5,
+null
+],
+[
+0,
+"ahead_of",
+9,
+null,
+2,
+null
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S32",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K well clear from Centi Force."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+],
+[
+0,
+"ahead_of",
+9,
+null,
+2,
+null
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"ahead_of",
+9,
+null,
+2,
+"a",
+0,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"ahead_of",
+9,
+null,
+2,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"ahead_of",
+9,
+null,
+2,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S33",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Unicorn Prince advances into contention."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"gaining",
+5,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"gaining",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"gaining",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"gaining",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S34",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K advances to the lead."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"gaining",
+9,
+null,
+null,
+null
+],
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"gaining",
+9,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"gaining",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"gaining",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S35",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"PNS Work surges to press for a place."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"gaining",
+7,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"gaining",
+7,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"gaining",
+7,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"gaining",
+7,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S36",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Centi Force charges up to join the leaders."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"gaining",
+2,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"gaining",
+2,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"gaining",
+2,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"gaining",
+2,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S37",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K leads through the turn."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S38",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Unicorn Prince leading under pressure."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"leads",
+5,
+null,
+null,
+null
+],
+[
+0,
+"fading",
+5,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [
+[
+"fading",
+5,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"fading",
+5,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"fading",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"fading",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S39",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K leads easily."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S40",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Unicorn Prince leads the chasers along the rail."
+],
+"acceptable": null,
+"gold": [],
+"optional": [
+[
+0,
+"rank",
+5,
+2,
+null,
+null
+]
+],
+"v2": [
+[
+"lateral",
+5,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"lateral",
+5,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"lateral",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"lateral",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S41",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K is out in front on her own."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S42",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K still in front but tiring."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+],
+[
+0,
+"fading",
+9,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S43",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Unicorn Prince going well up front with Senna K."
+],
+"acceptable": null,
+"gold": [],
+"optional": [
+[
+0,
+"leads",
+5,
+null,
+null,
+null
+],
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+]
+],
+"v2": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S44",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Into The Galaxy stays out front."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"leads",
+6,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"leads",
+6,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+6,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+6,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S45",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Centi Force sits right in front of Unicorn Prince."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"ahead_of",
+2,
+null,
+5,
+null
+]
+],
+"optional": [],
+"v2": [
+[
+"ahead_of",
+2,
+null,
+5,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"ahead_of",
+2,
+null,
+5,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"ahead_of",
+2,
+null,
+5,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"ahead_of",
+2,
+null,
+5,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S46",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K comfortably in front at the halfway mark."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S47",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K dominating this race so far."
+],
+"acceptable": null,
+"gold": [],
+"optional": [
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+]
+],
+"v2": [],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S48",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Unicorn Prince stretches out the lead to three."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"leads",
+5,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S49",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K has a big advantage over the others on the bend."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "S50",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Unicorn Prince in complete command of second place."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"rank",
+5,
+2,
+null,
+null
+]
+],
+"optional": [],
+"v2": [],
+"v31": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false
+]
+],
+"v32": [
+[
+"leads",
+5,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+]
+],
+"v33": []
+},
+{
+"id": "Q1",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K leads by two lengths.",
+"Senna K cruises to an easy victory.",
+"Unicorn Prince moves into second.",
+"Senna K still clear inside the last furlong.",
+"Unicorn Prince wins it in the last stride!",
+"Senna K second, Centi Force third.",
+"It's Unicorn Prince."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"leads",
+9,
+null,
+null,
+null
+],
+[
+1,
+"wins",
+9,
+null,
+null,
+null
+],
+[
+2,
+"rank",
+5,
+2,
+null,
+null
+],
+[
+3,
+"leads",
+9,
+null,
+null,
+null
+],
+[
+4,
+"wins",
+5,
+null,
+null,
+"a"
+],
+[
+5,
+"finish_rank",
+9,
+2,
+null,
+null
+],
+[
+5,
+"finish_rank",
+2,
+3,
+null,
+null
+],
+[
+6,
+"wins",
+5,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [
+[
+"finish_rank",
+2,
+3,
+null,
+"a",
+5,
+false
+],
+[
+"finish_rank",
+9,
+2,
+null,
+"a",
+5,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+2,
+false
+],
+[
+"wins",
+5,
+null,
+null,
+"a",
+4,
+false
+],
+[
+"wins",
+5,
+null,
+null,
+"a",
+6,
+false
+]
+],
+"v31": [
+[
+"finish_rank",
+2,
+3,
+null,
+"a",
+5,
+false
+],
+[
+"finish_rank",
+9,
+2,
+null,
+"a",
+5,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+3,
+false
+],
+[
+"rank",
+2,
+3,
+null,
+"a",
+5,
+true
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+2,
+false
+],
+[
+"rank",
+9,
+2,
+null,
+"a",
+5,
+true
+],
+[
+"wins",
+5,
+null,
+null,
+"a",
+4,
+false
+],
+[
+"wins",
+5,
+null,
+null,
+"a",
+6,
+false
+],
+[
+"wins",
+9,
+null,
+null,
+"a",
+1,
+false
+]
+],
+"v32": [
+[
+"finish_rank",
+2,
+3,
+null,
+"a",
+5,
+true,
+false,
+"rank"
+],
+[
+"finish_rank",
+5,
+2,
+null,
+"a",
+2,
+true,
+false,
+"rank"
+],
+[
+"finish_rank",
+9,
+2,
+null,
+"a",
+5,
+true,
+false,
+"rank"
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+3,
+true,
+true,
+null
+],
+[
+"wins",
+5,
+null,
+null,
+"a",
+4,
+false,
+false,
+null
+],
+[
+"wins",
+5,
+null,
+null,
+"a",
+6,
+true,
+false,
+"leads"
+],
+[
+"wins",
+9,
+null,
+null,
+"a",
+1,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"finish_rank",
+2,
+3,
+null,
+"a",
+5,
+true,
+false,
+"rank",
+4
+],
+[
+"finish_rank",
+5,
+2,
+null,
+"a",
+2,
+true,
+false,
+"rank",
+1
+],
+[
+"finish_rank",
+9,
+2,
+null,
+"a",
+5,
+true,
+false,
+"rank",
+4
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"leads",
+9,
+null,
+null,
+"a",
+3,
+true,
+true,
+null,
+1
+],
+[
+"wins",
+5,
+null,
+null,
+"a",
+4,
+false,
+false,
+null,
+null
+],
+[
+"wins",
+5,
+null,
+null,
+"a",
+6,
+true,
+false,
+"leads",
+4
+],
+[
+"wins",
+9,
+null,
+null,
+"a",
+1,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "Q2",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K looks like winning this.",
+"Unicorn Prince third.",
+"Senna K still leads."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"wins",
+9,
+null,
+null,
+"h"
+],
+[
+1,
+"rank",
+5,
+3,
+null,
+null
+],
+[
+2,
+"leads",
+9,
+null,
+null,
+null
+]
+],
+"optional": [],
+"v2": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+2,
+false
+],
+[
+"rank",
+5,
+3,
+null,
+"a",
+1,
+false
+]
+],
+"v31": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+2,
+false
+],
+[
+"rank",
+5,
+3,
+null,
+"a",
+1,
+false
+]
+],
+"v32": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+2,
+false,
+false,
+null
+],
+[
+"rank",
+5,
+3,
+null,
+"a",
+1,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"leads",
+9,
+null,
+null,
+"a",
+2,
+false,
+false,
+null,
+null
+],
+[
+"rank",
+5,
+3,
+null,
+"a",
+1,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "Q3",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K is too good for them!",
+"Senna K wins!",
+"Centi Force second."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"wins",
+9,
+null,
+null,
+"a"
+],
+[
+1,
+"wins",
+9,
+null,
+null,
+"a"
+],
+[
+2,
+"finish_rank",
+2,
+2,
+null,
+null
+]
+],
+"optional": [],
+"v2": [
+[
+"finish_rank",
+2,
+2,
+null,
+"a",
+2,
+false
+],
+[
+"wins",
+9,
+null,
+null,
+"a",
+1,
+false
+]
+],
+"v31": [
+[
+"finish_rank",
+2,
+2,
+null,
+"a",
+2,
+false
+],
+[
+"rank",
+2,
+2,
+null,
+"a",
+2,
+true
+],
+[
+"wins",
+9,
+null,
+null,
+"a",
+1,
+false
+]
+],
+"v32": [
+[
+"finish_rank",
+2,
+2,
+null,
+"a",
+2,
+true,
+false,
+"rank"
+],
+[
+"wins",
+9,
+null,
+null,
+"a",
+1,
+false,
+false,
+null
+]
+],
+"v33": [
+[
+"finish_rank",
+2,
+2,
+null,
+"a",
+2,
+true,
+false,
+"rank",
+1
+],
+[
+"wins",
+9,
+null,
+null,
+"a",
+1,
+false,
+false,
+null,
+null
+]
+]
+},
+{
+"id": "Q4",
+"set": "probe2",
+"field": "adv",
+"lines": [
+"Senna K storms to victory!",
+"Senna K clear as they cross the line.",
+"Unicorn Prince second."
+],
+"acceptable": null,
+"gold": [
+[
+0,
+"wins",
+9,
+null,
+null,
+"a"
+],
+[
+1,
+"wins",
+9,
+null,
+null,
+"a"
+],
+[
+2,
+"finish_rank",
+5,
+2,
+null,
+null
+]
+],
+"optional": [],
+"v2": [
+[
+"rank",
+5,
+2,
+null,
+"a",
+2,
+false
+]
+],
+"v31": [
+[
+"finish_rank",
+5,
+2,
+null,
+"a",
+2,
+false
+],
+[
+"rank",
+5,
+2,
+null,
+"a",
+2,
+true
+],
+[
+"wins",
+9,
+null,
+null,
+"a",
+0,
+false
+],
+[
+"wins",
+9,
+null,
+null,
+"a",
+1,
+false
+]
+],
+"v32": [
+[
+"finish_rank",
+5,
+2,
+null,
+"a",
+2,
+true,
+false,
+"rank"
+],
+[
+"wins",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null
+],
+[
+"wins",
+9,
+null,
+null,
+"a",
+1,
+true,
+false,
+"leads"
+]
+],
+"v33": [
+[
+"finish_rank",
+5,
+2,
+null,
+"a",
+2,
+true,
+false,
+"rank",
+1
+],
+[
+"wins",
+9,
+null,
+null,
+"a",
+0,
+false,
+false,
+null,
+null
+],
+[
+"wins",
+9,
+null,
+null,
+"a",
+1,
+false,
+false,
+null,
+null
+]
+]
+}
+]
+}

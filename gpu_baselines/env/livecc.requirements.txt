@@ -1,0 +1,20 @@
+# B2 LiveCC-7B-Instruct, Python 3.11 (LiveCC README: python >= 3.11; trained with torch 2.6.0, transformers 4.50.0,
+# liger-kernel 0.5.5; README install line: av==12.0.0, numpy==1.24.4, qwen_vl_utils, livecc-utils==0.0.2, decord).
+# torch / torchvision from https://download.pytorch.org/whl/cu124 (remote_setup.sh); flash-attn 2.7.4.post1 prebuilt
+# wheel (cu12, torch 2.6, cp311, ABI matched to torch) installed by remote_setup.sh.
+torch==2.6.0
+torchvision==0.21.0
+transformers==4.50.0
+tokenizers==0.21.1
+accelerate==1.6.0
+huggingface-hub==0.30.2
+safetensors==0.5.3
+liger-kernel==0.5.5
+qwen-vl-utils==0.0.11
+livecc-utils==0.0.2
+decord==0.6.0
+av==12.0.0
+numpy==1.24.4
+pillow==11.2.1
+imageio-ffmpeg==0.8.1
+pytest==8.3.5
