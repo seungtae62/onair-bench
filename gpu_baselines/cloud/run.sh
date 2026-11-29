@@ -161,7 +161,7 @@ case ${ARGS[0]} in
         [ "$i" != 30 ] || die "instance metadata options of $INSTANCE_ID: $st (not applied disabled)"
         sleep 2
       done
-      remote_shown "fails=0; if curl -s -m 3 -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 60' > /dev/null; then echo 'IMDS reachable' >&2; fails=1; fi; for u in http://1.1.1.1/ https://pypi.org/simple/; do if curl -s -m 6 -o /dev/null \$u; then echo \"reachable: \$u\" >&2; fails=1; fi; done; [ \$fails = 0 ] && echo 'offline: no instance metadata, no internet by address or by name (SSH in stays)'"
+      remote_shown "fails=0; if curl -fs -m 3 -X PUT http://169.254.169.254/latest/api/token -H 'X-aws-ec2-metadata-token-ttl-seconds: 60' > /dev/null; then echo 'IMDS reachable' >&2; fails=1; fi; for u in http://1.1.1.1/ https://pypi.org/simple/; do if curl -s -m 6 -o /dev/null \$u; then echo \"reachable: \$u\" >&2; fails=1; fi; done; [ \$fails = 0 ] && echo 'offline: no instance metadata, no internet by address or by name (SSH in stays)'"
       record EGRESS off
       record IMDS off
       if [ "${NET_DNS:-on}" = on ] && lanes_set_up; then
